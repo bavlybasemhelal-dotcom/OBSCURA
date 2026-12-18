@@ -513,4 +513,67 @@
   <data name="JourneyStage10Tag" xml:space="preserve"><value>Stage 10</value></data>
   <data name="JourneyCaseUnavailableTitle" xml:space="preserve"><value>Case unavailable</value></data>
   <data name="JourneyCaseUnavailableBody" xml:space="preserve"><value>This case file is not published or is no longer available. Choose another case from the Case Library.</value></data>
+  <data name="EngineNavScenes" xml:space="preserve"><value>Crime Scene Explorer</value></data>
+  <data name="EngineNavMap" xml:space="preserve"><value>Case Map</value></data>
+  <data name="EngineNavEvidence" xml:space="preserve"><value>Evidence Viewer</value></data>
+  <data name="EngineNavBoard" xml:space="preserve"><value>Evidence Board</value></data>
+  <data name="EngineZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="EngineZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="EngineFit" xml:space="preserve"><value>Fit</value></data>
+  <data name="EngineResetView" xml:space="preserve"><value>Reset</value></data>
+  <data name="EngineRotate" xml:space="preserve"><value>Rotate 90°</value></data>
+  <data name="EngineExpand" xml:space="preserve"><value>Expand</value></data>
+  <data name="EngineCollapse" xml:space="preserve"><value>Exit expand</value></data>
+  <data name="EnginePanHint" xml:space="preserve"><value>Drag or use arrow keys to pan; wheel, pinch, or +/- to zoom; click a marker to inspect.</value></data>
+  <data name="EngineLocationsHeading" xml:space="preserve"><value>Locations</value></data>
+  <data name="EngineLocationLocked" xml:space="preserve"><value>Locked</value></data>
+  <data name="EngineLocationVisited" xml:space="preserve"><value>Visited</value></data>
+  <data name="EngineLocationAccessible" xml:space="preserve"><value>Accessible</value></data>
+  <data name="EngineLocationLockedMessage" xml:space="preserve"><value>This location is locked until its required clues are discovered.</value></data>
+  <data name="EngineObservationHeading" xml:space="preserve"><value>Observation</value></data>
+  <data name="EngineObservationPrompt" xml:space="preserve"><value>Select any marker in the scene to inspect details and collect linked evidence.</value></data>
+  <data name="EngineEvidenceCollected" xml:space="preserve"><value>Evidence added to your inventory</value></data>
+  <data name="EngineEvidenceAlreadyCollected" xml:space="preserve"><value>Already in your inventory</value></data>
+  <data name="EngineInspectInViewer" xml:space="preserve"><value>Inspect in Evidence Viewer</value></data>
+  <data name="EngineUnlockNotice" xml:space="preserve"><value>New lead unlocked in this case.</value></data>
+  <data name="EngineNoMapImage" xml:space="preserve"><value>This case does not have a map image. Use the accessible locations list below.</value></data>
+  <data name="EngineEnterLocation" xml:space="preserve"><value>Explore location</value></data>
+  <data name="EngineInventoryHeading" xml:space="preserve"><value>Discovered evidence</value></data>
+  <data name="EngineInventoryEmpty" xml:space="preserve"><value>No evidence discovered yet. Explore the crime scene to collect clues.</value></data>
+  <data name="EnginePagesHeading" xml:space="preserve"><value>Pages &amp; faces</value></data>
+  <data name="EnginePrevPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="EngineNextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="EngineToolkitHeading" xml:space="preserve"><value>Investigation toolkit</value></data>
+  <data name="EngineToolNone" xml:space="preserve"><value>Direct view</value></data>
+  <data name="EngineToolMagnifier" xml:space="preserve"><value>Magnifier</value></data>
+  <data name="EngineToolFlashlight" xml:space="preserve"><value>Flashlight</value></data>
+  <data name="EngineToolUltraviolet" xml:space="preserve"><value>UV Light</value></data>
+  <data name="EngineToolScanner" xml:space="preserve"><value>Scanner (Transcription)</value></data>
+  <data name="EngineToolCompare" xml:space="preserve"><value>Compare (Stage 09)</value></data>
+  <data name="EngineToolUnsupported" xml:space="preserve"><value>Not supported on this page</value></data>
+  <data name="EngineToolRequiredPrompt" xml:space="preserve"><value>Activate {0} in the toolkit to inspect this detail.</value></data>
+  <data name="EngineTranscriptionHeading" xml:space="preserve"><value>Authored transcription</value></data>
+  <data name="EngineTranscriptionDisclaimer" xml:space="preserve"><value>Authored case transcription (not automated OCR).</value></data>
+  <data name="EngineTranscriptionEmpty" xml:space="preserve"><value>No transcription is authored for this page.</value></data>
+  <data name="EngineDetailHeading" xml:space="preserve"><value>Detail close-up</value></data>
+  <data name="EngineDetailPrompt" xml:space="preserve"><value>Select a marker on the evidence image to inspect its close-up and authored notes.</value></data>
+  <data name="EngineDetailInspected" xml:space="preserve"><value>Detail inspected</value></data>
+  <data name="EngineUvActiveHint" xml:space="preserve"><value>UV mode active — authored ultraviolet details are now visible.</value></data>
+  <data name="EngineBoardSubtitle" xml:space="preserve"><value>Arrange discovered cards, mark key clues, and connect related items with notes. Saved locally in your browser.</value></data>
+  <data name="EngineBoardMarkImportant" xml:space="preserve"><value>Mark important</value></data>
+  <data name="EngineBoardUnmarkImportant" xml:space="preserve"><value>Important ★</value></data>
+  <data name="EngineBoardSelectToLink" xml:space="preserve"><value>Select to link</value></data>
+  <data name="EngineBoardSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="EngineBoardLinkHeading" xml:space="preserve"><value>Connect two clues</value></data>
+  <data name="EngineBoardFromLabel" xml:space="preserve"><value>First clue</value></data>
+  <data name="EngineBoardToLabel" xml:space="preserve"><value>Second clue</value></data>
+  <data name="EngineBoardNoteLabel" xml:space="preserve"><value>Connection note (optional)</value></data>
+  <data name="EngineBoardAddLink" xml:space="preserve"><value>Link clues</value></data>
+  <data name="EngineBoardUpdateNote" xml:space="preserve"><value>Save note</value></data>
+  <data name="EngineBoardUnlink" xml:space="preserve"><value>Unlink</value></data>
+  <data name="EngineBoardLinksHeading" xml:space="preserve"><value>Connections</value></data>
+  <data name="EngineBoardNoLinks" xml:space="preserve"><value>No connections yet. Select two clues to connect them.</value></data>
+  <data name="EngineBoardDistinctError" xml:space="preserve"><value>Choose two different discovered clues.</value></data>
+  <data name="EngineBoardResetLayout" xml:space="preserve"><value>Arrange cards</value></data>
+  <data name="EngineRoomUpcomingStage08Done" xml:space="preserve"><value>Not implemented yet in Stage 08</value></data>
 </root>

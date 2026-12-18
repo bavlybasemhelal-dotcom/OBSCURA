@@ -1,0 +1,1096 @@
+const progressMod = document.querySelector("[data-ob-progress-module]")?.href;
+const transformMod = document.querySelector("[data-ob-transform-module]")?.href;
+const rulesMod = document.querySelector("[data-ob-rules-module]")?.href;
+
+if (progressMod && transformMod && rulesMod) {
+  const [
+    { loadCaseProgress, saveCaseProgress },
+    { clampTransform, computeCropBox, focusNormalizedPoint, normalizeRotation, zoomAboutPoint },
+    { applyTriggeredEffects, isConditionGroupSatisfied, isDetailVisible, isLocationAccessible, recomputeDerivedUnlocks }
+  ] = await Promise.all([import(progressMod), import(transformMod), import(rulesMod)]);
+
+  const pathBase = document.body?.dataset.obPathBase ?? "";
+  const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+
+  function showNotice(root, message) {
+    const el = root.querySelector("[data-ob-case-notice]");
+    if (!el || !message) return;
+    el.textContent = message;
+    el.hidden = false;
+  }
+
+  function showLive(root, message) {
+    const el = root.querySelector("[data-ob-engine-live]");
+    if (!el || !message) return;
+    el.textContent = message;
+    el.hidden = false;
+  }
+
+  function showRecovery(root, result) {
+    if (result.hadOutdatedRevision) showNotice(root, root.dataset.revisionWarning);
+    else if (result.recoveredCorrupt) showNotice(root, root.dataset.corruptWarning);
+  }
+
+  function createInteractiveStage(container, options = {}) {
+    const viewport = container.querySelector("[data-ob-stage-viewport]");
+    const layer = container.querySelector("[data-ob-stage-layer]");
+    const image = container.querySelector("[data-ob-stage-image]");
+    const zoomReadout = container.querySelector("[data-ob-zoom-readout]");
+    const zoomInBtn = container.querySelector("[data-ob-zoom-in]");
+    const zoomOutBtn = container.querySelector("[data-ob-zoom-out]");
+    const fitBtn = container.querySelector("[data-ob-fit]");
+    const resetBtn = container.querySelector("[data-ob-reset]");
+    const rotateBtn = container.querySelector("[data-ob-rotate]");
+    const expandBtn = container.querySelector("[data-ob-expand]");
+
+    let state = { scale: 1, tx: 0, ty: 0, rotation: 0 };
+    const pointers = new Map();
+    let dragStart = null;
+    let pinchStart = null;
+    let didDrag = false;
+
+    function metrics() {
+      const vw = viewport.clientWidth || 1;
+      const vh = viewport.clientHeight || 1;
+      const cw = layer.offsetWidth || vw;
+      const ch = layer.offsetHeight || vh;
+      return { vw, vh, cw, ch };
+    }
+
+    function applyTransform() {
+      const { vw, vh, cw, ch } = metrics();
+      state = clampTransform(state, vw, vh, cw, ch, 1, 4);
+      layer.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale}) rotate(${state.rotation}deg)`;
+      if (zoomReadout) {
+        zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
+      }
+      options.onTransform?.(state);
+    }
+
+    function setScale(nextScale, focalX, focalY) {
+      const { vw, vh, cw, ch } = metrics();
+      const fx = focalX ?? vw / 2;
+      const fy = focalY ?? vh / 2;
+      state = zoomAboutPoint(state, nextScale, fx, fy, vw, vh, cw, ch, 1, 4);
+      applyTransform();
+    }
+
+    function fit() {
+      state = { ...state, scale: 1, tx: 0, ty: 0 };
+      applyTransform();
+    }
+
+    function reset() {
+      state = { scale: 1, tx: 0, ty: 0, rotation: 0 };
+      applyTransform();
+    }
+
+    function rotate90() {
+      if (!options.allowRotate) return;
+      state = { ...state, rotation: normalizeRotation(state.rotation + 90) };
+      applyTransform();
+    }
+
+    function focusPoint(normX, normY, targetScale = 2.1) {
+      const { vw, vh, cw, ch } = metrics();
+      state = focusNormalizedPoint(normX, normY, Math.max(state.scale, targetScale), vw, vh, cw, ch, state.rotation, 1, 4);
+      applyTransform();
+    }
+
+    viewport.addEventListener("wheel", event => {
+      event.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const factor = event.deltaY < 0 ? 1.18 : 1 / 1.18;
+      setScale(state.scale * factor, event.clientX - rect.left, event.clientY - rect.top);
+    }, { passive: false });
+
+    viewport.addEventListener("pointerdown", event => {
+      if (event.target.closest("button")) return;
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      viewport.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      didDrag = false;
+
+      if (pointers.size === 1) {
+        dragStart = { x: event.clientX, y: event.clientY, tx: state.tx, ty: state.ty };
+        pinchStart = null;
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const rect = viewport.getBoundingClientRect();
+        pinchStart = {
+          dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+          scale: state.scale,
+          midX: (a.x + b.x) / 2 - rect.left,
+          midY: (a.y + b.y) / 2 - rect.top
+        };
+        dragStart = null;
+      }
+    });
+
+    viewport.addEventListener("pointermove", event => {
+      const rect = viewport.getBoundingClientRect();
+      const localX = event.clientX - rect.left;
+      const localY = event.clientY - rect.top;
+      options.onPointerMove?.(localX, localY, rect.width, rect.height);
+
+      if (pointers.has(event.pointerId)) {
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pointers.size === 2 && pinchStart) {
+          const [a, b] = [...pointers.values()];
+          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          setScale(pinchStart.scale * (dist / pinchStart.dist), pinchStart.midX, pinchStart.midY);
+          didDrag = true;
+        } else if (pointers.size === 1 && dragStart) {
+          const dx = event.clientX - dragStart.x;
+          const dy = event.clientY - dragStart.y;
+          if (Math.hypot(dx, dy) > 4) didDrag = true;
+          state = { ...state, tx: dragStart.tx + dx, ty: dragStart.ty + dy };
+          applyTransform();
+        }
+      } else if (options.enableParallax && state.scale === 1 && !reducedMotion() && event.pointerType === "mouse") {
+        const px = ((localX / (rect.width || 1)) - 0.5) * -10;
+        const py = ((localY / (rect.height || 1)) - 0.5) * -8;
+        layer.style.transform = `translate(${px}px, ${py}px) scale(1.02)`;
+      }
+    });
+
+    function endPointer(event) {
+      if (pointers.has(event.pointerId)) {
+        pointers.delete(event.pointerId);
+        try { viewport.releasePointerCapture(event.pointerId); } catch { /* ignore */ }
+      }
+      if (pointers.size < 2) pinchStart = null;
+      if (pointers.size === 0) dragStart = null;
+    }
+
+    viewport.addEventListener("pointerup", endPointer);
+    viewport.addEventListener("pointercancel", endPointer);
+    viewport.addEventListener("pointerleave", () => {
+      if (options.enableParallax && state.scale === 1 && pointers.size === 0) {
+        applyTransform();
+      }
+    });
+
+    viewport.addEventListener("keydown", event => {
+      const step = 48;
+      switch (event.key) {
+        case "ArrowLeft": state.tx += step; break;
+        case "ArrowRight": state.tx -= step; break;
+        case "ArrowUp": state.ty += step; break;
+        case "ArrowDown": state.ty -= step; break;
+        case "+":
+        case "=": setScale(state.scale * 1.25); event.preventDefault(); return;
+        case "-":
+        case "_": setScale(state.scale / 1.25); event.preventDefault(); return;
+        case "0": reset(); event.preventDefault(); return;
+        case "r":
+        case "R": if (options.allowRotate) { rotate90(); event.preventDefault(); } return;
+        default: return;
+      }
+      event.preventDefault();
+      applyTransform();
+    });
+
+    zoomInBtn?.addEventListener("click", () => setScale(state.scale * 1.25));
+    zoomOutBtn?.addEventListener("click", () => setScale(state.scale / 1.25));
+    fitBtn?.addEventListener("click", fit);
+    resetBtn?.addEventListener("click", reset);
+    rotateBtn?.addEventListener("click", rotate90);
+
+    expandBtn?.addEventListener("click", () => {
+      const expanded = container.classList.toggle("is-expanded");
+      expandBtn.textContent = expanded ? (options.collapseLabel || "Exit") : (options.expandLabel || "Expand");
+      requestAnimationFrame(applyTransform);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && container.classList.contains("is-expanded")) {
+        container.classList.remove("is-expanded");
+        if (expandBtn) expandBtn.textContent = options.expandLabel || "Expand";
+        requestAnimationFrame(applyTransform);
+      }
+    });
+
+    image.addEventListener("load", () => requestAnimationFrame(applyTransform));
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => applyTransform()).observe(viewport);
+    }
+
+    return {
+      image,
+      applyTransform,
+      setScale,
+      fit,
+      reset,
+      focusPoint,
+      getState: () => state,
+      wasDragged: () => didDrag
+    };
+  }
+
+  function setupSceneExplorer() {
+    const root = document.querySelector("[data-ob-scene-explorer]");
+    if (!root) return;
+
+    const data = JSON.parse(root.dataset.obPayload);
+    const startingEvidenceIds = data.evidenceIndex.filter(e => e.startsAvailable && !e.conditionGroupId).map(e => e.id);
+    const loaded = loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds });
+    const progress = loaded.progress;
+    showRecovery(root, loaded);
+
+    recomputeDerivedUnlocks(progress, {
+      conditionGroups: data.conditionGroups,
+      effects: data.effects,
+      evidence: data.evidenceIndex,
+      objectives: data.objectives
+    });
+
+    const tabsEl = root.querySelector("[data-ob-location-tabs]");
+    const pinsEl = root.querySelector("[data-ob-stage-pins]");
+    const locTitleEl = root.querySelector("[data-ob-location-title]");
+    const locDescEl = root.querySelector("[data-ob-location-desc]");
+    const obsLabelEl = root.querySelector("[data-ob-obs-label]");
+    const obsTextEl = root.querySelector("[data-ob-obs-text]");
+    const obsEvEl = root.querySelector("[data-ob-obs-evidence]");
+    const discBadge = root.querySelector("[data-ob-scene-discovery-badge]");
+
+    const stage = createInteractiveStage(root.querySelector("[data-ob-stage-container]"), {
+      allowRotate: false,
+      enableParallax: true,
+      expandLabel: root.dataset.expandLabel,
+      collapseLabel: root.dataset.collapseLabel
+    });
+
+    const evidenceById = new Map(data.evidenceIndex.map(e => [e.id, e]));
+    let activeLocation = data.locations.find(l => l.key === data.requestedLocationKey && isLocationAccessible(l, data.conditionGroups, progress))
+      || data.locations.find(l => isLocationAccessible(l, data.conditionGroups, progress))
+      || data.locations[0];
+
+    function updateDiscoveryBadge() {
+      if (discBadge) {
+        discBadge.textContent = `${progress.discoveredEvidenceIds.length} / ${data.evidenceIndex.length}`;
+      }
+    }
+
+    function renderLocationTabs() {
+      tabsEl.replaceChildren();
+      for (const loc of data.locations) {
+        const accessible = isLocationAccessible(loc, data.conditionGroups, progress);
+        const visited = progress.visitedLocationIds.includes(loc.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ob-button ${activeLocation?.id === loc.id ? "" : "ob-button--secondary"}`;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(activeLocation?.id === loc.id));
+        btn.disabled = !accessible;
+        const status = !accessible ? root.dataset.labelLocked : (visited ? root.dataset.labelVisited : root.dataset.labelAccessible);
+        btn.textContent = `${loc.title} (${status})`;
+        btn.addEventListener("click", () => {
+          if (!accessible) {
+            showNotice(root, root.dataset.lockedMessage);
+            return;
+          }
+          selectLocation(loc);
+        });
+        tabsEl.appendChild(btn);
+      }
+    }
+
+    function renderHotspots() {
+      pinsEl.replaceChildren();
+      if (!activeLocation) return;
+
+      const spots = data.hotspots.filter(h =>
+        h.locationId === activeLocation.id && isConditionGroupSatisfied(h.conditionGroupId, data.conditionGroups, progress));
+
+      for (const spot of spots) {
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "ob-stage-pin";
+        if (spot.evidenceId && progress.discoveredEvidenceIds.includes(spot.evidenceId)) {
+          pin.classList.add("is-collected");
+        }
+        pin.style.left = `${Number(spot.x) * 100}%`;
+        pin.style.top = `${Number(spot.y) * 100}%`;
+        pin.textContent = spot.label;
+        pin.addEventListener("click", event => {
+          event.stopPropagation();
+          activateHotspot(spot, pin);
+        });
+        pinsEl.appendChild(pin);
+      }
+    }
+
+    function activateHotspot(spot, pinEl) {
+      for (const p of pinsEl.querySelectorAll(".ob-stage-pin")) {
+        p.classList.toggle("is-selected", p === pinEl);
+      }
+      stage.focusPoint(Number(spot.x), Number(spot.y), 1.85);
+      obsLabelEl.textContent = spot.label;
+      obsTextEl.textContent = spot.observation;
+      obsEvEl.replaceChildren();
+      obsEvEl.hidden = true;
+
+      let newlyUnlocked = false;
+      if (spot.evidenceId) {
+        const ev = evidenceById.get(spot.evidenceId);
+        const already = progress.discoveredEvidenceIds.includes(spot.evidenceId);
+        if (!already) {
+          progress.discoveredEvidenceIds.push(spot.evidenceId);
+          newlyUnlocked = true;
+        }
+        if (ev) {
+          obsEvEl.hidden = false;
+          const badge = document.createElement("span");
+          badge.className = "ob-badge ob-tone--success";
+          badge.textContent = already ? root.dataset.alreadyCollectedLabel : root.dataset.collectedLabel;
+          const title = document.createElement("strong");
+          title.textContent = ev.name;
+          const link = document.createElement("a");
+          link.className = "ob-button";
+          link.href = `${data.evidenceUrlPrefix}${encodeURIComponent(ev.key)}`;
+          link.textContent = root.dataset.inspectLabel;
+          obsEvEl.append(badge, title, link);
+        }
+      }
+
+      if (applyTriggeredEffects(0, spot.id, data.effects, progress)) newlyUnlocked = true;
+      if (recomputeDerivedUnlocks(progress, {
+        conditionGroups: data.conditionGroups,
+        effects: data.effects,
+        evidence: data.evidenceIndex,
+        objectives: data.objectives
+      })) newlyUnlocked = true;
+
+      saveCaseProgress(progress);
+      updateDiscoveryBadge();
+      renderLocationTabs();
+      renderHotspots();
+      if (newlyUnlocked) {
+        showLive(root, root.dataset.unlockNotice);
+      }
+    }
+
+    function selectLocation(loc) {
+      activeLocation = loc;
+      if (!progress.visitedLocationIds.includes(loc.id)) {
+        progress.visitedLocationIds.push(loc.id);
+      }
+      recomputeDerivedUnlocks(progress, {
+        conditionGroups: data.conditionGroups,
+        effects: data.effects,
+        evidence: data.evidenceIndex,
+        objectives: data.objectives
+      });
+      progress.lastRoute = `${pathBase}/Cases/${data.slug}/Scenes/${loc.key}`;
+      saveCaseProgress(progress);
+
+      locTitleEl.textContent = loc.title;
+      locDescEl.textContent = loc.description || "";
+      stage.reset();
+      if (loc.mediaId) {
+        stage.image.src = `${data.mediaUrlPrefix}${loc.mediaId}`;
+        stage.image.alt = loc.alt || loc.title;
+      }
+      renderLocationTabs();
+      renderHotspots();
+      updateDiscoveryBadge();
+    }
+
+    if (activeLocation) {
+      selectLocation(activeLocation);
+    }
+  }
+
+  function setupCaseMap() {
+    const root = document.querySelector("[data-ob-case-map]");
+    if (!root) return;
+
+    const data = JSON.parse(root.dataset.obPayload);
+    const loaded = loadCaseProgress(data.caseId, data.slug, data.revision);
+    const progress = loaded.progress;
+    showRecovery(root, loaded);
+    recomputeDerivedUnlocks(progress, { conditionGroups: data.conditionGroups, effects: data.effects });
+    progress.lastRoute = `${pathBase}/Cases/${data.slug}/Map`;
+    saveCaseProgress(progress);
+
+    const pinsEl = root.querySelector("[data-ob-map-pins]");
+    const listEl = root.querySelector("[data-ob-map-list]");
+
+    pinsEl?.replaceChildren();
+    listEl?.replaceChildren();
+
+    for (const loc of data.locations) {
+      const accessible = isLocationAccessible(loc, data.conditionGroups, progress);
+      const visited = progress.visitedLocationIds.includes(loc.id);
+      const statusText = !accessible ? root.dataset.labelLocked : (visited ? root.dataset.labelVisited : root.dataset.labelAccessible);
+      const tone = !accessible ? "ob-tone--danger" : (visited ? "ob-tone--success" : "ob-tone--info");
+      const url = `${data.scenesUrlPrefix}${encodeURIComponent(loc.key)}`;
+
+      if (pinsEl && loc.mapX != null && loc.mapY != null) {
+        const pin = document.createElement(accessible ? "a" : "span");
+        pin.className = `ob-stage-pin ${accessible ? "" : "is-locked"} ${visited ? "is-collected" : ""}`;
+        pin.style.left = `${Number(loc.mapX) * 100}%`;
+        pin.style.top = `${Number(loc.mapY) * 100}%`;
+        pin.textContent = loc.title;
+        if (accessible) pin.setAttribute("href", url);
+        pinsEl.appendChild(pin);
+      }
+
+      if (listEl) {
+        const card = document.createElement("article");
+        card.className = `ob-tool-card ${accessible ? "" : "ob-tool-card--unavailable"}`;
+        const head = document.createElement("div");
+        head.className = "ob-journey-head";
+        const h3 = document.createElement("h3");
+        h3.textContent = loc.title;
+        const badge = document.createElement("span");
+        badge.className = `ob-badge ${tone}`;
+        badge.textContent = statusText;
+        head.append(h3, badge);
+
+        const desc = document.createElement("p");
+        desc.className = "ob-muted";
+        desc.textContent = loc.description || "";
+        card.append(head, desc);
+
+        if (accessible) {
+          const link = document.createElement("a");
+          link.className = "ob-button ob-button--secondary";
+          link.href = url;
+          link.textContent = root.dataset.enterLabel;
+          card.appendChild(link);
+        }
+        listEl.appendChild(card);
+      }
+    }
+  }
+
+  function setupEvidenceViewer() {
+    const root = document.querySelector("[data-ob-evidence-viewer]");
+    if (!root) return;
+
+    const data = JSON.parse(root.dataset.obPayload);
+    const startingEvidenceIds = data.evidence.filter(e => e.startsAvailable && !e.conditionGroupId).map(e => e.id);
+    const loaded = loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds });
+    const progress = loaded.progress;
+    showRecovery(root, loaded);
+
+    recomputeDerivedUnlocks(progress, {
+      conditionGroups: data.conditionGroups,
+      effects: data.effects,
+      evidence: data.evidence,
+      objectives: data.objectives
+    });
+
+    const emptyEl = root.querySelector("[data-ob-ev-empty]");
+    const mainEl = root.querySelector("[data-ob-ev-main]");
+    const countBadge = root.querySelector("[data-ob-ev-count-badge]");
+    const inventoryList = root.querySelector("[data-ob-inventory-list]");
+    const titleEl = root.querySelector("[data-ob-ev-title]");
+    const descEl = root.querySelector("[data-ob-ev-desc]");
+    const pageTabsEl = root.querySelector("[data-ob-page-tabs]");
+    const pageIndicatorEl = root.querySelector("[data-ob-page-indicator]");
+    const prevPageBtn = root.querySelector("[data-ob-page-prev]");
+    const nextPageBtn = root.querySelector("[data-ob-page-next]");
+    const pinsEl = root.querySelector("[data-ob-stage-pins]");
+    const flashlightMask = root.querySelector("[data-ob-flashlight-mask]");
+    const uvOverlay = root.querySelector("[data-ob-uv-overlay]");
+    const uvHint = root.querySelector("[data-ob-uv-hint]");
+    const toolButtons = [...root.querySelectorAll("[data-ob-tool]")];
+    const detailLabelEl = root.querySelector("[data-ob-detail-label]");
+    const detailTextEl = root.querySelector("[data-ob-detail-text]");
+    const detailWarnEl = root.querySelector("[data-ob-detail-warning]");
+    const cropPreviewEl = root.querySelector("[data-ob-crop-preview]");
+    const transPanel = root.querySelector("[data-ob-transcription-panel]");
+    const transBody = root.querySelector("[data-ob-transcription-body]");
+
+    let activeEvidence = null;
+    let activePageIndex = 0;
+    let activeTool = 0;
+
+    const toolNames = {
+      0: root.dataset.toolNone,
+      1: root.dataset.toolMagnifier,
+      2: root.dataset.toolFlashlight,
+      4: root.dataset.toolUltraviolet,
+      8: root.dataset.toolScanner
+    };
+
+    const stage = createInteractiveStage(root.querySelector("[data-ob-stage-container]"), {
+      allowRotate: true,
+      enableParallax: false,
+      expandLabel: root.dataset.expandLabel,
+      collapseLabel: root.dataset.collapseLabel,
+      onPointerMove: (x, y, w, h) => {
+        if (activeTool === 2 && flashlightMask) {
+          flashlightMask.style.setProperty("--fl-x", `${(x / (w || 1)) * 100}%`);
+          flashlightMask.style.setProperty("--fl-y", `${(y / (h || 1)) * 100}%`);
+        }
+      }
+    });
+
+    function discoveredItems() {
+      return data.evidence.filter(e => progress.discoveredEvidenceIds.includes(e.id));
+    }
+
+    function applyToolVisuals() {
+      const page = activeEvidence?.pages?.[activePageIndex];
+      const mask = page?.supportedTools ?? 0;
+
+      for (const btn of toolButtons) {
+        const bit = Number(btn.dataset.obTool);
+        const supported = bit === 0 || (mask & bit) === bit;
+        btn.disabled = !supported;
+        btn.title = supported ? "" : root.dataset.toolUnsupported;
+        if (!supported && activeTool === bit) activeTool = 0;
+        btn.setAttribute("aria-pressed", String(activeTool === bit));
+      }
+
+      if (flashlightMask) flashlightMask.hidden = activeTool !== 2;
+      if (uvOverlay) uvOverlay.hidden = activeTool !== 4;
+      if (uvHint) uvHint.hidden = activeTool !== 4;
+
+      if (transPanel && transBody) {
+        transPanel.hidden = activeTool !== 8;
+        if (activeTool === 8) {
+          transBody.textContent = page?.transcription || root.dataset.transcriptionEmpty;
+        }
+      }
+
+      if (activeTool === 1 && stage.getState().scale < 2) {
+        stage.setScale(2.25);
+      }
+
+      renderDetails();
+    }
+
+    function renderCropPreview(detail, page) {
+      cropPreviewEl.replaceChildren();
+      if (detail.detailMediaId) {
+        const img = document.createElement("img");
+        img.src = `${data.mediaUrlPrefix}${detail.detailMediaId}`;
+        img.alt = detail.detailMediaAlt || detail.label;
+        cropPreviewEl.appendChild(img);
+        cropPreviewEl.hidden = false;
+        return;
+      }
+
+      if (!page?.mediaId) {
+        cropPreviewEl.hidden = true;
+        return;
+      }
+
+      const crop = computeCropBox(detail);
+      const wrap = document.createElement("div");
+      wrap.className = "ob-crop-window";
+      const img = document.createElement("img");
+      img.src = `${data.mediaUrlPrefix}${page.mediaId}`;
+      img.alt = detail.label;
+      img.style.width = `${(1 / crop.width) * 100}%`;
+      img.style.height = `${(1 / crop.height) * 100}%`;
+      img.style.transform = `translate(${-crop.x * 100}%, ${-crop.y * 100}%)`;
+      wrap.appendChild(img);
+      cropPreviewEl.appendChild(wrap);
+      cropPreviewEl.hidden = false;
+    }
+
+    function renderDetails() {
+      pinsEl.replaceChildren();
+      const page = activeEvidence?.pages?.[activePageIndex];
+      if (!page) return;
+
+      for (const detail of page.details) {
+        if (!isDetailVisible(detail, data.conditionGroups, progress)) continue;
+        // Author-configured UV details are revealed only when UV tool is active.
+        if (detail.requiredTool === 4 && activeTool !== 4) continue;
+
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "ob-stage-pin";
+        if (detail.requiredTool === 4) pin.classList.add("ob-stage-pin--uv");
+        if (progress.inspectedDetailIds.includes(detail.id)) pin.classList.add("is-collected");
+        pin.style.left = `${Number(detail.x) * 100}%`;
+        pin.style.top = `${Number(detail.y) * 100}%`;
+        pin.textContent = detail.label;
+        pin.addEventListener("click", event => {
+          event.stopPropagation();
+          inspectDetail(detail, page, pin);
+        });
+        pinsEl.appendChild(pin);
+      }
+    }
+
+    function inspectDetail(detail, page, pinEl) {
+      for (const p of pinsEl.querySelectorAll(".ob-stage-pin")) {
+        p.classList.toggle("is-selected", p === pinEl);
+      }
+      detailWarnEl.hidden = true;
+
+      if (detail.requiredTool && detail.requiredTool !== 0 && activeTool !== detail.requiredTool) {
+        const neededName = toolNames[detail.requiredTool] || "";
+        detailWarnEl.textContent = (root.dataset.toolRequiredTemplate || "").replace("{tool}", neededName);
+        detailWarnEl.hidden = false;
+        return;
+      }
+
+      stage.focusPoint(Number(detail.x), Number(detail.y), 2.1);
+      detailLabelEl.textContent = detail.label;
+      detailTextEl.textContent = detail.description;
+      renderCropPreview(detail, page);
+
+      let newlyUnlocked = false;
+      if (!progress.inspectedDetailIds.includes(detail.id)) {
+        progress.inspectedDetailIds.push(detail.id);
+      }
+      if (detail.linkedEvidenceId && !progress.discoveredEvidenceIds.includes(detail.linkedEvidenceId)) {
+        progress.discoveredEvidenceIds.push(detail.linkedEvidenceId);
+        newlyUnlocked = true;
+      }
+      if (applyTriggeredEffects(1, detail.id, data.effects, progress)) newlyUnlocked = true;
+      if (recomputeDerivedUnlocks(progress, {
+        conditionGroups: data.conditionGroups,
+        effects: data.effects,
+        evidence: data.evidence,
+        objectives: data.objectives
+      })) newlyUnlocked = true;
+
+      saveCaseProgress(progress);
+      renderInventory();
+      renderDetails();
+      showLive(root, newlyUnlocked ? root.dataset.unlockNotice : root.dataset.detailInspected);
+    }
+
+    function renderPage() {
+      const pages = activeEvidence?.pages || [];
+      if (activePageIndex < 0 || activePageIndex >= pages.length) activePageIndex = 0;
+      const page = pages[activePageIndex];
+
+      pageTabsEl.replaceChildren();
+      pages.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ob-button ${idx === activePageIndex ? "" : "ob-button--secondary"}`;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(idx === activePageIndex));
+        btn.textContent = `${idx + 1}. ${p.role}`;
+        btn.addEventListener("click", () => {
+          activePageIndex = idx;
+          activeTool = 0;
+          renderPage();
+        });
+        pageTabsEl.appendChild(btn);
+      });
+
+      if (pageIndicatorEl) pageIndicatorEl.textContent = pages.length ? `${activePageIndex + 1} / ${pages.length}` : "0 / 0";
+      if (prevPageBtn) prevPageBtn.disabled = activePageIndex <= 0;
+      if (nextPageBtn) nextPageBtn.disabled = activePageIndex >= pages.length - 1;
+
+      stage.reset();
+      detailLabelEl.textContent = activeEvidence?.name || "";
+      detailTextEl.textContent = root.dataset.detailPrompt;
+      detailWarnEl.hidden = true;
+      cropPreviewEl.hidden = true;
+
+      if (page?.mediaId) {
+        stage.image.src = `${data.mediaUrlPrefix}${page.mediaId}`;
+        stage.image.alt = page.alt || activeEvidence.name;
+      } else {
+        stage.image.removeAttribute("src");
+      }
+
+      applyToolVisuals();
+    }
+
+    function selectEvidence(ev) {
+      activeEvidence = ev;
+      activePageIndex = 0;
+      activeTool = 0;
+      titleEl.textContent = ev.name;
+      descEl.textContent = ev.description || "";
+      progress.lastRoute = `${pathBase}/Cases/${data.slug}/Evidence/${ev.key}`;
+      saveCaseProgress(progress);
+      renderInventory();
+      renderPage();
+    }
+
+    function renderInventory() {
+      const items = discoveredItems();
+      if (countBadge) countBadge.textContent = `${items.length} / ${data.evidence.length}`;
+
+      if (items.length === 0) {
+        emptyEl.hidden = false;
+        mainEl.hidden = true;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      mainEl.hidden = false;
+      inventoryList.replaceChildren();
+
+      for (const item of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ob-inventory-item ${activeEvidence?.id === item.id ? "is-active" : ""}`;
+        btn.setAttribute("aria-pressed", String(activeEvidence?.id === item.id));
+        const strong = document.createElement("strong");
+        strong.textContent = item.name;
+        const meta = document.createElement("small");
+        meta.className = "ob-muted";
+        meta.textContent = item.kind;
+        btn.append(strong, meta);
+        btn.addEventListener("click", () => selectEvidence(item));
+        inventoryList.appendChild(btn);
+      }
+    }
+
+    prevPageBtn?.addEventListener("click", () => {
+      if (activePageIndex > 0) { activePageIndex--; activeTool = 0; renderPage(); }
+    });
+    nextPageBtn?.addEventListener("click", () => {
+      if (activeEvidence && activePageIndex < activeEvidence.pages.length - 1) { activePageIndex++; activeTool = 0; renderPage(); }
+    });
+
+    for (const btn of toolButtons) {
+      btn.addEventListener("click", () => {
+        const bit = Number(btn.dataset.obTool);
+        activeTool = activeTool === bit && bit !== 0 ? 0 : bit;
+        applyToolVisuals();
+      });
+    }
+
+    renderInventory();
+    const items = discoveredItems();
+    if (items.length > 0) {
+      const initial = items.find(i => i.key === data.requestedEvidenceKey) || items[0];
+      selectEvidence(initial);
+    } else {
+      progress.lastRoute = `${pathBase}/Cases/${data.slug}/Evidence`;
+      saveCaseProgress(progress);
+    }
+  }
+
+  function setupEvidenceBoard() {
+    const root = document.querySelector("[data-ob-evidence-board]");
+    if (!root) return;
+
+    const data = JSON.parse(root.dataset.obPayload);
+    const startingEvidenceIds = data.evidence.filter(e => e.startsAvailable && !e.conditionGroupId).map(e => e.id);
+    const loaded = loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds });
+    const progress = loaded.progress;
+    showRecovery(root, loaded);
+
+    recomputeDerivedUnlocks(progress, {
+      conditionGroups: data.conditionGroups,
+      effects: data.effects,
+      evidence: data.evidence
+    });
+
+    progress.lastRoute = `${pathBase}/Cases/${data.slug}/Board`;
+    saveCaseProgress(progress);
+
+    const emptyEl = root.querySelector("[data-ob-board-empty]");
+    const mainEl = root.querySelector("[data-ob-board-main]");
+    const errorEl = root.querySelector("[data-ob-board-error]");
+    const stageEl = root.querySelector("[data-ob-board-stage]");
+    const svgEl = root.querySelector("[data-ob-board-lines]");
+    const cardsEl = root.querySelector("[data-ob-board-cards]");
+    const linkForm = root.querySelector("[data-ob-board-link-form]");
+    const fromSel = root.querySelector("[data-ob-board-from]");
+    const toSel = root.querySelector("[data-ob-board-to]");
+    const noteInput = root.querySelector("[data-ob-board-note]");
+    const linksList = root.querySelector("[data-ob-board-links-list]");
+    const arrangeBtn = root.querySelector("[data-ob-board-arrange]");
+
+    const items = data.evidence.filter(e => progress.discoveredEvidenceIds.includes(e.id));
+    if (items.length === 0) {
+      emptyEl.hidden = false;
+      mainEl.hidden = true;
+      return;
+    }
+
+    emptyEl.hidden = true;
+    mainEl.hidden = false;
+    const byId = new Map(items.map(i => [i.id, i]));
+    let selectedCardId = null;
+
+    function ensureDefaultPositions(force = false) {
+      const stageW = Math.max(stageEl.clientWidth || 680, 320);
+      const colW = 220;
+      const cols = Math.max(1, Math.floor((stageW - 24) / colW));
+      items.forEach((item, index) => {
+        if (!force && progress.board.positions[item.id]) return;
+        const col = index % cols;
+        const row = Math.floor(index / cols);
+        progress.board.positions[item.id] = { x: 16 + col * colW, y: 16 + row * 195 };
+      });
+    }
+
+    function clampCardPos(x, y, cardW, cardH) {
+      const maxX = Math.max(8, (stageEl.clientWidth || 680) - cardW - 8);
+      const maxY = Math.max(8, (stageEl.clientHeight || 480) - cardH - 8);
+      return {
+        x: Math.round(Math.min(maxX, Math.max(8, x))),
+        y: Math.round(Math.min(maxY, Math.max(8, y)))
+      };
+    }
+
+    function drawLines() {
+      const w = stageEl.clientWidth || 680;
+      const h = stageEl.clientHeight || 480;
+      svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svgEl.replaceChildren();
+
+      for (const link of progress.board.links) {
+        const fromEl = cardsEl.querySelector(`[data-board-card="${CSS.escape(link.fromId)}"]`);
+        const toEl = cardsEl.querySelector(`[data-board-card="${CSS.escape(link.toId)}"]`);
+        if (!fromEl || !toEl) continue;
+
+        const x1 = fromEl.offsetLeft + fromEl.offsetWidth / 2;
+        const y1 = fromEl.offsetTop + fromEl.offsetHeight / 2;
+        const x2 = toEl.offsetLeft + toEl.offsetWidth / 2;
+        const y2 = toEl.offsetTop + toEl.offsetHeight / 2;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", String(x1));
+        line.setAttribute("y1", String(y1));
+        line.setAttribute("x2", String(x2));
+        line.setAttribute("y2", String(y2));
+        line.setAttribute("class", "ob-board-line");
+        svgEl.appendChild(line);
+      }
+    }
+
+    function addOrUpdateLink(fromId, toId, noteText) {
+      errorEl.hidden = true;
+      if (!fromId || !toId || fromId === toId) {
+        errorEl.textContent = root.dataset.distinctError;
+        errorEl.hidden = false;
+        return;
+      }
+
+      const existing = progress.board.links.find(l =>
+        (l.fromId === fromId && l.toId === toId) || (l.fromId === toId && l.toId === fromId));
+      if (existing) {
+        existing.note = (noteText || "").trim().slice(0, 200);
+      } else {
+        progress.board.links.push({
+          id: `${fromId}:${toId}`,
+          fromId,
+          toId,
+          note: (noteText || "").trim().slice(0, 200)
+        });
+      }
+      saveCaseProgress(progress);
+      renderLinksList();
+      drawLines();
+    }
+
+    function renderSelects() {
+      fromSel.replaceChildren();
+      toSel.replaceChildren();
+      for (const item of items) {
+        const o1 = document.createElement("option");
+        o1.value = item.id;
+        o1.textContent = item.name;
+        const o2 = o1.cloneNode(true);
+        fromSel.appendChild(o1);
+        toSel.appendChild(o2);
+      }
+      if (items.length >= 2) toSel.selectedIndex = 1;
+    }
+
+    function renderLinksList() {
+      linksList.replaceChildren();
+      const validLinks = progress.board.links.filter(l => byId.has(l.fromId) && byId.has(l.toId));
+      if (validLinks.length === 0) {
+        const p = document.createElement("p");
+        p.className = "ob-muted";
+        p.textContent = root.dataset.noLinks;
+        linksList.appendChild(p);
+        return;
+      }
+
+      for (const link of validLinks) {
+        const row = document.createElement("article");
+        row.className = "ob-board-link-row";
+        const title = document.createElement("strong");
+        title.textContent = `${byId.get(link.fromId).name} ↔ ${byId.get(link.toId).name}`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 200;
+        input.value = link.note || "";
+        input.placeholder = root.dataset.notePlaceholder;
+
+        const actions = document.createElement("div");
+        actions.className = "ob-actions";
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "ob-button ob-button--secondary";
+        saveBtn.textContent = root.dataset.saveNoteLabel;
+        saveBtn.addEventListener("click", () => {
+          link.note = input.value.trim().slice(0, 200);
+          saveCaseProgress(progress);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "ob-button ob-button--secondary";
+        delBtn.textContent = root.dataset.unlinkLabel;
+        delBtn.addEventListener("click", () => {
+          progress.board.links = progress.board.links.filter(l => l.id !== link.id);
+          saveCaseProgress(progress);
+          renderLinksList();
+          drawLines();
+        });
+
+        actions.append(saveBtn, delBtn);
+        row.append(title, input, actions);
+        linksList.appendChild(row);
+      }
+    }
+
+    function renderCards() {
+      ensureDefaultPositions(false);
+      cardsEl.replaceChildren();
+
+      for (const item of items) {
+        const isMarked = progress.board.markedIds.includes(item.id);
+        const pos = progress.board.positions[item.id] || { x: 16, y: 16 };
+        const card = document.createElement("article");
+        card.className = `ob-board-card ${isMarked ? "is-important" : ""} ${selectedCardId === item.id ? "is-selected" : ""}`;
+        card.dataset.boardCard = item.id;
+        card.style.left = `${pos.x}px`;
+        card.style.top = `${pos.y}px`;
+
+        if (item.thumbnailMediaId) {
+          const img = document.createElement("img");
+          img.src = `${data.mediaUrlPrefix}${item.thumbnailMediaId}`;
+          img.alt = item.thumbnailAlt || item.name;
+          img.draggable = false;
+          card.appendChild(img);
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.name;
+        const kind = document.createElement("small");
+        kind.className = "ob-muted";
+        kind.textContent = item.kind;
+
+        const actions = document.createElement("div");
+        actions.className = "ob-actions";
+
+        const markBtn = document.createElement("button");
+        markBtn.type = "button";
+        markBtn.className = "ob-board-mini-btn";
+        markBtn.textContent = isMarked ? root.dataset.unmarkLabel : root.dataset.markLabel;
+        markBtn.addEventListener("click", event => {
+          event.stopPropagation();
+          if (progress.board.markedIds.includes(item.id)) {
+            progress.board.markedIds = progress.board.markedIds.filter(id => id !== item.id);
+          } else {
+            progress.board.markedIds.push(item.id);
+          }
+          saveCaseProgress(progress);
+          renderCards();
+        });
+
+        const selBtn = document.createElement("button");
+        selBtn.type = "button";
+        selBtn.className = "ob-board-mini-btn";
+        selBtn.textContent = selectedCardId === item.id ? root.dataset.selectedLabel : root.dataset.selectLabel;
+        selBtn.addEventListener("click", event => {
+          event.stopPropagation();
+          if (!selectedCardId) {
+            selectedCardId = item.id;
+            renderCards();
+          } else if (selectedCardId === item.id) {
+            selectedCardId = null;
+            renderCards();
+          } else {
+            addOrUpdateLink(selectedCardId, item.id, "");
+            selectedCardId = null;
+            renderCards();
+          }
+        });
+
+        const openLink = document.createElement("a");
+        openLink.className = "ob-board-mini-btn";
+        openLink.href = `${data.evidenceUrlPrefix}${encodeURIComponent(item.key)}`;
+        openLink.textContent = root.dataset.openViewerLabel;
+
+        actions.append(markBtn, selBtn, openLink);
+        card.append(heading, kind, actions);
+
+        // Drag card via Pointer Events + capture
+        let dragState = null;
+        card.addEventListener("pointerdown", event => {
+          if (event.target.closest("button, a")) return;
+          if (event.button !== 0 && event.pointerType === "mouse") return;
+          card.setPointerCapture(event.pointerId);
+          dragState = { startX: event.clientX, startY: event.clientY, origX: card.offsetLeft, origY: card.offsetTop };
+        });
+        card.addEventListener("pointermove", event => {
+          if (!dragState) return;
+          const clamped = clampCardPos(
+            dragState.origX + (event.clientX - dragState.startX),
+            dragState.origY + (event.clientY - dragState.startY),
+            card.offsetWidth,
+            card.offsetHeight
+          );
+          card.style.left = `${clamped.x}px`;
+          card.style.top = `${clamped.y}px`;
+          progress.board.positions[item.id] = clamped;
+          drawLines();
+        });
+        const finishDrag = event => {
+          if (!dragState) return;
+          dragState = null;
+          try { card.releasePointerCapture(event.pointerId); } catch { /* ignore */ }
+          saveCaseProgress(progress);
+        };
+        card.addEventListener("pointerup", finishDrag);
+        card.addEventListener("pointercancel", finishDrag);
+
+        cardsEl.appendChild(card);
+      }
+
+      requestAnimationFrame(drawLines);
+    }
+
+    linkForm.addEventListener("submit", event => {
+      event.preventDefault();
+      addOrUpdateLink(fromSel.value, toSel.value, noteInput.value);
+      noteInput.value = "";
+    });
+
+    arrangeBtn?.addEventListener("click", () => {
+      ensureDefaultPositions(true);
+      saveCaseProgress(progress);
+      renderCards();
+    });
+
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => {
+        for (const card of cardsEl.querySelectorAll("[data-board-card]")) {
+          const id = card.dataset.boardCard;
+          const pos = clampCardPos(card.offsetLeft, card.offsetTop, card.offsetWidth, card.offsetHeight);
+          card.style.left = `${pos.x}px`;
+          card.style.top = `${pos.y}px`;
+          progress.board.positions[id] = pos;
+        }
+        drawLines();
+      }).observe(stageEl);
+    }
+
+    renderSelects();
+    renderCards();
+    renderLinksList();
+  }
+
+  setupSceneExplorer();
+  setupCaseMap();
+  setupEvidenceViewer();
+  setupEvidenceBoard();
+}

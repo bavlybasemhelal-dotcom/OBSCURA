@@ -1,0 +1,105 @@
+@using System.Globalization
+@using System.Text.Json
+@model Obscura.Web.ViewModels.Cases.CaseMapViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var m = Model.Map;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(m.Case.TitleEn, m.Case.TitleAr);
+    var mapAlt = Pick(m.MapAltEn, m.MapAltAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["EngineNavMap"]}";
+    ViewData["CaseSlug"] = m.Case.Slug;
+    ViewData["CaseNav"] = "map";
+    ViewData["CaseStoryCount"] = m.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = m.Case.Id,
+        slug = m.Case.Slug,
+        revision = m.Case.Revision,
+        scenesUrlPrefix = Url.Action("Scenes", "Cases", new { slug = m.Case.Slug }) + "/",
+        locations = m.Locations.Select(l => new
+        {
+            id = l.Id,
+            key = l.Key,
+            title = Pick(l.TitleEn, l.TitleAr),
+            description = Pick(l.DescriptionEn, l.DescriptionAr),
+            mapX = l.MapX,
+            mapY = l.MapY,
+            startsAccessible = l.StartsAccessible,
+            conditionGroupId = l.ConditionGroupId
+        }),
+        conditionGroups = m.ConditionGroups.Select(g => new
+        {
+            id = g.Id,
+            mode = (int)g.Mode,
+            conditions = g.Conditions.Select(c => new
+            {
+                kind = (int)c.Kind,
+                evidenceId = c.EvidenceId,
+                evidenceDetailId = c.EvidenceDetailId,
+                locationId = c.LocationId,
+                objectiveId = c.ObjectiveId,
+                minimumCount = c.MinimumCount
+            })
+        }),
+        effects = m.Effects.Select(ef => new
+        {
+            id = ef.Id,
+            trigger = (int)ef.Trigger,
+            sceneHotspotId = ef.SceneHotspotId,
+            sourceDetailId = ef.SourceDetailId,
+            conditionGroupId = ef.ConditionGroupId,
+            target = (int)ef.Target,
+            evidenceId = ef.EvidenceId,
+            evidenceDetailId = ef.EvidenceDetailId,
+            locationId = ef.LocationId,
+            objectiveId = ef.ObjectiveId
+        })
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card"
+         aria-labelledby="map-title"
+         data-ob-case-map
+         data-ob-payload="@payloadJson"
+         data-label-locked="@Text["EngineLocationLocked"]"
+         data-label-visited="@Text["EngineLocationVisited"]"
+         data-label-accessible="@Text["EngineLocationAccessible"]"
+         data-enter-label="@Text["EngineEnterLocation"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", m.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@m.Case.Code · @caseTitle</p>
+            <h1 id="map-title">@Text["EngineNavMap"]</h1>
+        </div>
+        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@m.Case.Slug">@Text["EngineNavScenes"]</a>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+
+    @if (m.MapMediaId is Guid mapMediaId)
+    {
+        <div class="ob-map-canvas-wrap">
+            <div class="ob-map-canvas" dir="ltr" data-ob-map-stage>
+                <img src="@Url.Action("Media", "Cases", new { slug = m.Case.Slug, mediaId = mapMediaId })" alt="@mapAlt" draggable="false" />
+                <div class="ob-map-pins" data-ob-map-pins></div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="ob-alert ob-tone--info" role="note">@Text["EngineNoMapImage"]</p>
+    }
+
+    <h2>@Text["EngineLocationsHeading"]</h2>
+    <div class="ob-tool-grid" data-ob-map-list></div>
+</section>

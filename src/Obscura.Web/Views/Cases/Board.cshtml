@@ -1,0 +1,139 @@
+@using System.Globalization
+@using System.Text.Json
+@model Obscura.Web.ViewModels.Cases.EvidenceBoardViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var b = Model.Board;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(b.Case.TitleEn, b.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["EngineNavBoard"]}";
+    ViewData["CaseSlug"] = b.Case.Slug;
+    ViewData["CaseNav"] = "board";
+    ViewData["CaseStoryCount"] = b.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = b.Case.Id,
+        slug = b.Case.Slug,
+        revision = b.Case.Revision,
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = b.Case.Slug }) + "/",
+        evidence = b.Evidence.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            description = Pick(ev.DescriptionEn, ev.DescriptionAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId,
+            thumbnailMediaId = ev.ThumbnailMediaId,
+            thumbnailAlt = Pick(ev.ThumbnailAltEn, ev.ThumbnailAltAr)
+        }),
+        conditionGroups = b.ConditionGroups.Select(g => new
+        {
+            id = g.Id,
+            mode = (int)g.Mode,
+            conditions = g.Conditions.Select(c => new
+            {
+                kind = (int)c.Kind,
+                evidenceId = c.EvidenceId,
+                evidenceDetailId = c.EvidenceDetailId,
+                locationId = c.LocationId,
+                objectiveId = c.ObjectiveId,
+                minimumCount = c.MinimumCount
+            })
+        }),
+        effects = b.Effects.Select(ef => new
+        {
+            id = ef.Id,
+            trigger = (int)ef.Trigger,
+            sceneHotspotId = ef.SceneHotspotId,
+            sourceDetailId = ef.SourceDetailId,
+            conditionGroupId = ef.ConditionGroupId,
+            target = (int)ef.Target,
+            evidenceId = ef.EvidenceId,
+            evidenceDetailId = ef.EvidenceDetailId,
+            locationId = ef.LocationId,
+            objectiveId = ef.ObjectiveId
+        })
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-engine-shell"
+         aria-labelledby="board-title"
+         data-ob-evidence-board
+         data-ob-payload="@payloadJson"
+         data-mark-label="@Text["EngineBoardMarkImportant"]"
+         data-unmark-label="@Text["EngineBoardUnmarkImportant"]"
+         data-select-label="@Text["EngineBoardSelectToLink"]"
+         data-selected-label="@Text["EngineBoardSelected"]"
+         data-open-viewer-label="@Text["EngineInspectInViewer"]"
+         data-unlink-label="@Text["EngineBoardUnlink"]"
+         data-save-note-label="@Text["EngineBoardUpdateNote"]"
+         data-note-placeholder="@Text["EngineBoardNoteLabel"]"
+         data-distinct-error="@Text["EngineBoardDistinctError"]"
+         data-no-links="@Text["EngineBoardNoLinks"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", b.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@b.Case.Code · @caseTitle</p>
+            <h1 id="board-title">@Text["EngineNavBoard"]</h1>
+            <p class="ob-muted">@Text["EngineBoardSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <button type="button" class="ob-button ob-button--secondary" data-ob-board-arrange>@Text["EngineBoardResetLayout"]</button>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@b.Case.Slug">@Text["EngineNavEvidence"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-board-error hidden role="alert"></p>
+
+    <div class="ob-state" data-ob-board-empty hidden>
+        <span class="ob-state__icon" aria-hidden="true">◇</span>
+        <p>@Text["EngineInventoryEmpty"]</p>
+        <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@b.Case.Slug">@Text["EngineNavScenes"]</a>
+    </div>
+
+    <div data-ob-board-main hidden>
+        <div class="ob-board-stage" dir="ltr" data-ob-board-stage>
+            <svg class="ob-board-lines" data-ob-board-lines aria-hidden="true"></svg>
+            <div class="ob-board-cards" data-ob-board-cards></div>
+        </div>
+
+        <div class="ob-board-controls-grid">
+            <section class="ob-observation-card" aria-labelledby="board-link-heading">
+                <h2 id="board-link-heading">@Text["EngineBoardLinkHeading"]</h2>
+                <form class="ob-form" data-ob-board-link-form>
+                    <div class="ob-field">
+                        <label for="board-from">@Text["EngineBoardFromLabel"]</label>
+                        <select id="board-from" data-ob-board-from required></select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="board-to">@Text["EngineBoardToLabel"]</label>
+                        <select id="board-to" data-ob-board-to required></select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="board-note">@Text["EngineBoardNoteLabel"]</label>
+                        <input id="board-note" type="text" maxlength="200" data-ob-board-note />
+                    </div>
+                    <button type="submit" class="ob-button">@Text["EngineBoardAddLink"]</button>
+                </form>
+            </section>
+
+            <section class="ob-observation-card" aria-labelledby="board-links-heading">
+                <h2 id="board-links-heading">@Text["EngineBoardLinksHeading"]</h2>
+                <div class="ob-board-links-list" data-ob-board-links-list></div>
+            </section>
+        </div>
+    </div>
+</section>

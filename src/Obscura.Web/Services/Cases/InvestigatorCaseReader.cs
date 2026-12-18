@@ -354,16 +354,24 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
     {
         var normalized = slug.Trim().ToLowerInvariant();
 
-        // Each file must be used by a screen available during this part of the journey.
+        // Each file must be actively referenced by a screen available in the investigation workflow.
         var media = from asset in db.CaseMedia.AsNoTracking()
                     join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
                     where entry.Slug == normalized && entry.Status == CaseStatus.Published
-                        && asset.Id == mediaId && asset.Access == MediaAccess.PublicCase
-                        && ((asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
-                            || (asset.Role == MediaRole.Story && db.StoryChapters.Any(chapter =>
+                        && asset.Id == mediaId
+                        && asset.Access != MediaAccess.Solution && asset.Role != MediaRole.Ending
+                        && ((asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
+                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Map && entry.MapMediaId == asset.Id)
+                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Story && db.StoryChapters.Any(chapter =>
                                 chapter.CaseId == entry.Id && chapter.MediaId == asset.Id))
-                            || (asset.Role == MediaRole.Portrait && db.Characters.Any(character =>
-                                character.CaseId == entry.Id && character.PortraitMediaId == asset.Id)))
+                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Portrait && db.Characters.Any(character =>
+                                character.CaseId == entry.Id && character.PortraitMediaId == asset.Id))
+                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Panorama && db.Locations.Any(location =>
+                                location.CaseId == entry.Id && location.PanoramaMediaId == asset.Id))
+                            || ((asset.Access == MediaAccess.PublicCase || asset.Access == MediaAccess.LockedDetail) && asset.Role == MediaRole.Evidence
+                                && db.EvidencePages.Any(page => page.CaseId == entry.Id && page.MediaId == asset.Id))
+                            || ((asset.Access == MediaAccess.PublicCase || asset.Access == MediaAccess.LockedDetail) && asset.Role == MediaRole.Detail
+                                && db.EvidenceDetails.Any(detail => detail.CaseId == entry.Id && detail.DetailMediaId == asset.Id)))
                     select new PublicMediaFileDto(asset.CaseId, asset.StorageName, asset.ContentType);
 
         return await media.SingleOrDefaultAsync(cancellationToken);

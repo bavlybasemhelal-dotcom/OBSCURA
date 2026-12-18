@@ -160,12 +160,14 @@ function setupInvestigationRoom() {
     startingEvidenceIds: parseCsvIds(root.dataset.startingEvidence)
   };
   const totals = {
+    locations: Number(root.dataset.totalLocations || 0),
     evidence: Number(root.dataset.totalEvidence || 0),
     objectives: Number(root.dataset.totalObjectives || 0)
   };
 
   const storyStatusEl = root.querySelector("[data-ob-room-story-status]");
   const briefingStatusEl = root.querySelector("[data-ob-room-briefing-status]");
+  const locCountEl = root.querySelector("[data-ob-room-locations-count]");
   const evCountEl = root.querySelector("[data-ob-room-evidence-count]");
   const objCountEl = root.querySelector("[data-ob-room-objectives-count]");
 
@@ -174,6 +176,7 @@ function setupInvestigationRoom() {
     const pendingLabel = root.dataset.statusPending || "Pending";
     if (storyStatusEl) storyStatusEl.textContent = progress.storyCompleted ? doneLabel : pendingLabel;
     if (briefingStatusEl) briefingStatusEl.textContent = progress.briefingRead ? doneLabel : pendingLabel;
+    if (locCountEl) locCountEl.textContent = `${Math.min(progress.visitedLocationIds.length, totals.locations)} / ${totals.locations}`;
     if (evCountEl) evCountEl.textContent = `${Math.min(progress.discoveredEvidenceIds.length, totals.evidence)} / ${totals.evidence}`;
     if (objCountEl) objCountEl.textContent = `${Math.min(progress.completedObjectiveIds.length, totals.objectives)} / ${totals.objectives}`;
   }

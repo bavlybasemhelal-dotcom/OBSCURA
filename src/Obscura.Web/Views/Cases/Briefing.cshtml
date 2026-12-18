@@ -11,18 +11,13 @@
     var briefingText = isAr && !string.IsNullOrWhiteSpace(b.BriefingAr) ? b.BriefingAr : b.BriefingEn;
     var coverAlt = isAr && !string.IsNullOrWhiteSpace(b.CoverAltAr) ? b.CoverAltAr : b.CoverAltEn;
     ViewData["Title"] = $"{caseTitle} — {Text["JourneyBriefingTitle"]}";
+    ViewData["CaseSlug"] = b.Case.Slug;
+    ViewData["CaseNav"] = "briefing";
+    ViewData["CaseStoryCount"] = b.StoryChapterCount;
 }
 
 @section WorkspaceNavigation {
-    <nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
-        @if (b.StoryChapterCount > 0)
-        {
-            <a asp-controller="Cases" asp-action="Story" asp-route-slug="@b.Case.Slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
-        }
-        <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@b.Case.Slug" aria-current="page">@Text["JourneyBriefingTitle"]</a>
-        <a asp-controller="Cases" asp-action="Room" asp-route-slug="@b.Case.Slug">@Text["JourneyRoomTitle"]</a>
-        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
-    </nav>
+    <partial name="_CaseWorkspaceNav" />
 }
 
 <section class="ob-card" aria-labelledby="briefing-title"

@@ -1,0 +1,216 @@
+@using System.Globalization
+@using System.Text.Json
+@model Obscura.Web.ViewModels.Cases.EvidenceViewerViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var v = Model.Viewer;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(v.Case.TitleEn, v.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["EngineNavEvidence"]}";
+    ViewData["CaseSlug"] = v.Case.Slug;
+    ViewData["CaseNav"] = "evidence";
+    ViewData["CaseStoryCount"] = v.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = v.Case.Id,
+        slug = v.Case.Slug,
+        revision = v.Case.Revision,
+        requestedEvidenceKey = v.RequestedEvidenceKey,
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = v.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        evidence = v.Evidence.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            description = Pick(ev.DescriptionEn, ev.DescriptionAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId,
+            thumbnailMediaId = ev.ThumbnailMediaId,
+            thumbnailAlt = Pick(ev.ThumbnailAltEn, ev.ThumbnailAltAr),
+            pages = ev.Pages.Select(p => new
+            {
+                id = p.Id,
+                order = p.Order,
+                role = Text[$"EvidencePageRole.{p.Role}"].Value,
+                mediaId = p.MediaId,
+                alt = Pick(p.MediaAltEn, p.MediaAltAr),
+                transcription = Pick(p.TranscriptionEn, p.TranscriptionAr),
+                supportedTools = p.SupportedTools,
+                details = p.Details.Select(d => new
+                {
+                    id = d.Id,
+                    key = d.Key,
+                    x = d.X,
+                    y = d.Y,
+                    label = Pick(d.LabelEn, d.LabelAr),
+                    description = Pick(d.DescriptionEn, d.DescriptionAr),
+                    requiredTool = (int)d.RequiredTool,
+                    conditionGroupId = d.ConditionGroupId,
+                    linkedEvidenceId = d.LinkedEvidenceId,
+                    detailMediaId = d.DetailMediaId,
+                    detailMediaAlt = Pick(d.DetailMediaAltEn, d.DetailMediaAltAr),
+                    cropX = d.CropX,
+                    cropY = d.CropY,
+                    cropWidth = d.CropWidth,
+                    cropHeight = d.CropHeight
+                })
+            })
+        }),
+        conditionGroups = v.ConditionGroups.Select(g => new
+        {
+            id = g.Id,
+            mode = (int)g.Mode,
+            conditions = g.Conditions.Select(c => new
+            {
+                kind = (int)c.Kind,
+                evidenceId = c.EvidenceId,
+                evidenceDetailId = c.EvidenceDetailId,
+                locationId = c.LocationId,
+                objectiveId = c.ObjectiveId,
+                minimumCount = c.MinimumCount
+            })
+        }),
+        effects = v.Effects.Select(ef => new
+        {
+            id = ef.Id,
+            trigger = (int)ef.Trigger,
+            sceneHotspotId = ef.SceneHotspotId,
+            sourceDetailId = ef.SourceDetailId,
+            conditionGroupId = ef.ConditionGroupId,
+            target = (int)ef.Target,
+            evidenceId = ef.EvidenceId,
+            evidenceDetailId = ef.EvidenceDetailId,
+            locationId = ef.LocationId,
+            objectiveId = ef.ObjectiveId
+        }),
+        objectives = v.Objectives.Select(o => new
+        {
+            id = o.Id,
+            conditionGroupId = o.ConditionGroupId
+        })
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-engine-shell"
+         aria-labelledby="evidence-title"
+         data-ob-evidence-viewer
+         data-ob-payload="@payloadJson"
+         data-tool-none="@Text["EngineToolNone"]"
+         data-tool-magnifier="@Text["EngineToolMagnifier"]"
+         data-tool-flashlight="@Text["EngineToolFlashlight"]"
+         data-tool-ultraviolet="@Text["EngineToolUltraviolet"]"
+         data-tool-scanner="@Text["EngineToolScanner"]"
+         data-tool-unsupported="@Text["EngineToolUnsupported"]"
+         data-tool-required-template="@Text["EngineToolRequiredPrompt", "{tool}"]"
+         data-detail-inspected="@Text["EngineDetailInspected"]"
+         data-detail-prompt="@Text["EngineDetailPrompt"]"
+         data-transcription-empty="@Text["EngineTranscriptionEmpty"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-expand-label="@Text["EngineExpand"]"
+         data-collapse-label="@Text["EngineCollapse"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", v.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@v.Case.Code · @caseTitle</p>
+            <h1 id="evidence-title">@Text["EngineNavEvidence"]</h1>
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info" data-ob-ev-count-badge>0 / @v.Evidence.Count</span>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@v.Case.Slug">@Text["EngineNavScenes"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Board" asp-route-slug="@v.Case.Slug">@Text["EngineNavBoard"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
+
+    <div class="ob-state" data-ob-ev-empty hidden>
+        <span class="ob-state__icon" aria-hidden="true">◇</span>
+        <p>@Text["EngineInventoryEmpty"]</p>
+        <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@v.Case.Slug">@Text["EngineNavScenes"]</a>
+    </div>
+
+    <div class="ob-evidence-layout" data-ob-ev-main hidden>
+        <aside class="ob-inventory-rail" aria-label="@Text["EngineInventoryHeading"]">
+            <h2>@Text["EngineInventoryHeading"]</h2>
+            <div class="ob-inventory-list" data-ob-inventory-list></div>
+        </aside>
+
+        <div class="ob-evidence-stage-col">
+            <div class="ob-journey-head">
+                <div>
+                    <h2 data-ob-ev-title></h2>
+                    <p class="ob-muted" data-ob-ev-desc></p>
+                </div>
+                <div class="ob-actions" data-ob-page-nav>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-page-prev>@Text["EnginePrevPage"]</button>
+                    <span class="ob-badge ob-tone--info" data-ob-page-indicator></span>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-page-next>@Text["EngineNextPage"]</button>
+                </div>
+            </div>
+
+            <div class="ob-page-tabs" role="tablist" aria-label="@Text["EnginePagesHeading"]" data-ob-page-tabs></div>
+
+            <div class="ob-toolkit-bar" role="toolbar" aria-label="@Text["EngineToolkitHeading"]" data-ob-toolkit>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-tool="0" aria-pressed="true">@Text["EngineToolNone"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-tool="1" aria-pressed="false">@Text["EngineToolMagnifier"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-tool="2" aria-pressed="false">@Text["EngineToolFlashlight"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-tool="4" aria-pressed="false">@Text["EngineToolUltraviolet"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-tool="8" aria-pressed="false">@Text["EngineToolScanner"]</button>
+                @if (Model.ShowStage09CompareNotice)
+                {
+                    <button type="button" class="ob-button ob-button--secondary" disabled title="@Text["EngineRoomUpcomingStage08Done"]">@Text["EngineToolCompare"]</button>
+                }
+            </div>
+            <p class="ob-alert ob-tone--info" data-ob-uv-hint hidden role="status">@Text["EngineUvActiveHint"]</p>
+
+            <div class="ob-stage-container" data-ob-stage-container>
+                <div class="ob-stage-toolbar">
+                    <div class="ob-actions">
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-out aria-label="@Text["EngineZoomOut"]">−</button>
+                        <span class="ob-stage-zoom-readout" dir="ltr" data-ob-zoom-readout>100%</span>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-in aria-label="@Text["EngineZoomIn"]">+</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-rotate>@Text["EngineRotate"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-fit>@Text["EngineFit"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-reset>@Text["EngineResetView"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-expand>@Text["EngineExpand"]</button>
+                    </div>
+                </div>
+
+                <div class="ob-stage-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavEvidence"]" data-ob-stage-viewport>
+                    <div class="ob-stage-layer" data-ob-stage-layer>
+                        <img class="ob-stage-image" data-ob-stage-image alt="" draggable="false" />
+                        <div class="ob-stage-pins" data-ob-stage-pins></div>
+                    </div>
+                    <div class="ob-flashlight-mask" data-ob-flashlight-mask hidden aria-hidden="true"></div>
+                    <div class="ob-uv-overlay" data-ob-uv-overlay hidden aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="ob-evidence-panels">
+                <section class="ob-observation-card" aria-labelledby="ev-detail-heading">
+                    <h3 id="ev-detail-heading" data-ob-detail-label>@Text["EngineDetailHeading"]</h3>
+                    <div class="ob-crop-preview" dir="ltr" data-ob-crop-preview hidden></div>
+                    <p data-ob-detail-text>@Text["EngineDetailPrompt"]</p>
+                    <p class="ob-alert ob-tone--warning" data-ob-detail-warning hidden role="status"></p>
+                </section>
+
+                <section class="ob-observation-card" aria-labelledby="ev-trans-heading" data-ob-transcription-panel hidden>
+                    <h3 id="ev-trans-heading">@Text["EngineTranscriptionHeading"]</h3>
+                    <p class="ob-muted"><small>@Text["EngineTranscriptionDisclaimer"]</small></p>
+                    <div class="ob-transcription-body" data-ob-transcription-body></div>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>

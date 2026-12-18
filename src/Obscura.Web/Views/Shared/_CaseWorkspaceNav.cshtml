@@ -1,0 +1,20 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var slug = ViewData["CaseSlug"] as string ?? "";
+    var current = ViewData["CaseNav"] as string ?? "";
+    var storyCount = ViewData["CaseStoryCount"] is int count ? count : 0;
+}
+<nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
+    <a asp-controller="Cases" asp-action="Room" asp-route-slug="@slug" aria-current="@(current == "room" ? "page" : null)">@Text["JourneyRoomTitle"]</a>
+    <a asp-controller="Cases" asp-action="Scenes" asp-route-slug="@slug" aria-current="@(current == "scenes" ? "page" : null)">@Text["EngineNavScenes"]</a>
+    <a asp-controller="Cases" asp-action="Map" asp-route-slug="@slug" aria-current="@(current == "map" ? "page" : null)">@Text["EngineNavMap"]</a>
+    <a asp-controller="Cases" asp-action="Evidence" asp-route-slug="@slug" aria-current="@(current == "evidence" ? "page" : null)">@Text["EngineNavEvidence"]</a>
+    <a asp-controller="Cases" asp-action="Board" asp-route-slug="@slug" aria-current="@(current == "board" ? "page" : null)">@Text["EngineNavBoard"]</a>
+    <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@slug" aria-current="@(current == "briefing" ? "page" : null)">@Text["JourneyBriefingTitle"]</a>
+    @if (storyCount > 0)
+    {
+        <a asp-controller="Cases" asp-action="Story" asp-route-slug="@slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
+    }
+    <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+    <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
+</nav>

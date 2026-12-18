@@ -35,7 +35,10 @@
     @if (isUser)
     {
         <link rel="stylesheet" href="~/css/case-journey.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/investigation-engine.css" asp-append-version="true" />
         <link rel="modulepreload" href="~/js/progress-store.js" asp-append-version="true" data-ob-progress-module />
+        <link rel="modulepreload" href="~/js/stage-transform.js" asp-append-version="true" data-ob-transform-module />
+        <link rel="modulepreload" href="~/js/rule-evaluator.js" asp-append-version="true" data-ob-rules-module />
     }
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
     @if (ViewData["CinematicEntry"] is true)
@@ -49,6 +52,7 @@
     @if (isUser)
     {
         <script type="module" src="~/js/case-journey.js" asp-append-version="true"></script>
+        <script type="module" src="~/js/investigation-engine.js" asp-append-version="true"></script>
     }
 </head>
 <body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey"

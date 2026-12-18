@@ -1,0 +1,411 @@
+/* OBSCURA Stage 08 — Crime Scene Explorer, Case Map, Evidence Viewer, Toolkit & Board */
+.ob-engine-shell {
+  gap: 1rem;
+}
+
+.ob-location-tabs,
+.ob-page-tabs,
+.ob-toolkit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+}
+
+.ob-toolkit-bar button[aria-pressed="true"] {
+  background: var(--ob-accent);
+  color: var(--ob-background);
+  border-color: var(--ob-accent);
+}
+
+.ob-scene-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.ob-stage-container {
+  display: grid;
+  gap: .6rem;
+  min-inline-size: 0;
+}
+
+.ob-stage-container.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 1rem;
+  background: var(--ob-background);
+  grid-template-rows: auto 1fr;
+}
+
+.ob-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+
+.ob-stage-zoom-readout {
+  min-inline-size: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--ob-accent-hover);
+  font-weight: 650;
+}
+
+.ob-stage-hint {
+  font-size: .88rem;
+}
+
+.ob-stage-viewport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: clamp(17rem, 52vh, 34rem);
+  max-block-size: 72vh;
+  overflow: hidden;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.ob-stage-container.is-expanded .ob-stage-viewport {
+  max-block-size: none;
+  block-size: 100%;
+}
+
+.ob-stage-viewport:active {
+  cursor: grabbing;
+}
+
+.ob-stage-layer {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.ob-stage-image {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 66vh;
+  inline-size: auto;
+  block-size: auto;
+  pointer-events: none;
+}
+
+.ob-stage-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.ob-stage-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: .2rem .55rem;
+  border: 2px solid var(--ob-background);
+  border-radius: 999px;
+  background: var(--ob-accent);
+  color: var(--ob-background);
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+  z-index: 2;
+}
+
+.ob-stage-pin:hover,
+.ob-stage-pin.is-selected {
+  background: var(--ob-info);
+  outline: 2px solid var(--ob-text);
+}
+
+.ob-stage-pin.is-collected {
+  background: var(--ob-success);
+}
+
+.ob-stage-pin.is-locked {
+  background: var(--ob-surface-raised);
+  color: var(--ob-text-muted);
+  border-color: var(--ob-border);
+  cursor: default;
+}
+
+.ob-stage-pin--uv {
+  background: #9f7aea;
+  color: #09111D;
+  box-shadow: 0 0 12px rgba(159, 122, 234, .85);
+}
+
+.ob-flashlight-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    circle 9.5rem at var(--fl-x, 50%) var(--fl-y, 50%),
+    transparent 0%,
+    rgba(9, 17, 29, .22) 55%,
+    rgba(9, 17, 29, .92) 100%
+  );
+}
+
+.ob-uv-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: rgba(88, 28, 135, .28);
+  mix-blend-mode: screen;
+}
+
+.ob-inspector-panel,
+.ob-observation-card {
+  display: grid;
+  gap: .75rem;
+  padding: 1rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  align-content: start;
+}
+
+.ob-obs-evidence {
+  display: grid;
+  gap: .55rem;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--ob-border);
+}
+
+/* Case Map */
+.ob-map-canvas-wrap {
+  padding: .5rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+
+.ob-map-canvas {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+
+.ob-map-canvas img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 32rem;
+  object-fit: contain;
+}
+
+.ob-map-pins {
+  position: absolute;
+  inset: 0;
+}
+
+/* Evidence Viewer */
+.ob-evidence-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15.5rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.ob-inventory-rail {
+  display: grid;
+  gap: .65rem;
+  padding: .85rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+
+.ob-inventory-list {
+  display: grid;
+  gap: .45rem;
+}
+
+.ob-inventory-item {
+  display: grid;
+  gap: .15rem;
+  text-align: start;
+  padding: .65rem .75rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .4rem;
+  background: var(--ob-surface);
+  color: var(--ob-text);
+}
+
+.ob-inventory-item.is-active,
+.ob-inventory-item:hover {
+  border-color: var(--ob-accent);
+  background: var(--ob-surface-raised);
+}
+
+.ob-evidence-stage-col {
+  display: grid;
+  gap: .85rem;
+  min-inline-size: 0;
+}
+
+.ob-evidence-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+}
+
+.ob-crop-preview {
+  max-inline-size: 18rem;
+  border: 1px solid var(--ob-accent);
+  border-radius: .4rem;
+  overflow: hidden;
+  background: var(--ob-surface);
+}
+
+.ob-crop-window {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.ob-crop-window img {
+  position: absolute;
+  inset: 0;
+  max-inline-size: none;
+  display: block;
+}
+
+.ob-transcription-body {
+  white-space: pre-wrap;
+  padding: .75rem;
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: .4rem;
+}
+
+/* Evidence Board */
+.ob-board-stage {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 28rem;
+  background: radial-gradient(circle at center, var(--ob-surface-raised), var(--ob-background) 88%);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.ob-board-lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.ob-board-line {
+  stroke: var(--ob-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+
+.ob-board-cards {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 28rem;
+}
+
+.ob-board-card {
+  position: absolute;
+  inline-size: 12.5rem;
+  display: grid;
+  gap: .4rem;
+  padding: .65rem;
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  cursor: grab;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+
+.ob-board-card.is-important {
+  border-color: var(--ob-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ob-accent) 45%, transparent);
+}
+
+.ob-board-card.is-selected {
+  border-color: var(--ob-info);
+  outline: 2px solid var(--ob-info);
+}
+
+.ob-board-card img {
+  inline-size: 100%;
+  block-size: 5.5rem;
+  object-fit: cover;
+  border-radius: .3rem;
+}
+
+.ob-board-card h3 {
+  font-size: .95rem;
+}
+
+.ob-board-mini-btn {
+  padding: .25rem .45rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .3rem;
+  background: var(--ob-background);
+  color: var(--ob-text);
+  font-size: .78rem;
+  text-decoration: none;
+}
+
+.ob-board-mini-btn:hover {
+  border-color: var(--ob-accent);
+}
+
+.ob-board-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.ob-board-links-list {
+  display: grid;
+  gap: .65rem;
+}
+
+.ob-board-link-row {
+  display: grid;
+  gap: .45rem;
+  padding: .75rem;
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: .45rem;
+}
+
+@media (max-width: 60rem) {
+  .ob-scene-workspace,
+  .ob-evidence-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-stage-layer {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,162 @@
+@using System.Globalization
+@using System.Text.Json
+@model Obscura.Web.ViewModels.Cases.SceneExplorerViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var e = Model.Explorer;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(e.Case.TitleEn, e.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["EngineNavScenes"]}";
+    ViewData["CaseSlug"] = e.Case.Slug;
+    ViewData["CaseNav"] = "scenes";
+    ViewData["CaseStoryCount"] = e.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = e.Case.Id,
+        slug = e.Case.Slug,
+        revision = e.Case.Revision,
+        requestedLocationKey = e.RequestedLocationKey,
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = e.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = e.Case.Slug }) + "/",
+        locations = e.Locations.Select(l => new
+        {
+            id = l.Id,
+            key = l.Key,
+            title = Pick(l.TitleEn, l.TitleAr),
+            description = Pick(l.DescriptionEn, l.DescriptionAr),
+            mediaId = l.PanoramaMediaId,
+            alt = Pick(l.PanoramaAltEn, l.PanoramaAltAr),
+            startsAccessible = l.StartsAccessible,
+            conditionGroupId = l.ConditionGroupId
+        }),
+        hotspots = e.Hotspots.Select(h => new
+        {
+            id = h.Id,
+            locationId = h.LocationId,
+            key = h.Key,
+            x = h.X,
+            y = h.Y,
+            label = Pick(h.LabelEn, h.LabelAr),
+            observation = Pick(h.ObservationEn, h.ObservationAr),
+            evidenceId = h.EvidenceId,
+            conditionGroupId = h.ConditionGroupId
+        }),
+        evidenceIndex = e.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = e.ConditionGroups.Select(g => new
+        {
+            id = g.Id,
+            mode = (int)g.Mode,
+            conditions = g.Conditions.Select(c => new
+            {
+                kind = (int)c.Kind,
+                evidenceId = c.EvidenceId,
+                evidenceDetailId = c.EvidenceDetailId,
+                locationId = c.LocationId,
+                objectiveId = c.ObjectiveId,
+                minimumCount = c.MinimumCount
+            })
+        }),
+        effects = e.Effects.Select(ef => new
+        {
+            id = ef.Id,
+            trigger = (int)ef.Trigger,
+            sceneHotspotId = ef.SceneHotspotId,
+            sourceDetailId = ef.SourceDetailId,
+            conditionGroupId = ef.ConditionGroupId,
+            target = (int)ef.Target,
+            evidenceId = ef.EvidenceId,
+            evidenceDetailId = ef.EvidenceDetailId,
+            locationId = ef.LocationId,
+            objectiveId = ef.ObjectiveId
+        }),
+        objectives = e.Objectives.Select(o => new
+        {
+            id = o.Id,
+            conditionGroupId = o.ConditionGroupId
+        })
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-engine-shell"
+         aria-labelledby="scenes-title"
+         data-ob-scene-explorer
+         data-ob-payload="@payloadJson"
+         data-label-locked="@Text["EngineLocationLocked"]"
+         data-label-visited="@Text["EngineLocationVisited"]"
+         data-label-accessible="@Text["EngineLocationAccessible"]"
+         data-locked-message="@Text["EngineLocationLockedMessage"]"
+         data-collected-label="@Text["EngineEvidenceCollected"]"
+         data-already-collected-label="@Text["EngineEvidenceAlreadyCollected"]"
+         data-inspect-label="@Text["EngineInspectInViewer"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-expand-label="@Text["EngineExpand"]"
+         data-collapse-label="@Text["EngineCollapse"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", e.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@e.Case.Code · @caseTitle</p>
+            <h1 id="scenes-title">@Text["EngineNavScenes"]</h1>
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</span>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Map" asp-route-slug="@e.Case.Slug">@Text["EngineNavMap"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@e.Case.Slug">@Text["EngineNavEvidence"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
+
+    <div class="ob-location-tabs" role="tablist" aria-label="@Text["EngineLocationsHeading"]" data-ob-location-tabs></div>
+
+    <div class="ob-scene-workspace">
+        <div class="ob-stage-container" data-ob-stage-container>
+            <div class="ob-stage-toolbar">
+                <div class="ob-actions">
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-out aria-label="@Text["EngineZoomOut"]">−</button>
+                    <span class="ob-stage-zoom-readout" dir="ltr" data-ob-zoom-readout>100%</span>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-in aria-label="@Text["EngineZoomIn"]">+</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-fit>@Text["EngineFit"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-reset>@Text["EngineResetView"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-expand>@Text["EngineExpand"]</button>
+                </div>
+                <p class="ob-muted ob-stage-hint">@Text["EnginePanHint"]</p>
+            </div>
+
+            <div class="ob-stage-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavScenes"]" data-ob-stage-viewport>
+                <div class="ob-stage-layer" data-ob-stage-layer>
+                    <img class="ob-stage-image" data-ob-stage-image alt="" draggable="false" />
+                    <div class="ob-stage-pins" data-ob-stage-pins></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="ob-inspector-panel" aria-labelledby="scene-obs-title">
+            <h2 id="scene-obs-title" data-ob-location-title>@Text["EngineObservationHeading"]</h2>
+            <p class="ob-muted" data-ob-location-desc></p>
+
+            <div class="ob-observation-card" data-ob-observation-card>
+                <h3 data-ob-obs-label>@Text["EngineObservationHeading"]</h3>
+                <p data-ob-obs-text>@Text["EngineObservationPrompt"]</p>
+                <div class="ob-obs-evidence" data-ob-obs-evidence hidden></div>
+            </div>
+        </aside>
+    </div>
+</section>

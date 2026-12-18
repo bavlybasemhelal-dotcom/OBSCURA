@@ -9,21 +9,15 @@
     var category = isAr && !string.IsNullOrWhiteSpace(r.Case.CategoryNameAr) ? r.Case.CategoryNameAr : r.Case.CategoryNameEn;
     var summary = isAr && !string.IsNullOrWhiteSpace(r.SummaryAr) ? r.SummaryAr : r.SummaryEn;
     ViewData["Title"] = $"{caseTitle} — {Text["JourneyRoomTitle"]}";
+    ViewData["CaseSlug"] = r.Case.Slug;
+    ViewData["CaseNav"] = "room";
+    ViewData["CaseStoryCount"] = r.StoryChapterCount;
     var startLocationsCsv = string.Join(",", r.StartingLocationIds);
     var startEvidenceCsv = string.Join(",", r.StartingEvidenceIds);
 }
 
 @section WorkspaceNavigation {
-    <nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
-        <a asp-controller="Cases" asp-action="Room" asp-route-slug="@r.Case.Slug" aria-current="page">@Text["JourneyRoomTitle"]</a>
-        <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@r.Case.Slug">@Text["JourneyBriefingTitle"]</a>
-        @if (r.StoryChapterCount > 0)
-        {
-            <a asp-controller="Cases" asp-action="Story" asp-route-slug="@r.Case.Slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
-        }
-        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
-        <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
-    </nav>
+    <partial name="_CaseWorkspaceNav" />
 }
 
 <section class="ob-card" aria-labelledby="room-title"
@@ -33,6 +27,7 @@
          data-case-revision="@r.Case.Revision"
          data-starting-locations="@startLocationsCsv"
          data-starting-evidence="@startEvidenceCsv"
+         data-total-locations="@r.TotalLocations"
          data-total-evidence="@r.TotalEvidence"
          data-total-objectives="@r.Objectives.Count"
          data-status-done="@Text["JourneyRoomStatusDone"]"
@@ -72,8 +67,8 @@
             <strong data-ob-room-briefing-status>@Text["JourneyRoomStatusPending"]</strong>
         </article>
         <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyStartingLocations"]</span>
-            <strong>@r.StartingLocationIds.Count / @r.TotalLocations</strong>
+            <span class="ob-muted">@Text["JourneyRoomLocationsStat"]</span>
+            <strong data-ob-room-locations-count>0 / @r.TotalLocations</strong>
         </article>
         <article class="ob-journey-stat">
             <span class="ob-muted">@Text["JourneyRoomEvidenceStat"]</span>
@@ -89,6 +84,34 @@
 <section class="ob-card" aria-labelledby="room-active-tools">
     <h2 id="room-active-tools">@Text["JourneyRoomActiveTools"]</h2>
     <div class="ob-tool-grid">
+        <article class="ob-tool-card">
+            <h3>@Text["EngineNavScenes"]</h3>
+            <p class="ob-muted">@Text["JourneyLocationsLabel"]: @r.TotalLocations</p>
+            <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@r.Case.Slug">
+                @Text["EngineNavScenes"]
+            </a>
+        </article>
+        <article class="ob-tool-card">
+            <h3>@Text["EngineNavMap"]</h3>
+            <p class="ob-muted">@Text["JourneyStartingLocations"]: @r.StartingLocationIds.Count / @r.TotalLocations</p>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Map" asp-route-slug="@r.Case.Slug">
+                @Text["EngineNavMap"]
+            </a>
+        </article>
+        <article class="ob-tool-card">
+            <h3>@Text["EngineNavEvidence"]</h3>
+            <p class="ob-muted">@Text["AdminEvidenceLabel"]: @r.TotalEvidence</p>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@r.Case.Slug">
+                @Text["EngineNavEvidence"]
+            </a>
+        </article>
+        <article class="ob-tool-card">
+            <h3>@Text["EngineNavBoard"]</h3>
+            <p class="ob-muted">@Text["EngineBoardLinksHeading"]</p>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Board" asp-route-slug="@r.Case.Slug">
+                @Text["EngineNavBoard"]
+            </a>
+        </article>
         @if (r.StoryChapterCount > 0)
         {
             <article class="ob-tool-card">
@@ -104,13 +127,6 @@
             <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
             <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@r.Case.Slug">
                 @Text["JourneyBriefingTitle"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["JourneyLibraryTitle"]</h3>
-            <p class="ob-muted">@Text["JourneyDashboardEyebrow"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">
-                @Text["JourneyBrowseLibrary"]
             </a>
         </article>
     </div>
@@ -142,38 +158,24 @@
         <div class="ob-tool-grid">
             <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
                 <div class="ob-journey-head">
-                    <h3>@Text["JourneyToolScenes"]</h3>
-                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage08Tag"]</span>
-                </div>
-                <p class="ob-muted">@Text["JourneyLocationsLabel"]: @r.TotalLocations · @Text["JourneyRoomToolUnavailableDev"]</p>
-            </article>
-            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
-                <div class="ob-journey-head">
-                    <h3>@Text["JourneyToolEvidence"]</h3>
-                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage08Tag"]</span>
-                </div>
-                <p class="ob-muted">@Text["AdminEvidenceLabel"]: @r.TotalEvidence · @Text["JourneyRoomToolUnavailableDev"]</p>
-            </article>
-            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
-                <div class="ob-journey-head">
                     <h3>@Text["JourneyToolInterviews"]</h3>
                     <span class="ob-badge ob-tone--warning">@Text["JourneyStage09Tag"]</span>
                 </div>
-                <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters · @Text["JourneyRoomToolUnavailableDev"]</p>
+                <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters · @Text["EngineRoomUpcomingStage08Done"]</p>
             </article>
             <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
                 <div class="ob-journey-head">
                     <h3>@Text["JourneyToolAnalysis"]</h3>
                     <span class="ob-badge ob-tone--warning">@Text["JourneyStage09Tag"]</span>
                 </div>
-                <p class="ob-muted">@Text["AdminPuzzlesTitle"]: @r.TotalPuzzles · @Text["JourneyRoomToolUnavailableDev"]</p>
+                <p class="ob-muted">@Text["AdminPuzzlesTitle"]: @r.TotalPuzzles · @Text["EngineRoomUpcomingStage08Done"]</p>
             </article>
             <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
                 <div class="ob-journey-head">
                     <h3>@Text["JourneyToolDeduction"]</h3>
                     <span class="ob-badge ob-tone--warning">@Text["JourneyStage10Tag"]</span>
                 </div>
-                <p class="ob-muted">@Text["JourneyRoomToolUnavailableDev"]</p>
+                <p class="ob-muted">@Text["EngineRoomUpcomingStage08Done"]</p>
             </article>
         </div>
     </section>

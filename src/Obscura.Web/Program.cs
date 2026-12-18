@@ -44,6 +44,7 @@ builder.Services.AddScoped<CaseContentWriter>();
 builder.Services.AddScoped<CasePublicationValidator>();
 builder.Services.AddScoped<PublishedCaseCatalog>();
 builder.Services.AddScoped<InvestigatorCaseReader>();
+builder.Services.AddScoped<InvestigationEngineReader>();
 builder.Services.AddHealthChecks()
     .AddCheck<PostgreSqlHealthCheck>("postgresql");
 
