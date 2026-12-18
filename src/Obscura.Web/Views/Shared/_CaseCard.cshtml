@@ -25,8 +25,7 @@
          data-case-slug="@Model.Slug"
          data-case-revision="@Model.Revision"
          data-case-title="@title"
-         data-default-url="@startUrl"
-         data-room-url="@Url.Action("Room", "Cases", new { slug = Model.Slug })">
+         data-default-url="@startUrl">
     <div class="ob-case-card__media">
         @if (Model.CoverMediaId is Guid coverId)
         {
@@ -65,7 +64,7 @@
         </dl>
 
         <div class="ob-actions ob-case-card__actions">
-            <a class="ob-button" href="@startUrl" data-ob-card-primary-link data-continue-label="@Text["JourneyContinueAction"]" data-open-label="@Text["JourneyOpenCaseAction"]">
+            <a class="ob-button" href="@startUrl" data-ob-card-primary-link data-continue-label="@Text["JourneyContinueAction"]">
                 @Text["JourneyOpenCaseAction"]
             </a>
             <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Slug">

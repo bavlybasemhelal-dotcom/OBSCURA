@@ -22,6 +22,8 @@
         <p class="ob-muted" role="status">@Text["JourneyLibraryResultsCount", Model.Cases.Count]</p>
     </div>
 
+    <partial name="_JourneyStorageWarning" />
+
     <form method="get" asp-controller="Cases" asp-action="Index" class="ob-library-filters">
         <div class="ob-field">
             <label for="lib-search">@Text["JourneyLibrarySearchLabel"]</label>

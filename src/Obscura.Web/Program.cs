@@ -2,11 +2,18 @@ using Microsoft.EntityFrameworkCore;
 using Obscura.Web;
 using Obscura.Web.Controllers;
 using Obscura.Web.Data;
+using Obscura.Web.Development;
 using Obscura.Web.Services;
 using Obscura.Web.Services.Cases;
 
 var setupIdentity = args is ["--setup-identity"] or ["--reset-admin-password"];
-var builder = WebApplication.CreateBuilder(setupIdentity ? [] : args);
+var stage07Tests = args is ["--prepare-stage07-tests"] or ["--remove-stage07-tests"];
+var builder = WebApplication.CreateBuilder(setupIdentity || stage07Tests ? [] : args);
+
+if (stage07Tests)
+{
+    builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
+}
 
 builder.Services.AddControllersWithViews(options =>
     {
@@ -41,6 +48,12 @@ builder.Services.AddHealthChecks()
     .AddCheck<PostgreSqlHealthCheck>("postgresql");
 
 var app = builder.Build();
+
+if (stage07Tests)
+{
+    Environment.ExitCode = await Stage07TestCases.RunAsync(app, remove: args[0] == "--remove-stage07-tests");
+    return;
+}
 
 if (setupIdentity)
 {

@@ -29,7 +29,9 @@
          data-ob-briefing-tracker
          data-case-id="@b.Case.Id"
          data-case-slug="@b.Case.Slug"
-         data-case-revision="@b.Case.Revision">
+         data-case-revision="@b.Case.Revision"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", b.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
     <div class="ob-journey-head">
         <div>
             <p class="ob-eyebrow">@b.Case.Code @(!string.IsNullOrWhiteSpace(category) ? $"· {category}" : "")</p>
@@ -37,6 +39,9 @@
         </div>
         <span class="ob-badge ob-tone--info">@Text[$"AdminDifficulty{b.Case.Difficulty}"]</span>
     </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     @if (b.CoverMediaId is Guid coverId)
     {

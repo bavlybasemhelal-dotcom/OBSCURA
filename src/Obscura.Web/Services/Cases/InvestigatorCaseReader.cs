@@ -20,8 +20,6 @@ public sealed record PublicCaseCardDto(
     string? SummaryAr,
     CaseDifficulty Difficulty,
     int Revision,
-    DateTimeOffset? PublishedAt,
-    string CategorySlug,
     string CategoryNameEn,
     string CategoryNameAr,
     Guid? CoverMediaId,
@@ -29,7 +27,6 @@ public sealed record PublicCaseCardDto(
     string CoverAltAr,
     int StoryChapterCount,
     int LocationCount,
-    int EvidenceCount,
     int ObjectiveCount);
 
 public sealed record PublicCaseHeaderDto(
@@ -123,6 +120,7 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
 {
     public async Task<IReadOnlyList<PublicCategoryDto>> GetCategoriesAsync(CancellationToken cancellationToken = default) =>
         await db.Categories.AsNoTracking()
+            .Where(category => db.Cases.Any(c => c.CategoryId == category.Id && c.Status == CaseStatus.Published))
             .OrderBy(c => c.NameEn)
             .Select(c => new PublicCategoryDto(c.Id, c.Slug, c.NameEn, c.NameAr))
             .ToListAsync(cancellationToken);
@@ -131,26 +129,14 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
         string? search = null,
         string? categorySlug = null,
         CaseDifficulty? difficulty = null,
-        int? limit = null,
         CancellationToken cancellationToken = default)
     {
-        var query = db.Cases.AsNoTracking()
-            .Where(c => c.Status == CaseStatus.Published);
+        var query = db.Cases.AsNoTracking().Where(c => c.Status == CaseStatus.Published);
 
         if (!string.IsNullOrWhiteSpace(categorySlug))
         {
-            var normalizedCat = categorySlug.Trim().ToLowerInvariant();
-            var catId = await db.Categories.AsNoTracking()
-                .Where(c => c.Slug == normalizedCat)
-                .Select(c => (Guid?)c.Id)
-                .SingleOrDefaultAsync(cancellationToken);
-
-            if (catId is null)
-            {
-                return [];
-            }
-
-            query = query.Where(c => c.CategoryId == catId.Value);
+            var normalized = categorySlug.Trim().ToLowerInvariant();
+            query = query.Where(c => db.Categories.Any(category => category.Id == c.CategoryId && category.Slug == normalized));
         }
 
         if (difficulty.HasValue)
@@ -170,80 +156,28 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
                 (c.SummaryAr != null && c.SummaryAr.ToLower().Contains(term)));
         }
 
-        var ordered = query
-            .OrderByDescending(c => c.PublishedAt)
-            .ThenBy(c => c.TitleEn);
+        var covers = db.CaseMedia.AsNoTracking()
+            .Where(m => m.Role == MediaRole.Cover && m.Access == MediaAccess.PublicCase);
+        var cards = from c in query
+                    join cat in db.Categories.AsNoTracking() on c.CategoryId equals (Guid?)cat.Id into categories
+                    from category in categories.DefaultIfEmpty()
+                    join m in covers on new { CaseId = c.Id, MediaId = c.CoverMediaId }
+                        equals new { m.CaseId, MediaId = (Guid?)m.Id } into coverImages
+                    from cover in coverImages.DefaultIfEmpty()
+                    orderby c.PublishedAt descending, c.TitleEn, c.Id
+                    select new PublicCaseCardDto(
+                        c.Id, c.Code, c.Slug, c.TitleEn, c.TitleAr, c.SummaryEn, c.SummaryAr,
+                        c.Difficulty, c.Revision,
+                        category == null ? "" : category.NameEn,
+                        category == null ? "" : category.NameAr,
+                        cover == null ? null : (Guid?)cover.Id,
+                        cover == null ? "" : cover.AltEn,
+                        cover == null ? "" : cover.AltAr,
+                        db.StoryChapters.Count(chapter => chapter.CaseId == c.Id),
+                        db.Locations.Count(location => location.CaseId == c.Id),
+                        db.Objectives.Count(objective => objective.CaseId == c.Id));
 
-        var cases = limit.HasValue
-            ? await ordered.Take(limit.Value).ToListAsync(cancellationToken)
-            : await ordered.ToListAsync(cancellationToken);
-
-        if (cases.Count == 0)
-        {
-            return [];
-        }
-
-        var caseIds = cases.Select(c => c.Id).ToArray();
-        var catIds = cases.Where(c => c.CategoryId.HasValue).Select(c => c.CategoryId!.Value).Distinct().ToArray();
-
-        var categories = await db.Categories.AsNoTracking()
-            .Where(c => catIds.Contains(c.Id))
-            .ToDictionaryAsync(c => c.Id, cancellationToken);
-
-        var covers = await db.CaseMedia.AsNoTracking()
-            .Where(m => caseIds.Contains(m.CaseId) && m.Role == MediaRole.Cover && m.Access == MediaAccess.PublicCase)
-            .ToDictionaryAsync(m => (m.CaseId, m.Id), cancellationToken);
-
-        var storyCounts = await db.StoryChapters.AsNoTracking()
-            .Where(x => caseIds.Contains(x.CaseId))
-            .GroupBy(x => x.CaseId)
-            .Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken);
-
-        var locationCounts = await db.Locations.AsNoTracking()
-            .Where(x => caseIds.Contains(x.CaseId))
-            .GroupBy(x => x.CaseId)
-            .Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken);
-
-        var evidenceCounts = await db.Evidence.AsNoTracking()
-            .Where(x => caseIds.Contains(x.CaseId))
-            .GroupBy(x => x.CaseId)
-            .Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken);
-
-        var objectiveCounts = await db.Objectives.AsNoTracking()
-            .Where(x => caseIds.Contains(x.CaseId))
-            .GroupBy(x => x.CaseId)
-            .Select(g => new { g.Key, Count = g.Count() })
-            .ToDictionaryAsync(x => x.Key, x => x.Count, cancellationToken);
-
-        return cases.Select(c =>
-        {
-            var cat = c.CategoryId is Guid cid && categories.TryGetValue(cid, out var foundCat) ? foundCat : null;
-            var cover = c.CoverMediaId is Guid mid && covers.TryGetValue((c.Id, mid), out var foundCover) ? foundCover : null;
-            return new PublicCaseCardDto(
-                c.Id,
-                c.Code,
-                c.Slug,
-                c.TitleEn,
-                c.TitleAr,
-                c.SummaryEn,
-                c.SummaryAr,
-                c.Difficulty,
-                c.Revision,
-                c.PublishedAt,
-                cat?.Slug ?? "",
-                cat?.NameEn ?? "",
-                cat?.NameAr ?? "",
-                cover?.Id,
-                cover?.AltEn ?? "",
-                cover?.AltAr ?? "",
-                storyCounts.GetValueOrDefault(c.Id),
-                locationCounts.GetValueOrDefault(c.Id),
-                evidenceCounts.GetValueOrDefault(c.Id),
-                objectiveCounts.GetValueOrDefault(c.Id));
-        }).ToList();
+        return await cards.ToListAsync(cancellationToken);
     }
 
     public async Task<CaseStoryResult?> GetStoryAsync(string slug, int chapterNumber, CancellationToken cancellationToken = default)
@@ -255,22 +189,24 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
         }
 
         var header = await BuildHeaderAsync(published, cancellationToken);
-        var chapters = await db.StoryChapters.AsNoTracking()
-            .Where(x => x.CaseId == published.Id)
-            .OrderBy(x => x.Order)
-            .ToListAsync(cancellationToken);
+        var chapters = db.StoryChapters.AsNoTracking().Where(x => x.CaseId == published.Id);
+        var totalChapters = await chapters.CountAsync(cancellationToken);
 
-        if (chapters.Count == 0)
+        if (totalChapters == 0 && chapterNumber == 1)
         {
             return new CaseStoryResult(header, null, ChapterOutOfRange: false);
         }
 
-        if (chapterNumber < 1 || chapterNumber > chapters.Count)
+        if (chapterNumber < 1 || chapterNumber > totalChapters)
         {
             return new CaseStoryResult(header, null, ChapterOutOfRange: true);
         }
 
-        var current = chapters[chapterNumber - 1];
+        var current = await chapters.OrderBy(x => x.Order).Skip(chapterNumber - 1).FirstOrDefaultAsync(cancellationToken);
+        if (current is null)
+        {
+            return new CaseStoryResult(header, null, ChapterOutOfRange: true);
+        }
         CaseMedia? media = null;
         if (current.MediaId is Guid mid)
         {
@@ -286,7 +222,7 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
             header,
             new StoryChapterViewDto(
                 chapterNumber,
-                chapters.Count,
+                totalChapters,
                 current.TitleEn,
                 current.TitleAr,
                 current.BodyEn,
@@ -416,22 +352,21 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
     public async Task<PublicMediaFileDto?> GetAuthorizedPublicMediaAsync(string slug, Guid mediaId,
         CancellationToken cancellationToken = default)
     {
-        var published = await FindPublishedCaseAsync(slug, cancellationToken);
-        if (published is null)
-        {
-            return null;
-        }
+        var normalized = slug.Trim().ToLowerInvariant();
 
-        var media = await db.CaseMedia.AsNoTracking()
-            .SingleOrDefaultAsync(m =>
-                m.CaseId == published.Id &&
-                m.Id == mediaId &&
-                m.Access == MediaAccess.PublicCase &&
-                m.Role != MediaRole.Ending, cancellationToken);
+        // Each file must be used by a screen available during this part of the journey.
+        var media = from asset in db.CaseMedia.AsNoTracking()
+                    join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
+                    where entry.Slug == normalized && entry.Status == CaseStatus.Published
+                        && asset.Id == mediaId && asset.Access == MediaAccess.PublicCase
+                        && ((asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
+                            || (asset.Role == MediaRole.Story && db.StoryChapters.Any(chapter =>
+                                chapter.CaseId == entry.Id && chapter.MediaId == asset.Id))
+                            || (asset.Role == MediaRole.Portrait && db.Characters.Any(character =>
+                                character.CaseId == entry.Id && character.PortraitMediaId == asset.Id)))
+                    select new PublicMediaFileDto(asset.CaseId, asset.StorageName, asset.ContentType);
 
-        return media is null
-            ? null
-            : new PublicMediaFileDto(published.Id, media.StorageName, media.ContentType);
+        return await media.SingleOrDefaultAsync(cancellationToken);
     }
 
     private async Task<CaseFile?> FindPublishedCaseAsync(string slug, CancellationToken cancellationToken)

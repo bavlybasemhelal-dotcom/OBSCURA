@@ -33,7 +33,6 @@
          data-case-revision="@r.Case.Revision"
          data-starting-locations="@startLocationsCsv"
          data-starting-evidence="@startEvidenceCsv"
-         data-total-locations="@r.TotalLocations"
          data-total-evidence="@r.TotalEvidence"
          data-total-objectives="@r.Objectives.Count"
          data-status-done="@Text["JourneyRoomStatusDone"]"
@@ -59,8 +58,8 @@
     </div>
 
     <p class="ob-alert ob-tone--info" role="note">@Text["JourneyRoomLocalNotice"]</p>
-    <p class="ob-alert ob-tone--warning" data-ob-storage-warning hidden role="status">@Text["JourneyRoomStorageFallback"]</p>
-    <p class="ob-alert ob-tone--warning" data-ob-room-notice hidden role="status"></p>
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     <h2>@Text["JourneyRoomProgressHeading"]</h2>
     <div class="ob-journey-stats">
@@ -73,8 +72,8 @@
             <strong data-ob-room-briefing-status>@Text["JourneyRoomStatusPending"]</strong>
         </article>
         <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomLocationsStat"]</span>
-            <strong data-ob-room-locations-count>@r.StartingLocationIds.Count / @r.TotalLocations</strong>
+            <span class="ob-muted">@Text["JourneyStartingLocations"]</span>
+            <strong>@r.StartingLocationIds.Count / @r.TotalLocations</strong>
         </article>
         <article class="ob-journey-stat">
             <span class="ob-muted">@Text["JourneyRoomEvidenceStat"]</span>

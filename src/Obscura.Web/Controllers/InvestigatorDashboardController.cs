@@ -20,7 +20,7 @@ public sealed class InvestigatorDashboardController(InvestigatorCaseReader reade
         {
             PublishedCount = published.Count,
             CategoryCount = categories.Count,
-            FeaturedCases = published.Take(12).ToList()
+            FeaturedCases = published
         });
     }
 }

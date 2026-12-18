@@ -18,7 +18,9 @@
          data-case-slug="@Model.Case.Slug"
          data-case-revision="@Model.Case.Revision"
          data-chapter="@Model.Chapter.ChapterNumber"
-         data-total-chapters="@Model.Chapter.TotalChapters">
+         data-total-chapters="@Model.Chapter.TotalChapters"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", Model.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
 
     <div class="ob-story-bar">
         <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
@@ -36,6 +38,9 @@
             </p>
         </div>
     </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     <article class="ob-story-stage">
         @if (Model.Chapter.MediaId is Guid mediaId)

@@ -483,7 +483,9 @@
   <data name="JourneyRoomOverview" xml:space="preserve"><value>نظرة عامة على القضية</value></data>
   <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>ملخص التقدم المحلي</value></data>
   <data name="JourneyRoomLocalNotice" xml:space="preserve"><value>يُحفظ التقدم محليًا في هذا المتصفح لحسابك ولإصدار القضية الحالي فقط. لا تتم أي كتابة لتقدم اللعب في قاعدة البيانات.</value></data>
-  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>تخزين المتصفح غير متاح حاليًا. يُحفظ التقدم في ذاكرة هذه الجلسة فقط.</value></data>
+  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>تخزين المتصفح غير متاح. يبقى التقدم ما دامت هذه الصفحة مفتوحة.</value></data>
+  <data name="JourneyStorageTabFallback" xml:space="preserve"><value>التخزين المحلي غير متاح. يبقى التقدم إلى أن تغلق هذا التبويب أو تسجل الخروج.</value></data>
+  <data name="JourneyPendingRevision" xml:space="preserve"><value>تغيّرت هذه القضية. افتحها للبدء في الإصدار الحالي.</value></data>
   <data name="JourneyRoomRevisionUpdated" xml:space="preserve"><value>تم تحديث هذه القضية إلى المراجعة #{0}. كان التقدم المحلي السابق لإصدار أقدم وتمت تهيئة بداية نظيفة.</value></data>
   <data name="JourneyRoomCorruptRecovered" xml:space="preserve"><value>تعذّرت قراءة بيانات التقدم المحلية وتمت إعادة تهيئتها إلى حالة البداية.</value></data>
   <data name="JourneyRoomResetAction" xml:space="preserve"><value>إعادة ضبط التقدم المحلي</value></data>

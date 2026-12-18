@@ -1,82 +1,117 @@
 const STORAGE_PREFIX = "obscura.progress.v1:";
 const MAX_PAYLOAD_CHARS = 65536;
+const CASE_ID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const ACCOUNT_KEY_PATTERN = /^[0-9a-f]{24}$/;
 const memoryStore = new Map();
+const localStore = { mode: "local", storage: getBrowserStore("localStorage") };
+const tabStore = { mode: "tab", storage: getBrowserStore("sessionStorage") };
+const browserStores = [localStore, tabStore];
+let storageMode;
 
-function getAccountKey() {
-  return document.body?.dataset?.obAccountKey?.trim() || "";
-}
-
-function makeKey(accountKey, caseId, revision) {
-  return `${STORAGE_PREFIX}${accountKey}:${caseId}:${revision}`;
-}
-
-function makeCasePrefix(accountKey, caseId) {
-  return `${STORAGE_PREFIX}${accountKey}:${caseId}:`;
-}
-
-function makeAccountPrefix(accountKey) {
-  return `${STORAGE_PREFIX}${accountKey}:`;
-}
-
-export function isStorageAvailable() {
+function getBrowserStore(name) {
   try {
-    const probe = `${STORAGE_PREFIX}__probe__`;
-    window.localStorage.setItem(probe, "1");
-    window.localStorage.removeItem(probe);
+    return window[name];
+  } catch {
+    return null;
+  }
+}
+
+function getAccountPrefix() {
+  const key = document.body?.dataset.obAccountKey ?? "";
+  return ACCOUNT_KEY_PATTERN.test(key) ? STORAGE_PREFIX + key + ":" : "";
+}
+
+function tryStore(storage, key, value) {
+  if (!storage) return false;
+  try {
+    storage.setItem(key, value);
     return true;
   } catch {
     return false;
   }
 }
 
-function readRaw(key) {
-  if (isStorageAvailable()) {
-    return window.localStorage.getItem(key);
+function removeFromStore(storage, key) {
+  try {
+    storage?.removeItem(key);
+  } catch {
+    // The document may have lost access to this storage.
   }
-  return memoryStore.get(key) ?? null;
 }
 
-function writeRaw(key, value) {
-  if (value.length > MAX_PAYLOAD_CHARS) {
-    return false;
-  }
-  if (isStorageAvailable()) {
-    try {
-      window.localStorage.setItem(key, value);
-      return true;
-    } catch {
-      memoryStore.set(key, value);
-      return false;
+export function getProgressStorageMode() {
+  if (!storageMode) {
+    const probe = STORAGE_PREFIX + "__probe__";
+    storageMode = "memory";
+    for (const { mode, storage } of browserStores) {
+      if (tryStore(storage, probe, "1")) {
+        removeFromStore(storage, probe);
+        storageMode = mode;
+        break;
+      }
     }
   }
-  memoryStore.set(key, value);
+  return storageMode;
+}
+
+function readRaw(key) {
+  const inMemory = memoryStore.get(key);
+  if (inMemory !== undefined) return inMemory;
+  for (const { storage } of [tabStore, localStore]) {
+    try {
+      const value = storage?.getItem(key);
+      if (value !== null && value !== undefined) return value;
+    } catch {
+      // Continue to the other store.
+    }
+  }
+  return null;
+}
+
+function writeRaw(key, text) {
+  if (text.length > MAX_PAYLOAD_CHARS) return false;
+  for (const { mode, storage } of browserStores) {
+    if (tryStore(storage, key, text)) {
+      memoryStore.delete(key);
+      if (mode === "local") removeFromStore(tabStore.storage, key);
+      storageMode = mode;
+      return true;
+    }
+  }
+  memoryStore.set(key, text);
+  storageMode = "memory";
   return true;
 }
 
 function removeRaw(key) {
   memoryStore.delete(key);
-  if (isStorageAvailable()) {
-    try {
-      window.localStorage.removeItem(key);
-    } catch {
-      // Ignore storage removal errors in restricted environments.
+  for (const { storage } of browserStores) removeFromStore(storage, key);
+}
+
+function listKeys(storage) {
+  const keys = [];
+  try {
+    for (let i = 0; i < (storage?.length ?? 0); i++) {
+      const key = storage.key(i);
+      if (key) keys.push(key);
     }
+  } catch {
+    // Storage access can fail even when the object exists.
   }
+  return keys;
 }
 
 function listAllKeys() {
-  const keys = new Set(memoryStore.keys());
-  if (isStorageAvailable()) {
-    try {
-      for (let i = 0; i < window.localStorage.length; i++) {
-        const k = window.localStorage.key(i);
-        if (k) keys.add(k);
-      }
-    } catch {
-      // Ignore storage enumeration errors.
-    }
-  }
-  return [...keys];
+  return new Set([...memoryStore.keys(), ...browserStores.flatMap(({ storage }) => listKeys(storage))]);
+}
+
+function validRevision(revision) {
+  return Number.isSafeInteger(revision) && revision > 0;
+}
+
+function casePrefixFor(caseId) {
+  const accountPrefix = getAccountPrefix();
+  return accountPrefix && CASE_ID_PATTERN.test(caseId) ? accountPrefix + caseId + ":" : "";
 }
 
 function createDefaultProgress(caseId, slug, revision, starting = {}) {
@@ -84,14 +119,14 @@ function createDefaultProgress(caseId, slug, revision, starting = {}) {
     version: 1,
     caseId,
     slug,
-    revision: Number(revision) || 1,
+    revision,
     storyChapter: 0,
     storyCompleted: false,
     briefingRead: false,
     lastRoute: "",
-    discoveredEvidenceIds: uniqueStrings(starting.startingEvidenceIds || []),
+    discoveredEvidenceIds: uniqueIds(starting.startingEvidenceIds),
     inspectedDetailIds: [],
-    visitedLocationIds: uniqueStrings(starting.startingLocationIds || []),
+    visitedLocationIds: [],
     answeredQuestionIds: [],
     comparedPairs: [],
     confirmedContradictionIds: [],
@@ -106,115 +141,122 @@ function createDefaultProgress(caseId, slug, revision, starting = {}) {
   };
 }
 
-function uniqueStrings(list) {
-  if (!Array.isArray(list)) return [];
-  return [...new Set(list.filter(item => typeof item === "string" && item.trim().length > 0))];
+function uniqueIds(values) {
+  if (!Array.isArray(values)) return [];
+  return [...new Set(values.filter(value => typeof value === "string" && CASE_ID_PATTERN.test(value)))];
 }
 
-function validateProgress(raw, expectedCaseId, expectedRevision) {
-  if (!raw || typeof raw !== "object") return null;
-  if (raw.version !== 1) return null;
-  if (raw.caseId !== expectedCaseId || Number(raw.revision) !== Number(expectedRevision)) return null;
-  if (!Array.isArray(raw.discoveredEvidenceIds) || !Array.isArray(raw.visitedLocationIds)) return null;
-  if (!Array.isArray(raw.completedObjectiveIds) || typeof raw.storyCompleted !== "boolean") return null;
-  return raw;
+function parseProgress(text, caseId, revision) {
+  if (!text || text.length > MAX_PAYLOAD_CHARS) return null;
+  try {
+    const raw = JSON.parse(text);
+    if (raw?.version !== 1 || raw.caseId !== caseId || raw.revision !== revision) return null;
+    if (!Number.isSafeInteger(raw.storyChapter) || raw.storyChapter < 0
+        || typeof raw.storyCompleted !== "boolean" || typeof raw.briefingRead !== "boolean"
+        || typeof raw.lastRoute !== "string"
+        || !Array.isArray(raw.discoveredEvidenceIds) || !Array.isArray(raw.visitedLocationIds)
+        || !Array.isArray(raw.completedObjectiveIds)) return null;
+    return {
+      ...raw,
+      discoveredEvidenceIds: uniqueIds(raw.discoveredEvidenceIds),
+      visitedLocationIds: uniqueIds(raw.visitedLocationIds),
+      completedObjectiveIds: uniqueIds(raw.completedObjectiveIds)
+    };
+  } catch {
+    return null;
+  }
 }
 
-export function isSafeCaseRoute(route, slug) {
-  if (typeof route !== "string" || !slug) return false;
-  const expectedPrefix = `/Cases/${slug}/`;
-  return route.startsWith(expectedPrefix) && !route.includes("..") && !route.includes("://");
+export function isSafeCaseRoute(route, slug, parentUrl = "") {
+  if (typeof route !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return false;
+  const prefix = parentUrl + "/Cases/" + slug + "/";
+  if (!route.startsWith(prefix)) return false;
+  return /^(?:Story\/[1-9]\d*|Briefing|Room)$/.test(route.slice(prefix.length));
 }
 
 export function loadCaseProgress(caseId, slug, revision, starting = {}) {
-  const accountKey = getAccountKey();
-  const storageAvailable = isStorageAvailable();
   const defaults = createDefaultProgress(caseId, slug, revision, starting);
-  if (!accountKey || !caseId) {
-    return { progress: defaults, storageAvailable, hadOutdatedRevision: false, recoveredCorrupt: false, existed: false };
+  const prefix = casePrefixFor(caseId);
+  if (!prefix || !validRevision(revision)) {
+    return { progress: defaults, hadOutdatedRevision: false, recoveredCorrupt: false };
   }
 
-  const currentKey = makeKey(accountKey, caseId, revision);
-  const casePrefix = makeCasePrefix(accountKey, caseId);
+  const key = prefix + revision;
   let hadOutdatedRevision = false;
-
-  for (const key of listAllKeys()) {
-    if (key.startsWith(casePrefix) && key !== currentKey) {
-      removeRaw(key);
+  for (const candidate of listAllKeys()) {
+    if (!candidate.startsWith(prefix)) continue;
+    const otherRevision = Number(candidate.slice(prefix.length));
+    if (validRevision(otherRevision) && otherRevision < revision) {
+      removeRaw(candidate);
       hadOutdatedRevision = true;
     }
   }
 
-  const storedText = readRaw(currentKey);
-  if (!storedText) {
-    return { progress: defaults, storageAvailable, hadOutdatedRevision, recoveredCorrupt: false, existed: false };
+  const text = readRaw(key);
+  if (text === null) return { progress: defaults, hadOutdatedRevision, recoveredCorrupt: false };
+  const progress = parseProgress(text, caseId, revision);
+  if (!progress) {
+    removeRaw(key);
+    return { progress: defaults, hadOutdatedRevision, recoveredCorrupt: true };
   }
 
-  try {
-    const parsed = JSON.parse(storedText);
-    const valid = validateProgress(parsed, caseId, revision);
-    if (!valid) {
-      removeRaw(currentKey);
-      return { progress: defaults, storageAvailable, hadOutdatedRevision, recoveredCorrupt: true, existed: false };
-    }
-
-    valid.slug = slug;
-    valid.visitedLocationIds = uniqueStrings([...(starting.startingLocationIds || []), ...valid.visitedLocationIds]);
-    valid.discoveredEvidenceIds = uniqueStrings([...(starting.startingEvidenceIds || []), ...valid.discoveredEvidenceIds]);
-    return { progress: valid, storageAvailable, hadOutdatedRevision, recoveredCorrupt: false, existed: true };
-  } catch {
-    removeRaw(currentKey);
-    return { progress: defaults, storageAvailable, hadOutdatedRevision, recoveredCorrupt: true, existed: false };
-  }
+  progress.slug = slug;
+  progress.discoveredEvidenceIds = uniqueIds([...defaults.discoveredEvidenceIds, ...progress.discoveredEvidenceIds]);
+  return { progress, hadOutdatedRevision, recoveredCorrupt: false };
 }
 
 export function saveCaseProgress(progress) {
-  const accountKey = getAccountKey();
-  if (!accountKey || !progress?.caseId) return false;
+  const prefix = casePrefixFor(progress?.caseId);
+  if (!prefix || !validRevision(progress.revision)) return false;
+
+  // A page left open on an older revision must not replace a newer attempt.
+  for (const key of listAllKeys()) {
+    if (key.startsWith(prefix) && Number(key.slice(prefix.length)) > progress.revision) return false;
+  }
   progress.updatedAt = new Date().toISOString();
-  const key = makeKey(accountKey, progress.caseId, progress.revision);
-  return writeRaw(key, JSON.stringify(progress));
+  return writeRaw(prefix + progress.revision, JSON.stringify(progress));
 }
 
 export function resetCaseProgress(caseId, slug, revision, starting = {}) {
-  const accountKey = getAccountKey();
-  if (accountKey && caseId) {
-    const casePrefix = makeCasePrefix(accountKey, caseId);
+  const prefix = casePrefixFor(caseId);
+  if (prefix && validRevision(revision)) {
     for (const key of listAllKeys()) {
-      if (key.startsWith(casePrefix)) {
-        removeRaw(key);
-      }
+      if (key.startsWith(prefix) && Number(key.slice(prefix.length)) <= revision) removeRaw(key);
     }
   }
-  const fresh = createDefaultProgress(caseId, slug, revision, starting);
-  saveCaseProgress(fresh);
-  return fresh;
+  return createDefaultProgress(caseId, slug, revision, starting);
 }
 
 export function listAccountProgressByCase() {
-  const accountKey = getAccountKey();
-  const map = new Map();
-  if (!accountKey) return map;
+  const prefix = getAccountPrefix();
+  const progressByCase = new Map();
+  if (!prefix) return progressByCase;
 
-  const prefix = makeAccountPrefix(accountKey);
   for (const key of listAllKeys()) {
     if (!key.startsWith(prefix)) continue;
-    const rawText = readRaw(key);
-    if (!rawText) continue;
-    try {
-      const parsed = JSON.parse(rawText);
-      if (parsed && parsed.version === 1 && typeof parsed.caseId === "string") {
-        map.set(parsed.caseId, parsed);
-      }
-    } catch {
-      // Ignore corrupt entry during summary scan; room view recovers it cleanly.
-    }
+    const [caseId, revisionText, extra] = key.slice(prefix.length).split(":");
+    const revision = Number(revisionText);
+    if (extra !== undefined || !CASE_ID_PATTERN.test(caseId) || !validRevision(revision)) continue;
+    if ((progressByCase.get(caseId)?.revision ?? 0) > revision) continue;
+    const progress = parseProgress(readRaw(key), caseId, revision);
+    if (progress) progressByCase.set(caseId, progress);
   }
-  return map;
+  return progressByCase;
 }
 
 export function clearInMemoryProgress() {
   memoryStore.clear();
 }
 
-document.addEventListener("obscura:signing-out", clearInMemoryProgress);
+document.addEventListener("obscura:signing-out", () => {
+  clearInMemoryProgress();
+  const prefix = getAccountPrefix();
+  if (!prefix) return;
+
+  const { storage } = tabStore;
+  for (const key of listKeys(storage)) {
+    if (key.startsWith(prefix)) removeFromStore(storage, key);
+  }
+});
+
+window.addEventListener("pagehide", clearInMemoryProgress);

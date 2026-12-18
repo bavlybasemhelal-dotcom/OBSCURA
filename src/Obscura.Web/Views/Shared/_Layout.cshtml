@@ -35,6 +35,7 @@
     @if (isUser)
     {
         <link rel="stylesheet" href="~/css/case-journey.css" asp-append-version="true" />
+        <link rel="modulepreload" href="~/js/progress-store.js" asp-append-version="true" data-ob-progress-module />
     }
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
     @if (ViewData["CinematicEntry"] is true)
@@ -50,7 +51,8 @@
         <script type="module" src="~/js/case-journey.js" asp-append-version="true"></script>
     }
 </head>
-<body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey">
+<body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey"
+      data-ob-path-base="@(isUser ? Context.Request.PathBase.Value : null)">
     <a class="ob-skip-link" href="#main-content">@Text["SkipToContent"]</a>
     <header class="site-header">
         <div class="ob-container site-header__inner">

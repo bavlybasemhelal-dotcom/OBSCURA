@@ -483,7 +483,9 @@
   <data name="JourneyRoomOverview" xml:space="preserve"><value>Case overview</value></data>
   <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>Local progress summary</value></data>
   <data name="JourneyRoomLocalNotice" xml:space="preserve"><value>Progress is stored locally in this browser for your account and current case revision only. No gameplay changes are written to the database.</value></data>
-  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>Browser storage is unavailable. Progress is kept in memory for this tab only.</value></data>
+  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>Browser storage is unavailable. Progress lasts while this page stays open.</value></data>
+  <data name="JourneyStorageTabFallback" xml:space="preserve"><value>Local storage is unavailable. Progress is saved until you close this tab or sign out.</value></data>
+  <data name="JourneyPendingRevision" xml:space="preserve"><value>This case has changed. Open the case to start the current revision.</value></data>
   <data name="JourneyRoomRevisionUpdated" xml:space="preserve"><value>This case was updated to revision #{0}. Earlier local progress belonged to an older revision and has been cleared for a clean start.</value></data>
   <data name="JourneyRoomCorruptRecovered" xml:space="preserve"><value>Saved local progress could not be read and was reset to the case starting state.</value></data>
   <data name="JourneyRoomResetAction" xml:space="preserve"><value>Reset local progress</value></data>

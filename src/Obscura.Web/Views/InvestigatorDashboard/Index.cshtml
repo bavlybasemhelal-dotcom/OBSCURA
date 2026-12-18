@@ -38,14 +38,13 @@
         </article>
     </div>
 
-    <p class="ob-alert ob-tone--info" data-ob-storage-warning hidden role="status">
-        @Text["JourneyRoomStorageFallback"]
-    </p>
+    <partial name="_JourneyStorageWarning" />
 </section>
 
 <section class="ob-card" aria-labelledby="continue-title" data-ob-continue-section hidden
          data-continue-label="@Text["JourneyContinueAction"]"
-         data-revision-warning-template="@Text["JourneyRoomRevisionUpdated", "{rev}"]">
+         data-open-label="@Text["JourneyOpenCaseAction"]"
+         data-revision-warning="@Text["JourneyPendingRevision"]">
     <div class="ob-journey-head">
         <h2 id="continue-title">@Text["JourneyContinueHeading"]</h2>
     </div>

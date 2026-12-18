@@ -1,22 +1,39 @@
-import {
-  clearInMemoryProgress,
+const {
+  getProgressStorageMode,
   isSafeCaseRoute,
-  isStorageAvailable,
   listAccountProgressByCase,
   loadCaseProgress,
   resetCaseProgress,
   saveCaseProgress
-} from "./progress-store.js";
+} = await import(document.querySelector("[data-ob-progress-module]").href);
+
+const pathBase = document.body?.dataset.obPathBase ?? "";
 
 function parseCsvIds(value) {
   if (!value) return [];
   return value.split(",").map(item => item.trim()).filter(Boolean);
 }
 
-function showStorageWarningIfNeeded() {
-  if (isStorageAvailable()) return;
+function renderStorageWarning() {
+  const mode = getProgressStorageMode();
   for (const banner of document.querySelectorAll("[data-ob-storage-warning]")) {
-    banner.hidden = false;
+    banner.textContent = mode === "tab" ? banner.dataset.tabMessage : banner.dataset.memoryMessage;
+    banner.hidden = mode === "local";
+  }
+}
+
+function showProgressNotice(root, text) {
+  const notice = root.querySelector("[data-ob-case-notice]");
+  if (!notice || !text) return;
+  notice.textContent = text;
+  notice.hidden = false;
+}
+
+function showRecoveryNotice(root, result) {
+  if (result.hadOutdatedRevision) {
+    showProgressNotice(root, root.dataset.revisionWarning);
+  } else if (result.recoveredCorrupt) {
+    showProgressNotice(root, root.dataset.corruptWarning);
   }
 }
 
@@ -43,6 +60,7 @@ function hydrateCaseCardsAndContinueList() {
     if (!saved) continue;
 
     const isSameRevision = Number(saved.revision) === revision;
+    const safeResume = isSameRevision && isSafeCaseRoute(saved.lastRoute, slug, pathBase);
     if (isSameRevision) {
       activeCount++;
       const badge = card.querySelector("[data-ob-card-progress-badge]");
@@ -50,9 +68,9 @@ function hydrateCaseCardsAndContinueList() {
 
       const primaryLink = card.querySelector("[data-ob-card-primary-link]");
       if (primaryLink) {
-        const resumeUrl = isSafeCaseRoute(saved.lastRoute, slug)
+        const resumeUrl = safeResume
           ? saved.lastRoute
-          : card.dataset.roomUrl || card.dataset.defaultUrl;
+          : card.dataset.defaultUrl;
         primaryLink.setAttribute("href", resumeUrl);
         if (primaryLink.dataset.continueLabel) {
           primaryLink.textContent = primaryLink.dataset.continueLabel;
@@ -69,20 +87,17 @@ function hydrateCaseCardsAndContinueList() {
       heading.textContent = title;
       info.appendChild(heading);
 
-      if (!isSameRevision && continueSection.dataset.revisionWarningTemplate) {
+      if (!isSameRevision && continueSection.dataset.revisionWarning) {
         const warn = document.createElement("p");
         warn.className = "ob-warning";
-        warn.textContent = continueSection.dataset.revisionWarningTemplate.replace("{rev}", String(revision));
+        warn.textContent = continueSection.dataset.revisionWarning;
         info.appendChild(warn);
       }
 
       const link = document.createElement("a");
       link.className = "ob-button";
-      const targetUrl = isSameRevision && isSafeCaseRoute(saved.lastRoute, slug)
-        ? saved.lastRoute
-        : card.dataset.defaultUrl;
-      link.setAttribute("href", targetUrl);
-      link.textContent = continueSection.dataset.continueLabel || "Continue";
+      link.setAttribute("href", safeResume ? saved.lastRoute : card.dataset.defaultUrl);
+      link.textContent = safeResume ? continueSection.dataset.continueLabel : continueSection.dataset.openLabel;
 
       row.append(info, link);
       continueList.appendChild(row);
@@ -107,13 +122,15 @@ function trackStoryPage() {
   const chapter = Number(root.dataset.chapter || 1);
   const totalChapters = Number(root.dataset.totalChapters || 1);
 
-  const { progress } = loadCaseProgress(caseId, slug, revision);
+  const result = loadCaseProgress(caseId, slug, revision);
+  const { progress } = result;
   progress.storyChapter = Math.max(progress.storyChapter || 0, chapter);
   if (chapter >= totalChapters) {
     progress.storyCompleted = true;
   }
-  progress.lastRoute = `/Cases/${slug}/Story/${chapter}`;
+  progress.lastRoute = `${pathBase}/Cases/${slug}/Story/${chapter}`;
   saveCaseProgress(progress);
+  showRecoveryNotice(root, result);
 }
 
 function trackBriefingPage() {
@@ -124,10 +141,12 @@ function trackBriefingPage() {
   const slug = root.dataset.caseSlug;
   const revision = Number(root.dataset.caseRevision || 1);
 
-  const { progress } = loadCaseProgress(caseId, slug, revision);
+  const result = loadCaseProgress(caseId, slug, revision);
+  const { progress } = result;
   progress.briefingRead = true;
-  progress.lastRoute = `/Cases/${slug}/Briefing`;
+  progress.lastRoute = `${pathBase}/Cases/${slug}/Briefing`;
   saveCaseProgress(progress);
+  showRecoveryNotice(root, result);
 }
 
 function setupInvestigationRoom() {
@@ -138,19 +157,15 @@ function setupInvestigationRoom() {
   const slug = root.dataset.caseSlug;
   const revision = Number(root.dataset.caseRevision || 1);
   const starting = {
-    startingLocationIds: parseCsvIds(root.dataset.startingLocations),
     startingEvidenceIds: parseCsvIds(root.dataset.startingEvidence)
   };
   const totals = {
-    locations: Number(root.dataset.totalLocations || 0),
     evidence: Number(root.dataset.totalEvidence || 0),
     objectives: Number(root.dataset.totalObjectives || 0)
   };
 
-  const noticeEl = root.querySelector("[data-ob-room-notice]");
   const storyStatusEl = root.querySelector("[data-ob-room-story-status]");
   const briefingStatusEl = root.querySelector("[data-ob-room-briefing-status]");
-  const locCountEl = root.querySelector("[data-ob-room-locations-count]");
   const evCountEl = root.querySelector("[data-ob-room-evidence-count]");
   const objCountEl = root.querySelector("[data-ob-room-objectives-count]");
 
@@ -159,36 +174,24 @@ function setupInvestigationRoom() {
     const pendingLabel = root.dataset.statusPending || "Pending";
     if (storyStatusEl) storyStatusEl.textContent = progress.storyCompleted ? doneLabel : pendingLabel;
     if (briefingStatusEl) briefingStatusEl.textContent = progress.briefingRead ? doneLabel : pendingLabel;
-    if (locCountEl) locCountEl.textContent = `${progress.visitedLocationIds.length} / ${totals.locations}`;
-    if (evCountEl) evCountEl.textContent = `${progress.discoveredEvidenceIds.length} / ${totals.evidence}`;
-    if (objCountEl) objCountEl.textContent = `${progress.completedObjectiveIds.length} / ${totals.objectives}`;
-  }
-
-  function showNotice(text) {
-    if (!noticeEl || !text) return;
-    noticeEl.textContent = text;
-    noticeEl.hidden = false;
+    if (evCountEl) evCountEl.textContent = `${Math.min(progress.discoveredEvidenceIds.length, totals.evidence)} / ${totals.evidence}`;
+    if (objCountEl) objCountEl.textContent = `${Math.min(progress.completedObjectiveIds.length, totals.objectives)} / ${totals.objectives}`;
   }
 
   const loaded = loadCaseProgress(caseId, slug, revision, starting);
-  loaded.progress.lastRoute = `/Cases/${slug}/Room`;
+  loaded.progress.lastRoute = `${pathBase}/Cases/${slug}/Room`;
   saveCaseProgress(loaded.progress);
   render(loaded.progress);
 
-  if (loaded.hadOutdatedRevision) {
-    showNotice(root.dataset.revisionWarning);
-  } else if (loaded.recoveredCorrupt) {
-    showNotice(root.dataset.corruptWarning);
-  }
+  showRecoveryNotice(root, loaded);
 
   const resetDialog = document.getElementById("ob-reset-progress-dialog");
   const confirmResetBtn = document.getElementById("ob-reset-progress-confirm");
   confirmResetBtn?.addEventListener("click", () => {
     const fresh = resetCaseProgress(caseId, slug, revision, starting);
-    fresh.lastRoute = `/Cases/${slug}/Room`;
-    saveCaseProgress(fresh);
     render(fresh);
-    showNotice(root.dataset.resetDone);
+    renderStorageWarning();
+    showProgressNotice(root, root.dataset.resetDone);
     if (resetDialog && resetDialog.open) {
       resetDialog.close();
     }
@@ -196,13 +199,17 @@ function setupInvestigationRoom() {
 }
 
 document.addEventListener("obscura:signing-out", () => {
-  clearInMemoryProgress();
   const continueSection = document.querySelector("[data-ob-continue-section]");
   if (continueSection) continueSection.hidden = true;
 });
 
-showStorageWarningIfNeeded();
+// Request authorization again if the browser restores a page from history.
+window.addEventListener("pageshow", event => {
+  if (event.persisted) window.location.reload();
+});
+
 hydrateCaseCardsAndContinueList();
 trackStoryPage();
 trackBriefingPage();
 setupInvestigationRoom();
+renderStorageWarning();

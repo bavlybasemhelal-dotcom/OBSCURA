@@ -36,7 +36,7 @@ public sealed class CasesController(
     }
 
     [HttpGet("{slug}")]
-    public async Task<IActionResult> Open(string slug, CancellationToken cancellationToken)
+    public async Task<IActionResult> Open([FromRoute] string slug, CancellationToken cancellationToken)
     {
         var story = await reader.GetStoryAsync(slug, 1, cancellationToken);
         if (story is null)
@@ -50,7 +50,7 @@ public sealed class CasesController(
     }
 
     [HttpGet("{slug}/Story/{chapter:int?}")]
-    public async Task<IActionResult> Story(string slug, int chapter = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Story([FromRoute] string slug, [FromRoute] int chapter = 1, CancellationToken cancellationToken = default)
     {
         var result = await reader.GetStoryAsync(slug, chapter, cancellationToken);
         if (result is null)
@@ -60,8 +60,7 @@ public sealed class CasesController(
 
         if (result.ChapterOutOfRange)
         {
-            Response.StatusCode = StatusCodes.Status404NotFound;
-            return View("Unavailable");
+            return UnavailableCase();
         }
 
         if (result.Chapter is null)
@@ -77,7 +76,7 @@ public sealed class CasesController(
     }
 
     [HttpGet("{slug}/Briefing")]
-    public async Task<IActionResult> Briefing(string slug, CancellationToken cancellationToken)
+    public async Task<IActionResult> Briefing([FromRoute] string slug, CancellationToken cancellationToken)
     {
         var briefing = await reader.GetBriefingAsync(slug, cancellationToken);
         if (briefing is null)
@@ -92,7 +91,7 @@ public sealed class CasesController(
     }
 
     [HttpGet("{slug}/Room")]
-    public async Task<IActionResult> Room(string slug, CancellationToken cancellationToken)
+    public async Task<IActionResult> Room([FromRoute] string slug, CancellationToken cancellationToken)
     {
         var room = await reader.GetRoomAsync(slug, cancellationToken);
         if (room is null)
@@ -108,7 +107,7 @@ public sealed class CasesController(
     }
 
     [HttpGet("{slug}/Media/{mediaId:guid}")]
-    public async Task<IActionResult> Media(string slug, Guid mediaId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Media([FromRoute] string slug, [FromRoute] Guid mediaId, CancellationToken cancellationToken)
     {
         var media = await reader.GetAuthorizedPublicMediaAsync(slug, mediaId, cancellationToken);
         if (media is null)

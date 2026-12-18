@@ -40,8 +40,9 @@ public sealed class PostgreSqlCaseJourneyTests
             await SeedAccountsAsync(factory, adminEmail, userEmail, password);
 
             Guid pubEasyId, pubHardId, draftId;
-            Guid pubEasyCoverId, pubEasyStory1MediaId, pubEasyEndingId, pubHardCoverId, draftCoverId;
-            string pubEasySlug, pubHardSlug, draftSlug, catASlug, catBSlug;
+            Guid pubEasyCoverId, pubEasyStory1MediaId, pubEasyEndingId, pubEasyEvidenceId, pubEasyUnusedStoryId;
+            Guid pubHardCoverId, draftCoverId;
+            string pubEasySlug, pubHardSlug, draftSlug, catBSlug, draftCategorySlug;
 
             await using (var scope = factory.Services.CreateAsyncScope())
             {
@@ -50,9 +51,15 @@ public sealed class PostgreSqlCaseJourneyTests
 
                 var catA = new Category { Slug = $"st07-cat-a-{key}", NameEn = "Museum Archive", NameAr = "أرشيف المتحف" };
                 var catB = new Category { Slug = $"st07-cat-b-{key}", NameEn = "Harbor Deception", NameAr = "خداع الميناء" };
-                catASlug = catA.Slug;
+                var draftCategory = new Category
+                {
+                    Slug = $"st07-cat-draft-{key}",
+                    NameEn = "Draft-only category",
+                    NameAr = "تصنيف مسودات فقط"
+                };
                 catBSlug = catB.Slug;
-                createdCategoryIds.AddRange([catA.Id, catB.Id]);
+                draftCategorySlug = draftCategory.Slug;
+                createdCategoryIds.AddRange([catA.Id, catB.Id, draftCategory.Id]);
 
                 // Published Easy Case with 2 ordered story chapters and private solution/ending.
                 var pubEasy = new CaseFile
@@ -61,7 +68,6 @@ public sealed class PostgreSqlCaseJourneyTests
                     Slug = $"st07-easy-{key}",
                     CategoryId = catA.Id,
                     Difficulty = CaseDifficulty.Easy,
-                    Status = CaseStatus.Published,
                     TitleEn = "The Amber Seal",
                     TitleAr = "الختم الكهرماني",
                     SummaryEn = "An archival seal goes missing overnight.",
@@ -81,15 +87,20 @@ public sealed class PostgreSqlCaseJourneyTests
                 var easyStory1Media = TestOnlySampleCaseFixture.CreateMediaRecord(pubEasy.Id, MediaRole.Story, MediaAccess.PublicCase, "ch1.png");
                 var easyStory2Media = TestOnlySampleCaseFixture.CreateMediaRecord(pubEasy.Id, MediaRole.Story, MediaAccess.PublicCase, "ch2.png");
                 var easyEndingMedia = TestOnlySampleCaseFixture.CreateMediaRecord(pubEasy.Id, MediaRole.Ending, MediaAccess.Solution, "ending.png");
-                pubEasy.CoverMediaId = easyCover.Id;
+                var easyEvidence = TestOnlySampleCaseFixture.CreateMediaRecord(pubEasy.Id, MediaRole.Evidence, MediaAccess.PublicCase, "evidence.png");
+                var unusedStory = TestOnlySampleCaseFixture.CreateMediaRecord(pubEasy.Id, MediaRole.Story, MediaAccess.PublicCase, "unused-story.png");
                 pubEasyCoverId = easyCover.Id;
                 pubEasyStory1MediaId = easyStory1Media.Id;
                 pubEasyEndingId = easyEndingMedia.Id;
+                pubEasyEvidenceId = easyEvidence.Id;
+                pubEasyUnusedStoryId = unusedStory.Id;
 
                 WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, easyCover.StorageName);
                 WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, easyStory1Media.StorageName);
                 WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, easyStory2Media.StorageName);
                 WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, easyEndingMedia.StorageName);
+                WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, easyEvidence.StorageName);
+                WriteMinimalPngToDisk(tempMediaDir, pubEasy.Id, unusedStory.StorageName);
 
                 var ch1 = new StoryChapter
                 {
@@ -148,7 +159,6 @@ public sealed class PostgreSqlCaseJourneyTests
                     Slug = $"st07-hard-{key}",
                     CategoryId = catB.Id,
                     Difficulty = CaseDifficulty.Hard,
-                    Status = CaseStatus.Published,
                     TitleEn = "Signal at Pier Four",
                     TitleAr = "إشارة الرصيف الرابع",
                     SummaryEn = "A forged manifest stalls a night cargo.",
@@ -165,7 +175,6 @@ public sealed class PostgreSqlCaseJourneyTests
                 createdCaseIds.Add(pubHard.Id);
 
                 var hardCover = TestOnlySampleCaseFixture.CreateMediaRecord(pubHard.Id, MediaRole.Cover, MediaAccess.PublicCase, "hard-cover.png");
-                pubHard.CoverMediaId = hardCover.Id;
                 pubHardCoverId = hardCover.Id;
                 WriteMinimalPngToDisk(tempMediaDir, pubHard.Id, hardCover.StorageName);
 
@@ -174,7 +183,7 @@ public sealed class PostgreSqlCaseJourneyTests
                 {
                     Code = $"ST07-D-{key.ToUpperInvariant()}",
                     Slug = $"st07-draft-{key}",
-                    CategoryId = catA.Id,
+                    CategoryId = draftCategory.Id,
                     Difficulty = CaseDifficulty.Medium,
                     Status = CaseStatus.Draft,
                     TitleEn = "UNPUBLISHED_DRAFT_SECRET_CASE",
@@ -188,12 +197,21 @@ public sealed class PostgreSqlCaseJourneyTests
                 createdCaseIds.Add(draft.Id);
 
                 var draftCover = TestOnlySampleCaseFixture.CreateMediaRecord(draft.Id, MediaRole.Cover, MediaAccess.PublicCase, "draft.png");
-                draft.CoverMediaId = draftCover.Id;
                 draftCoverId = draftCover.Id;
                 WriteMinimalPngToDisk(tempMediaDir, draft.Id, draftCover.StorageName);
 
-                db.AddRange(catA, catB, pubEasy, easyCover, easyStory1Media, easyStory2Media, easyEndingMedia,
-                    ch1, ch2, suspect, motive, solution, ending, pubHard, hardCover, draft, draftCover);
+                db.AddRange(catA, catB, draftCategory, pubEasy, pubHard, draft);
+                await db.SaveChangesAsync();
+
+                pubEasy.CoverMediaId = easyCover.Id;
+                pubHard.CoverMediaId = hardCover.Id;
+                draft.CoverMediaId = draftCover.Id;
+                db.AddRange(easyCover, easyStory1Media, easyStory2Media, easyEndingMedia,
+                    easyEvidence, unusedStory,
+                    ch1, ch2, suspect, motive, solution, ending, hardCover, draftCover);
+                await db.SaveChangesAsync();
+
+                pubEasy.Status = pubHard.Status = CaseStatus.Published;
                 await db.SaveChangesAsync();
             }
 
@@ -234,6 +252,7 @@ public sealed class PostgreSqlCaseJourneyTests
             var searchHtml = await player.GetStringAsync("/Cases?search=Amber");
             Assert.Contains("The Amber Seal", searchHtml);
             Assert.DoesNotContain("Signal at Pier Four", searchHtml);
+            Assert.DoesNotContain(draftCategorySlug, searchHtml);
 
             var emptyHtml = await player.GetStringAsync("/Cases?search=no-such-case-99999");
             Assert.DoesNotContain("The Amber Seal", emptyHtml);
@@ -248,6 +267,8 @@ public sealed class PostgreSqlCaseJourneyTests
 
             using var storyOutOfRange = await player.GetAsync($"/Cases/{pubEasySlug}/Story/9");
             Assert.Equal(HttpStatusCode.NotFound, storyOutOfRange.StatusCode);
+            using var missingChapter = await player.GetAsync($"/Cases/{pubHardSlug}/Story/2");
+            Assert.Equal(HttpStatusCode.NotFound, missingChapter.StatusCode);
 
             // Briefing & Investigation Room render cleanly with zero solution/ending leakage.
             var briefingHtml = await player.GetStringAsync($"/Cases/{pubEasySlug}/Briefing");
@@ -276,6 +297,8 @@ public sealed class PostgreSqlCaseJourneyTests
             Assert.Equal(HttpStatusCode.OK, okStory.StatusCode);
 
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubEasySlug}/Media/{pubEasyEndingId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubEasySlug}/Media/{pubEasyEvidenceId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubEasySlug}/Media/{pubEasyUnusedStoryId}")).StatusCode);
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubEasySlug}/Media/{pubHardCoverId}")).StatusCode);
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{draftSlug}/Media/{draftCoverId}")).StatusCode);
 
