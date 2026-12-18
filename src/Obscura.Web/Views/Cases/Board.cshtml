@@ -18,8 +18,13 @@
         caseId = b.Case.Id,
         slug = b.Case.Slug,
         revision = b.Case.Revision,
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = Guid.Empty })![..^36],
         evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = b.Case.Slug }) + "/",
+        objectives = b.Objectives.Select(o => new
+        {
+            id = o.Id,
+            conditionGroupId = o.ConditionGroupId
+        }),
         evidence = b.Evidence.Select(ev => new
         {
             id = ev.Id,
@@ -78,6 +83,9 @@
          data-unlink-label="@Text["EngineBoardUnlink"]"
          data-save-note-label="@Text["EngineBoardUpdateNote"]"
          data-note-placeholder="@Text["EngineBoardNoteLabel"]"
+         data-move-label="@Text["EngineMoveCard"]"
+         data-link-limit="@Text["EngineBoardLinkLimit"]"
+         data-save-error="@Text["EngineBoardSaveError"]"
          data-distinct-error="@Text["EngineBoardDistinctError"]"
          data-no-links="@Text["EngineBoardNoLinks"]"
          data-revision-warning="@Text["JourneyRoomRevisionUpdated", b.Case.Revision]"

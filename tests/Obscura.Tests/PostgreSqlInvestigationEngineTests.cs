@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
@@ -41,6 +42,7 @@ public sealed class PostgreSqlInvestigationEngineTests
 
             string pubSlug, draftSlug;
             Guid panoId, mapId, evMediaId, detailMediaId, endingMediaId, unreferencedEvMediaId, foreignMediaId;
+            Guid inspectionPageId, inspectionDetailId;
 
             await using (var scope = factory.Services.CreateAsyncScope())
             {
@@ -138,6 +140,8 @@ public sealed class PostgreSqlInvestigationEngineTests
                     DescriptionEn = "Faint initials.", DescriptionAr = "أحرف باهتة.",
                     RequiredTool = EvidenceTools.Ultraviolet, DetailMediaId = detailImg.Id
                 };
+                inspectionPageId = page.Id;
+                inspectionDetailId = detail.Id;
                 var spot = new SceneHotspot
                 {
                     CaseId = pub.Id, LocationId = loc.Id, Key = "brass-drawer",
@@ -206,11 +210,28 @@ public sealed class PostgreSqlInvestigationEngineTests
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{draftSlug}/Evidence")).StatusCode);
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{draftSlug}/Board")).StatusCode);
 
-            // Referenced Panorama, Map, Evidence, Detail allowed; Ending/Solution, unreferenced, and foreign denied.
+            // Public images are readable, while a locked detail is fetched by the inspection view.
             Assert.Equal(HttpStatusCode.OK, (await player.GetAsync($"/Cases/{pubSlug}/Media/{panoId}")).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await player.GetAsync($"/Cases/{pubSlug}/Media/{mapId}")).StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await player.GetAsync($"/Cases/{pubSlug}/Media/{evMediaId}")).StatusCode);
-            Assert.Equal(HttpStatusCode.OK, (await player.GetAsync($"/Cases/{pubSlug}/Media/{detailMediaId}")).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubSlug}/Media/{detailMediaId}")).StatusCode);
+
+            var evidenceHtml = await player.GetStringAsync($"/Cases/{pubSlug}/Evidence");
+            var token = Regex.Match(evidenceHtml, "name=\"ob-csrf-token\" content=\"([^\"]+)\"");
+            Assert.True(token.Success);
+            using var inspection = new HttpRequestMessage(HttpMethod.Post,
+                $"/Cases/{pubSlug}/Media/{detailMediaId}/Inspect")
+            {
+                Content = JsonContent.Create(new
+                {
+                    pageId = inspectionPageId, detailId = inspectionDetailId, revision = 1,
+                    tool = (int)EvidenceTools.Ultraviolet
+                })
+            };
+            inspection.Headers.Add("RequestVerificationToken", WebUtility.HtmlDecode(token.Groups[1].Value));
+            using var inspected = await player.SendAsync(inspection);
+            Assert.Equal(HttpStatusCode.OK, inspected.StatusCode);
+            Assert.Equal("image/png", inspected.Content.Headers.ContentType?.MediaType);
 
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubSlug}/Media/{endingMediaId}")).StatusCode);
             Assert.Equal(HttpStatusCode.NotFound, (await player.GetAsync($"/Cases/{pubSlug}/Media/{unreferencedEvMediaId}")).StatusCode);

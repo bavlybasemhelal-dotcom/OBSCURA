@@ -165,6 +165,29 @@ public sealed class CasesController(
     public async Task<IActionResult> Media([FromRoute] string slug, [FromRoute] Guid mediaId, CancellationToken cancellationToken)
     {
         var media = await reader.GetAuthorizedPublicMediaAsync(slug, mediaId, cancellationToken);
+        return OpenMedia(media);
+    }
+
+    [HttpPost("{slug}/Media/{mediaId:guid}/Inspect")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(2048)]
+    public async Task<IActionResult> InspectImage([FromRoute] string slug, [FromRoute] Guid mediaId,
+        [FromBody] InspectionImageInput? input, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.PageId == Guid.Empty || input.Revision < 1
+            || input.Tool is not (EvidenceTools.None or EvidenceTools.Magnifier or EvidenceTools.Flashlight
+                or EvidenceTools.Ultraviolet or EvidenceTools.Scanner))
+        {
+            return BadRequest();
+        }
+
+        var media = await reader.GetInspectionMediaAsync(slug, mediaId, input.PageId, input.DetailId,
+            input.Revision, input.Tool, cancellationToken);
+        return OpenMedia(media);
+    }
+
+    private IActionResult OpenMedia(PublicMediaFileDto? media)
+    {
         if (media is null)
         {
             return NotFound();

@@ -101,11 +101,13 @@ export function computeCropBox(detail) {
     && Number(detail.cropWidth) > 0 && Number(detail.cropHeight) > 0;
 
   if (hasExplicit) {
+    const x = Math.min(1, Math.max(0, Number(detail.cropX)));
+    const y = Math.min(1, Math.max(0, Number(detail.cropY)));
     return {
-      x: Math.min(1, Math.max(0, Number(detail.cropX))),
-      y: Math.min(1, Math.max(0, Number(detail.cropY))),
-      width: Math.min(1, Math.max(0.05, Number(detail.cropWidth))),
-      height: Math.min(1, Math.max(0.05, Number(detail.cropHeight)))
+      x,
+      y,
+      width: Math.min(1 - x, Number(detail.cropWidth)),
+      height: Math.min(1 - y, Number(detail.cropHeight))
     };
   }
 

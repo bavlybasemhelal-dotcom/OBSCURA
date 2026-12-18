@@ -182,18 +182,18 @@ function setupInvestigationRoom() {
   }
 
   const loaded = loadCaseProgress(caseId, slug, revision, starting);
+  document.addEventListener("obscura:progress-changed", ({ detail }) => {
+    if (detail.caseId === caseId && detail.revision === revision) render(detail.progress);
+  });
   loaded.progress.lastRoute = `${pathBase}/Cases/${slug}/Room`;
-  saveCaseProgress(loaded.progress);
-  render(loaded.progress);
+  if (!saveCaseProgress(loaded.progress)) render(loaded.progress);
 
   showRecoveryNotice(root, loaded);
 
   const resetDialog = document.getElementById("ob-reset-progress-dialog");
   const confirmResetBtn = document.getElementById("ob-reset-progress-confirm");
   confirmResetBtn?.addEventListener("click", () => {
-    const fresh = resetCaseProgress(caseId, slug, revision, starting);
-    render(fresh);
-    renderStorageWarning();
+    resetCaseProgress(caseId, slug, revision, starting);
     showProgressNotice(root, root.dataset.resetDone);
     if (resetDialog && resetDialog.open) {
       resetDialog.close();
@@ -205,6 +205,8 @@ document.addEventListener("obscura:signing-out", () => {
   const continueSection = document.querySelector("[data-ob-continue-section]");
   if (continueSection) continueSection.hidden = true;
 });
+
+document.addEventListener("obscura:progress-changed", renderStorageWarning);
 
 // Request authorization again if the browser restores a page from history.
 window.addEventListener("pageshow", event => {

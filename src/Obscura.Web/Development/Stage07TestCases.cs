@@ -19,9 +19,9 @@ internal sealed class Stage07TestCases(
 
     private sealed record TestCase(
         Guid Id, Guid CategoryId, string Key, CaseDifficulty Difficulty,
-        Text Category, Text Title, Text Summary, Text Chapter, string? SceneImage)
+        Text Category, Text Title, Text Summary, Text Chapter, string? SceneImage, bool EngineCase = false)
     {
-        public string Slug => "st07-test-" + Key;
+        public string Slug => (EngineCase ? "st08-test-" : "st07-test-") + Key;
         public string Code => Slug.ToUpperInvariant();
         public string CategorySlug => Slug + "-category";
     }
@@ -50,11 +50,21 @@ internal sealed class Stage07TestCases(
             new("", ""), null)
     ];
 
-    public static async Task<int> RunAsync(WebApplication app, bool remove)
+    private static readonly TestCase EngineFixture =
+        new(new Guid("08000000-0000-4000-8000-000000000001"), new Guid("08000000-0000-4000-8000-000000000101"),
+            "transfer", CaseDifficulty.Easy,
+            new("Archive Investigation (test)", "تحقيق الأرشيف (اختبار)"),
+            new("The Missing Transfer", "عملية النقل المفقودة"),
+            new("Find the transfer log and inspect the annex.", "ابحث عن سجل النقل وافحص الملحق."),
+            new("A folder was left on the archive desk after the evening shift.", "تُرك ملف على مكتب الأرشيف بعد انتهاء الوردية."),
+            "museum-archive.png", EngineCase: true);
+
+    public static async Task<int> RunAsync(WebApplication app, bool remove, bool engineCase)
     {
+        var stage = engineCase ? "08" : "07";
         if (!app.Environment.IsDevelopment())
         {
-            Console.Error.WriteLine("Stage 07 test cases require the local Development profile.");
+            Console.Error.WriteLine($"Stage {stage} test cases require the local Development profile.");
             return 1;
         }
 
@@ -74,22 +84,23 @@ internal sealed class Stage07TestCases(
                 scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(),
                 scope.ServiceProvider.GetRequiredService<CaseMediaStorage>(),
                 scope.ServiceProvider.GetRequiredService<CasePublicationValidator>());
+            TestCase[] cases = engineCase ? [EngineFixture] : Cases;
 
             if (remove)
             {
-                await fixture.RemoveAsync();
-                Console.WriteLine("Stage 07 test cases removed.");
+                await fixture.RemoveAsync(cases);
+                Console.WriteLine($"Stage {stage} test cases removed.");
             }
             else
             {
-                var added = await fixture.PrepareAsync();
-                Console.WriteLine($"Stage 07 test cases ready. Added {added}; any existing test cases were kept.");
+                var added = await fixture.PrepareAsync(cases);
+                Console.WriteLine($"Stage {stage} test cases ready. Added {added}; any existing test cases were kept.");
             }
             return 0;
         }
         catch (PostgresException exception)
         {
-            Console.Error.WriteLine($"The local database could not prepare the Stage 07 test cases (PostgreSQL {exception.SqlState}).");
+            Console.Error.WriteLine($"The local database could not prepare the Stage {stage} test cases (PostgreSQL {exception.SqlState}).");
             return 1;
         }
         catch (Exception exception) when (exception is ArgumentException or IOException or InvalidOperationException
@@ -101,13 +112,13 @@ internal sealed class Stage07TestCases(
             }
             else
             {
-                Console.Error.WriteLine("Check the local connection and schema from Stage 04, then try the Stage 07 launcher again.");
+                Console.Error.WriteLine($"Check the local connection and schema from Stage 04, then try the Stage {stage} launcher again.");
             }
             return 1;
         }
     }
 
-    private async Task<int> PrepareAsync()
+    private async Task<int> PrepareAsync(IReadOnlyList<TestCase> cases)
     {
         var added = 0;
         var newMedia = new List<CaseMedia>();
@@ -115,7 +126,7 @@ internal sealed class Stage07TestCases(
         await db.Database.ExecuteSqlRawAsync(FixtureLock);
         try
         {
-            foreach (var fixture in Cases)
+            foreach (var fixture in cases)
             {
                 if (await db.Cases.AnyAsync(c => c.Id == fixture.Id)) continue;
                 if (await db.Cases.AnyAsync(c => c.Code == fixture.Code || c.Slug == fixture.Slug))
@@ -190,7 +201,7 @@ internal sealed class Stage07TestCases(
             CaseId = entry.Id, Key = "transfer-log", Order = 0, Kind = EvidenceKind.Record,
             NameEn = noteLabel.En, NameAr = noteLabel.Ar,
             DescriptionEn = "The recorded time of the transfer.", DescriptionAr = "الوقت المسجل لعملية النقل.",
-            LocationId = location.Id, StartsAvailable = true
+            LocationId = location.Id, StartsAvailable = !fixture.EngineCase
         };
         var character = new Character
         {
@@ -212,7 +223,17 @@ internal sealed class Stage07TestCases(
             ExplanationAr = "SECRET-CHECK-07: وضعت سارة المادة جانبًا للمراجعة في الساعة 20:15."
         };
 
-        db.AddRange(location, evidence, character, motive, group, solution,
+        var frontPage = new EvidencePage
+        {
+            CaseId = entry.Id, EvidenceId = evidence.Id, Order = 0, Role = EvidencePageRole.Front,
+            MediaId = evidenceImage.Id, SupportedTools = fixture.EngineCase
+                ? EvidenceTools.Magnifier | EvidenceTools.Flashlight | EvidenceTools.Ultraviolet | EvidenceTools.Scanner
+                : EvidenceTools.Scanner,
+            TranscriptionEn = "Transfer Log. Time: " + TransferTime,
+            TranscriptionAr = "سجل النقل. الوقت: " + TransferTime
+        };
+
+        db.AddRange(location, evidence, character, motive, group, solution, frontPage,
             new StoryChapter
             {
                 CaseId = entry.Id, Order = 0, MediaId = chapter.Id,
@@ -224,13 +245,6 @@ internal sealed class Stage07TestCases(
                 CaseId = entry.Id, Order = 1, MediaId = chapterTwo.Id,
                 TitleEn = "The Transfer Log", TitleAr = "سجل النقل",
                 BodyEn = "The log shows a transfer at 20:15.", BodyAr = "يشير السجل إلى عملية نقل في الساعة 20:15."
-            },
-            new EvidencePage
-            {
-                CaseId = entry.Id, EvidenceId = evidence.Id, Order = 0, Role = EvidencePageRole.Front,
-                MediaId = evidenceImage.Id, SupportedTools = EvidenceTools.Scanner,
-                TranscriptionEn = "Transfer Log. Time: " + TransferTime,
-                TranscriptionAr = "سجل النقل. الوقت: " + TransferTime
             },
             new CaseCondition
             {
@@ -256,6 +270,10 @@ internal sealed class Stage07TestCases(
                 TitleEn = "The Transfer Explained", TitleAr = "تفسير عملية النقل",
                 BodyEn = "The material is returned safely.", BodyAr = "أُعيدت المادة بأمان."
             });
+        if (fixture.EngineCase)
+        {
+            await AddInvestigationDataAsync(entry, location, evidence, frontPage, panorama, newMedia);
+        }
         await db.SaveChangesAsync();
 
         var report = await validator.ValidateForPublishAsync(entry.Id);
@@ -268,6 +286,78 @@ internal sealed class Stage07TestCases(
         entry.PublishedAt = entry.UpdatedAt = DateTimeOffset.UtcNow;
         entry.Revision++;
         await db.SaveChangesAsync();
+    }
+
+    private async Task AddInvestigationDataAsync(CaseFile entry, Location office, Evidence log, EvidencePage front,
+        CaseMedia panorama, List<CaseMedia> newMedia)
+    {
+        var id = entry.Id;
+        var map = await AddMediaAsync(id, MediaRole.Map, "investigation-map.png",
+            new Text("Records office on the left, annex on the right.", "مكتب السجلات على اليسار والملحق على اليمين."), newMedia);
+        var cabinetPhoto = await AddMediaAsync(id, MediaRole.Evidence, "museum-archive.png",
+            new Text("An empty cabinet under a brass lamp.", "خزانة فارغة تحت مصباح نحاسي."), newMedia);
+        var uvImage = await AddMediaAsync(id, MediaRole.Detail, "transfer-time-detail.png",
+            new Text("Transfer time 20:15.", "وقت النقل 20:15."), newMedia);
+        uvImage.Access = MediaAccess.LockedDetail;
+        entry.MapMediaId = map.Id;
+        office.MapX = 0.25m;
+        office.MapY = 0.5m;
+
+        var annex = new Location
+        {
+            CaseId = id, Key = "annex", Order = 1, PanoramaMediaId = panorama.Id, MapX = 0.75m, MapY = 0.5m,
+            TitleEn = "Archive Annex", TitleAr = "ملحق الأرشيف",
+            DescriptionEn = "An inventory cabinet in an adjoining room.", DescriptionAr = "خزانة للجرد في غرفة مجاورة."
+        };
+        var drawer = new SceneHotspot
+        {
+            CaseId = id, LocationId = office.Id, Key = "transfer-folder", X = 0.72m, Y = 0.74m, EvidenceId = log.Id,
+            LabelEn = "Transfer folder", LabelAr = "ملف النقل",
+            ObservationEn = "The transfer log inside the folder points to the annex.", ObservationAr = "يشير سجل النقل داخل الملف إلى الملحق."
+        };
+        var photo = new Evidence
+        {
+            CaseId = id, LocationId = annex.Id, Key = "cabinet-photo", Order = 1, Kind = EvidenceKind.Photograph,
+            NameEn = "Cabinet photograph", NameAr = "صورة الخزانة",
+            DescriptionEn = "A photograph of the empty cabinet.", DescriptionAr = "صورة للخزانة الفارغة."
+        };
+        db.AddRange(annex, drawer, photo,
+            new SceneHotspot
+            {
+                CaseId = id, LocationId = annex.Id, Key = "cabinet", X = 0.30m, Y = 0.59m, EvidenceId = photo.Id,
+                LabelEn = "Display cabinet", LabelAr = "خزانة العرض",
+                ObservationEn = "The cabinet is empty. Keep a photograph.", ObservationAr = "الخزانة فارغة. احتفظ بصورة لها."
+            },
+            new CaseEffect
+            {
+                CaseId = id, Trigger = EffectTrigger.SceneHotspot, SceneHotspotId = drawer.Id,
+                Target = EffectTarget.Location, LocationId = annex.Id
+            },
+            new EvidencePage
+            {
+                CaseId = id, EvidenceId = log.Id, Order = 1, Role = EvidencePageRole.Back,
+                MediaId = cabinetPhoto.Id, SupportedTools = EvidenceTools.Magnifier | EvidenceTools.Flashlight
+            },
+            new EvidencePage
+            {
+                CaseId = id, EvidenceId = photo.Id, Order = 0, Role = EvidencePageRole.Front,
+                MediaId = cabinetPhoto.Id, SupportedTools = EvidenceTools.Magnifier
+            },
+            new EvidenceDetail
+            {
+                CaseId = id, EvidenceId = log.Id, EvidencePageId = front.Id, Key = "time-entry",
+                X = 0.24m, Y = 0.55m, CropX = 0.16m, CropY = 0.50m, CropWidth = 0.28m, CropHeight = 0.12m,
+                RequiredTool = EvidenceTools.Magnifier,
+                LabelEn = "Written time", LabelAr = "الوقت المكتوب",
+                DescriptionEn = "The log records the transfer at 20:15.", DescriptionAr = "يسجل الدفتر النقل في الساعة 20:15."
+            },
+            new EvidenceDetail
+            {
+                CaseId = id, EvidenceId = log.Id, EvidencePageId = front.Id, Key = "uv-entry",
+                X = 0.48m, Y = 0.56m, RequiredTool = EvidenceTools.Ultraviolet, DetailMediaId = uvImage.Id,
+                LabelEn = "UV annotation", LabelAr = "علامة الأشعة",
+                DescriptionEn = "A separate UV close-up confirms the time.", DescriptionAr = "تؤكد لقطة مقرّبة منفصلة بالأشعة الوقت المسجل."
+            });
     }
 
     private async Task<CaseMedia> AddMediaAsync(
@@ -298,12 +388,12 @@ internal sealed class Stage07TestCases(
         return asset;
     }
 
-    private async Task RemoveAsync()
+    private async Task RemoveAsync(IReadOnlyList<TestCase> fixtures)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
         await db.Database.ExecuteSqlRawAsync(FixtureLock);
-        var fixtureIds = Cases.Select(c => c.Id).ToArray();
-        var categoryIds = Cases.Select(c => c.CategoryId).ToArray();
+        var fixtureIds = fixtures.Select(c => c.Id).ToArray();
+        var categoryIds = fixtures.Select(c => c.CategoryId).ToArray();
         var cases = db.Cases.Where(c => fixtureIds.Contains(c.Id));
         var existingIds = await cases.Select(c => c.Id).ToListAsync();
         await cases.ExecuteDeleteAsync();

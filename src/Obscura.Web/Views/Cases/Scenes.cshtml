@@ -19,7 +19,7 @@
         slug = e.Case.Slug,
         revision = e.Case.Revision,
         requestedLocationKey = e.RequestedLocationKey,
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = e.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = e.Case.Slug, mediaId = Guid.Empty })![..^36],
         evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = e.Case.Slug }) + "/",
         locations = e.Locations.Select(l => new
         {
@@ -103,6 +103,8 @@
          data-collected-label="@Text["EngineEvidenceCollected"]"
          data-already-collected-label="@Text["EngineEvidenceAlreadyCollected"]"
          data-inspect-label="@Text["EngineInspectInViewer"]"
+         data-observation-heading="@Text["EngineObservationHeading"]"
+         data-observation-prompt="@Text["EngineObservationPrompt"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
          data-expand-label="@Text["EngineExpand"]"
          data-collapse-label="@Text["EngineCollapse"]"
@@ -124,10 +126,10 @@
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
 
-    <div class="ob-location-tabs" role="tablist" aria-label="@Text["EngineLocationsHeading"]" data-ob-location-tabs></div>
+    <div class="ob-location-tabs" role="group" aria-label="@Text["EngineLocationsHeading"]" data-ob-location-tabs></div>
 
     <div class="ob-scene-workspace">
-        <div class="ob-stage-container" data-ob-stage-container>
+        <div class="ob-stage-container" data-ob-stage-container hidden>
             <div class="ob-stage-toolbar">
                 <div class="ob-actions">
                     <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-out aria-label="@Text["EngineZoomOut"]">−</button>

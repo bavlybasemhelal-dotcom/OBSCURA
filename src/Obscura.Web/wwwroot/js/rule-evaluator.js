@@ -62,9 +62,8 @@ export function applyTriggeredEffects(triggerType, sourceId, effects, progress) 
 export function recomputeDerivedUnlocks(progress, { conditionGroups = [], effects = [], evidence = [], objectives = [] } = {}) {
   let changed = true;
   let anyUnlock = false;
-  let guard = 32;
-
-  while (changed && guard-- > 0) {
+  // Each iteration can only add authored IDs, so cyclic rules cannot keep it running.
+  while (changed) {
     changed = false;
 
     for (const ev of evidence) {

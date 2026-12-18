@@ -7,10 +7,11 @@ using Obscura.Web.Services;
 using Obscura.Web.Services.Cases;
 
 var setupIdentity = args is ["--setup-identity"] or ["--reset-admin-password"];
-var stage07Tests = args is ["--prepare-stage07-tests"] or ["--remove-stage07-tests"];
-var builder = WebApplication.CreateBuilder(setupIdentity || stage07Tests ? [] : args);
+var testCases = args is ["--prepare-stage07-tests"] or ["--remove-stage07-tests"]
+    or ["--prepare-stage08-tests"] or ["--remove-stage08-tests"];
+var builder = WebApplication.CreateBuilder(setupIdentity || testCases ? [] : args);
 
-if (stage07Tests)
+if (testCases)
 {
     builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
 }
@@ -50,9 +51,11 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
-if (stage07Tests)
+if (testCases)
 {
-    Environment.ExitCode = await Stage07TestCases.RunAsync(app, remove: args[0] == "--remove-stage07-tests");
+    Environment.ExitCode = await Stage07TestCases.RunAsync(app,
+        remove: args[0].StartsWith("--remove-", StringComparison.Ordinal),
+        engineCase: args[0].EndsWith("stage08-tests", StringComparison.Ordinal));
     return;
 }
 

@@ -98,8 +98,10 @@ public sealed record CaseMapDto(
     string MapAltEn,
     string MapAltAr,
     IReadOnlyList<SceneLocationDto> Locations,
+    IReadOnlyList<SceneEvidenceLinkDto> EvidenceIndex,
     IReadOnlyList<PublicConditionGroupDto> ConditionGroups,
-    IReadOnlyList<PublicEffectDto> Effects);
+    IReadOnlyList<PublicEffectDto> Effects,
+    IReadOnlyList<PublicRuleObjectiveDto> Objectives);
 
 public sealed record PublicEvidenceDetailDto(
     Guid Id,
@@ -116,6 +118,7 @@ public sealed record PublicEvidenceDetailDto(
     Guid? ConditionGroupId,
     Guid? LinkedEvidenceId,
     Guid? DetailMediaId,
+    bool DetailMediaNeedsInspection,
     string DetailMediaAltEn,
     string DetailMediaAltAr,
     decimal? CropX,
@@ -129,6 +132,7 @@ public sealed record PublicEvidencePageDto(
     int Order,
     EvidencePageRole Role,
     Guid? MediaId,
+    bool MediaNeedsInspection,
     string MediaAltEn,
     string MediaAltAr,
     string? TranscriptionEn,
@@ -181,7 +185,8 @@ public sealed record EvidenceBoardDto(
     int StoryChapterCount,
     IReadOnlyList<EvidenceBoardCardDto> Evidence,
     IReadOnlyList<PublicConditionGroupDto> ConditionGroups,
-    IReadOnlyList<PublicEffectDto> Effects);
+    IReadOnlyList<PublicEffectDto> Effects,
+    IReadOnlyList<PublicRuleObjectiveDto> Objectives);
 
 public sealed class InvestigationEngineReader(ApplicationDbContext db)
 {
@@ -194,6 +199,11 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
         var header = await BuildHeaderAsync(published, cancellationToken);
         var storyCount = await db.StoryChapters.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
         var locations = await LoadLocationsAsync(published.Id, cancellationToken);
+        var requestedLocationKey = locationKey?.Trim().ToLowerInvariant();
+        if (!string.IsNullOrEmpty(requestedLocationKey) && !locations.Any(l => l.Key == requestedLocationKey))
+        {
+            return null;
+        }
 
         var hotspots = await db.SceneHotspots.AsNoTracking()
             .Where(x => x.CaseId == published.Id)
@@ -204,12 +214,7 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
                 x.EvidenceId, x.ConditionGroupId))
             .ToListAsync(cancellationToken);
 
-        var evidence = await db.Evidence.AsNoTracking()
-            .Where(x => x.CaseId == published.Id)
-            .OrderBy(x => x.Order)
-            .Select(x => new SceneEvidenceLinkDto(
-                x.Id, x.Key, x.NameEn, x.NameAr, x.Kind, x.StartsAvailable, x.ConditionGroupId))
-            .ToListAsync(cancellationToken);
+        var evidence = await LoadEvidenceIndexAsync(published.Id, cancellationToken);
 
         var groups = await LoadConditionGroupsAsync(published.Id, cancellationToken);
         var effects = await LoadEffectsAsync(published.Id, cancellationToken);
@@ -221,7 +226,7 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
         return new SceneExplorerDto(
             header,
             storyCount,
-            string.IsNullOrWhiteSpace(locationKey) ? null : locationKey.Trim().ToLowerInvariant(),
+            requestedLocationKey,
             hasMap,
             locations,
             hotspots,
@@ -256,8 +261,10 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
             mapMedia?.AltEn ?? "",
             mapMedia?.AltAr ?? "",
             locations,
+            await LoadEvidenceIndexAsync(published.Id, cancellationToken),
             groups,
-            effects);
+            effects,
+            await LoadObjectivesAsync(published.Id, cancellationToken));
     }
 
     public async Task<EvidenceViewerDto?> GetEvidenceViewerAsync(string slug, string? evidenceKey,
@@ -279,6 +286,11 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
             .Where(x => x.CaseId == published.Id)
             .OrderBy(x => x.Order)
             .ToListAsync(cancellationToken);
+        var requestedEvidenceKey = evidenceKey?.Trim().ToLowerInvariant();
+        if (!string.IsNullOrEmpty(requestedEvidenceKey) && !evidenceRows.Any(e => e.Key == requestedEvidenceKey))
+        {
+            return null;
+        }
 
         var pages = await db.EvidencePages.AsNoTracking()
             .Where(x => x.CaseId == published.Id)
@@ -305,18 +317,18 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
                         d.Id, d.EvidenceId, d.EvidencePageId, d.Key, d.X, d.Y,
                         d.LabelEn, d.LabelAr, d.DescriptionEn, d.DescriptionAr,
                         d.RequiredTool, d.ConditionGroupId, d.LinkedEvidenceId,
-                        dMedia?.Id, dMedia?.AltEn ?? "", dMedia?.AltAr ?? "",
+                        dMedia?.Id, dMedia?.Access == MediaAccess.LockedDetail, dMedia?.AltEn ?? "", dMedia?.AltAr ?? "",
                         d.CropX, d.CropY, d.CropWidth, d.CropHeight);
                 }).ToList();
 
                 return new PublicEvidencePageDto(
                     pg.Id, pg.EvidenceId, pg.Order, pg.Role,
-                    pgMedia?.Id, pgMedia?.AltEn ?? "", pgMedia?.AltAr ?? "",
+                    pgMedia?.Id, pgMedia?.Access == MediaAccess.LockedDetail, pgMedia?.AltEn ?? "", pgMedia?.AltAr ?? "",
                     pg.TranscriptionEn, pg.TranscriptionAr,
                     (int)pg.SupportedTools, pgDetails);
             }).ToList();
 
-            var firstPage = evPages.FirstOrDefault(p => p.MediaId.HasValue);
+            var firstPage = evPages.FirstOrDefault(p => p.MediaId.HasValue && !p.MediaNeedsInspection);
             return new PublicEvidenceItemDto(
                 ev.Id, ev.Key, ev.Order, ev.Kind,
                 ev.NameEn, ev.NameAr, ev.DescriptionEn, ev.DescriptionAr,
@@ -332,7 +344,7 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
         return new EvidenceViewerDto(
             header,
             storyCount,
-            string.IsNullOrWhiteSpace(evidenceKey) ? null : evidenceKey.Trim().ToLowerInvariant(),
+            requestedEvidenceKey,
             evidenceItems,
             groups,
             effects,
@@ -349,11 +361,13 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
 
         var evMedia = await db.CaseMedia.AsNoTracking()
             .Where(m => m.CaseId == published.Id && m.Role == MediaRole.Evidence
-                && (m.Access == MediaAccess.PublicCase || m.Access == MediaAccess.LockedDetail))
+                && m.Access == MediaAccess.PublicCase)
             .ToDictionaryAsync(m => m.Id, cancellationToken);
 
         var firstPageByEvidence = (await db.EvidencePages.AsNoTracking()
-            .Where(p => p.CaseId == published.Id && p.MediaId != null)
+            .Where(p => p.CaseId == published.Id && p.MediaId != null
+                && db.CaseMedia.Any(m => m.CaseId == p.CaseId && m.Id == p.MediaId
+                    && m.Role == MediaRole.Evidence && m.Access == MediaAccess.PublicCase))
             .OrderBy(p => p.Order)
             .Select(p => new { p.EvidenceId, p.MediaId })
             .ToListAsync(cancellationToken))
@@ -379,8 +393,17 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
         var groups = await LoadConditionGroupsAsync(published.Id, cancellationToken);
         var effects = await LoadEffectsAsync(published.Id, cancellationToken);
 
-        return new EvidenceBoardDto(header, storyCount, cards, groups, effects);
+        return new EvidenceBoardDto(header, storyCount, cards, groups, effects,
+            await LoadObjectivesAsync(published.Id, cancellationToken));
     }
+
+    private Task<List<SceneEvidenceLinkDto>> LoadEvidenceIndexAsync(Guid caseId, CancellationToken cancellationToken) =>
+        db.Evidence.AsNoTracking()
+            .Where(x => x.CaseId == caseId)
+            .OrderBy(x => x.Order)
+            .Select(x => new SceneEvidenceLinkDto(
+                x.Id, x.Key, x.NameEn, x.NameAr, x.Kind, x.StartsAvailable, x.ConditionGroupId))
+            .ToListAsync(cancellationToken);
 
     private async Task<List<SceneLocationDto>> LoadLocationsAsync(Guid caseId, CancellationToken cancellationToken)
     {

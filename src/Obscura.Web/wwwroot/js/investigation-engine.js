@@ -5,7 +5,7 @@ const rulesMod = document.querySelector("[data-ob-rules-module]")?.href;
 if (progressMod && transformMod && rulesMod) {
   const [
     { loadCaseProgress, saveCaseProgress },
-    { clampTransform, computeCropBox, focusNormalizedPoint, normalizeRotation, zoomAboutPoint },
+    { clampTransform, computeCropBox, focusNormalizedPoint, getRotatedSize, normalizeRotation, zoomAboutPoint },
     { applyTriggeredEffects, isConditionGroupSatisfied, isDetailVisible, isLocationAccessible, recomputeDerivedUnlocks }
   ] = await Promise.all([import(progressMod), import(transformMod), import(rulesMod)]);
 
@@ -31,6 +31,60 @@ if (progressMod && transformMod && rulesMod) {
     else if (result.recoveredCorrupt) showNotice(root, root.dataset.corruptWarning);
   }
 
+  function keepButtonFocus(container, key) {
+    if (key) container.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+  }
+
+  const imageRequests = new WeakMap();
+
+  function releaseImage(image) {
+    const request = imageRequests.get(image);
+    if (!request) return;
+    request.controller.abort();
+    if (request.url) URL.revokeObjectURL(request.url);
+    imageRequests.delete(image);
+  }
+
+  function showCaseImage(image, data, mediaId, alt, inspection, onError) {
+    releaseImage(image);
+    image.removeAttribute("src");
+    image.alt = alt ?? "";
+    if (!mediaId) return;
+
+    const url = data.mediaUrlPrefix + mediaId;
+    if (!inspection) {
+      image.src = url;
+      return;
+    }
+
+    const controller = new AbortController();
+    const request = { controller, url: null };
+    imageRequests.set(image, request);
+    fetch(url + "/Inspect", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        RequestVerificationToken: document.querySelector("meta[name='ob-csrf-token']")?.content ?? ""
+      },
+      body: JSON.stringify({ ...inspection, revision: data.revision }),
+      signal: controller.signal
+    })
+      .then(response => {
+        if (!response.ok || !response.headers.get("Content-Type")?.startsWith("image/")) {
+          throw new Error("Image unavailable.");
+        }
+        return response.blob();
+      })
+      .then(blob => {
+        if (controller.signal.aborted) return;
+        request.url = URL.createObjectURL(blob);
+        image.src = request.url;
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) onError();
+      });
+  }
+
   function createInteractiveStage(container, options = {}) {
     const viewport = container.querySelector("[data-ob-stage-viewport]");
     const layer = container.querySelector("[data-ob-stage-layer]");
@@ -47,20 +101,24 @@ if (progressMod && transformMod && rulesMod) {
     const pointers = new Map();
     let dragStart = null;
     let pinchStart = null;
-    let didDrag = false;
 
     function metrics() {
       const vw = viewport.clientWidth || 1;
       const vh = viewport.clientHeight || 1;
       const cw = layer.offsetWidth || vw;
       const ch = layer.offsetHeight || vh;
-      return { vw, vh, cw, ch };
+      const rotated = getRotatedSize(cw, ch, state.rotation);
+      const fitScale = Math.min(1, vw / rotated.width, vh / rotated.height);
+      return { vw, vh, cw: cw * fitScale, ch: ch * fitScale, fitScale };
     }
 
     function applyTransform() {
-      const { vw, vh, cw, ch } = metrics();
+      const { vw, vh, cw, ch, fitScale } = metrics();
       state = clampTransform(state, vw, vh, cw, ch, 1, 4);
-      layer.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale}) rotate(${state.rotation}deg)`;
+      const displayScale = state.scale * fitScale;
+      layer.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${displayScale}) rotate(${state.rotation}deg)`;
+      layer.style.setProperty("--ob-pin-angle", `${-state.rotation}deg`);
+      layer.style.setProperty("--ob-pin-scale", String(1 / displayScale));
       if (zoomReadout) {
         zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
       }
@@ -87,7 +145,7 @@ if (progressMod && transformMod && rulesMod) {
 
     function rotate90() {
       if (!options.allowRotate) return;
-      state = { ...state, rotation: normalizeRotation(state.rotation + 90) };
+      state = { ...state, tx: 0, ty: 0, rotation: normalizeRotation(state.rotation + 90) };
       applyTransform();
     }
 
@@ -100,28 +158,27 @@ if (progressMod && transformMod && rulesMod) {
     viewport.addEventListener("wheel", event => {
       event.preventDefault();
       const rect = viewport.getBoundingClientRect();
+      if (event.deltaY === 0) return;
       const factor = event.deltaY < 0 ? 1.18 : 1 / 1.18;
-      setScale(state.scale * factor, event.clientX - rect.left, event.clientY - rect.top);
+      setScale(state.scale * factor, event.clientX - rect.left - viewport.clientLeft, event.clientY - rect.top - viewport.clientTop);
     }, { passive: false });
 
     viewport.addEventListener("pointerdown", event => {
       if (event.target.closest("button")) return;
       if (event.button !== 0 && event.pointerType === "mouse") return;
+      if (pointers.size >= 2) return;
       viewport.setPointerCapture(event.pointerId);
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      didDrag = false;
 
       if (pointers.size === 1) {
         dragStart = { x: event.clientX, y: event.clientY, tx: state.tx, ty: state.ty };
         pinchStart = null;
       } else if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
-        const rect = viewport.getBoundingClientRect();
         pinchStart = {
           dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
-          scale: state.scale,
-          midX: (a.x + b.x) / 2 - rect.left,
-          midY: (a.y + b.y) / 2 - rect.top
+          x: (a.x + b.x) / 2,
+          y: (a.y + b.y) / 2
         };
         dragStart = null;
       }
@@ -138,33 +195,40 @@ if (progressMod && transformMod && rulesMod) {
         if (pointers.size === 2 && pinchStart) {
           const [a, b] = [...pointers.values()];
           const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-          setScale(pinchStart.scale * (dist / pinchStart.dist), pinchStart.midX, pinchStart.midY);
-          didDrag = true;
+          const x = (a.x + b.x) / 2;
+          const y = (a.y + b.y) / 2;
+          const { vw, vh, cw, ch } = metrics();
+          state = zoomAboutPoint(state, state.scale * dist / pinchStart.dist,
+            pinchStart.x - rect.left - viewport.clientLeft, pinchStart.y - rect.top - viewport.clientTop,
+            vw, vh, cw, ch);
+          state.tx += x - pinchStart.x;
+          state.ty += y - pinchStart.y;
+          pinchStart = { x, y, dist };
+          applyTransform();
         } else if (pointers.size === 1 && dragStart) {
           const dx = event.clientX - dragStart.x;
           const dy = event.clientY - dragStart.y;
-          if (Math.hypot(dx, dy) > 4) didDrag = true;
           state = { ...state, tx: dragStart.tx + dx, ty: dragStart.ty + dy };
           applyTransform();
         }
       } else if (options.enableParallax && state.scale === 1 && !reducedMotion() && event.pointerType === "mouse") {
         const px = ((localX / (rect.width || 1)) - 0.5) * -10;
         const py = ((localY / (rect.height || 1)) - 0.5) * -8;
-        layer.style.transform = `translate(${px}px, ${py}px) scale(1.02)`;
+        layer.style.transform = `translate(${px}px, ${py}px) scale(${metrics().fitScale * 1.02})`;
       }
     });
 
     function endPointer(event) {
-      if (pointers.has(event.pointerId)) {
-        pointers.delete(event.pointerId);
-        try { viewport.releasePointerCapture(event.pointerId); } catch { /* ignore */ }
-      }
+      if (!pointers.delete(event.pointerId)) return;
+      if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
       if (pointers.size < 2) pinchStart = null;
-      if (pointers.size === 0) dragStart = null;
+      const remaining = pointers.values().next().value;
+      dragStart = remaining ? { ...remaining, tx: state.tx, ty: state.ty } : null;
     }
 
     viewport.addEventListener("pointerup", endPointer);
     viewport.addEventListener("pointercancel", endPointer);
+    viewport.addEventListener("lostpointercapture", endPointer);
     viewport.addEventListener("pointerleave", () => {
       if (options.enableParallax && state.scale === 1 && pointers.size === 0) {
         applyTransform();
@@ -200,13 +264,18 @@ if (progressMod && transformMod && rulesMod) {
     expandBtn?.addEventListener("click", () => {
       const expanded = container.classList.toggle("is-expanded");
       expandBtn.textContent = expanded ? (options.collapseLabel || "Exit") : (options.expandLabel || "Expand");
+      expandBtn.setAttribute("aria-expanded", String(expanded));
       requestAnimationFrame(applyTransform);
     });
 
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && container.classList.contains("is-expanded")) {
         container.classList.remove("is-expanded");
-        if (expandBtn) expandBtn.textContent = options.expandLabel || "Expand";
+        if (expandBtn) {
+          expandBtn.textContent = options.expandLabel || "Expand";
+          expandBtn.setAttribute("aria-expanded", "false");
+          expandBtn.focus();
+        }
         requestAnimationFrame(applyTransform);
       }
     });
@@ -223,8 +292,7 @@ if (progressMod && transformMod && rulesMod) {
       fit,
       reset,
       focusPoint,
-      getState: () => state,
-      wasDragged: () => didDrag
+      getState: () => state
     };
   }
 
@@ -254,7 +322,8 @@ if (progressMod && transformMod && rulesMod) {
     const obsEvEl = root.querySelector("[data-ob-obs-evidence]");
     const discBadge = root.querySelector("[data-ob-scene-discovery-badge]");
 
-    const stage = createInteractiveStage(root.querySelector("[data-ob-stage-container]"), {
+    const stageContainer = root.querySelector("[data-ob-stage-container]");
+    const stage = createInteractiveStage(stageContainer, {
       allowRotate: false,
       enableParallax: true,
       expandLabel: root.dataset.expandLabel,
@@ -262,9 +331,9 @@ if (progressMod && transformMod && rulesMod) {
     });
 
     const evidenceById = new Map(data.evidenceIndex.map(e => [e.id, e]));
-    let activeLocation = data.locations.find(l => l.key === data.requestedLocationKey && isLocationAccessible(l, data.conditionGroups, progress))
-      || data.locations.find(l => isLocationAccessible(l, data.conditionGroups, progress))
-      || data.locations[0];
+    const requestedLocation = data.locations.find(l => l.key === data.requestedLocationKey);
+    const canEnter = location => isLocationAccessible(location, data.conditionGroups, progress);
+    let activeLocation = null;
 
     function updateDiscoveryBadge() {
       if (discBadge) {
@@ -273,6 +342,7 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function renderLocationTabs() {
+      const focusKey = tabsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       tabsEl.replaceChildren();
       for (const loc of data.locations) {
         const accessible = isLocationAccessible(loc, data.conditionGroups, progress);
@@ -280,23 +350,23 @@ if (progressMod && transformMod && rulesMod) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `ob-button ${activeLocation?.id === loc.id ? "" : "ob-button--secondary"}`;
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(activeLocation?.id === loc.id));
+        btn.dataset.focusKey = loc.id;
+        btn.setAttribute("aria-pressed", String(activeLocation?.id === loc.id));
         btn.disabled = !accessible;
         const status = !accessible ? root.dataset.labelLocked : (visited ? root.dataset.labelVisited : root.dataset.labelAccessible);
         btn.textContent = `${loc.title} (${status})`;
         btn.addEventListener("click", () => {
-          if (!accessible) {
-            showNotice(root, root.dataset.lockedMessage);
-            return;
-          }
           selectLocation(loc);
         });
         tabsEl.appendChild(btn);
       }
+      keepButtonFocus(tabsEl, focusKey);
     }
 
+    let selectedHotspotId = null;
+
     function renderHotspots() {
+      const focusKey = pinsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       pinsEl.replaceChildren();
       if (!activeLocation) return;
 
@@ -307,6 +377,8 @@ if (progressMod && transformMod && rulesMod) {
         const pin = document.createElement("button");
         pin.type = "button";
         pin.className = "ob-stage-pin";
+        pin.dataset.focusKey = spot.id;
+        pin.classList.toggle("is-selected", selectedHotspotId === spot.id);
         if (spot.evidenceId && progress.discoveredEvidenceIds.includes(spot.evidenceId)) {
           pin.classList.add("is-collected");
         }
@@ -315,16 +387,15 @@ if (progressMod && transformMod && rulesMod) {
         pin.textContent = spot.label;
         pin.addEventListener("click", event => {
           event.stopPropagation();
-          activateHotspot(spot, pin);
+          activateHotspot(spot);
         });
         pinsEl.appendChild(pin);
       }
+      keepButtonFocus(pinsEl, focusKey);
     }
 
-    function activateHotspot(spot, pinEl) {
-      for (const p of pinsEl.querySelectorAll(".ob-stage-pin")) {
-        p.classList.toggle("is-selected", p === pinEl);
-      }
+    function activateHotspot(spot) {
+      selectedHotspotId = spot.id;
       stage.focusPoint(Number(spot.x), Number(spot.y), 1.85);
       obsLabelEl.textContent = spot.label;
       obsTextEl.textContent = spot.observation;
@@ -372,7 +443,10 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function selectLocation(loc) {
+      if (!canEnter(loc)) return;
       activeLocation = loc;
+      stageContainer.hidden = false;
+      selectedHotspotId = null;
       if (!progress.visitedLocationIds.includes(loc.id)) {
         progress.visitedLocationIds.push(loc.id);
       }
@@ -387,18 +461,31 @@ if (progressMod && transformMod && rulesMod) {
 
       locTitleEl.textContent = loc.title;
       locDescEl.textContent = loc.description || "";
+      obsLabelEl.textContent = root.dataset.observationHeading;
+      obsTextEl.textContent = root.dataset.observationPrompt;
+      obsEvEl.replaceChildren();
+      obsEvEl.hidden = true;
       stage.reset();
       if (loc.mediaId) {
         stage.image.src = `${data.mediaUrlPrefix}${loc.mediaId}`;
         stage.image.alt = loc.alt || loc.title;
+      } else {
+        stage.image.removeAttribute("src");
+        stage.image.alt = "";
       }
       renderLocationTabs();
       renderHotspots();
       updateDiscoveryBadge();
     }
 
-    if (activeLocation) {
-      selectLocation(activeLocation);
+    renderLocationTabs();
+    updateDiscoveryBadge();
+    if (requestedLocation && !canEnter(requestedLocation)) {
+      showNotice(root, root.dataset.lockedMessage);
+    } else {
+      const firstLocation = requestedLocation ?? data.locations.find(canEnter);
+      if (firstLocation) selectLocation(firstLocation);
+      else showNotice(root, root.dataset.lockedMessage);
     }
   }
 
@@ -410,7 +497,9 @@ if (progressMod && transformMod && rulesMod) {
     const loaded = loadCaseProgress(data.caseId, data.slug, data.revision);
     const progress = loaded.progress;
     showRecovery(root, loaded);
-    recomputeDerivedUnlocks(progress, { conditionGroups: data.conditionGroups, effects: data.effects });
+    recomputeDerivedUnlocks(progress, {
+      conditionGroups: data.conditionGroups, effects: data.effects, evidence: data.evidence, objectives: data.objectives
+    });
     progress.lastRoute = `${pathBase}/Cases/${data.slug}/Map`;
     saveCaseProgress(progress);
 
@@ -451,7 +540,7 @@ if (progressMod && transformMod && rulesMod) {
 
         const desc = document.createElement("p");
         desc.className = "ob-muted";
-        desc.textContent = loc.description || "";
+        desc.textContent = accessible ? loc.description || "" : "";
         card.append(head, desc);
 
         if (accessible) {
@@ -508,6 +597,7 @@ if (progressMod && transformMod && rulesMod) {
     let activeEvidence = null;
     let activePageIndex = 0;
     let activeTool = 0;
+    let activeDetail = null;
 
     const toolNames = {
       0: root.dataset.toolNone,
@@ -562,17 +652,41 @@ if (progressMod && transformMod && rulesMod) {
         stage.setScale(2.25);
       }
 
+      if (activeDetail?.requiredTool && activeDetail.requiredTool !== activeTool) {
+        clearDetail();
+      }
       renderDetails();
     }
 
-    function renderCropPreview(detail, page) {
+    function clearCropPreview() {
+      const previousImage = cropPreviewEl.querySelector("img");
+      if (previousImage) releaseImage(previousImage);
       cropPreviewEl.replaceChildren();
+      cropPreviewEl.hidden = true;
+    }
+
+    function clearDetail() {
+      activeDetail = null;
+      detailLabelEl.textContent = activeEvidence?.name || "";
+      detailTextEl.textContent = root.dataset.detailPrompt;
+      detailWarnEl.hidden = true;
+      clearCropPreview();
+    }
+
+    function showImageError() {
+      showNotice(root, root.dataset.imageUnavailable);
+    }
+
+    function renderCropPreview(detail, page) {
+      clearCropPreview();
       if (detail.detailMediaId) {
         const img = document.createElement("img");
-        img.src = `${data.mediaUrlPrefix}${detail.detailMediaId}`;
-        img.alt = detail.detailMediaAlt || detail.label;
         cropPreviewEl.appendChild(img);
         cropPreviewEl.hidden = false;
+        const inspection = detail.needsInspection
+          ? { pageId: page.id, detailId: detail.id, tool: detail.requiredTool }
+          : null;
+        showCaseImage(img, data, detail.detailMediaId, detail.detailMediaAlt || detail.label, inspection, showImageError);
         return;
       }
 
@@ -585,17 +699,21 @@ if (progressMod && transformMod && rulesMod) {
       const wrap = document.createElement("div");
       wrap.className = "ob-crop-window";
       const img = document.createElement("img");
-      img.src = `${data.mediaUrlPrefix}${page.mediaId}`;
-      img.alt = detail.label;
       img.style.width = `${(1 / crop.width) * 100}%`;
       img.style.height = `${(1 / crop.height) * 100}%`;
       img.style.transform = `translate(${-crop.x * 100}%, ${-crop.y * 100}%)`;
+      img.addEventListener("load", () => {
+        wrap.style.aspectRatio = `${img.naturalWidth * crop.width} / ${img.naturalHeight * crop.height}`;
+      }, { once: true });
       wrap.appendChild(img);
       cropPreviewEl.appendChild(wrap);
       cropPreviewEl.hidden = false;
+      const inspection = page.needsInspection ? { pageId: page.id, tool: 0 } : null;
+      showCaseImage(img, data, page.mediaId, detail.label, inspection, showImageError);
     }
 
     function renderDetails() {
+      const focusKey = pinsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       pinsEl.replaceChildren();
       const page = activeEvidence?.pages?.[activePageIndex];
       if (!page) return;
@@ -608,8 +726,10 @@ if (progressMod && transformMod && rulesMod) {
         const pin = document.createElement("button");
         pin.type = "button";
         pin.className = "ob-stage-pin";
+        pin.dataset.focusKey = detail.id;
         if (detail.requiredTool === 4) pin.classList.add("ob-stage-pin--uv");
         if (progress.inspectedDetailIds.includes(detail.id)) pin.classList.add("is-collected");
+        if (activeDetail?.id === detail.id) pin.classList.add("is-selected");
         pin.style.left = `${Number(detail.x) * 100}%`;
         pin.style.top = `${Number(detail.y) * 100}%`;
         pin.textContent = detail.label;
@@ -619,6 +739,7 @@ if (progressMod && transformMod && rulesMod) {
         });
         pinsEl.appendChild(pin);
       }
+      keepButtonFocus(pinsEl, focusKey);
     }
 
     function inspectDetail(detail, page, pinEl) {
@@ -635,6 +756,7 @@ if (progressMod && transformMod && rulesMod) {
       }
 
       stage.focusPoint(Number(detail.x), Number(detail.y), 2.1);
+      activeDetail = detail;
       detailLabelEl.textContent = detail.label;
       detailTextEl.textContent = detail.description;
       renderCropPreview(detail, page);
@@ -666,13 +788,14 @@ if (progressMod && transformMod && rulesMod) {
       if (activePageIndex < 0 || activePageIndex >= pages.length) activePageIndex = 0;
       const page = pages[activePageIndex];
 
+      const focusKey = pageTabsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       pageTabsEl.replaceChildren();
       pages.forEach((p, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `ob-button ${idx === activePageIndex ? "" : "ob-button--secondary"}`;
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(idx === activePageIndex));
+        btn.dataset.focusKey = p.id;
+        btn.setAttribute("aria-pressed", String(idx === activePageIndex));
         btn.textContent = `${idx + 1}. ${p.role}`;
         btn.addEventListener("click", () => {
           activePageIndex = idx;
@@ -681,23 +804,16 @@ if (progressMod && transformMod && rulesMod) {
         });
         pageTabsEl.appendChild(btn);
       });
+      keepButtonFocus(pageTabsEl, focusKey);
 
       if (pageIndicatorEl) pageIndicatorEl.textContent = pages.length ? `${activePageIndex + 1} / ${pages.length}` : "0 / 0";
       if (prevPageBtn) prevPageBtn.disabled = activePageIndex <= 0;
       if (nextPageBtn) nextPageBtn.disabled = activePageIndex >= pages.length - 1;
 
       stage.reset();
-      detailLabelEl.textContent = activeEvidence?.name || "";
-      detailTextEl.textContent = root.dataset.detailPrompt;
-      detailWarnEl.hidden = true;
-      cropPreviewEl.hidden = true;
-
-      if (page?.mediaId) {
-        stage.image.src = `${data.mediaUrlPrefix}${page.mediaId}`;
-        stage.image.alt = page.alt || activeEvidence.name;
-      } else {
-        stage.image.removeAttribute("src");
-      }
+      clearDetail();
+      const inspection = page?.needsInspection ? { pageId: page.id, tool: 0 } : null;
+      showCaseImage(stage.image, data, page?.mediaId, page?.alt || activeEvidence?.name, inspection, showImageError);
 
       applyToolVisuals();
     }
@@ -726,11 +842,13 @@ if (progressMod && transformMod && rulesMod) {
 
       emptyEl.hidden = true;
       mainEl.hidden = false;
+      const focusKey = inventoryList.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       inventoryList.replaceChildren();
 
       for (const item of items) {
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.dataset.focusKey = item.id;
         btn.className = `ob-inventory-item ${activeEvidence?.id === item.id ? "is-active" : ""}`;
         btn.setAttribute("aria-pressed", String(activeEvidence?.id === item.id));
         const strong = document.createElement("strong");
@@ -742,6 +860,7 @@ if (progressMod && transformMod && rulesMod) {
         btn.addEventListener("click", () => selectEvidence(item));
         inventoryList.appendChild(btn);
       }
+      keepButtonFocus(inventoryList, focusKey);
     }
 
     prevPageBtn?.addEventListener("click", () => {
@@ -761,6 +880,9 @@ if (progressMod && transformMod && rulesMod) {
 
     renderInventory();
     const items = discoveredItems();
+    if (data.requestedEvidenceKey && !items.some(item => item.key === data.requestedEvidenceKey)) {
+      showNotice(root, root.dataset.evidenceLocked);
+    }
     if (items.length > 0) {
       const initial = items.find(i => i.key === data.requestedEvidenceKey) || items[0];
       selectEvidence(initial);
@@ -783,7 +905,8 @@ if (progressMod && transformMod && rulesMod) {
     recomputeDerivedUnlocks(progress, {
       conditionGroups: data.conditionGroups,
       effects: data.effects,
-      evidence: data.evidence
+      evidence: data.evidence,
+      objectives: data.objectives
     });
 
     progress.lastRoute = `${pathBase}/Cases/${data.slug}/Board`;
@@ -814,17 +937,7 @@ if (progressMod && transformMod && rulesMod) {
     const byId = new Map(items.map(i => [i.id, i]));
     let selectedCardId = null;
 
-    function ensureDefaultPositions(force = false) {
-      const stageW = Math.max(stageEl.clientWidth || 680, 320);
-      const colW = 220;
-      const cols = Math.max(1, Math.floor((stageW - 24) / colW));
-      items.forEach((item, index) => {
-        if (!force && progress.board.positions[item.id]) return;
-        const col = index % cols;
-        const row = Math.floor(index / cols);
-        progress.board.positions[item.id] = { x: 16 + col * colW, y: 16 + row * 195 };
-      });
-    }
+    let previousColumns = 0;
 
     function clampCardPos(x, y, cardW, cardH) {
       const maxX = Math.max(8, (stageEl.clientWidth || 680) - cardW - 8);
@@ -833,6 +946,38 @@ if (progressMod && transformMod && rulesMod) {
         x: Math.round(Math.min(maxX, Math.max(8, x))),
         y: Math.round(Math.min(maxY, Math.max(8, y)))
       };
+    }
+
+    function placeCard(card, x, y) {
+      const pos = clampCardPos(x, y, card.offsetWidth, card.offsetHeight);
+      card.style.left = `${pos.x}px`;
+      card.style.top = `${pos.y}px`;
+      progress.board.positions[card.dataset.boardCard] = pos;
+    }
+
+    function layoutCards(arrange = false) {
+      const cards = [...cardsEl.querySelectorAll("[data-board-card]")];
+      if (cards.length === 0 || stageEl.clientWidth === 0) return;
+      const cellWidth = Math.max(...cards.map(card => card.offsetWidth)) + 16;
+      const cellHeight = Math.max(...cards.map(card => card.offsetHeight)) + 16;
+      const columns = Math.max(1, Math.floor((stageEl.clientWidth - 8) / cellWidth));
+      const height = Math.max(448, Math.ceil(cards.length / columns) * cellHeight + 8);
+      stageEl.style.setProperty("--ob-board-height", `${height}px`);
+      const reflow = arrange || (previousColumns && columns !== previousColumns)
+        || cards.some(card => {
+          const pos = progress.board.positions[card.dataset.boardCard];
+          return pos && pos.x + card.offsetWidth > stageEl.clientWidth;
+        });
+      previousColumns = columns;
+      cards.forEach((card, index) => {
+        const pos = progress.board.positions[card.dataset.boardCard];
+        if (!reflow && pos) {
+          placeCard(card, pos.x, pos.y);
+        } else {
+          placeCard(card, 8 + index % columns * cellWidth, 8 + Math.floor(index / columns) * cellHeight);
+        }
+      });
+      drawLines();
     }
 
     function drawLines() {
@@ -863,17 +1008,22 @@ if (progressMod && transformMod && rulesMod) {
 
     function addOrUpdateLink(fromId, toId, noteText) {
       errorEl.hidden = true;
-      if (!fromId || !toId || fromId === toId) {
+      if (!byId.has(fromId) || !byId.has(toId) || fromId === toId) {
         errorEl.textContent = root.dataset.distinctError;
         errorEl.hidden = false;
-        return;
+        return false;
       }
 
       const existing = progress.board.links.find(l =>
         (l.fromId === fromId && l.toId === toId) || (l.fromId === toId && l.toId === fromId));
       if (existing) {
-        existing.note = (noteText || "").trim().slice(0, 200);
+        if (noteText !== undefined) existing.note = noteText.trim().slice(0, 200);
       } else {
+        if (progress.board.links.length >= 120) {
+          errorEl.textContent = root.dataset.linkLimit;
+          errorEl.hidden = false;
+          return false;
+        }
         progress.board.links.push({
           id: `${fromId}:${toId}`,
           fromId,
@@ -881,9 +1031,19 @@ if (progressMod && transformMod && rulesMod) {
           note: (noteText || "").trim().slice(0, 200)
         });
       }
-      saveCaseProgress(progress);
+      saveBoard();
       renderLinksList();
       drawLines();
+      return true;
+    }
+
+    function saveBoard() {
+      if (saveCaseProgress(progress)) {
+        errorEl.hidden = true;
+        return;
+      }
+      errorEl.textContent = root.dataset.saveError;
+      errorEl.hidden = false;
     }
 
     function renderSelects() {
@@ -898,6 +1058,7 @@ if (progressMod && transformMod && rulesMod) {
         toSel.appendChild(o2);
       }
       if (items.length >= 2) toSel.selectedIndex = 1;
+      linkForm.querySelector("button[type='submit']").disabled = items.length < 2;
     }
 
     function renderLinksList() {
@@ -922,6 +1083,7 @@ if (progressMod && transformMod && rulesMod) {
         input.maxLength = 200;
         input.value = link.note || "";
         input.placeholder = root.dataset.notePlaceholder;
+        input.setAttribute("aria-label", `${root.dataset.notePlaceholder} — ${title.textContent}`);
 
         const actions = document.createElement("div");
         actions.className = "ob-actions";
@@ -931,7 +1093,7 @@ if (progressMod && transformMod && rulesMod) {
         saveBtn.textContent = root.dataset.saveNoteLabel;
         saveBtn.addEventListener("click", () => {
           link.note = input.value.trim().slice(0, 200);
-          saveCaseProgress(progress);
+          saveBoard();
         });
 
         const delBtn = document.createElement("button");
@@ -940,9 +1102,10 @@ if (progressMod && transformMod && rulesMod) {
         delBtn.textContent = root.dataset.unlinkLabel;
         delBtn.addEventListener("click", () => {
           progress.board.links = progress.board.links.filter(l => l.id !== link.id);
-          saveCaseProgress(progress);
+          saveBoard();
           renderLinksList();
           drawLines();
+          fromSel.focus();
         });
 
         actions.append(saveBtn, delBtn);
@@ -952,17 +1115,17 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function renderCards() {
-      ensureDefaultPositions(false);
+      const focusKey = cardsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       cardsEl.replaceChildren();
 
       for (const item of items) {
         const isMarked = progress.board.markedIds.includes(item.id);
-        const pos = progress.board.positions[item.id] || { x: 16, y: 16 };
         const card = document.createElement("article");
         card.className = `ob-board-card ${isMarked ? "is-important" : ""} ${selectedCardId === item.id ? "is-selected" : ""}`;
         card.dataset.boardCard = item.id;
-        card.style.left = `${pos.x}px`;
-        card.style.top = `${pos.y}px`;
+        card.dataset.focusKey = item.id;
+        card.tabIndex = 0;
+        card.setAttribute("aria-label", `${item.name} — ${root.dataset.moveLabel}`);
 
         if (item.thumbnailMediaId) {
           const img = document.createElement("img");
@@ -983,6 +1146,8 @@ if (progressMod && transformMod && rulesMod) {
 
         const markBtn = document.createElement("button");
         markBtn.type = "button";
+        markBtn.dataset.focusKey = `mark-${item.id}`;
+        markBtn.setAttribute("aria-pressed", String(isMarked));
         markBtn.className = "ob-board-mini-btn";
         markBtn.textContent = isMarked ? root.dataset.unmarkLabel : root.dataset.markLabel;
         markBtn.addEventListener("click", event => {
@@ -992,12 +1157,15 @@ if (progressMod && transformMod && rulesMod) {
           } else {
             progress.board.markedIds.push(item.id);
           }
-          saveCaseProgress(progress);
+          saveBoard();
           renderCards();
         });
 
         const selBtn = document.createElement("button");
         selBtn.type = "button";
+        selBtn.dataset.focusKey = `select-${item.id}`;
+        selBtn.setAttribute("aria-pressed", String(selectedCardId === item.id));
+        selBtn.disabled = items.length < 2;
         selBtn.className = "ob-board-mini-btn";
         selBtn.textContent = selectedCardId === item.id ? root.dataset.selectedLabel : root.dataset.selectLabel;
         selBtn.addEventListener("click", event => {
@@ -1009,7 +1177,7 @@ if (progressMod && transformMod && rulesMod) {
             selectedCardId = null;
             renderCards();
           } else {
-            addOrUpdateLink(selectedCardId, item.id, "");
+            addOrUpdateLink(selectedCardId, item.id);
             selectedCardId = null;
             renderCards();
           }
@@ -1023,65 +1191,61 @@ if (progressMod && transformMod && rulesMod) {
         actions.append(markBtn, selBtn, openLink);
         card.append(heading, kind, actions);
 
+        card.addEventListener("keydown", event => {
+          if (event.target !== card) return;
+          const movement = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
+          if (!Array.isArray(movement)) return;
+          event.preventDefault();
+          placeCard(card, card.offsetLeft + movement[0], card.offsetTop + movement[1]);
+          drawLines();
+          saveBoard();
+        });
+
         // Drag card via Pointer Events + capture
         let dragState = null;
         card.addEventListener("pointerdown", event => {
-          if (event.target.closest("button, a")) return;
+          if (dragState || event.target.closest("button, a")) return;
           if (event.button !== 0 && event.pointerType === "mouse") return;
           card.setPointerCapture(event.pointerId);
-          dragState = { startX: event.clientX, startY: event.clientY, origX: card.offsetLeft, origY: card.offsetTop };
+          dragState = { id: event.pointerId, startX: event.clientX, startY: event.clientY, origX: card.offsetLeft, origY: card.offsetTop };
         });
         card.addEventListener("pointermove", event => {
-          if (!dragState) return;
-          const clamped = clampCardPos(
+          if (dragState?.id !== event.pointerId) return;
+          placeCard(card,
             dragState.origX + (event.clientX - dragState.startX),
-            dragState.origY + (event.clientY - dragState.startY),
-            card.offsetWidth,
-            card.offsetHeight
+            dragState.origY + (event.clientY - dragState.startY)
           );
-          card.style.left = `${clamped.x}px`;
-          card.style.top = `${clamped.y}px`;
-          progress.board.positions[item.id] = clamped;
           drawLines();
         });
         const finishDrag = event => {
-          if (!dragState) return;
+          if (dragState?.id !== event.pointerId) return;
           dragState = null;
-          try { card.releasePointerCapture(event.pointerId); } catch { /* ignore */ }
-          saveCaseProgress(progress);
+          if (card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
+          saveBoard();
         };
         card.addEventListener("pointerup", finishDrag);
         card.addEventListener("pointercancel", finishDrag);
+        card.addEventListener("lostpointercapture", finishDrag);
 
         cardsEl.appendChild(card);
       }
 
-      requestAnimationFrame(drawLines);
+      layoutCards();
+      keepButtonFocus(cardsEl, focusKey);
     }
 
     linkForm.addEventListener("submit", event => {
       event.preventDefault();
-      addOrUpdateLink(fromSel.value, toSel.value, noteInput.value);
-      noteInput.value = "";
+      if (addOrUpdateLink(fromSel.value, toSel.value, noteInput.value)) noteInput.value = "";
     });
 
     arrangeBtn?.addEventListener("click", () => {
-      ensureDefaultPositions(true);
-      saveCaseProgress(progress);
-      renderCards();
+      layoutCards(true);
+      saveBoard();
     });
 
     if (typeof ResizeObserver === "function") {
-      new ResizeObserver(() => {
-        for (const card of cardsEl.querySelectorAll("[data-board-card]")) {
-          const id = card.dataset.boardCard;
-          const pos = clampCardPos(card.offsetLeft, card.offsetTop, card.offsetWidth, card.offsetHeight);
-          card.style.left = `${pos.x}px`;
-          card.style.top = `${pos.y}px`;
-          progress.board.positions[id] = pos;
-        }
-        drawLines();
-      }).observe(stageEl);
+      new ResizeObserver(() => layoutCards()).observe(stageEl);
     }
 
     renderSelects();

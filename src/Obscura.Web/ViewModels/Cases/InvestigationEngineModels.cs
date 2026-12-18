@@ -1,3 +1,4 @@
+using Obscura.Web.Models.Cases;
 using Obscura.Web.Services.Cases;
 
 namespace Obscura.Web.ViewModels.Cases;
@@ -22,3 +23,5 @@ public sealed class EvidenceBoardViewModel
 {
     public required EvidenceBoardDto Board { get; init; }
 }
+
+public sealed record InspectionImageInput(Guid PageId, Guid? DetailId, int Revision, EvidenceTools Tool);

@@ -359,22 +359,43 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
                     join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
                     where entry.Slug == normalized && entry.Status == CaseStatus.Published
                         && asset.Id == mediaId
-                        && asset.Access != MediaAccess.Solution && asset.Role != MediaRole.Ending
-                        && ((asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
-                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Map && entry.MapMediaId == asset.Id)
-                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Story && db.StoryChapters.Any(chapter =>
+                        && asset.Access == MediaAccess.PublicCase
+                        && ((asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
+                            || (asset.Role == MediaRole.Map && entry.MapMediaId == asset.Id)
+                            || (asset.Role == MediaRole.Story && db.StoryChapters.Any(chapter =>
                                 chapter.CaseId == entry.Id && chapter.MediaId == asset.Id))
-                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Portrait && db.Characters.Any(character =>
+                            || (asset.Role == MediaRole.Portrait && db.Characters.Any(character =>
                                 character.CaseId == entry.Id && character.PortraitMediaId == asset.Id))
-                            || (asset.Access == MediaAccess.PublicCase && asset.Role == MediaRole.Panorama && db.Locations.Any(location =>
+                            || (asset.Role == MediaRole.Panorama && db.Locations.Any(location =>
                                 location.CaseId == entry.Id && location.PanoramaMediaId == asset.Id))
-                            || ((asset.Access == MediaAccess.PublicCase || asset.Access == MediaAccess.LockedDetail) && asset.Role == MediaRole.Evidence
+                            || (asset.Role == MediaRole.Evidence
                                 && db.EvidencePages.Any(page => page.CaseId == entry.Id && page.MediaId == asset.Id))
-                            || ((asset.Access == MediaAccess.PublicCase || asset.Access == MediaAccess.LockedDetail) && asset.Role == MediaRole.Detail
+                            || (asset.Role == MediaRole.Detail
                                 && db.EvidenceDetails.Any(detail => detail.CaseId == entry.Id && detail.DetailMediaId == asset.Id)))
                     select new PublicMediaFileDto(asset.CaseId, asset.StorageName, asset.ContentType);
 
         return await media.SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public Task<PublicMediaFileDto?> GetInspectionMediaAsync(string slug, Guid mediaId, Guid pageId,
+        Guid? detailId, int revision, EvidenceTools tool, CancellationToken cancellationToken)
+    {
+        var normalized = slug.Trim().ToLowerInvariant();
+        var page = db.EvidencePages.AsNoTracking().Where(p => p.Id == pageId);
+
+        var media = from asset in db.CaseMedia.AsNoTracking()
+                    join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
+                    from p in page.Where(p => p.CaseId == entry.Id)
+                    where entry.Slug == normalized && entry.Status == CaseStatus.Published && entry.Revision == revision
+                        && asset.Id == mediaId && asset.Access == MediaAccess.LockedDetail
+                        && ((detailId == null && asset.Role == MediaRole.Evidence && p.MediaId == asset.Id)
+                            || (detailId != null && asset.Role == MediaRole.Detail && (p.SupportedTools & tool) == tool
+                                && db.EvidenceDetails.Any(detail => detail.CaseId == entry.Id
+                                    && detail.EvidencePageId == p.Id && detail.Id == detailId
+                                    && detail.DetailMediaId == asset.Id && detail.RequiredTool == tool)))
+                    select new PublicMediaFileDto(asset.CaseId, asset.StorageName, asset.ContentType);
+
+        return media.SingleOrDefaultAsync(cancellationToken);
     }
 
     private async Task<CaseFile?> FindPublishedCaseAsync(string slug, CancellationToken cancellationToken)

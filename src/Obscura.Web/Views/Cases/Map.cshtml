@@ -20,6 +20,17 @@
         slug = m.Case.Slug,
         revision = m.Case.Revision,
         scenesUrlPrefix = Url.Action("Scenes", "Cases", new { slug = m.Case.Slug }) + "/",
+        evidence = m.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        objectives = m.Objectives.Select(o => new
+        {
+            id = o.Id,
+            conditionGroupId = o.ConditionGroupId
+        }),
         locations = m.Locations.Select(l => new
         {
             id = l.Id,

@@ -18,7 +18,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    @if (isAdmin)
+    @if (isAdmin || (isUser && ViewData["CaseNav"] is "evidence"))
     {
         <meta name="ob-csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
     }

@@ -576,4 +576,9 @@
   <data name="EngineBoardDistinctError" xml:space="preserve"><value>Choose two different discovered clues.</value></data>
   <data name="EngineBoardResetLayout" xml:space="preserve"><value>Arrange cards</value></data>
   <data name="EngineRoomUpcomingStage08Done" xml:space="preserve"><value>Not implemented yet in Stage 08</value></data>
+  <data name="EngineImageUnavailable" xml:space="preserve"><value>This image could not be opened. Refresh the case and try again.</value></data>
+  <data name="EngineEvidenceLocked" xml:space="preserve"><value>Discover this evidence before opening it.</value></data>
+  <data name="EngineMoveCard" xml:space="preserve"><value>Use the arrow keys to move this card.</value></data>
+  <data name="EngineBoardLinkLimit" xml:space="preserve"><value>The board can hold up to 120 connections.</value></data>
+  <data name="EngineBoardSaveError" xml:space="preserve"><value>Board changes could not be saved. The case revision may have changed or progress may be full.</value></data>
 </root>

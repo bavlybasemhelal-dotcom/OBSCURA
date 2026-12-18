@@ -54,9 +54,28 @@ test("computeCropBox uses authored crop or safe centered fallback", () => {
   const explicit = computeCropBox({ x: 0.5, y: 0.5, cropX: 0.1, cropY: 0.2, cropWidth: 0.3, cropHeight: 0.4 });
   assert.deepEqual(explicit, { x: 0.1, y: 0.2, width: 0.3, height: 0.4 });
 
+  const small = computeCropBox({ cropX: 0.92, cropY: 0.85, cropWidth: 0.01, cropHeight: 0.025 });
+  assert.deepEqual(small, { x: 0.92, y: 0.85, width: 0.01, height: 0.025 });
+
   const fallback = computeCropBox({ x: 0.95, y: 0.05 });
   assert.ok(fallback.x >= 0 && fallback.x + fallback.width <= 1.0001);
   assert.ok(fallback.y >= 0 && fallback.y + fallback.height <= 1.0001);
+});
+
+test("authored unlock chains finish even when dependencies are processed in reverse order", () => {
+  const evidence = [{ id: "first", startsAvailable: true }];
+  const conditionGroups = [];
+  for (let index = 1; index <= 40; index++) {
+    const id = "evidence-" + index;
+    const groupId = "group-" + index;
+    conditionGroups.push({
+      id: groupId, mode: 0, conditions: [{ kind: 0, evidenceId: evidence.at(-1).id }]
+    });
+    evidence.push({ id, conditionGroupId: groupId });
+  }
+  const progress = { discoveredEvidenceIds: [] };
+  recomputeDerivedUnlocks(progress, { conditionGroups, evidence: evidence.reverse() });
+  assert.equal(progress.discoveredEvidenceIds.at(-1), "evidence-40");
 });
 
 test("progress store isolates accounts, recovers corrupt state, handles revision updates, reset, fallback, and playtest namespace", () => {

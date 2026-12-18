@@ -576,4 +576,9 @@
   <data name="EngineBoardDistinctError" xml:space="preserve"><value>اختر دليلين مختلفين من الأدلة المكتشفة.</value></data>
   <data name="EngineBoardResetLayout" xml:space="preserve"><value>ترتيب البطاقات</value></data>
   <data name="EngineRoomUpcomingStage08Done" xml:space="preserve"><value>غير مفعّلة بعد في المرحلة 08</value></data>
+  <data name="EngineImageUnavailable" xml:space="preserve"><value>تعذّر فتح الصورة. حدّث صفحة القضية وحاول مرة أخرى.</value></data>
+  <data name="EngineEvidenceLocked" xml:space="preserve"><value>اكتشف هذا الدليل أولًا لفتحه.</value></data>
+  <data name="EngineMoveCard" xml:space="preserve"><value>استخدم مفاتيح الأسهم لتحريك البطاقة.</value></data>
+  <data name="EngineBoardLinkLimit" xml:space="preserve"><value>تتسع اللوحة لـ120 رابطًا.</value></data>
+  <data name="EngineBoardSaveError" xml:space="preserve"><value>تعذّر حفظ تعديل اللوحة. قد يكون إصدار القضية قد تغيّر أو امتلأت مساحة التقدم.</value></data>
 </root>

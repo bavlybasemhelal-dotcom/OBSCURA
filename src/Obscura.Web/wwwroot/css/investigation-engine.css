@@ -109,7 +109,7 @@
 
 .ob-stage-pin {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(var(--ob-pin-angle, 0deg)) scale(var(--ob-pin-scale, 1));
   min-inline-size: 2rem;
   min-block-size: 2rem;
   padding: .2rem .55rem;
@@ -199,15 +199,17 @@
 .ob-map-canvas {
   position: relative;
   display: block;
-  inline-size: 100%;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
 }
 
 .ob-map-canvas img {
   display: block;
-  inline-size: 100%;
+  inline-size: auto;
+  max-inline-size: 100%;
   block-size: auto;
   max-block-size: 32rem;
-  object-fit: contain;
 }
 
 .ob-map-pins {
@@ -281,6 +283,12 @@
   overflow: hidden;
 }
 
+.ob-crop-preview > img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 .ob-crop-window img {
   position: absolute;
   inset: 0;
@@ -300,12 +308,11 @@
 .ob-board-stage {
   position: relative;
   inline-size: 100%;
-  min-block-size: 28rem;
+  block-size: var(--ob-board-height, 28rem);
   background: radial-gradient(circle at center, var(--ob-surface-raised), var(--ob-background) 88%);
   border: 1px solid var(--ob-border);
   border-radius: .5rem;
   overflow: hidden;
-  touch-action: none;
 }
 
 .ob-board-lines {
@@ -325,12 +332,14 @@
 .ob-board-cards {
   position: relative;
   inline-size: 100%;
-  min-block-size: 28rem;
+  block-size: 100%;
 }
 
 .ob-board-card {
   position: absolute;
   inline-size: 12.5rem;
+  max-inline-size: calc(100% - 16px);
+  overflow-wrap: anywhere;
   display: grid;
   gap: .4rem;
   padding: .65rem;
@@ -338,6 +347,7 @@
   border: 1px solid var(--ob-border);
   border-radius: .5rem;
   cursor: grab;
+  touch-action: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
 }
 

@@ -19,7 +19,7 @@
         slug = v.Case.Slug,
         revision = v.Case.Revision,
         requestedEvidenceKey = v.RequestedEvidenceKey,
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = v.Case.Slug, mediaId = Guid.Empty })!.Replace(Guid.Empty.ToString(), ""),
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = v.Case.Slug, mediaId = Guid.Empty })![..^36],
         evidence = v.Evidence.Select(ev => new
         {
             id = ev.Id,
@@ -37,6 +37,7 @@
                 order = p.Order,
                 role = Text[$"EvidencePageRole.{p.Role}"].Value,
                 mediaId = p.MediaId,
+                needsInspection = p.MediaNeedsInspection,
                 alt = Pick(p.MediaAltEn, p.MediaAltAr),
                 transcription = Pick(p.TranscriptionEn, p.TranscriptionAr),
                 supportedTools = p.SupportedTools,
@@ -52,6 +53,7 @@
                     conditionGroupId = d.ConditionGroupId,
                     linkedEvidenceId = d.LinkedEvidenceId,
                     detailMediaId = d.DetailMediaId,
+                    needsInspection = d.DetailMediaNeedsInspection,
                     detailMediaAlt = Pick(d.DetailMediaAltEn, d.DetailMediaAltAr),
                     cropX = d.CropX,
                     cropY = d.CropY,
@@ -113,6 +115,8 @@
          data-detail-inspected="@Text["EngineDetailInspected"]"
          data-detail-prompt="@Text["EngineDetailPrompt"]"
          data-transcription-empty="@Text["EngineTranscriptionEmpty"]"
+         data-image-unavailable="@Text["EngineImageUnavailable"]"
+         data-evidence-locked="@Text["EngineEvidenceLocked"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
          data-expand-label="@Text["EngineExpand"]"
          data-collapse-label="@Text["EngineCollapse"]"
@@ -159,9 +163,9 @@
                 </div>
             </div>
 
-            <div class="ob-page-tabs" role="tablist" aria-label="@Text["EnginePagesHeading"]" data-ob-page-tabs></div>
+            <div class="ob-page-tabs" role="group" aria-label="@Text["EnginePagesHeading"]" data-ob-page-tabs></div>
 
-            <div class="ob-toolkit-bar" role="toolbar" aria-label="@Text["EngineToolkitHeading"]" data-ob-toolkit>
+            <div class="ob-toolkit-bar" role="group" aria-label="@Text["EngineToolkitHeading"]" data-ob-toolkit>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="0" aria-pressed="true">@Text["EngineToolNone"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="1" aria-pressed="false">@Text["EngineToolMagnifier"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="2" aria-pressed="false">@Text["EngineToolFlashlight"]</button>

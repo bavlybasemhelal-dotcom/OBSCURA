@@ -1,9 +1,10 @@
-﻿param([switch]$Stage07Tests)
+﻿param([switch]$Stage07Tests, [switch]$Stage08Tests)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repoRoot 'src/Obscura.Web/Obscura.Web.csproj'
 $psql = Join-Path $env:ProgramFiles 'PostgreSQL/18/bin/psql.exe'
+$testStage = if ($Stage08Tests) { '08' } elseif ($Stage07Tests) { '07' }
 
 function New-LocalPostgreSqlDatabase {
     if (-not (Test-Path -LiteralPath $psql)) {
@@ -84,7 +85,7 @@ CREATE DATABASE "$database" OWNER "$database";
 try {
     Set-Location -LiteralPath $repoRoot
     $compiledApp = Join-Path $repoRoot 'src/Obscura.Web/bin/Release/net11.0/Obscura.Web.dll'
-    if ($Stage07Tests -or -not (Test-Path -LiteralPath $compiledApp)) {
+    if ($testStage -or -not (Test-Path -LiteralPath $compiledApp)) {
         & dotnet build $project --configuration Release
         if ($LASTEXITCODE -ne 0) {
             throw 'The OBSCURA build failed.'
@@ -99,21 +100,24 @@ try {
             throw 'Could not read the local connection settings.'
         }
         if (-not $configuredConnection) {
-            if ($Stage07Tests) {
-                throw 'Use the migrated local OBSCURA database from Stage 04 to prepare the Stage 07 cases.'
+            if ($testStage) {
+                throw "Use the migrated local OBSCURA database from Stage 04 to prepare the Stage $testStage cases."
             }
             New-LocalPostgreSqlDatabase
         }
     }
 
-    if ($Stage07Tests) {
-        Write-Host 'Preparing the Stage 07 test cases on the local development database.'
-        & dotnet run --project $project --configuration Release --launch-profile http --no-build -- --prepare-stage07-tests
+    if ($testStage) {
+        Write-Host "Preparing the Stage $testStage test cases on the local development database."
+        & dotnet run --project $project --configuration Release --launch-profile http --no-build -- "--prepare-stage${testStage}-tests"
         if ($LASTEXITCODE -ne 0) {
-            throw 'The Stage 07 test cases could not be prepared.'
+            throw "The Stage $testStage test cases could not be prepared."
         }
         Write-Host 'When you see Now listening, sign in as Investigator at http://localhost:5080/Login'
         Write-Host 'Case library: http://localhost:5080/Cases'
+        if ($Stage08Tests) {
+            Write-Host 'Investigation test case: http://localhost:5080/Cases/st08-test-transfer/Room'
+        }
     }
 
     Write-Host 'When you see Now listening, open http://localhost:5080/'
