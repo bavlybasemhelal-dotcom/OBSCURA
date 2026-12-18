@@ -434,4 +434,81 @@
   <data name="EffectTarget.InterviewQuestion" xml:space="preserve"><value>Interview question</value></data>
   <data name="EffectTarget.Location" xml:space="preserve"><value>Location</value></data>
   <data name="EffectTarget.Objective" xml:space="preserve"><value>Objective</value></data>
+  <data name="JourneyNavLibrary" xml:space="preserve"><value>Case Library</value></data>
+  <data name="JourneyNavHowToPlay" xml:space="preserve"><value>How to play</value></data>
+  <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>Investigator Desk</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>Select a published case file, review the opening story and briefing, and keep your progress locally in this browser.</value></data>
+  <data name="JourneyPublishedCasesStat" xml:space="preserve"><value>Published cases</value></data>
+  <data name="JourneyCategoriesStat" xml:space="preserve"><value>Case categories</value></data>
+  <data name="JourneyActiveLocalStat" xml:space="preserve"><value>In progress (this browser)</value></data>
+  <data name="JourneyContinueHeading" xml:space="preserve"><value>Continue your investigation</value></data>
+  <data name="JourneyContinueAction" xml:space="preserve"><value>Continue case</value></data>
+  <data name="JourneyInProgressBadge" xml:space="preserve"><value>In progress</value></data>
+  <data name="JourneyOpenCaseAction" xml:space="preserve"><value>Open case</value></data>
+  <data name="JourneyBrowseLibrary" xml:space="preserve"><value>Browse Case Library</value></data>
+  <data name="JourneyFeaturedHeading" xml:space="preserve"><value>Available case files</value></data>
+  <data name="JourneyNoPublishedCases" xml:space="preserve"><value>No published cases are available yet. Ask an administrator to publish a case file.</value></data>
+  <data name="JourneyLibraryTitle" xml:space="preserve"><value>Case Library</value></data>
+  <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>Search cases</value></data>
+  <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>Title, summary, or code</value></data>
+  <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>Category</value></data>
+  <data name="JourneyLibraryDifficultyLabel" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="JourneyLibraryAllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="JourneyLibraryAllDifficulties" xml:space="preserve"><value>All difficulties</value></data>
+  <data name="JourneyLibraryFilterAction" xml:space="preserve"><value>Apply filters</value></data>
+  <data name="JourneyLibraryResetFilters" xml:space="preserve"><value>Reset</value></data>
+  <data name="JourneyLibraryNoResults" xml:space="preserve"><value>No published cases match your current search or filters.</value></data>
+  <data name="JourneyLibraryResultsCount" xml:space="preserve"><value>{0} published case(s) found</value></data>
+  <data name="JourneyChaptersLabel" xml:space="preserve"><value>Chapters</value></data>
+  <data name="JourneyLocationsLabel" xml:space="preserve"><value>Locations</value></data>
+  <data name="JourneyObjectivesLabel" xml:space="preserve"><value>Objectives</value></data>
+  <data name="JourneyStoryEyebrow" xml:space="preserve"><value>Case Story</value></data>
+  <data name="JourneyStoryProgress" xml:space="preserve"><value>Chapter {0} of {1}</value></data>
+  <data name="JourneyStoryPrevious" xml:space="preserve"><value>Previous chapter</value></data>
+  <data name="JourneyStoryNext" xml:space="preserve"><value>Next chapter</value></data>
+  <data name="JourneyStorySkipToBriefing" xml:space="preserve"><value>Skip to briefing</value></data>
+  <data name="JourneyStoryProceedBriefing" xml:space="preserve"><value>Continue to Case Briefing</value></data>
+  <data name="JourneyStoryReread" xml:space="preserve"><value>Re-read story</value></data>
+  <data name="JourneyBriefingTitle" xml:space="preserve"><value>Case Briefing</value></data>
+  <data name="JourneyBriefingPremise" xml:space="preserve"><value>Premise &amp; briefing</value></data>
+  <data name="JourneyBriefingKnownRoles" xml:space="preserve"><value>Known individuals</value></data>
+  <data name="JourneyBriefingObjectives" xml:space="preserve"><value>Investigation objectives</value></data>
+  <data name="JourneyBriefingEnterRoom" xml:space="preserve"><value>Enter Investigation Room</value></data>
+  <data name="JourneyObjectiveRequired" xml:space="preserve"><value>Required</value></data>
+  <data name="JourneyObjectiveOptional" xml:space="preserve"><value>Optional</value></data>
+  <data name="JourneyStartingLocations" xml:space="preserve"><value>Starting locations</value></data>
+  <data name="JourneyStartingEvidence" xml:space="preserve"><value>Starting evidence</value></data>
+  <data name="JourneyRoomTitle" xml:space="preserve"><value>Investigation Room</value></data>
+  <data name="JourneyRoomNavLabel" xml:space="preserve"><value>Case navigation</value></data>
+  <data name="JourneyRoomOverview" xml:space="preserve"><value>Case overview</value></data>
+  <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>Local progress summary</value></data>
+  <data name="JourneyRoomLocalNotice" xml:space="preserve"><value>Progress is stored locally in this browser for your account and current case revision only. No gameplay changes are written to the database.</value></data>
+  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>Browser storage is unavailable. Progress is kept in memory for this tab only.</value></data>
+  <data name="JourneyRoomRevisionUpdated" xml:space="preserve"><value>This case was updated to revision #{0}. Earlier local progress belonged to an older revision and has been cleared for a clean start.</value></data>
+  <data name="JourneyRoomCorruptRecovered" xml:space="preserve"><value>Saved local progress could not be read and was reset to the case starting state.</value></data>
+  <data name="JourneyRoomResetAction" xml:space="preserve"><value>Reset local progress</value></data>
+  <data name="JourneyRoomResetConfirmTitle" xml:space="preserve"><value>Reset local progress</value></data>
+  <data name="JourneyRoomResetConfirmBody" xml:space="preserve"><value>Clear your browser progress for this case and return to the starting state?</value></data>
+  <data name="JourneyRoomResetConfirmAccept" xml:space="preserve"><value>Reset progress</value></data>
+  <data name="JourneyRoomResetDone" xml:space="preserve"><value>Local progress for this case has been reset.</value></data>
+  <data name="JourneyRoomStoryStatus" xml:space="preserve"><value>Story status</value></data>
+  <data name="JourneyRoomBriefingStatus" xml:space="preserve"><value>Briefing status</value></data>
+  <data name="JourneyRoomStatusDone" xml:space="preserve"><value>Reviewed</value></data>
+  <data name="JourneyRoomStatusPending" xml:space="preserve"><value>Not yet reviewed</value></data>
+  <data name="JourneyRoomEvidenceStat" xml:space="preserve"><value>Evidence discovered</value></data>
+  <data name="JourneyRoomLocationsStat" xml:space="preserve"><value>Locations explored</value></data>
+  <data name="JourneyRoomObjectivesStat" xml:space="preserve"><value>Objectives tracked</value></data>
+  <data name="JourneyRoomActiveTools" xml:space="preserve"><value>Available case sections</value></data>
+  <data name="JourneyRoomUpcomingTools" xml:space="preserve"><value>Upcoming investigation tools (Development preview)</value></data>
+  <data name="JourneyRoomToolUnavailableDev" xml:space="preserve"><value>Not implemented yet in Stage 07</value></data>
+  <data name="JourneyToolScenes" xml:space="preserve"><value>Crime Scene Explorer &amp; Map</value></data>
+  <data name="JourneyToolEvidence" xml:space="preserve"><value>Evidence Viewer &amp; Board</value></data>
+  <data name="JourneyToolInterviews" xml:space="preserve"><value>Suspects, Interrogation &amp; Timeline</value></data>
+  <data name="JourneyToolAnalysis" xml:space="preserve"><value>Comparisons, Contradictions &amp; Puzzles</value></data>
+  <data name="JourneyToolDeduction" xml:space="preserve"><value>Final Deduction &amp; Reconstruction</value></data>
+  <data name="JourneyStage08Tag" xml:space="preserve"><value>Stage 08</value></data>
+  <data name="JourneyStage09Tag" xml:space="preserve"><value>Stage 09</value></data>
+  <data name="JourneyStage10Tag" xml:space="preserve"><value>Stage 10</value></data>
+  <data name="JourneyCaseUnavailableTitle" xml:space="preserve"><value>Case unavailable</value></data>
+  <data name="JourneyCaseUnavailableBody" xml:space="preserve"><value>This case file is not published or is no longer available. Choose another case from the Case Library.</value></data>
 </root>

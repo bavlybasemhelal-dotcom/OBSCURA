@@ -1,0 +1,297 @@
+/* OBSCURA Stage 07 — Investigator Dashboard, Case Library, Story, Briefing & Room */
+.ob-journey-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.ob-journey-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem;
+}
+
+.ob-journey-stat {
+  display: grid;
+  gap: .25rem;
+  padding: .9rem 1rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+.ob-journey-stat strong {
+  font-size: 1.4rem;
+  color: var(--ob-accent-hover);
+  font-family: var(--ob-font-display);
+}
+
+.ob-continue-list {
+  display: grid;
+  gap: .75rem;
+}
+.ob-continue-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .85rem 1rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-accent);
+  border-radius: .5rem;
+}
+
+.ob-library-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem;
+  align-items: end;
+}
+.ob-library-filters__actions {
+  align-self: end;
+}
+
+.ob-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1.15rem;
+}
+
+.ob-case-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  overflow: hidden;
+}
+.ob-case-card:hover {
+  border-color: var(--ob-accent);
+}
+
+.ob-case-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at center, var(--ob-surface-raised), var(--ob-background) 85%);
+  overflow: hidden;
+}
+.ob-case-card__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.ob-case-card__placeholder {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--ob-accent);
+  font-family: var(--ob-font-display);
+  letter-spacing: .12em;
+}
+.ob-case-card__progress-badge {
+  position: absolute;
+  inset-block-start: .6rem;
+  inset-inline-end: .6rem;
+}
+
+.ob-case-card__body {
+  display: grid;
+  gap: .65rem;
+  padding: 1rem;
+  align-content: start;
+}
+.ob-case-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .55rem;
+}
+.ob-case-card__summary {
+  color: var(--ob-text-muted);
+  font-size: .95rem;
+}
+.ob-case-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  margin: 0;
+  padding-block: .5rem;
+  border-block: 1px solid var(--ob-border);
+  font-size: .88rem;
+}
+.ob-case-card__facts div {
+  display: flex;
+  gap: .35rem;
+}
+.ob-case-card__facts dt {
+  color: var(--ob-text-muted);
+}
+.ob-case-card__facts dd {
+  margin: 0;
+  color: var(--ob-text);
+  font-weight: 650;
+}
+.ob-case-card__actions {
+  margin-block-start: .25rem;
+}
+
+/* Case Story */
+.ob-story-shell {
+  display: grid;
+  gap: 1.25rem;
+}
+.ob-story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+.ob-story-bar__meta {
+  display: grid;
+  justify-items: end;
+  gap: .25rem;
+}
+.ob-story-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0;
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  overflow: hidden;
+}
+.ob-story-stage__figure {
+  margin: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--ob-background);
+}
+.ob-story-stage__figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 18rem;
+  max-block-size: 36rem;
+  object-fit: cover;
+}
+.ob-story-stage__caption {
+  padding: .65rem 1rem;
+  font-size: .9rem;
+  color: var(--ob-text-muted);
+  border-block-start: 1px solid var(--ob-border);
+}
+.ob-story-stage__copy {
+  display: grid;
+  align-content: center;
+  gap: .85rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+}
+.ob-story-stage__body {
+  display: grid;
+  gap: .75rem;
+  max-inline-size: 62ch;
+}
+.ob-story-stage__actions {
+  margin-block-start: .6rem;
+}
+
+/* Case Briefing & Room */
+.ob-briefing-banner {
+  border-radius: .5rem;
+  overflow: hidden;
+  border: 1px solid var(--ob-border);
+  background: var(--ob-background);
+}
+.ob-briefing-banner img {
+  inline-size: 100%;
+  max-block-size: 22rem;
+  object-fit: cover;
+}
+.ob-briefing-copy {
+  display: grid;
+  gap: .7rem;
+  max-inline-size: 70ch;
+}
+.ob-briefing-lead {
+  font-size: 1.08rem;
+  color: var(--ob-accent-hover);
+}
+
+.ob-cast-grid,
+.ob-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: .85rem;
+}
+.ob-cast-card {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+.ob-cast-card img {
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--ob-accent);
+  flex-shrink: 0;
+}
+
+.ob-objective-list {
+  display: grid;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ob-objective-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .75rem .95rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+
+.ob-tool-card {
+  display: grid;
+  gap: .65rem;
+  align-content: start;
+  padding: 1rem;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+.ob-tool-card--unavailable {
+  opacity: .72;
+  border-style: dashed;
+}
+
+@media (max-width: 58rem) {
+  .ob-story-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ob-story-bar__meta {
+    justify-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ob-story-stage {
+    animation: ob-story-fade 300ms ease-out;
+  }
+  @keyframes ob-story-fade {
+    from { opacity: .75; transform: translateY(.25rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

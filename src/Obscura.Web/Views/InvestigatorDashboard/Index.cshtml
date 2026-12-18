@@ -1,17 +1,77 @@
+@model Obscura.Web.ViewModels.Cases.InvestigatorDashboardViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
     Layout = "_WorkspaceLayout";
     ViewData["Title"] = Text["InvestigatorDashboardTitle"];
+    ViewData["InvestigatorNav"] = "dashboard";
 }
 
 @section WorkspaceNavigation {
-    <nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
-        <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="page">@Text["InvestigatorDashboardTitle"]</a>
-        <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
-    </nav>
+    <partial name="_InvestigatorWorkspaceNav" />
 }
 
-<section class="ob-card" aria-labelledby="investigator-title">
-    <h1 id="investigator-title">@ViewData["Title"]</h1>
-    <p>@Text["InvestigatorWelcome"]</p>
+<section class="ob-card ob-journey-hero" aria-labelledby="investigator-title">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@Text["JourneyDashboardEyebrow"]</p>
+            <h1 id="investigator-title">@ViewData["Title"]</h1>
+            <p class="ob-muted">@Text["JourneyDashboardSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Home" asp-action="HowToPlay">@Text["JourneyNavHowToPlay"]</a>
+        </div>
+    </div>
+
+    <div class="ob-journey-stats">
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyPublishedCasesStat"]</span>
+            <strong>@Model.PublishedCount</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyCategoriesStat"]</span>
+            <strong>@Model.CategoryCount</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyActiveLocalStat"]</span>
+            <strong data-ob-active-case-count>0</strong>
+        </article>
+    </div>
+
+    <p class="ob-alert ob-tone--info" data-ob-storage-warning hidden role="status">
+        @Text["JourneyRoomStorageFallback"]
+    </p>
+</section>
+
+<section class="ob-card" aria-labelledby="continue-title" data-ob-continue-section hidden
+         data-continue-label="@Text["JourneyContinueAction"]"
+         data-revision-warning-template="@Text["JourneyRoomRevisionUpdated", "{rev}"]">
+    <div class="ob-journey-head">
+        <h2 id="continue-title">@Text["JourneyContinueHeading"]</h2>
+    </div>
+    <div class="ob-continue-list" data-ob-continue-list></div>
+</section>
+
+<section class="ob-card" aria-labelledby="featured-cases-title">
+    <div class="ob-journey-head">
+        <h2 id="featured-cases-title">@Text["JourneyFeaturedHeading"]</h2>
+        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+    </div>
+
+    @if (Model.FeaturedCases.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["JourneyNoPublishedCases"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-case-grid">
+            @foreach (var item in Model.FeaturedCases)
+            {
+                <partial name="_CaseCard" model="item" />
+            }
+        </div>
+    }
 </section>

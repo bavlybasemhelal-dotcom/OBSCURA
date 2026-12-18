@@ -1,0 +1,81 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Cases.CaseLibraryViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["JourneyLibraryTitle"];
+    ViewData["InvestigatorNav"] = "library";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+@section WorkspaceNavigation {
+    <partial name="_InvestigatorWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="library-title">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">OBSCURA</p>
+            <h1 id="library-title">@Text["JourneyLibraryTitle"]</h1>
+        </div>
+        <p class="ob-muted" role="status">@Text["JourneyLibraryResultsCount", Model.Cases.Count]</p>
+    </div>
+
+    <form method="get" asp-controller="Cases" asp-action="Index" class="ob-library-filters">
+        <div class="ob-field">
+            <label for="lib-search">@Text["JourneyLibrarySearchLabel"]</label>
+            <input id="lib-search" name="search" type="search" value="@Model.Search"
+                   placeholder="@Text["JourneyLibrarySearchPlaceholder"]" />
+        </div>
+        <div class="ob-field">
+            <label for="lib-category">@Text["JourneyLibraryCategoryLabel"]</label>
+            <select id="lib-category" name="category">
+                <option value="">@Text["JourneyLibraryAllCategories"]</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.Slug" selected="@string.Equals(Model.Category, cat.Slug, StringComparison.OrdinalIgnoreCase)">
+                        @(isAr ? cat.NameAr : cat.NameEn)
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="ob-field">
+            <label for="lib-difficulty">@Text["JourneyLibraryDifficultyLabel"]</label>
+            <select id="lib-difficulty" name="difficulty">
+                <option value="">@Text["JourneyLibraryAllDifficulties"]</option>
+                <option value="@CaseDifficulty.Easy" selected="@(Model.Difficulty == CaseDifficulty.Easy)">@Text["AdminDifficultyEasy"]</option>
+                <option value="@CaseDifficulty.Medium" selected="@(Model.Difficulty == CaseDifficulty.Medium)">@Text["AdminDifficultyMedium"]</option>
+                <option value="@CaseDifficulty.Hard" selected="@(Model.Difficulty == CaseDifficulty.Hard)">@Text["AdminDifficultyHard"]</option>
+            </select>
+        </div>
+        <div class="ob-actions ob-library-filters__actions">
+            <button type="submit" class="ob-button">@Text["JourneyLibraryFilterAction"]</button>
+            @if (Model.HasActiveFilters)
+            {
+                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyLibraryResetFilters"]</a>
+            }
+        </div>
+    </form>
+
+    @if (Model.Cases.Count == 0)
+    {
+        <div class="ob-state" role="status">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@(Model.HasActiveFilters ? Text["JourneyLibraryNoResults"] : Text["JourneyNoPublishedCases"])</p>
+            @if (Model.HasActiveFilters)
+            {
+                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyLibraryResetFilters"]</a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="ob-case-grid">
+            @foreach (var item in Model.Cases)
+            {
+                <partial name="_CaseCard" model="item" />
+            }
+        </div>
+    }
+</section>

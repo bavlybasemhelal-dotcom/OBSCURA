@@ -1,0 +1,76 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.Services.Cases.PublicCaseCardDto
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var title = isAr && !string.IsNullOrWhiteSpace(Model.TitleAr) ? Model.TitleAr : Model.TitleEn;
+    var summary = isAr && !string.IsNullOrWhiteSpace(Model.SummaryAr) ? Model.SummaryAr : Model.SummaryEn;
+    var category = isAr && !string.IsNullOrWhiteSpace(Model.CategoryNameAr) ? Model.CategoryNameAr : Model.CategoryNameEn;
+    var coverAlt = isAr && !string.IsNullOrWhiteSpace(Model.CoverAltAr) ? Model.CoverAltAr : Model.CoverAltEn;
+    var difficultyTone = Model.Difficulty switch
+    {
+        CaseDifficulty.Easy => "ob-tone--success",
+        CaseDifficulty.Medium => "ob-tone--warning",
+        _ => "ob-tone--danger"
+    };
+    var startUrl = Model.StoryChapterCount > 0
+        ? Url.Action("Story", "Cases", new { slug = Model.Slug, chapter = 1 })
+        : Url.Action("Briefing", "Cases", new { slug = Model.Slug });
+}
+
+<article class="ob-case-card"
+         data-ob-case-card
+         data-case-id="@Model.Id"
+         data-case-slug="@Model.Slug"
+         data-case-revision="@Model.Revision"
+         data-case-title="@title"
+         data-default-url="@startUrl"
+         data-room-url="@Url.Action("Room", "Cases", new { slug = Model.Slug })">
+    <div class="ob-case-card__media">
+        @if (Model.CoverMediaId is Guid coverId)
+        {
+            <img src="@Url.Action("Media", "Cases", new { slug = Model.Slug, mediaId = coverId })"
+                 alt="@coverAlt" loading="lazy" decoding="async" />
+        }
+        else
+        {
+            <div class="ob-case-card__placeholder" aria-hidden="true"><span>@Model.Code</span></div>
+        }
+        <span class="ob-badge ob-tone--info ob-case-card__progress-badge" data-ob-card-progress-badge hidden>
+            @Text["JourneyInProgressBadge"]
+        </span>
+    </div>
+
+    <div class="ob-case-card__body">
+        <div class="ob-case-card__meta">
+            <span class="ob-eyebrow">@Model.Code</span>
+            @if (!string.IsNullOrWhiteSpace(category))
+            {
+                <span class="ob-muted">· @category</span>
+            }
+            <span class="ob-badge @difficultyTone">@Text[$"AdminDifficulty{Model.Difficulty}"]</span>
+        </div>
+
+        <h3>@title</h3>
+        @if (!string.IsNullOrWhiteSpace(summary))
+        {
+            <p class="ob-case-card__summary">@summary</p>
+        }
+
+        <dl class="ob-case-card__facts">
+            <div><dt>@Text["JourneyChaptersLabel"]</dt><dd>@Model.StoryChapterCount</dd></div>
+            <div><dt>@Text["JourneyLocationsLabel"]</dt><dd>@Model.LocationCount</dd></div>
+            <div><dt>@Text["JourneyObjectivesLabel"]</dt><dd>@Model.ObjectiveCount</dd></div>
+        </dl>
+
+        <div class="ob-actions ob-case-card__actions">
+            <a class="ob-button" href="@startUrl" data-ob-card-primary-link data-continue-label="@Text["JourneyContinueAction"]" data-open-label="@Text["JourneyOpenCaseAction"]">
+                @Text["JourneyOpenCaseAction"]
+            </a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Slug">
+                @Text["JourneyBriefingTitle"]
+            </a>
+        </div>
+    </div>
+</article>

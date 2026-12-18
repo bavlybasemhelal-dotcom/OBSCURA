@@ -1,0 +1,192 @@
+@using System.Globalization
+@model Obscura.Web.ViewModels.Cases.InvestigationRoomViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var r = Model.Room;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var caseTitle = isAr && !string.IsNullOrWhiteSpace(r.Case.TitleAr) ? r.Case.TitleAr : r.Case.TitleEn;
+    var category = isAr && !string.IsNullOrWhiteSpace(r.Case.CategoryNameAr) ? r.Case.CategoryNameAr : r.Case.CategoryNameEn;
+    var summary = isAr && !string.IsNullOrWhiteSpace(r.SummaryAr) ? r.SummaryAr : r.SummaryEn;
+    ViewData["Title"] = $"{caseTitle} — {Text["JourneyRoomTitle"]}";
+    var startLocationsCsv = string.Join(",", r.StartingLocationIds);
+    var startEvidenceCsv = string.Join(",", r.StartingEvidenceIds);
+}
+
+@section WorkspaceNavigation {
+    <nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
+        <a asp-controller="Cases" asp-action="Room" asp-route-slug="@r.Case.Slug" aria-current="page">@Text["JourneyRoomTitle"]</a>
+        <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@r.Case.Slug">@Text["JourneyBriefingTitle"]</a>
+        @if (r.StoryChapterCount > 0)
+        {
+            <a asp-controller="Cases" asp-action="Story" asp-route-slug="@r.Case.Slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
+        }
+        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
+    </nav>
+}
+
+<section class="ob-card" aria-labelledby="room-title"
+         data-ob-room-root
+         data-case-id="@r.Case.Id"
+         data-case-slug="@r.Case.Slug"
+         data-case-revision="@r.Case.Revision"
+         data-starting-locations="@startLocationsCsv"
+         data-starting-evidence="@startEvidenceCsv"
+         data-total-locations="@r.TotalLocations"
+         data-total-evidence="@r.TotalEvidence"
+         data-total-objectives="@r.Objectives.Count"
+         data-status-done="@Text["JourneyRoomStatusDone"]"
+         data-status-pending="@Text["JourneyRoomStatusPending"]"
+         data-reset-done="@Text["JourneyRoomResetDone"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", r.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@r.Case.Code @(!string.IsNullOrWhiteSpace(category) ? $"· {category}" : "") · #@r.Case.Revision</p>
+            <h1 id="room-title">@caseTitle</h1>
+            @if (!string.IsNullOrWhiteSpace(summary))
+            {
+                <p class="ob-muted">@summary</p>
+            }
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info">@Text[$"AdminDifficulty{r.Case.Difficulty}"]</span>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-reset-progress-dialog" hidden>
+                @Text["JourneyRoomResetAction"]
+            </button>
+        </div>
+    </div>
+
+    <p class="ob-alert ob-tone--info" role="note">@Text["JourneyRoomLocalNotice"]</p>
+    <p class="ob-alert ob-tone--warning" data-ob-storage-warning hidden role="status">@Text["JourneyRoomStorageFallback"]</p>
+    <p class="ob-alert ob-tone--warning" data-ob-room-notice hidden role="status"></p>
+
+    <h2>@Text["JourneyRoomProgressHeading"]</h2>
+    <div class="ob-journey-stats">
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyRoomStoryStatus"]</span>
+            <strong data-ob-room-story-status>@Text["JourneyRoomStatusPending"]</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyRoomBriefingStatus"]</span>
+            <strong data-ob-room-briefing-status>@Text["JourneyRoomStatusPending"]</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyRoomLocationsStat"]</span>
+            <strong data-ob-room-locations-count>@r.StartingLocationIds.Count / @r.TotalLocations</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyRoomEvidenceStat"]</span>
+            <strong data-ob-room-evidence-count>@r.StartingEvidenceIds.Count / @r.TotalEvidence</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyRoomObjectivesStat"]</span>
+            <strong data-ob-room-objectives-count>0 / @r.Objectives.Count</strong>
+        </article>
+    </div>
+</section>
+
+<section class="ob-card" aria-labelledby="room-active-tools">
+    <h2 id="room-active-tools">@Text["JourneyRoomActiveTools"]</h2>
+    <div class="ob-tool-grid">
+        @if (r.StoryChapterCount > 0)
+        {
+            <article class="ob-tool-card">
+                <h3>@Text["JourneyStoryEyebrow"]</h3>
+                <p class="ob-muted">@Text["JourneyChaptersLabel"]: @r.StoryChapterCount</p>
+                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story" asp-route-slug="@r.Case.Slug" asp-route-chapter="1">
+                    @Text["JourneyStoryReread"]
+                </a>
+            </article>
+        }
+        <article class="ob-tool-card">
+            <h3>@Text["JourneyBriefingTitle"]</h3>
+            <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@r.Case.Slug">
+                @Text["JourneyBriefingTitle"]
+            </a>
+        </article>
+        <article class="ob-tool-card">
+            <h3>@Text["JourneyLibraryTitle"]</h3>
+            <p class="ob-muted">@Text["JourneyDashboardEyebrow"]</p>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">
+                @Text["JourneyBrowseLibrary"]
+            </a>
+        </article>
+    </div>
+</section>
+
+@if (r.Objectives.Count > 0)
+{
+    <section class="ob-card" aria-labelledby="room-objectives-title">
+        <h2 id="room-objectives-title">@Text["JourneyBriefingObjectives"]</h2>
+        <ul class="ob-objective-list">
+            @foreach (var obj in r.Objectives)
+            {
+                var label = isAr && !string.IsNullOrWhiteSpace(obj.LabelAr) ? obj.LabelAr : obj.LabelEn;
+                <li data-ob-objective-id="@obj.Id">
+                    <span>@label</span>
+                    <span class="ob-badge @(obj.IsRequired ? "ob-tone--warning" : "ob-tone--info")">
+                        @(obj.IsRequired ? Text["JourneyObjectiveRequired"] : Text["JourneyObjectiveOptional"])
+                    </span>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@if (Model.ShowDevelopmentUpcomingTools)
+{
+    <section class="ob-card" aria-labelledby="room-upcoming-title">
+        <h2 id="room-upcoming-title">@Text["JourneyRoomUpcomingTools"]</h2>
+        <div class="ob-tool-grid">
+            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
+                <div class="ob-journey-head">
+                    <h3>@Text["JourneyToolScenes"]</h3>
+                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage08Tag"]</span>
+                </div>
+                <p class="ob-muted">@Text["JourneyLocationsLabel"]: @r.TotalLocations · @Text["JourneyRoomToolUnavailableDev"]</p>
+            </article>
+            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
+                <div class="ob-journey-head">
+                    <h3>@Text["JourneyToolEvidence"]</h3>
+                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage08Tag"]</span>
+                </div>
+                <p class="ob-muted">@Text["AdminEvidenceLabel"]: @r.TotalEvidence · @Text["JourneyRoomToolUnavailableDev"]</p>
+            </article>
+            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
+                <div class="ob-journey-head">
+                    <h3>@Text["JourneyToolInterviews"]</h3>
+                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage09Tag"]</span>
+                </div>
+                <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters · @Text["JourneyRoomToolUnavailableDev"]</p>
+            </article>
+            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
+                <div class="ob-journey-head">
+                    <h3>@Text["JourneyToolAnalysis"]</h3>
+                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage09Tag"]</span>
+                </div>
+                <p class="ob-muted">@Text["AdminPuzzlesTitle"]: @r.TotalPuzzles · @Text["JourneyRoomToolUnavailableDev"]</p>
+            </article>
+            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
+                <div class="ob-journey-head">
+                    <h3>@Text["JourneyToolDeduction"]</h3>
+                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage10Tag"]</span>
+                </div>
+                <p class="ob-muted">@Text["JourneyRoomToolUnavailableDev"]</p>
+            </article>
+        </div>
+    </section>
+}
+
+<dialog id="ob-reset-progress-dialog" class="ob-dialog" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">@Text["JourneyRoomResetConfirmTitle"]</h2>
+    <p>@Text["JourneyRoomResetConfirmBody"]</p>
+    <div class="ob-actions">
+        <button type="button" class="ob-button" id="ob-reset-progress-confirm">@Text["JourneyRoomResetConfirmAccept"]</button>
+        <form method="dialog">
+            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminCancel"]</button>
+        </form>
+    </div>
+</dialog>

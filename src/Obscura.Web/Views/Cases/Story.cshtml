@@ -1,0 +1,91 @@
+@using System.Globalization
+@model Obscura.Web.ViewModels.Cases.CaseStoryViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var caseTitle = isAr && !string.IsNullOrWhiteSpace(Model.Case.TitleAr) ? Model.Case.TitleAr : Model.Case.TitleEn;
+    var chapterTitle = isAr && !string.IsNullOrWhiteSpace(Model.Chapter.TitleAr) ? Model.Chapter.TitleAr : Model.Chapter.TitleEn;
+    var chapterBody = isAr && !string.IsNullOrWhiteSpace(Model.Chapter.BodyAr) ? Model.Chapter.BodyAr : Model.Chapter.BodyEn;
+    var caption = isAr && !string.IsNullOrWhiteSpace(Model.Chapter.CaptionAr) ? Model.Chapter.CaptionAr : Model.Chapter.CaptionEn;
+    var mediaAlt = isAr && !string.IsNullOrWhiteSpace(Model.Chapter.MediaAltAr) ? Model.Chapter.MediaAltAr : Model.Chapter.MediaAltEn;
+    ViewData["Title"] = $"{caseTitle} — {chapterTitle}";
+}
+
+<section class="ob-story-shell"
+         aria-labelledby="story-chapter-title"
+         data-ob-story-tracker
+         data-case-id="@Model.Case.Id"
+         data-case-slug="@Model.Case.Slug"
+         data-case-revision="@Model.Case.Revision"
+         data-chapter="@Model.Chapter.ChapterNumber"
+         data-total-chapters="@Model.Chapter.TotalChapters">
+
+    <div class="ob-story-bar">
+        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        <div class="ob-story-bar__meta">
+            <span class="ob-eyebrow">@Model.Case.Code · @caseTitle</span>
+            <p class="intro-progress">
+                <span class="ob-visually-hidden">@Text["JourneyStoryProgress", Model.Chapter.ChapterNumber, Model.Chapter.TotalChapters]</span>
+                <span dir="ltr" aria-hidden="true">@Model.Chapter.ChapterNumber / @Model.Chapter.TotalChapters</span>
+                <span class="intro-progress__marks" aria-hidden="true">
+                    @for (var i = 1; i <= Model.Chapter.TotalChapters; i++)
+                    {
+                        <span class="@(i <= Model.Chapter.ChapterNumber ? "is-filled" : null) @(i == Model.Chapter.ChapterNumber ? "is-current" : null)"></span>
+                    }
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <article class="ob-story-stage">
+        @if (Model.Chapter.MediaId is Guid mediaId)
+        {
+            <figure class="ob-story-stage__figure" data-ob-story-visual>
+                <img src="@Url.Action("Media", "Cases", new { slug = Model.Case.Slug, mediaId })"
+                     alt="@mediaAlt" fetchpriority="high" decoding="async" />
+                @if (!string.IsNullOrWhiteSpace(caption))
+                {
+                    <figcaption class="ob-story-stage__caption">@caption</figcaption>
+                }
+            </figure>
+        }
+
+        <div class="ob-story-stage__copy">
+            <p class="ob-eyebrow">@Text["JourneyStoryEyebrow"]</p>
+            <h1 id="story-chapter-title">@chapterTitle</h1>
+            <div class="ob-story-stage__body">
+                @foreach (var paragraph in chapterBody.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+
+            <nav class="ob-actions ob-story-stage__actions" aria-label="@Text["JourneyStoryEyebrow"]">
+                @if (Model.Chapter.ChapterNumber > 1)
+                {
+                    <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story"
+                       asp-route-slug="@Model.Case.Slug" asp-route-chapter="@(Model.Chapter.ChapterNumber - 1)">
+                        @Text["JourneyStoryPrevious"]
+                    </a>
+                }
+
+                @if (Model.Chapter.ChapterNumber < Model.Chapter.TotalChapters)
+                {
+                    <a class="ob-button" asp-controller="Cases" asp-action="Story"
+                       asp-route-slug="@Model.Case.Slug" asp-route-chapter="@(Model.Chapter.ChapterNumber + 1)">
+                        @Text["JourneyStoryNext"]
+                    </a>
+                    <a class="intro-skip" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Case.Slug">
+                        @Text["JourneyStorySkipToBriefing"]
+                    </a>
+                }
+                else
+                {
+                    <a class="ob-button" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Case.Slug">
+                        @Text["JourneyStoryProceedBriefing"]
+                    </a>
+                }
+            </nav>
+        </div>
+    </article>
+</section>

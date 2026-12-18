@@ -1,0 +1,10 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var current = ViewData["InvestigatorNav"] as string ?? "";
+}
+<nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
+    <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="@(current == "dashboard" ? "page" : null)">@Text["InvestigatorDashboardTitle"]</a>
+    <a asp-controller="Cases" asp-action="Index" aria-current="@(current == "library" ? "page" : null)">@Text["JourneyNavLibrary"]</a>
+    <a asp-controller="Home" asp-action="HowToPlay">@Text["JourneyNavHowToPlay"]</a>
+    <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+</nav>

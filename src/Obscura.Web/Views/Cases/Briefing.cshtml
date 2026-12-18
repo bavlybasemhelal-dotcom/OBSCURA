@@ -1,0 +1,132 @@
+@using System.Globalization
+@model Obscura.Web.ViewModels.Cases.CaseBriefingViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var b = Model.Briefing;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var caseTitle = isAr && !string.IsNullOrWhiteSpace(b.Case.TitleAr) ? b.Case.TitleAr : b.Case.TitleEn;
+    var category = isAr && !string.IsNullOrWhiteSpace(b.Case.CategoryNameAr) ? b.Case.CategoryNameAr : b.Case.CategoryNameEn;
+    var summary = isAr && !string.IsNullOrWhiteSpace(b.SummaryAr) ? b.SummaryAr : b.SummaryEn;
+    var briefingText = isAr && !string.IsNullOrWhiteSpace(b.BriefingAr) ? b.BriefingAr : b.BriefingEn;
+    var coverAlt = isAr && !string.IsNullOrWhiteSpace(b.CoverAltAr) ? b.CoverAltAr : b.CoverAltEn;
+    ViewData["Title"] = $"{caseTitle} — {Text["JourneyBriefingTitle"]}";
+}
+
+@section WorkspaceNavigation {
+    <nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
+        @if (b.StoryChapterCount > 0)
+        {
+            <a asp-controller="Cases" asp-action="Story" asp-route-slug="@b.Case.Slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
+        }
+        <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@b.Case.Slug" aria-current="page">@Text["JourneyBriefingTitle"]</a>
+        <a asp-controller="Cases" asp-action="Room" asp-route-slug="@b.Case.Slug">@Text["JourneyRoomTitle"]</a>
+        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+    </nav>
+}
+
+<section class="ob-card" aria-labelledby="briefing-title"
+         data-ob-briefing-tracker
+         data-case-id="@b.Case.Id"
+         data-case-slug="@b.Case.Slug"
+         data-case-revision="@b.Case.Revision">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@b.Case.Code @(!string.IsNullOrWhiteSpace(category) ? $"· {category}" : "")</p>
+            <h1 id="briefing-title">@caseTitle</h1>
+        </div>
+        <span class="ob-badge ob-tone--info">@Text[$"AdminDifficulty{b.Case.Difficulty}"]</span>
+    </div>
+
+    @if (b.CoverMediaId is Guid coverId)
+    {
+        <div class="ob-briefing-banner">
+            <img src="@Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = coverId })"
+                 alt="@coverAlt" decoding="async" />
+        </div>
+    }
+
+    <div class="ob-briefing-copy">
+        <h2>@Text["JourneyBriefingPremise"]</h2>
+        @if (!string.IsNullOrWhiteSpace(summary))
+        {
+            <p class="ob-briefing-lead">@summary</p>
+        }
+        @if (!string.IsNullOrWhiteSpace(briefingText))
+        {
+            foreach (var paragraph in briefingText.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p>@paragraph</p>
+            }
+        }
+    </div>
+
+    <div class="ob-journey-stats">
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyStartingLocations"]</span>
+            <strong>@b.StartingLocationCount / @b.TotalLocationCount</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyStartingEvidence"]</span>
+            <strong>@b.StartingEvidenceCount</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["JourneyObjectivesLabel"]</span>
+            <strong>@b.Objectives.Count</strong>
+        </article>
+    </div>
+
+    <div class="ob-actions">
+        <a class="ob-button" asp-controller="Cases" asp-action="Room" asp-route-slug="@b.Case.Slug">@Text["JourneyBriefingEnterRoom"]</a>
+        @if (b.StoryChapterCount > 0)
+        {
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story" asp-route-slug="@b.Case.Slug" asp-route-chapter="1">
+                @Text["JourneyStoryReread"]
+            </a>
+        }
+    </div>
+</section>
+
+@if (b.Characters.Count > 0)
+{
+    <section class="ob-card" aria-labelledby="briefing-cast-title">
+        <h2 id="briefing-cast-title">@Text["JourneyBriefingKnownRoles"]</h2>
+        <div class="ob-cast-grid">
+            @foreach (var c in b.Characters)
+            {
+                var name = isAr && !string.IsNullOrWhiteSpace(c.NameAr) ? c.NameAr : c.NameEn;
+                var role = isAr && !string.IsNullOrWhiteSpace(c.RoleAr) ? c.RoleAr : c.RoleEn;
+                var alt = isAr && !string.IsNullOrWhiteSpace(c.PortraitAltAr) ? c.PortraitAltAr : c.PortraitAltEn;
+                <article class="ob-cast-card">
+                    @if (c.PortraitMediaId is Guid pid)
+                    {
+                        <img src="@Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = pid })" alt="@alt" loading="lazy" decoding="async" />
+                    }
+                    <div>
+                        <h3>@name</h3>
+                        <p class="ob-muted">@role</p>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+}
+
+@if (b.Objectives.Count > 0)
+{
+    <section class="ob-card" aria-labelledby="briefing-obj-title">
+        <h2 id="briefing-obj-title">@Text["JourneyBriefingObjectives"]</h2>
+        <ul class="ob-objective-list">
+            @foreach (var obj in b.Objectives)
+            {
+                var label = isAr && !string.IsNullOrWhiteSpace(obj.LabelAr) ? obj.LabelAr : obj.LabelEn;
+                <li>
+                    <span>@label</span>
+                    <span class="ob-badge @(obj.IsRequired ? "ob-tone--warning" : "ob-tone--info")">
+                        @(obj.IsRequired ? Text["JourneyObjectiveRequired"] : Text["JourneyObjectiveOptional"])
+                    </span>
+                </li>
+            }
+        </ul>
+    </section>
+}

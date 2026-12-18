@@ -434,4 +434,81 @@
   <data name="EffectTarget.InterviewQuestion" xml:space="preserve"><value>سؤال استجواب</value></data>
   <data name="EffectTarget.Location" xml:space="preserve"><value>موقع</value></data>
   <data name="EffectTarget.Objective" xml:space="preserve"><value>هدف</value></data>
+  <data name="JourneyNavLibrary" xml:space="preserve"><value>مكتبة القضايا</value></data>
+  <data name="JourneyNavHowToPlay" xml:space="preserve"><value>طريقة اللعب</value></data>
+  <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>مكتب المحقق</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>اختر ملف قضية منشورة، واقرأ القصة الافتتاحية والإحاطة، ويُحفظ تقدمك محليًا في هذا المتصفح فقط.</value></data>
+  <data name="JourneyPublishedCasesStat" xml:space="preserve"><value>القضايا المنشورة</value></data>
+  <data name="JourneyCategoriesStat" xml:space="preserve"><value>تصنيفات القضايا</value></data>
+  <data name="JourneyActiveLocalStat" xml:space="preserve"><value>قيد التحقيق (هذا المتصفح)</value></data>
+  <data name="JourneyContinueHeading" xml:space="preserve"><value>استكمل تحقيقك</value></data>
+  <data name="JourneyContinueAction" xml:space="preserve"><value>متابعة القضية</value></data>
+  <data name="JourneyInProgressBadge" xml:space="preserve"><value>قيد التقدم</value></data>
+  <data name="JourneyOpenCaseAction" xml:space="preserve"><value>فتح القضية</value></data>
+  <data name="JourneyBrowseLibrary" xml:space="preserve"><value>تصفّح مكتبة القضايا</value></data>
+  <data name="JourneyFeaturedHeading" xml:space="preserve"><value>ملفات القضايا المتاحة</value></data>
+  <data name="JourneyNoPublishedCases" xml:space="preserve"><value>لا توجد قضايا منشورة حاليًا. اطلب من المشرف نشر ملف قضية أولًا.</value></data>
+  <data name="JourneyLibraryTitle" xml:space="preserve"><value>مكتبة القضايا</value></data>
+  <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>البحث في القضايا</value></data>
+  <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>العنوان أو الملخص أو الرمز</value></data>
+  <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="JourneyLibraryDifficultyLabel" xml:space="preserve"><value>الصعوبة</value></data>
+  <data name="JourneyLibraryAllCategories" xml:space="preserve"><value>كل التصنيفات</value></data>
+  <data name="JourneyLibraryAllDifficulties" xml:space="preserve"><value>كل المستويات</value></data>
+  <data name="JourneyLibraryFilterAction" xml:space="preserve"><value>تطبيق التصفية</value></data>
+  <data name="JourneyLibraryResetFilters" xml:space="preserve"><value>إعادة ضبط</value></data>
+  <data name="JourneyLibraryNoResults" xml:space="preserve"><value>لا توجد قضايا منشورة تطابق البحث أو التصفية الحالية.</value></data>
+  <data name="JourneyLibraryResultsCount" xml:space="preserve"><value>تم العثور على {0} قضية منشورة</value></data>
+  <data name="JourneyChaptersLabel" xml:space="preserve"><value>الفصول</value></data>
+  <data name="JourneyLocationsLabel" xml:space="preserve"><value>المواقع</value></data>
+  <data name="JourneyObjectivesLabel" xml:space="preserve"><value>الأهداف</value></data>
+  <data name="JourneyStoryEyebrow" xml:space="preserve"><value>قصة القضية</value></data>
+  <data name="JourneyStoryProgress" xml:space="preserve"><value>الفصل {0} من {1}</value></data>
+  <data name="JourneyStoryPrevious" xml:space="preserve"><value>الفصل السابق</value></data>
+  <data name="JourneyStoryNext" xml:space="preserve"><value>الفصل التالي</value></data>
+  <data name="JourneyStorySkipToBriefing" xml:space="preserve"><value>انتقل إلى الإحاطة</value></data>
+  <data name="JourneyStoryProceedBriefing" xml:space="preserve"><value>متابعة إلى إحاطة القضية</value></data>
+  <data name="JourneyStoryReread" xml:space="preserve"><value>إعادة قراءة القصة</value></data>
+  <data name="JourneyBriefingTitle" xml:space="preserve"><value>إحاطة القضية</value></data>
+  <data name="JourneyBriefingPremise" xml:space="preserve"><value>ملخص وإحاطة القضية</value></data>
+  <data name="JourneyBriefingKnownRoles" xml:space="preserve"><value>الأشخاص المعروفون</value></data>
+  <data name="JourneyBriefingObjectives" xml:space="preserve"><value>أهداف التحقيق</value></data>
+  <data name="JourneyBriefingEnterRoom" xml:space="preserve"><value>دخول غرفة التحقيق</value></data>
+  <data name="JourneyObjectiveRequired" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="JourneyObjectiveOptional" xml:space="preserve"><value>اختياري</value></data>
+  <data name="JourneyStartingLocations" xml:space="preserve"><value>مواقع البداية</value></data>
+  <data name="JourneyStartingEvidence" xml:space="preserve"><value>أدلة البداية</value></data>
+  <data name="JourneyRoomTitle" xml:space="preserve"><value>غرفة التحقيق</value></data>
+  <data name="JourneyRoomNavLabel" xml:space="preserve"><value>التنقل داخل القضية</value></data>
+  <data name="JourneyRoomOverview" xml:space="preserve"><value>نظرة عامة على القضية</value></data>
+  <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>ملخص التقدم المحلي</value></data>
+  <data name="JourneyRoomLocalNotice" xml:space="preserve"><value>يُحفظ التقدم محليًا في هذا المتصفح لحسابك ولإصدار القضية الحالي فقط. لا تتم أي كتابة لتقدم اللعب في قاعدة البيانات.</value></data>
+  <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>تخزين المتصفح غير متاح حاليًا. يُحفظ التقدم في ذاكرة هذه الجلسة فقط.</value></data>
+  <data name="JourneyRoomRevisionUpdated" xml:space="preserve"><value>تم تحديث هذه القضية إلى المراجعة #{0}. كان التقدم المحلي السابق لإصدار أقدم وتمت تهيئة بداية نظيفة.</value></data>
+  <data name="JourneyRoomCorruptRecovered" xml:space="preserve"><value>تعذّرت قراءة بيانات التقدم المحلية وتمت إعادة تهيئتها إلى حالة البداية.</value></data>
+  <data name="JourneyRoomResetAction" xml:space="preserve"><value>إعادة ضبط التقدم المحلي</value></data>
+  <data name="JourneyRoomResetConfirmTitle" xml:space="preserve"><value>إعادة ضبط التقدم المحلي</value></data>
+  <data name="JourneyRoomResetConfirmBody" xml:space="preserve"><value>هل تريد مسح تقدمك المحفوظ في المتصفح لهذه القضية والبدء من جديد؟</value></data>
+  <data name="JourneyRoomResetConfirmAccept" xml:space="preserve"><value>تأكيد الإعادة</value></data>
+  <data name="JourneyRoomResetDone" xml:space="preserve"><value>تمت إعادة ضبط التقدم المحلي لهذه القضية.</value></data>
+  <data name="JourneyRoomStoryStatus" xml:space="preserve"><value>حالة القصة</value></data>
+  <data name="JourneyRoomBriefingStatus" xml:space="preserve"><value>حالة الإحاطة</value></data>
+  <data name="JourneyRoomStatusDone" xml:space="preserve"><value>تمت المراجعة</value></data>
+  <data name="JourneyRoomStatusPending" xml:space="preserve"><value>لم تُراجع بعد</value></data>
+  <data name="JourneyRoomEvidenceStat" xml:space="preserve"><value>الأدلة المكتشفة</value></data>
+  <data name="JourneyRoomLocationsStat" xml:space="preserve"><value>المواقع المستكشفة</value></data>
+  <data name="JourneyRoomObjectivesStat" xml:space="preserve"><value>الأهداف المتتبّعة</value></data>
+  <data name="JourneyRoomActiveTools" xml:space="preserve"><value>أقسام القضية المتاحة</value></data>
+  <data name="JourneyRoomUpcomingTools" xml:space="preserve"><value>أدوات التحقيق القادمة (معاينة تطوير)</value></data>
+  <data name="JourneyRoomToolUnavailableDev" xml:space="preserve"><value>غير مفعّلة بعد في المرحلة 07</value></data>
+  <data name="JourneyToolScenes" xml:space="preserve"><value>مستكشف مسرح الجريمة والخريطة</value></data>
+  <data name="JourneyToolEvidence" xml:space="preserve"><value>عارض الأدلة ولوحة الأدلة</value></data>
+  <data name="JourneyToolInterviews" xml:space="preserve"><value>المشتبهون والاستجواب والخط الزمني</value></data>
+  <data name="JourneyToolAnalysis" xml:space="preserve"><value>المقارنات والتناقضات والألغاز</value></data>
+  <data name="JourneyToolDeduction" xml:space="preserve"><value>تقديم الاستنتاج وإعادة البناء</value></data>
+  <data name="JourneyStage08Tag" xml:space="preserve"><value>المرحلة 08</value></data>
+  <data name="JourneyStage09Tag" xml:space="preserve"><value>المرحلة 09</value></data>
+  <data name="JourneyStage10Tag" xml:space="preserve"><value>المرحلة 10</value></data>
+  <data name="JourneyCaseUnavailableTitle" xml:space="preserve"><value>القضية غير متاحة</value></data>
+  <data name="JourneyCaseUnavailableBody" xml:space="preserve"><value>ملف هذه القضية غير منشور أو لم يعد متاحًا. اختر قضية أخرى من مكتبة القضايا.</value></data>
 </root>
