@@ -13,6 +13,7 @@ namespace Obscura.Web.Controllers;
 public sealed class CasesController(
     InvestigatorCaseReader reader,
     InvestigationEngineReader engineReader,
+    AdvancedInvestigationReader advancedReader,
     CaseMediaStorage storage,
     IWebHostEnvironment environment) : Controller
 {
@@ -161,6 +162,248 @@ public sealed class CasesController(
         return View(new EvidenceBoardViewModel { Board = board });
     }
 
+    [HttpGet("{slug}/Suspects")]
+    public async Task<IActionResult> Suspects([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetSuspectsAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new SuspectsWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpGet("{slug}/Interrogation/{characterKey?}")]
+    public async Task<IActionResult> Interrogation([FromRoute] string slug, [FromRoute] string? characterKey,
+        CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetInterrogationAsync(slug, characterKey, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new InterrogationWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Interrogation/Ask")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16384)]
+    public async Task<IActionResult> AskQuestion([FromRoute] string slug, [FromBody] AskQuestionInput? input,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.QuestionId == Guid.Empty || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await advancedReader.AskQuestionAsync(slug, input.QuestionId, input.Revision, input.Progress, cancellationToken);
+        return result.Status switch
+        {
+            CheckActionStatus.NotFound => NotFound(),
+            CheckActionStatus.InvalidInput => BadRequest(),
+            CheckActionStatus.Locked => Conflict(new { locked = true }),
+            _ => Ok(new
+            {
+                questionId = result.QuestionId,
+                characterId = result.CharacterId,
+                answerEn = result.AnswerEn,
+                answerAr = result.AnswerAr,
+                triggeredEffects = ProjectEffects(result.TriggeredEffects)
+            })
+        };
+    }
+
+    [HttpGet("{slug}/Timeline")]
+    public async Task<IActionResult> Timeline([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetTimelineAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new TimelineWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpGet("{slug}/Compare")]
+    public async Task<IActionResult> Compare([FromRoute] string slug, [FromQuery] string? first, [FromQuery] string? second,
+        CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetCompareAsync(slug, first, second, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new CompareWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Compare/Check")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16384)]
+    public async Task<IActionResult> CheckComparison([FromRoute] string slug, [FromBody] CheckComparisonInput? input,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.FirstEvidenceId == Guid.Empty
+            || input.SecondEvidenceId == Guid.Empty || input.FirstEvidenceId == input.SecondEvidenceId
+            || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await advancedReader.CheckComparisonAsync(
+            slug, input.FirstEvidenceId, input.SecondEvidenceId, input.Revision, input.Progress, cancellationToken);
+
+        return result.Status switch
+        {
+            CheckActionStatus.NotFound => NotFound(),
+            CheckActionStatus.InvalidInput => BadRequest(),
+            CheckActionStatus.Locked => Conflict(new { locked = true }),
+            _ => Ok(new
+            {
+                matched = result.Matched,
+                comparisonRuleId = result.ComparisonRuleId,
+                resultEn = result.ResultEn,
+                resultAr = result.ResultAr,
+                triggeredEffects = ProjectEffects(result.TriggeredEffects)
+            })
+        };
+    }
+
+    [HttpGet("{slug}/Contradictions")]
+    public async Task<IActionResult> Contradictions([FromRoute] string slug, [FromQuery] Guid? question,
+        CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetContradictionsAsync(slug, question, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new ContradictionWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Contradictions/Check")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(8192)]
+    public async Task<IActionResult> CheckContradiction([FromRoute] string slug, [FromBody] CheckContradictionInput? input,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.InterviewQuestionId == Guid.Empty
+            || input.EvidenceId == Guid.Empty || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await advancedReader.CheckContradictionAsync(
+            slug, input.InterviewQuestionId, input.EvidenceId, input.EvidenceDetailId, input.Revision, cancellationToken);
+
+        return result.Status switch
+        {
+            CheckActionStatus.NotFound => NotFound(),
+            CheckActionStatus.InvalidInput => BadRequest(),
+            _ => Ok(new
+            {
+                matched = result.Matched,
+                contradictionRuleId = result.ContradictionRuleId,
+                explanationEn = result.ExplanationEn,
+                explanationAr = result.ExplanationAr,
+                triggeredEffects = ProjectEffects(result.TriggeredEffects)
+            })
+        };
+    }
+
+    [HttpGet("{slug}/Puzzles")]
+    public async Task<IActionResult> Puzzles([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetPuzzlesAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new PuzzleLabWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Puzzles/Check")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16384)]
+    public async Task<IActionResult> CheckPuzzle([FromRoute] string slug, [FromBody] CheckPuzzleInput? input,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.PuzzleId == Guid.Empty || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await advancedReader.CheckPuzzleAsync(
+            slug, input.PuzzleId, input.Revision, input.SelectedOptionId, input.TextAnswer,
+            input.NumberAnswer, input.OrderedOptionIds, input.Progress, cancellationToken);
+
+        return result.Status switch
+        {
+            CheckActionStatus.NotFound => NotFound(),
+            CheckActionStatus.InvalidInput => BadRequest(),
+            CheckActionStatus.Locked => Conflict(new { locked = true }),
+            _ => Ok(new
+            {
+                solved = result.Solved,
+                puzzleId = result.PuzzleId,
+                feedbackEn = result.FeedbackEn,
+                feedbackAr = result.FeedbackAr,
+                triggeredEffects = ProjectEffects(result.TriggeredEffects)
+            })
+        };
+    }
+
+    [HttpGet("{slug}/Notebook")]
+    public async Task<IActionResult> Notebook([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetNotebookAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new NotebookWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpGet("{slug}/Hints")]
+    public async Task<IActionResult> Hints([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetHintsAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new HintCenterWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Hints/Reveal")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16384)]
+    public async Task<IActionResult> RevealHint([FromRoute] string slug, [FromBody] RevealHintInput? input,
+        CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid || input is null || input.HintId == Guid.Empty || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await advancedReader.RevealHintAsync(slug, input.HintId, input.Revision, input.Progress, cancellationToken);
+        return result.Status switch
+        {
+            CheckActionStatus.NotFound => NotFound(),
+            CheckActionStatus.InvalidInput => BadRequest(),
+            CheckActionStatus.Locked => Conflict(new { locked = true }),
+            _ => Ok(new
+            {
+                hintId = result.HintId,
+                order = result.Order,
+                cost = result.Cost,
+                textEn = result.TextEn,
+                textAr = result.TextAr
+            })
+        };
+    }
+
+    [HttpGet("{slug}/Theories")]
+    public async Task<IActionResult> Theories([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetTheoriesAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new TheoryBuilderWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpGet("{slug}/Objectives")]
+    public async Task<IActionResult> Objectives([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await advancedReader.GetObjectivesAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new ObjectivesWorkspaceViewModel { Workspace = workspace });
+    }
+
     [HttpGet("{slug}/Media/{mediaId:guid}")]
     public async Task<IActionResult> Media([FromRoute] string slug, [FromRoute] Guid mediaId, CancellationToken cancellationToken)
     {
@@ -203,6 +446,26 @@ public sealed class CasesController(
         Response.Headers["Content-Security-Policy"] = "default-src 'none'";
         return File(stream, media.ContentType);
     }
+
+    private static object ProjectEffects(IReadOnlyList<PublicEffectDto> effects) =>
+        effects.Select(ef => new
+        {
+            id = ef.Id,
+            trigger = (int)ef.Trigger,
+            sceneHotspotId = ef.SceneHotspotId,
+            sourceDetailId = ef.SourceDetailId,
+            sourceQuestionId = ef.SourceQuestionId,
+            puzzleId = ef.PuzzleId,
+            comparisonRuleId = ef.ComparisonRuleId,
+            contradictionRuleId = ef.ContradictionRuleId,
+            conditionGroupId = ef.ConditionGroupId,
+            target = (int)ef.Target,
+            evidenceId = ef.EvidenceId,
+            evidenceDetailId = ef.EvidenceDetailId,
+            interviewQuestionId = ef.InterviewQuestionId,
+            locationId = ef.LocationId,
+            objectiveId = ef.ObjectiveId
+        });
 
     private IActionResult UnavailableCase()
     {

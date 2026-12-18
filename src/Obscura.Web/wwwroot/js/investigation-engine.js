@@ -587,6 +587,7 @@ if (progressMod && transformMod && rulesMod) {
     const uvOverlay = root.querySelector("[data-ob-uv-overlay]");
     const uvHint = root.querySelector("[data-ob-uv-hint]");
     const toolButtons = [...root.querySelectorAll("[data-ob-tool]")];
+    const compareLink = root.querySelector("[data-ob-compare-link]");
     const detailLabelEl = root.querySelector("[data-ob-detail-label]");
     const detailTextEl = root.querySelector("[data-ob-detail-text]");
     const detailWarnEl = root.querySelector("[data-ob-detail-warning]");
@@ -824,6 +825,9 @@ if (progressMod && transformMod && rulesMod) {
       activeTool = 0;
       titleEl.textContent = ev.name;
       descEl.textContent = ev.description || "";
+      if (compareLink && data.compareUrl) {
+        compareLink.setAttribute("href", `${data.compareUrl}?first=${encodeURIComponent(ev.key)}`);
+      }
       progress.lastRoute = `${pathBase}/Cases/${data.slug}/Evidence/${ev.key}`;
       saveCaseProgress(progress);
       renderInventory();

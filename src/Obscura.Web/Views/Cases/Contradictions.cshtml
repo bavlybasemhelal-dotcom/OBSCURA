@@ -1,0 +1,126 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model ContradictionWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavContradictions"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "contradictions";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        requestedQuestionId = w.RequestedQuestionId,
+        checkUrl = Url.Action("CheckContradiction", "Cases", new { slug = w.Case.Slug }),
+        characters = w.Characters.Select(c => new
+        {
+            id = c.Id,
+            name = Pick(c.NameEn, c.NameAr)
+        }),
+        questions = w.Questions.Select(q => new
+        {
+            id = q.Id,
+            characterId = q.CharacterId,
+            text = Pick(q.QuestionEn, q.QuestionAr)
+        }),
+        evidence = w.Evidence.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId,
+            details = ev.Details.Select(d => new
+            {
+                id = d.Id,
+                label = Pick(d.LabelEn, d.LabelAr)
+            })
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="contradictions-title"
+         data-ob-contradictions-root
+         data-ob-payload="@payloadJson"
+         data-select-placeholder="@Text["AdvSelectOption"]"
+         data-detail-optional="@Text["AdvContradictionAnyDetail"]"
+         data-missing-inputs="@Text["AdvContradictionMissingInputs"]"
+         data-no-match="@Text["AdvContradictionNoMatch"]"
+         data-confirmed-badge="@Text["AdvContradictionConfirmedBadge"]"
+         data-no-confirmed="@Text["AdvContradictionNoConfirmed"]"
+         data-request-error="@Text["AdvServerCheckError"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="contradictions-title">@Text["AdvNavContradictions"]</h1>
+            <p class="ob-muted">@Text["AdvContradictionsSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@w.Case.Slug">@Text["EngineNavEvidence"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+
+    <div class="ob-state" data-ob-contra-empty hidden>
+        <span class="ob-state__icon" aria-hidden="true">◇</span>
+        <p>@Text["AdvContradictionPrerequisites"]</p>
+        <div class="ob-actions">
+            <a class="ob-button" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@w.Case.Slug">@Text["EngineNavScenes"]</a>
+        </div>
+    </div>
+
+    <div data-ob-contra-main hidden>
+        <form class="ob-form" data-ob-contra-form>
+            <div class="ob-compare-selectors">
+                <div class="ob-field">
+                    <label for="contra-statement">@Text["AdvContradictionStatementLabel"]</label>
+                    <select id="contra-statement" data-ob-contra-question required></select>
+                </div>
+                <div class="ob-field">
+                    <label for="contra-evidence">@Text["AdvContradictionEvidenceLabel"]</label>
+                    <select id="contra-evidence" data-ob-contra-evidence required></select>
+                </div>
+                <div class="ob-field">
+                    <label for="contra-detail">@Text["AdvContradictionDetailLabel"]</label>
+                    <select id="contra-detail" data-ob-contra-detail></select>
+                </div>
+            </div>
+            <p class="ob-muted" data-ob-contra-stmt-preview></p>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button">@Text["AdvContradictionSubmitAction"]</button>
+            </div>
+        </form>
+
+        <section class="ob-observation-card" aria-labelledby="contra-confirmed-heading">
+            <h2 id="contra-confirmed-heading">@Text["AdvContradictionConfirmedHeading"]</h2>
+            <div class="ob-confirmed-list" data-ob-contra-confirmed></div>
+        </section>
+    </div>
+</section>

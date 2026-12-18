@@ -26,10 +26,15 @@ public sealed record PublicEffectDto(
     EffectTrigger Trigger,
     Guid? SceneHotspotId,
     Guid? SourceDetailId,
+    Guid? SourceQuestionId,
+    Guid? PuzzleId,
+    Guid? ComparisonRuleId,
+    Guid? ContradictionRuleId,
     Guid? ConditionGroupId,
     EffectTarget Target,
     Guid? EvidenceId,
     Guid? EvidenceDetailId,
+    Guid? InterviewQuestionId,
     Guid? LocationId,
     Guid? ObjectiveId);
 
@@ -451,8 +456,9 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
         await db.CaseEffects.AsNoTracking()
             .Where(x => x.CaseId == caseId)
             .Select(x => new PublicEffectDto(
-                x.Id, x.Trigger, x.SceneHotspotId, x.SourceDetailId, x.ConditionGroupId,
-                x.Target, x.EvidenceId, x.EvidenceDetailId, x.LocationId, x.ObjectiveId))
+                x.Id, x.Trigger, x.SceneHotspotId, x.SourceDetailId, x.SourceQuestionId,
+                x.PuzzleId, x.ComparisonRuleId, x.ContradictionRuleId, x.ConditionGroupId,
+                x.Target, x.EvidenceId, x.EvidenceDetailId, x.InterviewQuestionId, x.LocationId, x.ObjectiveId))
             .ToListAsync(cancellationToken);
 
     private async Task<List<PublicRuleObjectiveDto>> LoadObjectivesAsync(Guid caseId, CancellationToken cancellationToken) =>

@@ -8,7 +8,8 @@ using Obscura.Web.Services.Cases;
 
 var setupIdentity = args is ["--setup-identity"] or ["--reset-admin-password"];
 var testCases = args is ["--prepare-stage07-tests"] or ["--remove-stage07-tests"]
-    or ["--prepare-stage08-tests"] or ["--remove-stage08-tests"];
+    or ["--prepare-stage08-tests"] or ["--remove-stage08-tests"]
+    or ["--prepare-stage09-tests"] or ["--remove-stage09-tests"];
 var builder = WebApplication.CreateBuilder(setupIdentity || testCases ? [] : args);
 
 if (testCases)
@@ -46,6 +47,7 @@ builder.Services.AddScoped<CasePublicationValidator>();
 builder.Services.AddScoped<PublishedCaseCatalog>();
 builder.Services.AddScoped<InvestigatorCaseReader>();
 builder.Services.AddScoped<InvestigationEngineReader>();
+builder.Services.AddScoped<AdvancedInvestigationReader>();
 builder.Services.AddHealthChecks()
     .AddCheck<PostgreSqlHealthCheck>("postgresql");
 
@@ -53,9 +55,12 @@ var app = builder.Build();
 
 if (testCases)
 {
+    var stage = args[0].EndsWith("stage09-tests", StringComparison.Ordinal) ? "09"
+        : args[0].EndsWith("stage08-tests", StringComparison.Ordinal) ? "08"
+        : "07";
     Environment.ExitCode = await Stage07TestCases.RunAsync(app,
         remove: args[0].StartsWith("--remove-", StringComparison.Ordinal),
-        engineCase: args[0].EndsWith("stage08-tests", StringComparison.Ordinal));
+        stage: stage);
     return;
 }
 

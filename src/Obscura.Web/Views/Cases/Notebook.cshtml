@@ -1,0 +1,122 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model NotebookWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavNotebook"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "notebook";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="notebook-title"
+         data-ob-notebook-root
+         data-ob-payload="@payloadJson"
+         data-cat-observation="@Text["AdvNotebookCatObservation"]"
+         data-cat-question="@Text["AdvNotebookCatQuestion"]"
+         data-cat-theory="@Text["AdvNotebookCatTheory"]"
+         data-saved-label="@Text["AdvNotebookSaved"]"
+         data-empty-label="@Text["AdvNotebookEmpty"]"
+         data-edit-label="@Text["AdminEdit"]"
+         data-delete-label="@Text["AdminDelete"]"
+         data-validation-error="@Text["AdvNotebookValidationError"]"
+         data-cleared-label="@Text["AdvNotebookCleared"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="notebook-title">@Text["AdvNavNotebook"]</h1>
+            <p class="ob-muted">@Text["AdvNotebookSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info" data-ob-notebook-status>@Text["AdvNotebookSaved"]</span>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-clear-notebook-dialog" hidden>
+                @Text["AdvNotebookClearAction"]
+            </button>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+
+    <div class="ob-notebook-layout">
+        <form class="ob-observation-card ob-form" data-ob-note-form>
+            <h2 data-ob-note-form-heading>@Text["AdvNotebookNewHeading"]</h2>
+            <input type="hidden" data-ob-note-id />
+            <div class="ob-field">
+                <label for="note-category">@Text["AdvNotebookCategoryLabel"]</label>
+                <select id="note-category" data-ob-note-category>
+                    <option value="observation">@Text["AdvNotebookCatObservation"]</option>
+                    <option value="question">@Text["AdvNotebookCatQuestion"]</option>
+                    <option value="theory">@Text["AdvNotebookCatTheory"]</option>
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="note-title">@Text["AdvNotebookTitleLabel"]</label>
+                <input id="note-title" type="text" maxlength="120" required data-ob-note-title />
+            </div>
+            <div class="ob-field">
+                <label for="note-body">@Text["AdvNotebookBodyLabel"]</label>
+                <textarea id="note-body" rows="4" maxlength="1000" required data-ob-note-body></textarea>
+            </div>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button">@Text["AdvNotebookSaveAction"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-note-cancel hidden>@Text["AdminCancel"]</button>
+            </div>
+        </form>
+
+        <section class="ob-observation-card" aria-labelledby="notebook-entries-heading">
+            <div class="ob-journey-head">
+                <h2 id="notebook-entries-heading">@Text["AdvNotebookEntriesHeading"]</h2>
+                <div class="ob-filter-tabs" role="group" aria-label="@Text["AdvNotebookCategoryLabel"]" data-ob-note-filters>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="all" aria-pressed="true">@Text["AdvNotebookFilterAll"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="observation" aria-pressed="false">@Text["AdvNotebookCatObservation"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="question" aria-pressed="false">@Text["AdvNotebookCatQuestion"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="theory" aria-pressed="false">@Text["AdvNotebookCatTheory"]</button>
+                </div>
+            </div>
+            <div class="ob-note-list" data-ob-note-list></div>
+        </section>
+    </div>
+</section>
+
+<dialog id="ob-clear-notebook-dialog" class="ob-dialog" aria-labelledby="clear-notebook-title">
+    <h2 id="clear-notebook-title">@Text["AdvNotebookClearConfirmTitle"]</h2>
+    <p>@Text["AdvNotebookClearConfirmBody"]</p>
+    <div class="ob-actions">
+        <button type="button" class="ob-button" id="ob-clear-notebook-confirm">@Text["AdvNotebookClearAction"]</button>
+        <form method="dialog">
+            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminCancel"]</button>
+        </form>
+    </div>
+</dialog>

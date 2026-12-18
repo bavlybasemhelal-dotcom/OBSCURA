@@ -53,38 +53,9 @@
             startsAvailable = ev.StartsAvailable,
             conditionGroupId = ev.ConditionGroupId
         }),
-        conditionGroups = e.ConditionGroups.Select(g => new
-        {
-            id = g.Id,
-            mode = (int)g.Mode,
-            conditions = g.Conditions.Select(c => new
-            {
-                kind = (int)c.Kind,
-                evidenceId = c.EvidenceId,
-                evidenceDetailId = c.EvidenceDetailId,
-                locationId = c.LocationId,
-                objectiveId = c.ObjectiveId,
-                minimumCount = c.MinimumCount
-            })
-        }),
-        effects = e.Effects.Select(ef => new
-        {
-            id = ef.Id,
-            trigger = (int)ef.Trigger,
-            sceneHotspotId = ef.SceneHotspotId,
-            sourceDetailId = ef.SourceDetailId,
-            conditionGroupId = ef.ConditionGroupId,
-            target = (int)ef.Target,
-            evidenceId = ef.EvidenceId,
-            evidenceDetailId = ef.EvidenceDetailId,
-            locationId = ef.LocationId,
-            objectiveId = ef.ObjectiveId
-        }),
-        objectives = e.Objectives.Select(o => new
-        {
-            id = o.Id,
-            conditionGroupId = o.ConditionGroupId
-        })
+        conditionGroups = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectConditionGroups(e.ConditionGroups),
+        effects = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectEffects(e.Effects),
+        objectives = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectObjectives(e.Objectives)
     });
 }
 

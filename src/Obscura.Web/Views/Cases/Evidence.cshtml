@@ -19,6 +19,7 @@
         slug = v.Case.Slug,
         revision = v.Case.Revision,
         requestedEvidenceKey = v.RequestedEvidenceKey,
+        compareUrl = Url.Action("Compare", "Cases", new { slug = v.Case.Slug }),
         mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = v.Case.Slug, mediaId = Guid.Empty })![..^36],
         evidence = v.Evidence.Select(ev => new
         {
@@ -62,38 +63,9 @@
                 })
             })
         }),
-        conditionGroups = v.ConditionGroups.Select(g => new
-        {
-            id = g.Id,
-            mode = (int)g.Mode,
-            conditions = g.Conditions.Select(c => new
-            {
-                kind = (int)c.Kind,
-                evidenceId = c.EvidenceId,
-                evidenceDetailId = c.EvidenceDetailId,
-                locationId = c.LocationId,
-                objectiveId = c.ObjectiveId,
-                minimumCount = c.MinimumCount
-            })
-        }),
-        effects = v.Effects.Select(ef => new
-        {
-            id = ef.Id,
-            trigger = (int)ef.Trigger,
-            sceneHotspotId = ef.SceneHotspotId,
-            sourceDetailId = ef.SourceDetailId,
-            conditionGroupId = ef.ConditionGroupId,
-            target = (int)ef.Target,
-            evidenceId = ef.EvidenceId,
-            evidenceDetailId = ef.EvidenceDetailId,
-            locationId = ef.LocationId,
-            objectiveId = ef.ObjectiveId
-        }),
-        objectives = v.Objectives.Select(o => new
-        {
-            id = o.Id,
-            conditionGroupId = o.ConditionGroupId
-        })
+        conditionGroups = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectConditionGroups(v.ConditionGroups),
+        effects = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectEffects(v.Effects),
+        objectives = Obscura.Web.ViewModels.Cases.CasePayloadHelper.ProjectObjectives(v.Objectives)
     });
 }
 
@@ -171,10 +143,7 @@
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="2" aria-pressed="false">@Text["EngineToolFlashlight"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="4" aria-pressed="false">@Text["EngineToolUltraviolet"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="8" aria-pressed="false">@Text["EngineToolScanner"]</button>
-                @if (Model.ShowStage09CompareNotice)
-                {
-                    <button type="button" class="ob-button ob-button--secondary" disabled title="@Text["EngineRoomUpcomingStage08Done"]">@Text["EngineToolCompare"]</button>
-                }
+                <a class="ob-button ob-button--secondary" data-ob-compare-link asp-controller="Cases" asp-action="Compare" asp-route-slug="@v.Case.Slug">@Text["EngineToolCompare"]</a>
             </div>
             <p class="ob-alert ob-tone--info" data-ob-uv-hint hidden role="status">@Text["EngineUvActiveHint"]</p>
 

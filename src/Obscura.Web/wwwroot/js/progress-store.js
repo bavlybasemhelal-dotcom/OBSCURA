@@ -44,6 +44,155 @@ function sanitizeBoard(rawBoard) {
   };
 }
 
+const NOTE_CATEGORIES = new Set(["observation", "question", "theory"]);
+
+function safeText(value, maxLen) {
+  return typeof value === "string" ? value.slice(0, maxLen) : "";
+}
+
+function sanitizeTranscript(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of rawList.slice(0, 120)) {
+    if (!item || typeof item !== "object") continue;
+    if (!CASE_ID_PATTERN.test(item.questionId) || !CASE_ID_PATTERN.test(item.characterId)) continue;
+    if (seen.has(item.questionId)) continue;
+    seen.add(item.questionId);
+    out.push({
+      questionId: item.questionId,
+      characterId: item.characterId,
+      answerEn: safeText(item.answerEn, 1500),
+      answerAr: safeText(item.answerAr, 1500)
+    });
+  }
+  return out;
+}
+
+function sanitizeComparisonResults(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of rawList.slice(0, 80)) {
+    if (!item || typeof item !== "object" || !CASE_ID_PATTERN.test(item.ruleId)) continue;
+    if (!CASE_ID_PATTERN.test(item.firstEvidenceId) || !CASE_ID_PATTERN.test(item.secondEvidenceId)) continue;
+    if (seen.has(item.ruleId)) continue;
+    seen.add(item.ruleId);
+    out.push({
+      ruleId: item.ruleId,
+      firstEvidenceId: item.firstEvidenceId,
+      secondEvidenceId: item.secondEvidenceId,
+      resultEn: safeText(item.resultEn, 1200),
+      resultAr: safeText(item.resultAr, 1200)
+    });
+  }
+  return out;
+}
+
+function sanitizeContradictionResults(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of rawList.slice(0, 80)) {
+    if (!item || typeof item !== "object" || !CASE_ID_PATTERN.test(item.ruleId)) continue;
+    if (!CASE_ID_PATTERN.test(item.questionId) || !CASE_ID_PATTERN.test(item.evidenceId)) continue;
+    if (seen.has(item.ruleId)) continue;
+    seen.add(item.ruleId);
+    out.push({
+      ruleId: item.ruleId,
+      questionId: item.questionId,
+      evidenceId: item.evidenceId,
+      detailId: CASE_ID_PATTERN.test(item.detailId) ? item.detailId : null,
+      explanationEn: safeText(item.explanationEn, 1200),
+      explanationAr: safeText(item.explanationAr, 1200)
+    });
+  }
+  return out;
+}
+
+function sanitizePuzzleFeedback(rawMap) {
+  const out = {};
+  if (!rawMap || typeof rawMap !== "object") return out;
+  for (const [id, entry] of Object.entries(rawMap).slice(0, 60)) {
+    if (!CASE_ID_PATTERN.test(id) || !entry || typeof entry !== "object") continue;
+    out[id] = {
+      feedbackEn: safeText(entry.feedbackEn, 1000),
+      feedbackAr: safeText(entry.feedbackAr, 1000)
+    };
+  }
+  return out;
+}
+
+function sanitizeRevealedHints(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of rawList.slice(0, 60)) {
+    if (!item || typeof item !== "object" || !CASE_ID_PATTERN.test(item.id)) continue;
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    out.push({
+      id: item.id,
+      order: Number.isSafeInteger(item.order) && item.order >= 0 ? item.order : 0,
+      cost: Number.isSafeInteger(item.cost) && item.cost >= 0 ? item.cost : 0,
+      textEn: safeText(item.textEn, 1000),
+      textAr: safeText(item.textAr, 1000)
+    });
+  }
+  return out;
+}
+
+function sanitizeNotes(rawNotes) {
+  if (!Array.isArray(rawNotes)) return [];
+  const out = [];
+  for (const note of rawNotes.slice(0, 100)) {
+    if (!note || typeof note !== "object") continue;
+    const id = safeText(note.id, 64);
+    const category = NOTE_CATEGORIES.has(note.category) ? note.category : "observation";
+    const title = safeText(note.title, 120).trim();
+    const body = safeText(note.body, 1000).trim();
+    if (!id || (!title && !body)) continue;
+    out.push({ id, category, title, body, updatedAt: safeText(note.updatedAt, 40) });
+  }
+  return out;
+}
+
+function sanitizeTheories(rawTheories) {
+  if (!Array.isArray(rawTheories)) return [];
+  const out = [];
+  for (const t of rawTheories.slice(0, 40)) {
+    if (!t || typeof t !== "object") continue;
+    const id = safeText(t.id, 64);
+    const title = safeText(t.title, 120).trim();
+    if (!id || !title) continue;
+    out.push({
+      id,
+      title,
+      characterId: CASE_ID_PATTERN.test(t.characterId) ? t.characterId : "",
+      motiveOptionId: CASE_ID_PATTERN.test(t.motiveOptionId) ? t.motiveOptionId : "",
+      supportingEvidenceIds: uniqueIds(t.supportingEvidenceIds),
+      opposingEvidenceIds: uniqueIds(t.opposingEvidenceIds),
+      supportingReasoning: safeText(t.supportingReasoning, 500),
+      opposingReasoning: safeText(t.opposingReasoning, 500),
+      updatedAt: safeText(t.updatedAt, 40)
+    });
+  }
+  return out;
+}
+
+function sanitizeDeductionDraft(rawDraft) {
+  if (!rawDraft || typeof rawDraft !== "object") return null;
+  const characterId = CASE_ID_PATTERN.test(rawDraft.characterId) ? rawDraft.characterId : "";
+  const motiveOptionId = CASE_ID_PATTERN.test(rawDraft.motiveOptionId) ? rawDraft.motiveOptionId : "";
+  if (!characterId && !motiveOptionId) return null;
+  return {
+    theoryId: safeText(rawDraft.theoryId, 64),
+    characterId,
+    motiveOptionId,
+    evidenceIds: uniqueIds(rawDraft.evidenceIds)
+  };
+}
+
 function validRevision(revision) {
   return Number.isSafeInteger(revision) && revision > 0;
 }
@@ -184,16 +333,26 @@ export function createProgressStore(env = {}) {
       visitedLocationIds: [],
       unlockedLocationIds: [],
       unlockedDetailIds: [],
+      unlockedQuestionIds: [],
       answeredQuestionIds: [],
+      interviewTranscript: [],
       comparedPairs: [],
+      comparisonResults: [],
       confirmedContradictionIds: [],
+      contradictionResults: [],
       solvedPuzzleIds: [],
+      puzzleFeedback: {},
       completedObjectiveIds: [],
+      revealedHintIds: [],
+      revealedHints: [],
       hintCount: 0,
+      hintCostTotal: 0,
       attempts: 0,
       board: { positions: {}, links: [], markedIds: [] },
       notes: [],
       theories: [],
+      selectedTheoryId: "",
+      deductionDraft: null,
       updatedAt: new Date().toISOString()
     };
   }
@@ -217,12 +376,25 @@ export function createProgressStore(env = {}) {
         visitedLocationIds: uniqueIds(raw.visitedLocationIds),
         unlockedLocationIds: uniqueIds(raw.unlockedLocationIds),
         unlockedDetailIds: uniqueIds(raw.unlockedDetailIds),
+        unlockedQuestionIds: uniqueIds(raw.unlockedQuestionIds),
         answeredQuestionIds: uniqueIds(raw.answeredQuestionIds),
+        interviewTranscript: sanitizeTranscript(raw.interviewTranscript),
         confirmedContradictionIds: uniqueIds(raw.confirmedContradictionIds),
+        contradictionResults: sanitizeContradictionResults(raw.contradictionResults),
         solvedPuzzleIds: uniqueIds(raw.solvedPuzzleIds),
+        puzzleFeedback: sanitizePuzzleFeedback(raw.puzzleFeedback),
         completedObjectiveIds: uniqueIds(raw.completedObjectiveIds),
         comparedPairs: Array.isArray(raw.comparedPairs) ? raw.comparedPairs.filter(v => typeof v === "string").slice(0, 100) : [],
-        board: sanitizeBoard(raw.board)
+        comparisonResults: sanitizeComparisonResults(raw.comparisonResults),
+        revealedHintIds: uniqueIds(raw.revealedHintIds),
+        revealedHints: sanitizeRevealedHints(raw.revealedHints),
+        hintCount: Number.isSafeInteger(raw.hintCount) && raw.hintCount >= 0 ? raw.hintCount : 0,
+        hintCostTotal: Number.isSafeInteger(raw.hintCostTotal) && raw.hintCostTotal >= 0 ? raw.hintCostTotal : 0,
+        board: sanitizeBoard(raw.board),
+        notes: sanitizeNotes(raw.notes),
+        theories: sanitizeTheories(raw.theories),
+        selectedTheoryId: safeText(raw.selectedTheoryId, 64),
+        deductionDraft: sanitizeDeductionDraft(raw.deductionDraft)
       };
     } catch {
       return null;
@@ -330,7 +502,7 @@ export function isSafeCaseRoute(route, slug, parentUrl = "") {
   const prefix = parentUrl + "/Cases/" + slug + "/";
   if (!route.startsWith(prefix)) return false;
   const tail = route.slice(prefix.length);
-  return /^(?:Story\/[1-9]\d*|Briefing|Room|Map|Board|Scenes(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Evidence(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(tail);
+  return /^(?:Story\/[1-9]\d*|Briefing|Room|Map|Board|Suspects|Timeline|Compare|Contradictions|Puzzles|Notebook|Hints|Theories|Objectives|Interrogation(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Scenes(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Evidence(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(tail);
 }
 
 const defaultStore = createProgressStore();

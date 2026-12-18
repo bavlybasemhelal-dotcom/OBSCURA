@@ -1,0 +1,125 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model TimelineWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavTimeline"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "timeline";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = w.Case.Slug }) + "/",
+        interrogationUrlPrefix = Url.Action("Interrogation", "Cases", new { slug = w.Case.Slug }) + "/",
+        contradictionsUrl = Url.Action("Contradictions", "Cases", new { slug = w.Case.Slug }),
+        events = w.Events.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            order = ev.Order,
+            displayTime = Pick(ev.DisplayTimeEn, ev.DisplayTimeAr),
+            title = Pick(ev.TitleEn, ev.TitleAr),
+            details = Pick(ev.DetailsEn, ev.DetailsAr),
+            evidenceId = ev.EvidenceId,
+            interviewQuestionId = ev.InterviewQuestionId
+        }),
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        characters = w.Characters.Select(c => new
+        {
+            id = c.Id,
+            key = c.Key,
+            name = Pick(c.NameEn, c.NameAr)
+        }),
+        questions = w.Questions.Select(q => new
+        {
+            id = q.Id,
+            characterId = q.CharacterId,
+            text = Pick(q.QuestionEn, q.QuestionAr)
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="timeline-title"
+         data-ob-timeline-root
+         data-ob-payload="@payloadJson"
+         data-linked-ev-label="@Text["AdvTimelineLinkedEvidence"]"
+         data-ev-undiscovered="@Text["AdvTimelineEvidenceUndiscovered"]"
+         data-inspect-ev-label="@Text["EngineInspectInViewer"]"
+         data-linked-stmt-label="@Text["AdvTimelineLinkedStatement"]"
+         data-stmt-unasked="@Text["AdvTimelineStatementUnasked"]"
+         data-open-interrogation="@Text["AdvNavInterrogation"]"
+         data-compare-stmt-empty="@Text["AdvTimelineNoStatementsYet"]"
+         data-select-event-prompt="@Text["AdvTimelineSelectPrompt"]"
+         data-test-contradiction="@Text["AdvTestContradictionAction"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="timeline-title">@Text["AdvNavTimeline"]</h1>
+            <p class="ob-muted">@Text["AdvTimelineSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@w.Case.Slug">@Text["AdvNavContradictions"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+
+    @if (w.Events.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["AdvTimelineEmpty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-timeline-layout">
+            <ol class="ob-timeline-rail" data-ob-timeline-list></ol>
+
+            <aside class="ob-observation-card ob-timeline-detail" aria-labelledby="timeline-detail-heading">
+                <p class="ob-eyebrow" data-ob-tl-time></p>
+                <h2 id="timeline-detail-heading" data-ob-tl-title>@Text["AdvTimelineSelectPrompt"]</h2>
+                <p data-ob-tl-body></p>
+                <div class="ob-tl-links" data-ob-tl-links></div>
+
+                <hr class="ob-divider" />
+                <h3>@Text["AdvTimelineCompareHeading"]</h3>
+                <div class="ob-field">
+                    <label for="tl-stmt-select">@Text["AdvTimelineCompareLabel"]</label>
+                    <select id="tl-stmt-select" data-ob-tl-stmt-select></select>
+                </div>
+                <div class="ob-tl-stmt-preview" data-ob-tl-stmt-preview></div>
+            </aside>
+        </div>
+    }
+</section>

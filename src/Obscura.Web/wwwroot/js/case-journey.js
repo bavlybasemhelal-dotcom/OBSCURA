@@ -179,6 +179,10 @@ function setupInvestigationRoom() {
     if (locCountEl) locCountEl.textContent = `${Math.min(progress.visitedLocationIds.length, totals.locations)} / ${totals.locations}`;
     if (evCountEl) evCountEl.textContent = `${Math.min(progress.discoveredEvidenceIds.length, totals.evidence)} / ${totals.evidence}`;
     if (objCountEl) objCountEl.textContent = `${Math.min(progress.completedObjectiveIds.length, totals.objectives)} / ${totals.objectives}`;
+    for (const item of document.querySelectorAll("[data-ob-objective-id]")) {
+      const done = progress.completedObjectiveIds.includes(item.dataset.obObjectiveId);
+      item.classList.toggle("is-completed", done);
+    }
   }
 
   const loaded = loadCaseProgress(caseId, slug, revision, starting);

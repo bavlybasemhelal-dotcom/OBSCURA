@@ -581,4 +581,150 @@
   <data name="EngineMoveCard" xml:space="preserve"><value>استخدم مفاتيح الأسهم لتحريك البطاقة.</value></data>
   <data name="EngineBoardLinkLimit" xml:space="preserve"><value>تتسع اللوحة لـ120 رابطًا.</value></data>
   <data name="EngineBoardSaveError" xml:space="preserve"><value>تعذّر حفظ تعديل اللوحة. قد يكون إصدار القضية قد تغيّر أو امتلأت مساحة التقدم.</value></data>
+  <data name="AdvNavSuspects" xml:space="preserve"><value>المشتبه بهم والعلاقات</value></data>
+  <data name="AdvNavInterrogation" xml:space="preserve"><value>غرفة الاستجواب</value></data>
+  <data name="AdvNavTimeline" xml:space="preserve"><value>الخط الزمني</value></data>
+  <data name="AdvNavCompare" xml:space="preserve"><value>مقارنة الأدلة</value></data>
+  <data name="AdvNavContradictions" xml:space="preserve"><value>كاشف التناقضات</value></data>
+  <data name="AdvNavPuzzles" xml:space="preserve"><value>مختبر الألغاز</value></data>
+  <data name="AdvNavNotebook" xml:space="preserve"><value>دفتر المحقق</value></data>
+  <data name="AdvNavHints" xml:space="preserve"><value>مركز التلميحات</value></data>
+  <data name="AdvNavTheories" xml:space="preserve"><value>بناء النظريات</value></data>
+  <data name="AdvNavObjectives" xml:space="preserve"><value>أهداف القضية</value></data>
+  <data name="AdvRoomStage10Notice" xml:space="preserve"><value>تُفعَّل في المرحلة 10 (الاستنتاج النهائي ونتائج القضية).</value></data>
+  <data name="AdvSelectOption" xml:space="preserve"><value>اختر…</value></data>
+  <data name="AdvServerCheckError" xml:space="preserve"><value>تعذّر إتمام التحقق. حدّث الصفحة وحاول مرة أخرى.</value></data>
+  <data name="AdvQuestionsCountLabel" xml:space="preserve"><value>الأسئلة</value></data>
+  <data name="AdvTimelineEventsCountLabel" xml:space="preserve"><value>الأحداث</value></data>
+  <data name="AdvHintsCountLabel" xml:space="preserve"><value>التلميحات</value></data>
+  <data name="AdvCompareShortDesc" xml:space="preserve"><value>ضع دليلين مكتشفين جنبًا إلى جنب.</value></data>
+  <data name="AdvContradictionsShortDesc" xml:space="preserve"><value>اختبر إفادة أمام دليل مكتشف.</value></data>
+  <data name="AdvNotebookShortDesc" xml:space="preserve"><value>ملاحظات وأسئلة ونظريات مصنّفة.</value></data>
+  <data name="AdvTheoriesShortDesc" xml:space="preserve"><value>ابنِ فرضيات متعددة قبل الاستنتاج.</value></data>
+  <data name="AdvSuspectsSubtitle" xml:space="preserve"><value>راجع الخلفيات المعروفة والدوافع المحتملة والروابط بين الشخصيات.</value></data>
+  <data name="AdvSuspectsEmpty" xml:space="preserve"><value>لا توجد شخصيات مسجّلة لهذه القضية.</value></data>
+  <data name="AdvSuspectMotiveLabel" xml:space="preserve"><value>الدافع المحتمل</value></data>
+  <data name="AdvInterrogateAction" xml:space="preserve"><value>استجواب</value></data>
+  <data name="AdvRelationshipsHeading" xml:space="preserve"><value>لوحة العلاقات</value></data>
+  <data name="AdvRelationshipsSubtitle" xml:space="preserve"><value>الروابط الموثّقة بين شخصيات القضية. بعض الروابط تنكشف مع تقدم التحقيق.</value></data>
+  <data name="AdvRelationshipsLockedCount" xml:space="preserve"><value>{0} علاقة مقفولة</value></data>
+  <data name="AdvRelationshipsEmpty" xml:space="preserve"><value>لا توجد علاقات مفتوحة ظاهرة بعد.</value></data>
+  <data name="AdvInterrogationSubtitle" xml:space="preserve"><value>اختر شخصية واطرح الأسئلة المتاحة. اكتشاف أدلة جديدة قد يفتح أسئلة متابعة.</value></data>
+  <data name="AdvAvailableQuestionsHeading" xml:space="preserve"><value>الأسئلة</value></data>
+  <data name="AdvAskQuestionAction" xml:space="preserve"><value>اطرح السؤال</value></data>
+  <data name="AdvQuestionAskedBadge" xml:space="preserve"><value>تم طرحه</value></data>
+  <data name="AdvQuestionLockedText" xml:space="preserve"><value>سؤال متابعة مقفول — اكتشف أدلة إضافية لفتحه.</value></data>
+  <data name="AdvQuestionLockedError" xml:space="preserve"><value>هذا السؤال لا يزال مقفولًا. اكتشف الأدلة المطلوبة أولًا.</value></data>
+  <data name="AdvInterrogationNoQuestions" xml:space="preserve"><value>لا توجد أسئلة مضافة لهذه الشخصية.</value></data>
+  <data name="AdvTranscriptHeading" xml:space="preserve"><value>محضر الاستجواب</value></data>
+  <data name="AdvTranscriptShowAll" xml:space="preserve"><value>عرض جميع الشخصيات</value></data>
+  <data name="AdvTranscriptEmpty" xml:space="preserve"><value>لا توجد إفادات مسجّلة بعد. اطرح سؤالًا متاحًا لبدء المحضر.</value></data>
+  <data name="AdvTestContradictionAction" xml:space="preserve"><value>فحص التناقض</value></data>
+  <data name="AdvTimelineSubtitle" xml:space="preserve"><value>استعرض الأحداث المرتّبة زمنيًا وقارنها بالإفادات المسجّلة.</value></data>
+  <data name="AdvTimelineEmpty" xml:space="preserve"><value>لا توجد أحداث زمنية مسجّلة لهذه القضية.</value></data>
+  <data name="AdvTimelineSelectPrompt" xml:space="preserve"><value>اختر حدثًا زمنيًا لعرض تفاصيله والسجلات المرتبطة به.</value></data>
+  <data name="AdvTimelineLinkedEvidence" xml:space="preserve"><value>الدليل المرتبط</value></data>
+  <data name="AdvTimelineEvidenceUndiscovered" xml:space="preserve"><value>الدليل المرتبط لم يُكتشف بعد.</value></data>
+  <data name="AdvTimelineLinkedStatement" xml:space="preserve"><value>الإفادة المرتبطة</value></data>
+  <data name="AdvTimelineStatementUnasked" xml:space="preserve"><value>السؤال المرتبط لم يُطرح بعد.</value></data>
+  <data name="AdvTimelineCompareHeading" xml:space="preserve"><value>مقارنة مع إفادة مسجّلة</value></data>
+  <data name="AdvTimelineCompareLabel" xml:space="preserve"><value>الإفادة المسجّلة</value></data>
+  <data name="AdvTimelineNoStatementsYet" xml:space="preserve"><value>اطرح أسئلة في غرفة الاستجواب لمقارنة الإفادات بالخط الزمني.</value></data>
+  <data name="AdvCompareSubtitle" xml:space="preserve"><value>اختر دليلين مكتشفين مختلفين لمقارنتهما جنبًا إلى جنب والتحقق من وجود رابط مؤلف.</value></data>
+  <data name="AdvCompareNeedTwoEvidence" xml:space="preserve"><value>اكتشف دليلين على الأقل قبل إجراء المقارنة.</value></data>
+  <data name="AdvCompareFirstLabel" xml:space="preserve"><value>الدليل الأول</value></data>
+  <data name="AdvCompareSecondLabel" xml:space="preserve"><value>الدليل الثاني</value></data>
+  <data name="AdvCompareSubmitAction" xml:space="preserve"><value>مقارنة الدليلين</value></data>
+  <data name="AdvCompareSameError" xml:space="preserve"><value>اختر دليلين مختلفين لإجراء المقارنة.</value></data>
+  <data name="AdvCompareNoMatch" xml:space="preserve"><value>لا توجد نتيجة مقارنة موثّقة بين هذين الدليلين.</value></data>
+  <data name="AdvCompareLockedError" xml:space="preserve"><value>تتطلب هذه المقارنة اكتشافًا سابقًا قبل تأكيدها.</value></data>
+  <data name="AdvCompareMatchedBadge" xml:space="preserve"><value>تم تأكيد المقارنة</value></data>
+  <data name="AdvCompareInspectedDetails" xml:space="preserve"><value>التفاصيل المفحوصة</value></data>
+  <data name="AdvCompareNoInspectedDetails" xml:space="preserve"><value>لم تُسجّل تفاصيل مفحوصة لهذا الدليل بعد.</value></data>
+  <data name="AdvCompareConfirmedHeading" xml:space="preserve"><value>المقارنات المؤكّدة</value></data>
+  <data name="AdvCompareNoConfirmed" xml:space="preserve"><value>لم تُؤكّد أي مقارنة بعد.</value></data>
+  <data name="AdvContradictionsSubtitle" xml:space="preserve"><value>اربط إفادة مسجّلة بدليل مكتشف (وتفصيل مفحوص عند الحاجة) للتحقق من وجود تناقض.</value></data>
+  <data name="AdvContradictionPrerequisites" xml:space="preserve"><value>اطرح سؤالًا واحدًا على الأقل في الاستجواب واكتشف دليلًا واحدًا على الأقل أولًا.</value></data>
+  <data name="AdvContradictionStatementLabel" xml:space="preserve"><value>الإفادة المطروحة</value></data>
+  <data name="AdvContradictionEvidenceLabel" xml:space="preserve"><value>الدليل المكتشف</value></data>
+  <data name="AdvContradictionDetailLabel" xml:space="preserve"><value>التفصيل المفحوص (اختياري)</value></data>
+  <data name="AdvContradictionAnyDetail" xml:space="preserve"><value>بدون تفصيل محدد / الدليل كاملًا</value></data>
+  <data name="AdvContradictionSubmitAction" xml:space="preserve"><value>فحص التناقض</value></data>
+  <data name="AdvContradictionMissingInputs" xml:space="preserve"><value>اختر إفادة مسجّلة ودليلًا مكتشفًا.</value></data>
+  <data name="AdvContradictionNoMatch" xml:space="preserve"><value>لم يثبت تناقض بين هذه الإفادة وهذا الدليل.</value></data>
+  <data name="AdvContradictionConfirmedBadge" xml:space="preserve"><value>تم تأكيد التناقض</value></data>
+  <data name="AdvContradictionConfirmedHeading" xml:space="preserve"><value>التناقضات المؤكّدة</value></data>
+  <data name="AdvContradictionNoConfirmed" xml:space="preserve"><value>لم تُؤكّد أي تناقضات بعد.</value></data>
+  <data name="AdvPuzzlesSubtitle" xml:space="preserve"><value>حلّ الألغاز التحليلية المتاحة. الألغاز الاختيارية تظل اختيارية ويمكن إعادة المحاولة.</value></data>
+  <data name="AdvPuzzlesEmpty" xml:space="preserve"><value>لا توجد ألغاز مضافة لهذه القضية.</value></data>
+  <data name="AdvPuzzleSolvedBadge" xml:space="preserve"><value>محلول</value></data>
+  <data name="AdvPuzzleUnsolvedBadge" xml:space="preserve"><value>متاح</value></data>
+  <data name="AdvPuzzleSubmitAction" xml:space="preserve"><value>تحقق من الإجابة</value></data>
+  <data name="AdvPuzzleWrongRetry" xml:space="preserve"><value>الإجابة غير مطابقة. راجع النتائج وحاول مرة أخرى.</value></data>
+  <data name="AdvPuzzleChoiceRequired" xml:space="preserve"><value>اختر أحد الخيارات قبل التحقق.</value></data>
+  <data name="AdvPuzzleTextRequired" xml:space="preserve"><value>اكتب إجابتك قبل التحقق.</value></data>
+  <data name="AdvPuzzleNumberRequired" xml:space="preserve"><value>أدخل رقمًا صحيحًا قبل التحقق.</value></data>
+  <data name="AdvPuzzleTextPlaceholder" xml:space="preserve"><value>اكتب الإجابة</value></data>
+  <data name="AdvPuzzleNumberPlaceholder" xml:space="preserve"><value>أدخل الرقم</value></data>
+  <data name="AdvOrderMoveUp" xml:space="preserve"><value>تحريك لأعلى</value></data>
+  <data name="AdvOrderMoveDown" xml:space="preserve"><value>تحريك لأسفل</value></data>
+  <data name="AdvOrderReset" xml:space="preserve"><value>إعادة الترتيب</value></data>
+  <data name="AdvPuzzlesLockedCount" xml:space="preserve"><value>{0} لغز مقفول</value></data>
+  <data name="AdvPuzzleLockedError" xml:space="preserve"><value>هذا اللغز مقفول حتى تكتمل المتطلبات السابقة.</value></data>
+  <data name="AdvNotebookSubtitle" xml:space="preserve"><value>نظّم ملاحظاتك حسب الفئة. تُحفظ تلقائيًا في هذا المتصفح فقط.</value></data>
+  <data name="AdvNotebookCatObservation" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="AdvNotebookCatQuestion" xml:space="preserve"><value>سؤال</value></data>
+  <data name="AdvNotebookCatTheory" xml:space="preserve"><value>نظرية</value></data>
+  <data name="AdvNotebookSaved" xml:space="preserve"><value>محفوظ محليًا</value></data>
+  <data name="AdvNotebookEmpty" xml:space="preserve"><value>لا توجد ملاحظات في هذه الفئة بعد.</value></data>
+  <data name="AdvNotebookNewHeading" xml:space="preserve"><value>إضافة ملاحظة</value></data>
+  <data name="AdvNotebookCategoryLabel" xml:space="preserve"><value>الفئة</value></data>
+  <data name="AdvNotebookTitleLabel" xml:space="preserve"><value>العنوان</value></data>
+  <data name="AdvNotebookBodyLabel" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="AdvNotebookSaveAction" xml:space="preserve"><value>حفظ الملاحظة</value></data>
+  <data name="AdvNotebookEntriesHeading" xml:space="preserve"><value>الملاحظات المحفوظة</value></data>
+  <data name="AdvNotebookFilterAll" xml:space="preserve"><value>الكل</value></data>
+  <data name="AdvNotebookValidationError" xml:space="preserve"><value>أدخل العنوان والتفاصيل معًا لحفظ الملاحظة.</value></data>
+  <data name="AdvNotebookClearAction" xml:space="preserve"><value>مسح الدفتر</value></data>
+  <data name="AdvNotebookClearConfirmTitle" xml:space="preserve"><value>مسح جميع ملاحظات الدفتر لهذه القضية؟</value></data>
+  <data name="AdvNotebookClearConfirmBody" xml:space="preserve"><value>ستُحذف ملاحظات الدفتر فقط، وتظل الأدلة المكتشفة والمحاضر والنظريات محفوظة.</value></data>
+  <data name="AdvNotebookCleared" xml:space="preserve"><value>تم مسح ملاحظات الدفتر لهذه القضية.</value></data>
+  <data name="AdvHintsSubtitle" xml:space="preserve"><value>اكشف التلميحات تدريجيًا بالترتيب عند الحاجة. تُحسب تكلفة التلميحات محليًا.</value></data>
+  <data name="AdvHintsEmpty" xml:space="preserve"><value>لا توجد تلميحات مضافة لهذه القضية.</value></data>
+  <data name="AdvHintItemTitle" xml:space="preserve"><value>تلميح #{0}</value></data>
+  <data name="AdvHintCostLabel" xml:space="preserve"><value>التكلفة: {0}</value></data>
+  <data name="AdvHintTotalCostLabel" xml:space="preserve"><value>إجمالي التكلفة: {0}</value></data>
+  <data name="AdvHintRevealAction" xml:space="preserve"><value>كشف التلميح</value></data>
+  <data name="AdvHintRevealedBadge" xml:space="preserve"><value>مكشوف</value></data>
+  <data name="AdvHintWaitingBadge" xml:space="preserve"><value>اكشف التلميح السابق أولًا</value></data>
+  <data name="AdvHintLockedBadge" xml:space="preserve"><value>مقفول</value></data>
+  <data name="AdvHintLockedError" xml:space="preserve"><value>هذا التلميح مقفول أو يتطلب كشف التلميح السابق أولًا.</value></data>
+  <data name="AdvTheoriesSubtitle" xml:space="preserve"><value>أنشئ وقارن عدة فرضيات محليًا قبل تقديم الاستنتاج النهائي.</value></data>
+  <data name="AdvTheoriesWorkingDisclaimer" xml:space="preserve"><value>النظريات محفوظة محليًا في هذا المتصفح فقط ولا تؤكد الحل الرسمي للقضية.</value></data>
+  <data name="AdvTheoryNewHeading" xml:space="preserve"><value>تفاصيل الفرضية</value></data>
+  <data name="AdvTheoryTitleLabel" xml:space="preserve"><value>عنوان الفرضية</value></data>
+  <data name="AdvTheorySuspectLabel" xml:space="preserve"><value>المشتبه به</value></data>
+  <data name="AdvTheoryMotiveLabel" xml:space="preserve"><value>الدافع</value></data>
+  <data name="AdvTheorySupportEvidenceLegend" xml:space="preserve"><value>الأدلة المكتشفة المؤيدة</value></data>
+  <data name="AdvTheorySupportReasoningLabel" xml:space="preserve"><value>التبرير المؤيد</value></data>
+  <data name="AdvTheoryOpposeEvidenceLegend" xml:space="preserve"><value>الأدلة المعارضة أو غير المحسومة</value></data>
+  <data name="AdvTheoryOpposeReasoningLabel" xml:space="preserve"><value>النقاط المعارضة أو الفجوات</value></data>
+  <data name="AdvTheorySaveAction" xml:space="preserve"><value>حفظ الفرضية</value></data>
+  <data name="AdvTheoriesListHeading" xml:space="preserve"><value>الفرضيات المحفوظة</value></data>
+  <data name="AdvTheoriesEmpty" xml:space="preserve"><value>لا توجد فرضيات محفوظة بعد. سجّل فرضية أو أكثر للمقارنة.</value></data>
+  <data name="AdvTheoriesNoDiscoveredEvidence" xml:space="preserve"><value>اكتشف أدلة أولًا لإرفاقها بالفرضية.</value></data>
+  <data name="AdvTheorySupportLabel" xml:space="preserve"><value>يدعمها</value></data>
+  <data name="AdvTheoryOpposeLabel" xml:space="preserve"><value>يعارضها / شكوك</value></data>
+  <data name="AdvTheorySendDeduction" xml:space="preserve"><value>تجهيز للاستنتاج</value></data>
+  <data name="AdvTheorySelectedDeduction" xml:space="preserve"><value>مختارة للاستنتاج</value></data>
+  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>تم تجهيز هذه الفرضية محليًا للاستنتاج النهائي (المرحلة 10) دون الجزم بصحتها.</value></data>
+  <data name="AdvTheoryValidationError" xml:space="preserve"><value>أدخل عنوانًا واختر مشتبهًا به ودافعًا.</value></data>
+  <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>حالة حية لأهداف القضية المطلوبة والاختيارية بناءً على تقدمك الحالي في التحقيق.</value></data>
+  <data name="AdvObjectivesEmpty" xml:space="preserve"><value>لا توجد أهداف محددة لهذه القضية.</value></data>
+  <data name="AdvObjectiveCompleted" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="AdvObjectiveModeAll" xml:space="preserve"><value>يتطلب تحقق جميع الشروط</value></data>
+  <data name="AdvObjectiveModeAny" xml:space="preserve"><value>يتطلب تحقق أحد الشروط</value></data>
+  <data name="AdvObjectivesRequiredStat" xml:space="preserve"><value>الأهداف المطلوبة</value></data>
+  <data name="AdvObjectivesOptionalStat" xml:space="preserve"><value>الأهداف الاختيارية</value></data>
+  <data name="AdvObjectivesTotalStat" xml:space="preserve"><value>إجمالي المكتمل</value></data>
 </root>

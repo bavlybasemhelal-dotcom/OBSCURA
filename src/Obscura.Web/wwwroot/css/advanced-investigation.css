@@ -1,0 +1,276 @@
+/* OBSCURA Stage 09 — Advanced Investigation (Suspects, Interrogation, Timeline, Compare, Contradictions, Puzzles, Notebook, Hints, Theories, Objectives) */
+.ob-adv-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.ob-suspect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.ob-suspect-card {
+  display: grid;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .65rem;
+  background: var(--ob-surface-alt, rgba(255, 255, 255, .02));
+}
+
+.ob-suspect-head {
+  display: flex;
+  gap: .85rem;
+  align-items: center;
+}
+
+.ob-suspect-portrait {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border-radius: .5rem;
+  object-fit: cover;
+  border: 1px solid var(--ob-border);
+  flex-shrink: 0;
+  background: var(--ob-background);
+}
+
+.ob-rel-list,
+.ob-question-list,
+.ob-transcript-list,
+.ob-confirmed-list,
+.ob-puzzle-list,
+.ob-note-list,
+.ob-hint-list,
+.ob-theory-list,
+.ob-objective-cards {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ob-rel-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .55rem;
+  background: var(--ob-surface-alt, rgba(255, 255, 255, .02));
+}
+
+.ob-rel-endpoints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+}
+
+.ob-char-tabs,
+.ob-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.ob-char-tabs button[aria-selected="true"],
+.ob-filter-tabs button[aria-pressed="true"] {
+  background: var(--ob-accent);
+  color: var(--ob-background);
+  border-color: var(--ob-accent);
+}
+
+.ob-interrogation-grid,
+.ob-timeline-layout,
+.ob-notebook-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.ob-question-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+
+.ob-question-item.is-locked {
+  opacity: .72;
+  border-style: dashed;
+}
+
+.ob-transcript-entry,
+.ob-confirmed-item,
+.ob-note-card,
+.ob-hint-card,
+.ob-theory-card,
+.ob-puzzle-card,
+.ob-objective-card {
+  display: grid;
+  gap: .55rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .55rem;
+  background: var(--ob-surface-alt, rgba(255, 255, 255, .02));
+}
+
+.ob-objective-card.is-completed,
+.ob-puzzle-card.is-solved,
+.ob-theory-card.is-selected {
+  border-color: var(--ob-accent);
+}
+
+.ob-objective-list li.is-completed {
+  border-inline-start: 3px solid var(--ob-accent);
+  padding-inline-start: .6rem;
+}
+
+.ob-timeline-rail {
+  display: grid;
+  gap: .65rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ob-timeline-btn {
+  inline-size: 100%;
+  text-align: start;
+  display: grid;
+  gap: .25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--ob-border);
+  border-inline-start: 4px solid var(--ob-border);
+  border-radius: .55rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ob-timeline-btn[aria-current="true"] {
+  border-color: var(--ob-accent);
+  border-inline-start-color: var(--ob-accent);
+  background: rgba(212, 175, 55, .08);
+}
+
+.ob-tl-links {
+  display: grid;
+  gap: .5rem;
+}
+
+.ob-divider {
+  border: 0;
+  border-block-start: 1px solid var(--ob-border);
+  margin-block: .75rem;
+}
+
+.ob-compare-selectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: .85rem;
+}
+
+.ob-compare-form {
+  display: grid;
+  gap: .85rem;
+}
+
+.ob-compare-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.ob-compare-thumb {
+  inline-size: 100%;
+  max-block-size: 16rem;
+  object-fit: contain;
+  border: 1px solid var(--ob-border);
+  border-radius: .45rem;
+  background: var(--ob-background);
+}
+
+.ob-puzzle-choices,
+.ob-order-list {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ob-choice-option {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .45rem;
+  cursor: pointer;
+}
+
+.ob-order-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .45rem;
+}
+
+.ob-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  cursor: pointer;
+}
+
+.ob-fieldset {
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  padding: .75rem;
+  margin: 0;
+}
+
+.ob-check-grid {
+  display: grid;
+  gap: .4rem;
+}
+
+.ob-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .ob-interrogation-grid,
+  .ob-timeline-layout,
+  .ob-notebook-layout,
+  .ob-compare-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-timeline-btn,
+  .ob-choice-option,
+  .ob-suspect-card {
+    transition: none;
+  }
+}

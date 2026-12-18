@@ -1,0 +1,127 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model InterrogationWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavInterrogation"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "interrogation";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        requestedCharacterKey = w.RequestedCharacterKey,
+        askUrl = Url.Action("AskQuestion", "Cases", new { slug = w.Case.Slug }),
+        contradictionsUrl = Url.Action("Contradictions", "Cases", new { slug = w.Case.Slug }),
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = w.Case.Slug, mediaId = Guid.Empty })![..^36],
+        characters = w.Characters.Select(c => new
+        {
+            id = c.Id,
+            key = c.Key,
+            name = Pick(c.NameEn, c.NameAr),
+            role = Pick(c.RoleEn, c.RoleAr),
+            portraitMediaId = c.PortraitMediaId,
+            portraitAlt = Pick(c.PortraitAltEn, c.PortraitAltAr)
+        }),
+        questions = w.Questions.Select(q => new
+        {
+            id = q.Id,
+            characterId = q.CharacterId,
+            key = q.Key,
+            order = q.Order,
+            text = Pick(q.QuestionEn, q.QuestionAr),
+            conditionGroupId = q.ConditionGroupId
+        }),
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="interrogation-title"
+         data-ob-interrogation-root
+         data-ob-payload="@payloadJson"
+         data-ask-label="@Text["AdvAskQuestionAction"]"
+         data-asked-label="@Text["AdvQuestionAskedBadge"]"
+         data-locked-label="@Text["AdvQuestionLockedText"]"
+         data-locked-error="@Text["AdvQuestionLockedError"]"
+         data-request-error="@Text["AdvServerCheckError"]"
+         data-no-questions="@Text["AdvInterrogationNoQuestions"]"
+         data-transcript-empty="@Text["AdvTranscriptEmpty"]"
+         data-test-contradiction="@Text["AdvTestContradictionAction"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="interrogation-title">@Text["AdvNavInterrogation"]</h1>
+            <p class="ob-muted">@Text["AdvInterrogationSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info" data-ob-asked-count-badge>0 / @w.Questions.Count</span>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Suspects" asp-route-slug="@w.Case.Slug">@Text["AdvNavSuspects"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@w.Case.Slug">@Text["AdvNavContradictions"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+
+    @if (w.Characters.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["AdvSuspectsEmpty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-char-tabs" role="tablist" aria-label="@Text["AdvNavSuspects"]" data-ob-char-tabs></div>
+
+        <div class="ob-interrogation-grid">
+            <section class="ob-observation-card" aria-labelledby="active-char-heading">
+                <div class="ob-active-char-head" data-ob-active-char-head>
+                    <h2 id="active-char-heading" data-ob-active-char-name></h2>
+                    <p class="ob-muted" data-ob-active-char-role></p>
+                </div>
+                <h3>@Text["AdvAvailableQuestionsHeading"]</h3>
+                <div class="ob-question-list" data-ob-question-list></div>
+            </section>
+
+            <section class="ob-observation-card" aria-labelledby="transcript-heading">
+                <div class="ob-journey-head">
+                    <h2 id="transcript-heading">@Text["AdvTranscriptHeading"]</h2>
+                    <label class="ob-inline-check">
+                        <input type="checkbox" data-ob-transcript-all />
+                        <span>@Text["AdvTranscriptShowAll"]</span>
+                    </label>
+                </div>
+                <div class="ob-transcript-list" data-ob-transcript-list></div>
+            </section>
+        </div>
+    }
+</section>

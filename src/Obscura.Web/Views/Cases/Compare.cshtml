@@ -1,0 +1,122 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model CompareWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavCompare"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "compare";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        requestedFirstKey = w.RequestedFirstKey,
+        requestedSecondKey = w.RequestedSecondKey,
+        checkUrl = Url.Action("CheckComparison", "Cases", new { slug = w.Case.Slug }),
+        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = w.Case.Slug, mediaId = Guid.Empty })![..^36],
+        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = w.Case.Slug }) + "/",
+        evidence = w.Evidence.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            description = Pick(ev.DescriptionEn, ev.DescriptionAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId,
+            thumbnailMediaId = ev.ThumbnailMediaId,
+            thumbnailAlt = Pick(ev.ThumbnailAltEn, ev.ThumbnailAltAr),
+            details = ev.Details.Select(d => new
+            {
+                id = d.Id,
+                label = Pick(d.LabelEn, d.LabelAr),
+                description = Pick(d.DescriptionEn, d.DescriptionAr)
+            })
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="compare-title"
+         data-ob-compare-root
+         data-ob-payload="@payloadJson"
+         data-select-placeholder="@Text["AdvSelectOption"]"
+         data-same-error="@Text["AdvCompareSameError"]"
+         data-no-match="@Text["AdvCompareNoMatch"]"
+         data-locked-error="@Text["AdvCompareLockedError"]"
+         data-request-error="@Text["AdvServerCheckError"]"
+         data-match-badge="@Text["AdvCompareMatchedBadge"]"
+         data-inspected-details-heading="@Text["AdvCompareInspectedDetails"]"
+         data-no-details="@Text["AdvCompareNoInspectedDetails"]"
+         data-no-confirmed="@Text["AdvCompareNoConfirmed"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="compare-title">@Text["AdvNavCompare"]</h1>
+            <p class="ob-muted">@Text["AdvCompareSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@w.Case.Slug">@Text["EngineNavEvidence"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@w.Case.Slug">@Text["AdvNavContradictions"]</a>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+
+    <div class="ob-state" data-ob-compare-need-two hidden>
+        <span class="ob-state__icon" aria-hidden="true">◇</span>
+        <p>@Text["AdvCompareNeedTwoEvidence"]</p>
+        <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@w.Case.Slug">@Text["EngineNavScenes"]</a>
+    </div>
+
+    <div data-ob-compare-main hidden>
+        <form class="ob-compare-form" data-ob-compare-form>
+            <div class="ob-compare-selectors">
+                <div class="ob-field">
+                    <label for="compare-first">@Text["AdvCompareFirstLabel"]</label>
+                    <select id="compare-first" data-ob-compare-first required></select>
+                </div>
+                <div class="ob-field">
+                    <label for="compare-second">@Text["AdvCompareSecondLabel"]</label>
+                    <select id="compare-second" data-ob-compare-second required></select>
+                </div>
+            </div>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button">@Text["AdvCompareSubmitAction"]</button>
+            </div>
+        </form>
+
+        <div class="ob-compare-panes">
+            <article class="ob-observation-card" data-ob-compare-pane-a></article>
+            <article class="ob-observation-card" data-ob-compare-pane-b></article>
+        </div>
+
+        <section class="ob-observation-card" aria-labelledby="compare-confirmed-heading">
+            <h2 id="compare-confirmed-heading">@Text["AdvCompareConfirmedHeading"]</h2>
+            <div class="ob-confirmed-list" data-ob-compare-confirmed></div>
+        </section>
+    </div>
+</section>

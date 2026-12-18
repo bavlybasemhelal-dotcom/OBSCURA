@@ -1,0 +1,87 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model ObjectivesWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavObjectives"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "objectives";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        objectives = w.Objectives.Select(o => new
+        {
+            id = o.Id,
+            key = o.Key,
+            label = Pick(o.LabelEn, o.LabelAr),
+            isRequired = o.IsRequired,
+            conditionGroupId = o.ConditionGroupId
+        }),
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="objectives-title"
+         data-ob-objectives-root
+         data-ob-payload="@payloadJson"
+         data-required-badge="@Text["JourneyObjectiveRequired"]"
+         data-optional-badge="@Text["JourneyObjectiveOptional"]"
+         data-complete-badge="@Text["AdvObjectiveCompleted"]"
+         data-pending-badge="@Text["JourneyRoomStatusPending"]"
+         data-mode-all="@Text["AdvObjectiveModeAll"]"
+         data-mode-any="@Text["AdvObjectiveModeAny"]"
+         data-empty-label="@Text["AdvObjectivesEmpty"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="objectives-title">@Text["AdvNavObjectives"]</h1>
+            <p class="ob-muted">@Text["AdvObjectivesSubtitle"]</p>
+        </div>
+        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Room" asp-route-slug="@w.Case.Slug">@Text["JourneyRoomTitle"]</a>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+
+    <div class="ob-journey-stats">
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["AdvObjectivesRequiredStat"]</span>
+            <strong data-ob-obj-required-count>0 / 0</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["AdvObjectivesOptionalStat"]</span>
+            <strong data-ob-obj-optional-count>0 / 0</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["AdvObjectivesTotalStat"]</span>
+            <strong data-ob-obj-total-count>0 / @w.Objectives.Count</strong>
+        </article>
+    </div>
+
+    <div class="ob-objective-cards" data-ob-objective-cards></div>
+</section>

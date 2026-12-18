@@ -581,4 +581,150 @@
   <data name="EngineMoveCard" xml:space="preserve"><value>Use the arrow keys to move this card.</value></data>
   <data name="EngineBoardLinkLimit" xml:space="preserve"><value>The board can hold up to 120 connections.</value></data>
   <data name="EngineBoardSaveError" xml:space="preserve"><value>Board changes could not be saved. The case revision may have changed or progress may be full.</value></data>
+  <data name="AdvNavSuspects" xml:space="preserve"><value>Suspects &amp; Relationships</value></data>
+  <data name="AdvNavInterrogation" xml:space="preserve"><value>Interrogation</value></data>
+  <data name="AdvNavTimeline" xml:space="preserve"><value>Timeline</value></data>
+  <data name="AdvNavCompare" xml:space="preserve"><value>Evidence Comparison</value></data>
+  <data name="AdvNavContradictions" xml:space="preserve"><value>Contradictions</value></data>
+  <data name="AdvNavPuzzles" xml:space="preserve"><value>Puzzle Lab</value></data>
+  <data name="AdvNavNotebook" xml:space="preserve"><value>Notebook</value></data>
+  <data name="AdvNavHints" xml:space="preserve"><value>Hint Center</value></data>
+  <data name="AdvNavTheories" xml:space="preserve"><value>Theory Builder</value></data>
+  <data name="AdvNavObjectives" xml:space="preserve"><value>Objectives</value></data>
+  <data name="AdvRoomStage10Notice" xml:space="preserve"><value>Available in Stage 10 (Final Deduction &amp; Case Results).</value></data>
+  <data name="AdvSelectOption" xml:space="preserve"><value>Select…</value></data>
+  <data name="AdvServerCheckError" xml:space="preserve"><value>Could not complete the check. Refresh the page and try again.</value></data>
+  <data name="AdvQuestionsCountLabel" xml:space="preserve"><value>Questions</value></data>
+  <data name="AdvTimelineEventsCountLabel" xml:space="preserve"><value>Events</value></data>
+  <data name="AdvHintsCountLabel" xml:space="preserve"><value>Hints</value></data>
+  <data name="AdvCompareShortDesc" xml:space="preserve"><value>Place two discovered clues side-by-side.</value></data>
+  <data name="AdvContradictionsShortDesc" xml:space="preserve"><value>Test a statement against discovered evidence.</value></data>
+  <data name="AdvNotebookShortDesc" xml:space="preserve"><value>Categorized observations, questions, and theories.</value></data>
+  <data name="AdvTheoriesShortDesc" xml:space="preserve"><value>Build competing hypotheses for deduction.</value></data>
+  <data name="AdvSuspectsSubtitle" xml:space="preserve"><value>Review known backgrounds, potential motives, and case relationships.</value></data>
+  <data name="AdvSuspectsEmpty" xml:space="preserve"><value>No characters are listed for this case.</value></data>
+  <data name="AdvSuspectMotiveLabel" xml:space="preserve"><value>Potential motive</value></data>
+  <data name="AdvInterrogateAction" xml:space="preserve"><value>Interrogate</value></data>
+  <data name="AdvRelationshipsHeading" xml:space="preserve"><value>Relationship Board</value></data>
+  <data name="AdvRelationshipsSubtitle" xml:space="preserve"><value>Verified links between people in this case. Some links appear after further findings.</value></data>
+  <data name="AdvRelationshipsLockedCount" xml:space="preserve"><value>{0} locked link(s)</value></data>
+  <data name="AdvRelationshipsEmpty" xml:space="preserve"><value>No unlocked relationships are visible yet.</value></data>
+  <data name="AdvInterrogationSubtitle" xml:space="preserve"><value>Choose a person and ask available questions. Finding new clues can unlock follow-up questions.</value></data>
+  <data name="AdvAvailableQuestionsHeading" xml:space="preserve"><value>Questions</value></data>
+  <data name="AdvAskQuestionAction" xml:space="preserve"><value>Ask</value></data>
+  <data name="AdvQuestionAskedBadge" xml:space="preserve"><value>Asked</value></data>
+  <data name="AdvQuestionLockedText" xml:space="preserve"><value>Locked follow-up question — discover more clues or progress to unlock.</value></data>
+  <data name="AdvQuestionLockedError" xml:space="preserve"><value>This question is still locked. Discover the required clues first.</value></data>
+  <data name="AdvInterrogationNoQuestions" xml:space="preserve"><value>No questions are configured for this character.</value></data>
+  <data name="AdvTranscriptHeading" xml:space="preserve"><value>Transcript</value></data>
+  <data name="AdvTranscriptShowAll" xml:space="preserve"><value>Show all characters</value></data>
+  <data name="AdvTranscriptEmpty" xml:space="preserve"><value>No statements recorded yet. Ask an available question to begin the transcript.</value></data>
+  <data name="AdvTestContradictionAction" xml:space="preserve"><value>Test for contradiction</value></data>
+  <data name="AdvTimelineSubtitle" xml:space="preserve"><value>Inspect ordered events and compare chronology against recorded statements.</value></data>
+  <data name="AdvTimelineEmpty" xml:space="preserve"><value>No timeline events are listed for this case.</value></data>
+  <data name="AdvTimelineSelectPrompt" xml:space="preserve"><value>Select a timeline event to review its details and linked records.</value></data>
+  <data name="AdvTimelineLinkedEvidence" xml:space="preserve"><value>Linked evidence</value></data>
+  <data name="AdvTimelineEvidenceUndiscovered" xml:space="preserve"><value>Linked evidence has not been discovered yet.</value></data>
+  <data name="AdvTimelineLinkedStatement" xml:space="preserve"><value>Linked statement</value></data>
+  <data name="AdvTimelineStatementUnasked" xml:space="preserve"><value>Linked question has not been asked yet.</value></data>
+  <data name="AdvTimelineCompareHeading" xml:space="preserve"><value>Compare with a recorded statement</value></data>
+  <data name="AdvTimelineCompareLabel" xml:space="preserve"><value>Recorded statement</value></data>
+  <data name="AdvTimelineNoStatementsYet" xml:space="preserve"><value>Ask questions in Interrogation to compare statements against the timeline.</value></data>
+  <data name="AdvCompareSubtitle" xml:space="preserve"><value>Select two different discovered clues to inspect side-by-side and check for an authored link.</value></data>
+  <data name="AdvCompareNeedTwoEvidence" xml:space="preserve"><value>Discover at least two evidence items before comparing them.</value></data>
+  <data name="AdvCompareFirstLabel" xml:space="preserve"><value>First evidence item</value></data>
+  <data name="AdvCompareSecondLabel" xml:space="preserve"><value>Second evidence item</value></data>
+  <data name="AdvCompareSubmitAction" xml:space="preserve"><value>Compare pair</value></data>
+  <data name="AdvCompareSameError" xml:space="preserve"><value>Choose two different evidence items to compare.</value></data>
+  <data name="AdvCompareNoMatch" xml:space="preserve"><value>No documented comparison finding connects this pair.</value></data>
+  <data name="AdvCompareLockedError" xml:space="preserve"><value>This comparison requires an earlier discovery before it can be confirmed.</value></data>
+  <data name="AdvCompareMatchedBadge" xml:space="preserve"><value>Comparison confirmed</value></data>
+  <data name="AdvCompareInspectedDetails" xml:space="preserve"><value>Inspected details</value></data>
+  <data name="AdvCompareNoInspectedDetails" xml:space="preserve"><value>No inspected details recorded for this item yet.</value></data>
+  <data name="AdvCompareConfirmedHeading" xml:space="preserve"><value>Confirmed comparisons</value></data>
+  <data name="AdvCompareNoConfirmed" xml:space="preserve"><value>No comparisons have been confirmed yet.</value></data>
+  <data name="AdvContradictionsSubtitle" xml:space="preserve"><value>Pair an asked statement with discovered evidence (and an inspected detail when relevant) to check for a contradiction.</value></data>
+  <data name="AdvContradictionPrerequisites" xml:space="preserve"><value>Ask at least one question in Interrogation and discover at least one piece of evidence first.</value></data>
+  <data name="AdvContradictionStatementLabel" xml:space="preserve"><value>Asked statement</value></data>
+  <data name="AdvContradictionEvidenceLabel" xml:space="preserve"><value>Discovered evidence</value></data>
+  <data name="AdvContradictionDetailLabel" xml:space="preserve"><value>Inspected detail (optional)</value></data>
+  <data name="AdvContradictionAnyDetail" xml:space="preserve"><value>None / whole evidence</value></data>
+  <data name="AdvContradictionSubmitAction" xml:space="preserve"><value>Check contradiction</value></data>
+  <data name="AdvContradictionMissingInputs" xml:space="preserve"><value>Select both a recorded statement and a discovered evidence item.</value></data>
+  <data name="AdvContradictionNoMatch" xml:space="preserve"><value>No contradiction was confirmed for this statement and evidence pairing.</value></data>
+  <data name="AdvContradictionConfirmedBadge" xml:space="preserve"><value>Contradiction confirmed</value></data>
+  <data name="AdvContradictionConfirmedHeading" xml:space="preserve"><value>Confirmed contradictions</value></data>
+  <data name="AdvContradictionNoConfirmed" xml:space="preserve"><value>No contradictions have been confirmed yet.</value></data>
+  <data name="AdvPuzzlesSubtitle" xml:space="preserve"><value>Solve available analytical puzzles. Optional puzzles remain optional and retries are allowed.</value></data>
+  <data name="AdvPuzzlesEmpty" xml:space="preserve"><value>No puzzles are configured for this case.</value></data>
+  <data name="AdvPuzzleSolvedBadge" xml:space="preserve"><value>Solved</value></data>
+  <data name="AdvPuzzleUnsolvedBadge" xml:space="preserve"><value>Open</value></data>
+  <data name="AdvPuzzleSubmitAction" xml:space="preserve"><value>Check answer</value></data>
+  <data name="AdvPuzzleWrongRetry" xml:space="preserve"><value>That answer did not match. Review your findings and try again.</value></data>
+  <data name="AdvPuzzleChoiceRequired" xml:space="preserve"><value>Choose an option before checking your answer.</value></data>
+  <data name="AdvPuzzleTextRequired" xml:space="preserve"><value>Enter an answer before checking.</value></data>
+  <data name="AdvPuzzleNumberRequired" xml:space="preserve"><value>Enter a valid number before checking.</value></data>
+  <data name="AdvPuzzleTextPlaceholder" xml:space="preserve"><value>Type your answer</value></data>
+  <data name="AdvPuzzleNumberPlaceholder" xml:space="preserve"><value>Enter a number</value></data>
+  <data name="AdvOrderMoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="AdvOrderMoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="AdvOrderReset" xml:space="preserve"><value>Reset order</value></data>
+  <data name="AdvPuzzlesLockedCount" xml:space="preserve"><value>{0} locked puzzle(s)</value></data>
+  <data name="AdvPuzzleLockedError" xml:space="preserve"><value>This puzzle is locked until its prerequisite findings are complete.</value></data>
+  <data name="AdvNotebookSubtitle" xml:space="preserve"><value>Organize personal notes by category. Saved automatically in this browser only.</value></data>
+  <data name="AdvNotebookCatObservation" xml:space="preserve"><value>Observation</value></data>
+  <data name="AdvNotebookCatQuestion" xml:space="preserve"><value>Question</value></data>
+  <data name="AdvNotebookCatTheory" xml:space="preserve"><value>Theory</value></data>
+  <data name="AdvNotebookSaved" xml:space="preserve"><value>Saved locally</value></data>
+  <data name="AdvNotebookEmpty" xml:space="preserve"><value>No notebook entries in this category yet.</value></data>
+  <data name="AdvNotebookNewHeading" xml:space="preserve"><value>Add note</value></data>
+  <data name="AdvNotebookCategoryLabel" xml:space="preserve"><value>Category</value></data>
+  <data name="AdvNotebookTitleLabel" xml:space="preserve"><value>Heading</value></data>
+  <data name="AdvNotebookBodyLabel" xml:space="preserve"><value>Details</value></data>
+  <data name="AdvNotebookSaveAction" xml:space="preserve"><value>Save note</value></data>
+  <data name="AdvNotebookEntriesHeading" xml:space="preserve"><value>Saved notes</value></data>
+  <data name="AdvNotebookFilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="AdvNotebookValidationError" xml:space="preserve"><value>Enter both a heading and details for your note.</value></data>
+  <data name="AdvNotebookClearAction" xml:space="preserve"><value>Clear notebook</value></data>
+  <data name="AdvNotebookClearConfirmTitle" xml:space="preserve"><value>Clear all notebook entries for this case?</value></data>
+  <data name="AdvNotebookClearConfirmBody" xml:space="preserve"><value>Only your notebook entries will be removed. Discovered clues, transcripts, and theories remain intact.</value></data>
+  <data name="AdvNotebookCleared" xml:space="preserve"><value>Notebook entries were cleared for this case.</value></data>
+  <data name="AdvHintsSubtitle" xml:space="preserve"><value>Reveal hints gradually in order when you need a nudge. Hint cost is tracked locally.</value></data>
+  <data name="AdvHintsEmpty" xml:space="preserve"><value>No hints are configured for this case.</value></data>
+  <data name="AdvHintItemTitle" xml:space="preserve"><value>Hint #{0}</value></data>
+  <data name="AdvHintCostLabel" xml:space="preserve"><value>Cost: {0}</value></data>
+  <data name="AdvHintTotalCostLabel" xml:space="preserve"><value>Total cost: {0}</value></data>
+  <data name="AdvHintRevealAction" xml:space="preserve"><value>Reveal hint</value></data>
+  <data name="AdvHintRevealedBadge" xml:space="preserve"><value>Revealed</value></data>
+  <data name="AdvHintWaitingBadge" xml:space="preserve"><value>Reveal previous hint first</value></data>
+  <data name="AdvHintLockedBadge" xml:space="preserve"><value>Locked</value></data>
+  <data name="AdvHintLockedError" xml:space="preserve"><value>This hint is locked or requires revealing an earlier hint first.</value></data>
+  <data name="AdvTheoriesSubtitle" xml:space="preserve"><value>Draft and compare multiple competing hypotheses locally before submitting a final deduction.</value></data>
+  <data name="AdvTheoriesWorkingDisclaimer" xml:space="preserve"><value>Working theories are personal notes stored only in this browser and do not confirm the official solution.</value></data>
+  <data name="AdvTheoryNewHeading" xml:space="preserve"><value>Hypothesis details</value></data>
+  <data name="AdvTheoryTitleLabel" xml:space="preserve"><value>Hypothesis title</value></data>
+  <data name="AdvTheorySuspectLabel" xml:space="preserve"><value>Suspect</value></data>
+  <data name="AdvTheoryMotiveLabel" xml:space="preserve"><value>Motive</value></data>
+  <data name="AdvTheorySupportEvidenceLegend" xml:space="preserve"><value>Supporting discovered evidence</value></data>
+  <data name="AdvTheorySupportReasoningLabel" xml:space="preserve"><value>Supporting reasoning</value></data>
+  <data name="AdvTheoryOpposeEvidenceLegend" xml:space="preserve"><value>Opposing or unresolved evidence</value></data>
+  <data name="AdvTheoryOpposeReasoningLabel" xml:space="preserve"><value>Opposing reasoning / gaps</value></data>
+  <data name="AdvTheorySaveAction" xml:space="preserve"><value>Save hypothesis</value></data>
+  <data name="AdvTheoriesListHeading" xml:space="preserve"><value>Saved hypotheses</value></data>
+  <data name="AdvTheoriesEmpty" xml:space="preserve"><value>No hypotheses saved yet. Record one or more working theories to compare leads.</value></data>
+  <data name="AdvTheoriesNoDiscoveredEvidence" xml:space="preserve"><value>Discover evidence first to attach it to a hypothesis.</value></data>
+  <data name="AdvTheorySupportLabel" xml:space="preserve"><value>Supports</value></data>
+  <data name="AdvTheoryOpposeLabel" xml:space="preserve"><value>Opposes / doubts</value></data>
+  <data name="AdvTheorySendDeduction" xml:space="preserve"><value>Prepare for deduction</value></data>
+  <data name="AdvTheorySelectedDeduction" xml:space="preserve"><value>Selected for deduction</value></data>
+  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>This hypothesis is staged locally for final deduction (Stage 10) without asserting truth.</value></data>
+  <data name="AdvTheoryValidationError" xml:space="preserve"><value>Enter a title and choose both a suspect and a motive.</value></data>
+  <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>Live status of required and optional case objectives derived from your current investigation progress.</value></data>
+  <data name="AdvObjectivesEmpty" xml:space="preserve"><value>No objectives are defined for this case.</value></data>
+  <data name="AdvObjectiveCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="AdvObjectiveModeAll" xml:space="preserve"><value>Requires all conditions</value></data>
+  <data name="AdvObjectiveModeAny" xml:space="preserve"><value>Requires any condition</value></data>
+  <data name="AdvObjectivesRequiredStat" xml:space="preserve"><value>Required objectives</value></data>
+  <data name="AdvObjectivesOptionalStat" xml:space="preserve"><value>Optional objectives</value></data>
+  <data name="AdvObjectivesTotalStat" xml:space="preserve"><value>Total completed</value></data>
 </root>

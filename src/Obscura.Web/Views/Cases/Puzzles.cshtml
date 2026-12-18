@@ -1,0 +1,109 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model PuzzleLabWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["AdvNavPuzzles"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "puzzles";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        checkUrl = Url.Action("CheckPuzzle", "Cases", new { slug = w.Case.Slug }),
+        puzzles = w.Puzzles.Select(p => new
+        {
+            id = p.Id,
+            key = p.Key,
+            order = p.Order,
+            kind = (int)p.Kind,
+            kindLabel = Text[$"PuzzleKind.{p.Kind}"].Value,
+            prompt = Pick(p.PromptEn, p.PromptAr),
+            conditionGroupId = p.ConditionGroupId,
+            requiredForObjective = p.RequiredForObjective,
+            options = p.Options.Select(o => new
+            {
+                id = o.Id,
+                key = o.Key,
+                order = o.Order,
+                text = Pick(o.TextEn, o.TextAr)
+            })
+        }),
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="puzzles-title"
+         data-ob-puzzles-root
+         data-ob-payload="@payloadJson"
+         data-solved-badge="@Text["AdvPuzzleSolvedBadge"]"
+         data-unsolved-badge="@Text["AdvPuzzleUnsolvedBadge"]"
+         data-optional-badge="@Text["JourneyObjectiveOptional"]"
+         data-required-badge="@Text["JourneyObjectiveRequired"]"
+         data-submit-label="@Text["AdvPuzzleSubmitAction"]"
+         data-retry-label="@Text["AdvPuzzleWrongRetry"]"
+         data-choice-required="@Text["AdvPuzzleChoiceRequired"]"
+         data-text-required="@Text["AdvPuzzleTextRequired"]"
+         data-number-required="@Text["AdvPuzzleNumberRequired"]"
+         data-text-placeholder="@Text["AdvPuzzleTextPlaceholder"]"
+         data-number-placeholder="@Text["AdvPuzzleNumberPlaceholder"]"
+         data-move-up="@Text["AdvOrderMoveUp"]"
+         data-move-down="@Text["AdvOrderMoveDown"]"
+         data-reset-order="@Text["AdvOrderReset"]"
+         data-locked-template="@Text["AdvPuzzlesLockedCount", "{count}"]"
+         data-locked-error="@Text["AdvPuzzleLockedError"]"
+         data-request-error="@Text["AdvServerCheckError"]"
+         data-unlock-notice="@Text["EngineUnlockNotice"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="puzzles-title">@Text["AdvNavPuzzles"]</h1>
+            <p class="ob-muted">@Text["AdvPuzzlesSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <span class="ob-badge ob-tone--info" data-ob-puzzles-count-badge>0 / @w.Puzzles.Count</span>
+            <span class="ob-badge ob-tone--warning" data-ob-puzzles-locked-badge hidden></span>
+        </div>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+
+    @if (w.Puzzles.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["AdvPuzzlesEmpty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-puzzle-list" data-ob-puzzle-list></div>
+    }
+</section>
