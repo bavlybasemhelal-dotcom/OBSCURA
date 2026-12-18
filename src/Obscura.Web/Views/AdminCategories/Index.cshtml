@@ -1,0 +1,108 @@
+@model Obscura.Web.ViewModels.Admin.CategoryManagementViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["AdminCategoriesLink"];
+    ViewData["AdminNav"] = "categories";
+    var formModel = Model.EditInput ?? Model.CreateInput;
+    var isEditing = Model.EditInput is not null;
+}
+
+@section WorkspaceNavigation {
+    <partial name="_AdminWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="categories-title">
+    <h1 id="categories-title">@Text["AdminCategoriesLink"]</h1>
+    <partial name="_AdminFeedback" />
+
+    <form asp-controller="AdminCategories" asp-action="@(isEditing ? "Edit" : "Create")" method="post" class="ob-form" data-ob-validation>
+        @if (isEditing)
+        {
+            <input type="hidden" name="Id" value="@formModel.Id" />
+        }
+        <div asp-validation-summary="ModelOnly" class="ob-alert ob-tone--danger"></div>
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label for="cat-slug">@Text["AdminCategorySlug"]</label>
+                <input id="cat-slug" name="Slug" value="@formModel.Slug" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$"
+                       data-ob-error="cat-slug-err" data-required-message="@Text["AdminSlugRequired"]" data-invalid-message="@Text["AdminKeyFormat"]" />
+                <span id="cat-slug-err" class="ob-field__error" asp-validation-for="CreateInput.Slug"></span>
+            </div>
+            <div class="ob-field">
+                <label for="cat-name-en">@Text["AdminCategoryNameEn"]</label>
+                <input id="cat-name-en" name="NameEn" value="@formModel.NameEn" required
+                       data-ob-error="cat-name-en-err" data-required-message="@Text["AdminNameEnRequired"]" />
+                <span id="cat-name-en-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="cat-name-ar">@Text["AdminCategoryNameAr"]</label>
+                <input id="cat-name-ar" name="NameAr" value="@formModel.NameAr" dir="rtl" required
+                       data-ob-error="cat-name-ar-err" data-required-message="@Text["AdminNameArRequired"]" />
+                <span id="cat-name-ar-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="cat-desc-en">@Text["AdminCategoryDescEn"]</label>
+                <input id="cat-desc-en" name="DescriptionEn" value="@formModel.DescriptionEn" />
+            </div>
+            <div class="ob-field">
+                <label for="cat-desc-ar">@Text["AdminCategoryDescAr"]</label>
+                <input id="cat-desc-ar" name="DescriptionAr" value="@formModel.DescriptionAr" dir="rtl" />
+            </div>
+        </div>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button">@Text[isEditing ? "AdminEditCategory" : "AdminCreateCategory"]</button>
+            @if (isEditing)
+            {
+                <a class="ob-button ob-button--secondary" asp-action="Index">@Text["AdminCancel"]</a>
+            }
+        </div>
+    </form>
+</section>
+
+<section class="ob-card" aria-labelledby="categories-list-title">
+    <h2 id="categories-list-title">@Text["AdminCategoriesLink"] (@Model.Categories.Count)</h2>
+    @if (Model.Categories.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["EmptyTitle"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-table-wrap">
+            <table class="ob-table">
+                <thead>
+                    <tr>
+                        <th>@Text["AdminCategorySlug"]</th>
+                        <th>@Text["AdminCategoryNameEn"]</th>
+                        <th>@Text["AdminCategoryNameAr"]</th>
+                        <th>@Text["AdminCaseCount"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <tr>
+                            <td><code>@cat.Slug</code></td>
+                            <td>@cat.NameEn</td>
+                            <td dir="rtl">@cat.NameAr</td>
+                            <td>@cat.CaseCount</td>
+                            <td>
+                                <div class="ob-actions">
+                                    <a class="ob-button ob-button--secondary" asp-action="Index" asp-route-editId="@cat.Id">@Text["AdminEdit"]</a>
+                                    <form asp-action="Delete" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                                        <input type="hidden" name="id" value="@cat.Id" />
+                                        <button type="submit" class="ob-button ob-button--danger">@Text["AdminDeleteCategory"]</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

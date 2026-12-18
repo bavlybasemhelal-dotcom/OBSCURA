@@ -1,0 +1,125 @@
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.MediaLibraryViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = $"{Text["AdminMediaLibrary"]} — {Model.Case.Code}";
+    ViewData["AdminNav"] = "cases";
+}
+
+@section WorkspaceNavigation {
+    <partial name="_AdminWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="media-title">
+    <div class="ob-admin-head">
+        <div>
+            <p class="ob-eyebrow">@Model.Case.Code · #@Model.Case.Revision</p>
+            <h1 id="media-title">@Text["AdminMediaLibrary"]</h1>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button ob-button--secondary" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="metadata">@Text["AdminOpenStudio"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Index">@Text["AdminBackToCases"]</a>
+        </div>
+    </div>
+
+    <partial name="_AdminFeedback" />
+
+    <form asp-action="Upload" asp-route-caseId="@Model.Case.Id" method="post" enctype="multipart/form-data" class="ob-form" data-ob-validation data-ob-media-upload>
+        <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" />
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label for="media-file">@Text["AdminMediaFileLabel"]</label>
+                <input id="media-file" name="File" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required />
+            </div>
+            <div class="ob-field">
+                <label for="media-role">@Text["AdminMediaRoleLabel"]</label>
+                <select id="media-role" name="Role" data-ob-media-role>
+                    @foreach (var role in Enum.GetValues<MediaRole>())
+                    {
+                        <option value="@role">@role</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="media-access">@Text["AdminMediaAccessLabel"]</label>
+                <select id="media-access" name="Access" data-ob-media-access>
+                    @foreach (var access in Enum.GetValues<MediaAccess>())
+                    {
+                        <option value="@access">@access</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="media-alt-en">@Text["AdminAltEnLabel"]</label>
+                <input id="media-alt-en" name="AltEn" />
+            </div>
+            <div class="ob-field">
+                <label for="media-alt-ar">@Text["AdminAltArLabel"]</label>
+                <input id="media-alt-ar" name="AltAr" dir="rtl" />
+            </div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminUploadMedia"]</button>
+    </form>
+</section>
+
+<section class="ob-card" aria-labelledby="media-gallery-title">
+    <h2 id="media-gallery-title">@Text["AdminMediaLibrary"] (@Model.Items.Count)</h2>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["EmptyTitle"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-media-grid">
+            @foreach (var item in Model.Items)
+            {
+                <article class="ob-subcard">
+                    <img class="ob-media-thumb" src="@Url.Action("File", new { caseId = Model.Case.Id, mediaId = item.Id })" alt="@item.AltEn" loading="lazy" />
+                    <p><strong>@item.OriginalName</strong></p>
+                    <p class="ob-muted"><small>@item.Role · @item.Access · @item.Width×@item.Height · @(item.SizeBytes / 1024) KB</small></p>
+                    <form asp-action="Update" asp-route-caseId="@Model.Case.Id" asp-route-mediaId="@item.Id" method="post" class="ob-form">
+                        <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" />
+                        <input type="hidden" name="MediaId" value="@item.Id" />
+                        <div class="ob-field">
+                            <label>@Text["AdminMediaRoleLabel"]</label>
+                            <select name="Role">
+                                @foreach (var role in Enum.GetValues<MediaRole>())
+                                {
+                                    <option value="@role" selected="@(item.Role == role)">@role</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="ob-field">
+                            <label>@Text["AdminMediaAccessLabel"]</label>
+                            <select name="Access">
+                                @foreach (var access in Enum.GetValues<MediaAccess>())
+                                {
+                                    <option value="@access" selected="@(item.Access == access)">@access</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="ob-field">
+                            <label>@Text["AdminAltEnLabel"]</label>
+                            <input name="AltEn" value="@item.AltEn" />
+                        </div>
+                        <div class="ob-field">
+                            <label>@Text["AdminAltArLabel"]</label>
+                            <input name="AltAr" value="@item.AltAr" dir="rtl" />
+                        </div>
+                        <div class="ob-actions">
+                            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
+                        </div>
+                    </form>
+                    <form asp-action="Delete" asp-route-caseId="@Model.Case.Id" asp-route-mediaId="@item.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                        <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" />
+                        <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+                    </form>
+                </article>
+            }
+        </div>
+    }
+</section>

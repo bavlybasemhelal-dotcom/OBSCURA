@@ -1,0 +1,103 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CasePreviewViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = $"{Text["AdminPreviewCase"]} — {Model.Case.Code}";
+    ViewData["AdminNav"] = "cases";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+}
+
+@section WorkspaceNavigation {
+    <partial name="_AdminWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="preview-title">
+    <div class="ob-admin-head">
+        <div>
+            <p class="ob-eyebrow">@Model.Case.Code · #@Model.Case.Revision</p>
+            <h1 id="preview-title">@Pick(Model.Case.TitleEn, Model.Case.TitleAr)</h1>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="validate">@Text["StepValidate"]</a>
+            <a class="ob-button ob-button--secondary" asp-action="Playtest" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
+        </div>
+    </div>
+
+    <p class="ob-alert ob-tone--info" role="note">@Text["AdminPreviewNotice"]</p>
+    <p>@Pick(Model.Case.SummaryEn, Model.Case.SummaryAr)</p>
+    <p class="ob-muted">@Pick(Model.Case.BriefingEn, Model.Case.BriefingAr)</p>
+
+    @if (Model.Case.CoverMediaId is Guid coverId)
+    {
+        <img class="ob-preview-hero" src="@Url.Action("File", "AdminMedia", new { caseId = Model.Case.Id, mediaId = coverId })"
+             alt="@Pick(Model.Media.FirstOrDefault(m => m.Id == coverId)?.AltEn, Model.Media.FirstOrDefault(m => m.Id == coverId)?.AltAr)" />
+    }
+</section>
+
+<section class="ob-card" aria-labelledby="preview-story">
+    <h2 id="preview-story">@Text["StepStory"] (@Model.StoryChapters.Count)</h2>
+    @foreach (var ch in Model.StoryChapters)
+    {
+        <article class="ob-subcard">
+            <h3>@ch.Order. @Pick(ch.TitleEn, ch.TitleAr)</h3>
+            <p>@Pick(ch.BodyEn, ch.BodyAr)</p>
+        </article>
+    }
+</section>
+
+<section class="ob-card" aria-labelledby="preview-locations">
+    <h2 id="preview-locations">@Text["StepLocations"] (@Model.Locations.Count)</h2>
+    <div class="ob-grid-2">
+        @foreach (var loc in Model.Locations)
+        {
+            var spots = Model.Hotspots.Where(h => h.LocationId == loc.Id).ToList();
+            <article class="ob-subcard">
+                <h3>@Pick(loc.TitleEn, loc.TitleAr) <code>@loc.Key</code></h3>
+                <p class="ob-muted">@Pick(loc.DescriptionEn, loc.DescriptionAr)</p>
+                <p><small>@Text["AdminHotspotsTitle"]: @spots.Count</small></p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="ob-card" aria-labelledby="preview-cast">
+    <h2 id="preview-cast">@Text["StepCharacters"] (@Model.Characters.Count) &amp; @Text["StepEvidence"] (@Model.Evidence.Count)</h2>
+    <div class="ob-grid-2">
+        <div class="ob-subcard">
+            <h3>@Text["StepCharacters"]</h3>
+            <ul>
+                @foreach (var c in Model.Characters)
+                {
+                    <li><strong>@Pick(c.NameEn, c.NameAr)</strong> — @Pick(c.RoleEn, c.RoleAr)</li>
+                }
+            </ul>
+        </div>
+        <div class="ob-subcard">
+            <h3>@Text["StepEvidence"]</h3>
+            <ul>
+                @foreach (var e in Model.Evidence)
+                {
+                    <li><strong>@Pick(e.NameEn, e.NameAr)</strong> (<code>@e.Kind</code>)</li>
+                }
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="ob-card" aria-labelledby="preview-solution">
+    <h2 id="preview-solution">@Text["StepSolution"] <span class="ob-badge ob-tone--warning">@Text["AdminPrivateBadge"]</span></h2>
+    @if (Model.Solution is not null)
+    {
+        <p>@Pick(Model.Solution.ExplanationEn, Model.Solution.ExplanationAr)</p>
+    }
+    @foreach (var end in Model.EndingChapters)
+    {
+        <article class="ob-subcard">
+            <h3>@end.Order. @Pick(end.TitleEn, end.TitleAr)</h3>
+            <p>@Pick(end.BodyEn, end.BodyAr)</p>
+        </article>
+    }
+</section>

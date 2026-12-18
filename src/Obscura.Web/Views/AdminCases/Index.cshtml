@@ -1,0 +1,112 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseListViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["AdminCasesLink"];
+    ViewData["AdminNav"] = "cases";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+@section WorkspaceNavigation {
+    <partial name="_AdminWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="cases-title">
+    <div class="ob-admin-head">
+        <h1 id="cases-title">@Text["AdminCasesLink"]</h1>
+        <a class="ob-button" asp-action="Create">@Text["AdminNewCase"]</a>
+    </div>
+    <partial name="_AdminFeedback" />
+
+    <form method="get" asp-action="Index" class="ob-filter-bar">
+        <div class="ob-field">
+            <label for="case-search">@Text["AdminFilterSearch"]</label>
+            <input id="case-search" name="search" value="@Model.Search" />
+        </div>
+        <div class="ob-field">
+            <label for="case-status">@Text["AdminStatus"]</label>
+            <select id="case-status" name="status">
+                <option value="">@Text["AdminFilterAll"]</option>
+                <option value="@CaseStatus.Draft" selected="@(Model.Status == CaseStatus.Draft)">@Text["AdminStatusDraft"]</option>
+                <option value="@CaseStatus.Published" selected="@(Model.Status == CaseStatus.Published)">@Text["AdminStatusPublished"]</option>
+            </select>
+        </div>
+        <div class="ob-field">
+            <label for="case-difficulty">@Text["AdminDifficulty"]</label>
+            <select id="case-difficulty" name="difficulty">
+                <option value="">@Text["AdminFilterAll"]</option>
+                <option value="@CaseDifficulty.Easy" selected="@(Model.Difficulty == CaseDifficulty.Easy)">@Text["AdminDifficultyEasy"]</option>
+                <option value="@CaseDifficulty.Medium" selected="@(Model.Difficulty == CaseDifficulty.Medium)">@Text["AdminDifficultyMedium"]</option>
+                <option value="@CaseDifficulty.Hard" selected="@(Model.Difficulty == CaseDifficulty.Hard)">@Text["AdminDifficultyHard"]</option>
+            </select>
+        </div>
+        <div class="ob-field">
+            <label for="case-category">@Text["AdminCategory"]</label>
+            <select id="case-category" name="categoryId">
+                <option value="">@Text["AdminFilterAll"]</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.Id" selected="@(Model.CategoryId == cat.Id)">@(isAr ? cat.NameAr : cat.NameEn)</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="ob-button ob-button--secondary">@Text["AdminFilterApply"]</button>
+    </form>
+
+    @if (Model.Cases.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["AdminNoCasesYet"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-table-wrap">
+            <table class="ob-table">
+                <thead>
+                    <tr>
+                        <th>@Text["AdminCaseCode"]</th>
+                        <th>@Text["AdminTitleEn"]</th>
+                        <th>@Text["AdminCategory"]</th>
+                        <th>@Text["AdminDifficulty"]</th>
+                        <th>@Text["AdminStatus"]</th>
+                        <th>@Text["AdminRevision"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Cases)
+                    {
+                        var title = isAr && !string.IsNullOrWhiteSpace(row.TitleAr) ? row.TitleAr : row.TitleEn;
+                        var cat = isAr && !string.IsNullOrWhiteSpace(row.CategoryAr) ? row.CategoryAr : row.CategoryEn;
+                        <tr>
+                            <td><code>@row.Code</code><br /><small class="ob-muted">@row.Slug</small></td>
+                            <td>@title</td>
+                            <td>@(string.IsNullOrWhiteSpace(cat) ? "—" : cat)</td>
+                            <td>@Text[$"AdminDifficulty{row.Difficulty}"]</td>
+                            <td>
+                                <span class="ob-badge @(row.Status == CaseStatus.Published ? "ob-tone--success" : "ob-tone--warning")">
+                                    @(row.Status == CaseStatus.Published ? Text["AdminStatusPublished"] : Text["AdminStatusDraft"])
+                                </span>
+                            </td>
+                            <td>#@row.Revision</td>
+                            <td>
+                                <div class="ob-actions">
+                                    <a class="ob-button" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@row.Id" asp-route-step="metadata">@Text["AdminOpenStudio"]</a>
+                                    <a class="ob-button ob-button--secondary" asp-controller="AdminMedia" asp-action="Index" asp-route-caseId="@row.Id">@Text["AdminMediaLibrary"]</a>
+                                    <a class="ob-button ob-button--secondary" asp-action="Preview" asp-route-caseId="@row.Id">@Text["AdminPreviewCase"]</a>
+                                    <form asp-action="Delete" asp-route-caseId="@row.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteCase"]">
+                                        <button type="submit" class="ob-button ob-button--danger">@Text["AdminDeleteCase"]</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

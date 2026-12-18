@@ -1,0 +1,57 @@
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var report = Model.Validation!;
+}
+
+<section class="ob-card" aria-labelledby="val-title">
+    <h2 id="val-title">@Text["StepValidate"]</h2>
+
+    @if (report.IsValid)
+    {
+        <p class="ob-alert ob-tone--success" role="status"><span aria-hidden="true">✓</span> @Text["AdminValidationPassed"]</p>
+    }
+    else
+    {
+        <p class="ob-alert ob-tone--danger" role="alert"><span aria-hidden="true">!</span> @Text["AdminValidationBlocked"]</p>
+        <ul class="ob-issue-list">
+            @foreach (var issue in report.Issues)
+            {
+                var key = "Issue_" + issue.Replace('.', '_');
+                <li><code>@issue</code> — @Text[key]</li>
+            }
+        </ul>
+    }
+
+    <h3>@Text["AdminReachabilitySummary"]</h3>
+    <div class="ob-stats-grid">
+        <div class="ob-stat-card"><span class="ob-muted">@Text["StepLocations"]</span><strong>@report.Reachability.ReachableLocations / @report.Reachability.TotalLocations</strong></div>
+        <div class="ob-stat-card"><span class="ob-muted">@Text["StepEvidence"]</span><strong>@report.Reachability.ReachableEvidence / @report.Reachability.TotalEvidence</strong></div>
+        <div class="ob-stat-card"><span class="ob-muted">@Text["AdminEvidenceDetailEditorTitle"]</span><strong>@report.Reachability.ReachableDetails / @report.Reachability.TotalDetails</strong></div>
+        <div class="ob-stat-card"><span class="ob-muted">@Text["StepInterrogation"]</span><strong>@report.Reachability.ReachableQuestions / @report.Reachability.TotalQuestions</strong></div>
+        <div class="ob-stat-card"><span class="ob-muted">@Text["AdminPuzzlesTitle"]</span><strong>@report.Reachability.ReachablePuzzles / @report.Reachability.TotalPuzzles</strong></div>
+        <div class="ob-stat-card"><span class="ob-muted">@Text["AdminObjectivesTitle"]</span><strong>@report.Reachability.ReachableObjectives / @report.Reachability.TotalObjectives</strong></div>
+    </div>
+
+    <div class="ob-actions">
+        <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@Model.Case.Id">@Text["AdminPreviewCase"]</a>
+        <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Playtest" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
+
+        @if (Model.Case.Status == CaseStatus.Draft)
+        {
+            <form asp-controller="AdminCases" asp-action="Publish" asp-route-caseId="@Model.Case.Id" method="post">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <button type="submit" class="ob-button" disabled="@(!report.IsValid)">@Text["AdminPublishAction"]</button>
+            </form>
+        }
+        else
+        {
+            <form asp-controller="AdminCases" asp-action="Unpublish" asp-route-caseId="@Model.Case.Id" method="post">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUnpublishAction"]</button>
+            </form>
+        }
+    </div>
+</section>

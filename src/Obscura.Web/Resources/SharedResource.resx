@@ -99,4 +99,283 @@
   <data name="GuideInterviewsDescription" xml:space="preserve"><value>Read the interviews and compare each statement with the evidence and timeline. Look for details that disagree.</value></data>
   <data name="GuideDeductionTitle" xml:space="preserve"><value>Submit your deduction</value></data>
   <data name="GuideDeductionDescription" xml:space="preserve"><value>Choose the suspect and motive, then select the evidence that supports your explanation. A correct deduction reveals the resolution.</value></data>
+  <data name="AdminCasesLink" xml:space="preserve"><value>Cases</value></data>
+  <data name="AdminCategoriesLink" xml:space="preserve"><value>Categories</value></data>
+  <data name="AdminNewCase" xml:space="preserve"><value>New case</value></data>
+  <data name="AdminStatsTotalCases" xml:space="preserve"><value>Total cases</value></data>
+  <data name="AdminStatsDrafts" xml:space="preserve"><value>Drafts</value></data>
+  <data name="AdminStatsPublished" xml:space="preserve"><value>Published</value></data>
+  <data name="AdminStatsCategories" xml:space="preserve"><value>Categories</value></data>
+  <data name="AdminStatsMedia" xml:space="preserve"><value>Media assets</value></data>
+  <data name="AdminRecentCases" xml:space="preserve"><value>Recent cases</value></data>
+  <data name="AdminNoCasesYet" xml:space="preserve"><value>No cases created yet. Start with a new draft.</value></data>
+  <data name="AdminCategorySlug" xml:space="preserve"><value>Slug</value></data>
+  <data name="AdminCategoryNameEn" xml:space="preserve"><value>Name (English)</value></data>
+  <data name="AdminCategoryNameAr" xml:space="preserve"><value>Name (Arabic)</value></data>
+  <data name="AdminCategoryDescEn" xml:space="preserve"><value>Description (English)</value></data>
+  <data name="AdminCategoryDescAr" xml:space="preserve"><value>Description (Arabic)</value></data>
+  <data name="AdminCreateCategory" xml:space="preserve"><value>Create category</value></data>
+  <data name="AdminEditCategory" xml:space="preserve"><value>Edit category</value></data>
+  <data name="AdminDeleteCategory" xml:space="preserve"><value>Delete</value></data>
+  <data name="AdminCategoryCreated" xml:space="preserve"><value>Category created.</value></data>
+  <data name="AdminCategoryUpdated" xml:space="preserve"><value>Category updated.</value></data>
+  <data name="AdminCategoryDeleted" xml:space="preserve"><value>Category deleted.</value></data>
+  <data name="AdminCategoryInUse" xml:space="preserve"><value>Cannot delete a category that is assigned to one or more cases.</value></data>
+  <data name="AdminCaseCount" xml:space="preserve"><value>Cases</value></data>
+  <data name="AdminCaseCode" xml:space="preserve"><value>Case code</value></data>
+  <data name="AdminCaseSlug" xml:space="preserve"><value>Case slug</value></data>
+  <data name="AdminCategory" xml:space="preserve"><value>Category</value></data>
+  <data name="AdminDifficulty" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="AdminDifficultyEasy" xml:space="preserve"><value>Easy</value></data>
+  <data name="AdminDifficultyMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="AdminDifficultyHard" xml:space="preserve"><value>Hard</value></data>
+  <data name="AdminStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="AdminStatusDraft" xml:space="preserve"><value>Draft</value></data>
+  <data name="AdminStatusPublished" xml:space="preserve"><value>Published</value></data>
+  <data name="AdminRevision" xml:space="preserve"><value>Revision</value></data>
+  <data name="AdminUpdated" xml:space="preserve"><value>Updated</value></data>
+  <data name="AdminOpenStudio" xml:space="preserve"><value>Open Studio</value></data>
+  <data name="AdminMediaLibrary" xml:space="preserve"><value>Media Library</value></data>
+  <data name="AdminPreviewCase" xml:space="preserve"><value>Preview</value></data>
+  <data name="AdminPlaytestCase" xml:space="preserve"><value>Playtest</value></data>
+  <data name="AdminDeleteCase" xml:space="preserve"><value>Delete case</value></data>
+  <data name="AdminConfirmDeleteTitle" xml:space="preserve"><value>Confirm deletion</value></data>
+  <data name="AdminConfirmDeleteCase" xml:space="preserve"><value>Delete this case and all of its owned scenes, evidence, rules, and local media files? This cannot be undone.</value></data>
+  <data name="AdminConfirmDeleteItem" xml:space="preserve"><value>Delete this item? Referenced items cannot be deleted until links are removed.</value></data>
+  <data name="AdminCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="AdminConfirm" xml:space="preserve"><value>Confirm delete</value></data>
+  <data name="AdminFilterSearch" xml:space="preserve"><value>Search code, slug, or title</value></data>
+  <data name="AdminFilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="AdminFilterApply" xml:space="preserve"><value>Filter</value></data>
+  <data name="AdminCreateCaseTitle" xml:space="preserve"><value>Create new case draft</value></data>
+  <data name="AdminCaseCreated" xml:space="preserve"><value>Case draft created.</value></data>
+  <data name="AdminCaseDeleted" xml:space="preserve"><value>Case deleted.</value></data>
+  <data name="AdminCasePublished" xml:space="preserve"><value>Case published.</value></data>
+  <data name="AdminCaseUnpublished" xml:space="preserve"><value>Case reverted to draft.</value></data>
+  <data name="AdminPublishAction" xml:space="preserve"><value>Publish case</value></data>
+  <data name="AdminUnpublishAction" xml:space="preserve"><value>Revert to draft</value></data>
+  <data name="AdminPublishBlocked" xml:space="preserve"><value>Cannot publish yet. Resolve all validation issues below first.</value></data>
+  <data name="AdminPlaytestNotReadyTitle" xml:space="preserve"><value>Admin Playtest (Pending Stage 10)</value></data>
+  <data name="AdminPlaytestNotReadyMessage" xml:space="preserve"><value>Interactive investigator playtest is not implemented yet in Stage 06. Stage 10 integrates the full investigator engine with admin-scoped temporary playtest state. Use Admin Preview and Validation in the meantime.</value></data>
+  <data name="AdminPreviewNotice" xml:space="preserve"><value>Admin-only preview. Draft content and solution spoilers are strictly restricted to the Admin role.</value></data>
+  <data name="StepMetadata" xml:space="preserve"><value>1. Metadata</value></data>
+  <data name="StepStory" xml:space="preserve"><value>2. Story</value></data>
+  <data name="StepMedia" xml:space="preserve"><value>3. Media</value></data>
+  <data name="StepLocations" xml:space="preserve"><value>4. Scenes &amp; Map</value></data>
+  <data name="StepCharacters" xml:space="preserve"><value>5. Characters &amp; Motives</value></data>
+  <data name="StepEvidence" xml:space="preserve"><value>6. Evidence &amp; Details</value></data>
+  <data name="StepInterrogation" xml:space="preserve"><value>7. Q&amp;A &amp; Timeline</value></data>
+  <data name="StepRules" xml:space="preserve"><value>8. Rules, Puzzles &amp; Hints</value></data>
+  <data name="StepSolution" xml:space="preserve"><value>9. Solution &amp; Ending</value></data>
+  <data name="StepValidate" xml:space="preserve"><value>10. Validate &amp; Publish</value></data>
+  <data name="AdminSaveDraft" xml:space="preserve"><value>Save</value></data>
+  <data name="AdminAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="AdminUpdate" xml:space="preserve"><value>Update</value></data>
+  <data name="AdminEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="AdminDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="AdminSave" xml:space="preserve"><value>Save</value></data>
+  <data name="AdminBackToCases" xml:space="preserve"><value>All cases</value></data>
+  <data name="AdminDraftSaved" xml:space="preserve"><value>Changes saved.</value></data>
+  <data name="AdminItemDeleted" xml:space="preserve"><value>Item deleted.</value></data>
+  <data name="AdminReadyBadge" xml:space="preserve"><value>Ready</value></data>
+  <data name="AdminIncompleteBadge" xml:space="preserve"><value>Incomplete</value></data>
+  <data name="MediaFileRequired" xml:space="preserve"><value>Select an image file to upload.</value></data>
+  <data name="MediaFileTooLarge" xml:space="preserve"><value>The file exceeds the 10 MB upload limit.</value></data>
+  <data name="MediaUnsupportedType" xml:space="preserve"><value>Only PNG, JPEG, and WebP image files are allowed.</value></data>
+  <data name="MediaInvalidSignature" xml:space="preserve"><value>The uploaded file signature does not match a valid PNG, JPEG, or WebP image.</value></data>
+  <data name="MediaDimensionsOutOfRange" xml:space="preserve"><value>Image dimensions must be between 1 and 8192 pixels.</value></data>
+  <data name="AdminMediaUploaded" xml:space="preserve"><value>Media uploaded and verified.</value></data>
+  <data name="AdminMediaUpdated" xml:space="preserve"><value>Media details updated.</value></data>
+  <data name="AdminMediaDeleted" xml:space="preserve"><value>Media asset deleted.</value></data>
+  <data name="AdminMediaInUse" xml:space="preserve"><value>This media asset is referenced by the case and cannot be deleted.</value></data>
+  <data name="AdminEndingMediaAccessRule" xml:space="preserve"><value>Ending media must use the Solution access level.</value></data>
+  <data name="AdminBilingualRequiredWhenPublished" xml:space="preserve"><value>Both English and Arabic text are required while the case is published.</value></data>
+  <data name="AdminMediaFileLabel" xml:space="preserve"><value>Image file (PNG, JPEG, WebP, max 10 MB)</value></data>
+  <data name="AdminMediaRoleLabel" xml:space="preserve"><value>Media role</value></data>
+  <data name="AdminMediaAccessLabel" xml:space="preserve"><value>Access level</value></data>
+  <data name="AdminAltEnLabel" xml:space="preserve"><value>Alt text (English)</value></data>
+  <data name="AdminAltArLabel" xml:space="preserve"><value>Alt text (Arabic)</value></data>
+  <data name="AdminUploadMedia" xml:space="preserve"><value>Upload media</value></data>
+  <data name="AdminMediaDimensions" xml:space="preserve"><value>Dimensions</value></data>
+  <data name="AdminTitleEn" xml:space="preserve"><value>Title (English)</value></data>
+  <data name="AdminTitleAr" xml:space="preserve"><value>Title (Arabic)</value></data>
+  <data name="AdminSummaryEn" xml:space="preserve"><value>Summary (English)</value></data>
+  <data name="AdminSummaryAr" xml:space="preserve"><value>Summary (Arabic)</value></data>
+  <data name="AdminBriefingEn" xml:space="preserve"><value>Briefing (English)</value></data>
+  <data name="AdminBriefingAr" xml:space="preserve"><value>Briefing (Arabic)</value></data>
+  <data name="AdminCoverMedia" xml:space="preserve"><value>Cover media</value></data>
+  <data name="AdminMapMedia" xml:space="preserve"><value>Case map media (optional)</value></data>
+  <data name="AdminNoneOption" xml:space="preserve"><value>None</value></data>
+  <data name="AdminOrderLabel" xml:space="preserve"><value>Order</value></data>
+  <data name="AdminBodyEn" xml:space="preserve"><value>Body (English)</value></data>
+  <data name="AdminBodyAr" xml:space="preserve"><value>Body (Arabic)</value></data>
+  <data name="AdminCaptionEn" xml:space="preserve"><value>Caption (English, optional)</value></data>
+  <data name="AdminCaptionAr" xml:space="preserve"><value>Caption (Arabic, optional)</value></data>
+  <data name="AdminMediaLabel" xml:space="preserve"><value>Media</value></data>
+  <data name="AdminKeyLabel" xml:space="preserve"><value>Stable key</value></data>
+  <data name="AdminDescriptionEn" xml:space="preserve"><value>Description (English)</value></data>
+  <data name="AdminDescriptionAr" xml:space="preserve"><value>Description (Arabic)</value></data>
+  <data name="AdminPanoramaMedia" xml:space="preserve"><value>Panorama media</value></data>
+  <data name="AdminStartsAccessible" xml:space="preserve"><value>Starts accessible</value></data>
+  <data name="AdminConditionGroup" xml:space="preserve"><value>Condition group (optional)</value></data>
+  <data name="AdminMapEditorTitle" xml:space="preserve"><value>Case Map Editor</value></data>
+  <data name="AdminMapEditorHint" xml:space="preserve"><value>Select a location below, then click on the map or drag its pin to set normalized X/Y coordinates (0..1).</value></data>
+  <data name="AdminClearMapPoint" xml:space="preserve"><value>Clear map point</value></data>
+  <data name="AdminSceneEditorTitle" xml:space="preserve"><value>Visual Scene Hotspot Editor</value></data>
+  <data name="AdminSceneEditorHint" xml:space="preserve"><value>Click anywhere on the scene panorama to position a hotspot, or drag existing markers. Coordinates are normalized (0..1).</value></data>
+  <data name="AdminHotspotsTitle" xml:space="preserve"><value>Scene hotspots</value></data>
+  <data name="AdminCoordinateX" xml:space="preserve"><value>X (0..1)</value></data>
+  <data name="AdminCoordinateY" xml:space="preserve"><value>Y (0..1)</value></data>
+  <data name="AdminLabelEn" xml:space="preserve"><value>Label (English)</value></data>
+  <data name="AdminLabelAr" xml:space="preserve"><value>Label (Arabic)</value></data>
+  <data name="AdminObservationEn" xml:space="preserve"><value>Observation (English)</value></data>
+  <data name="AdminObservationAr" xml:space="preserve"><value>Observation (Arabic)</value></data>
+  <data name="AdminLinkedEvidence" xml:space="preserve"><value>Linked evidence (optional)</value></data>
+  <data name="AdminSelectLocation" xml:space="preserve"><value>Location</value></data>
+  <data name="AdminRoleEn" xml:space="preserve"><value>Role (English)</value></data>
+  <data name="AdminRoleAr" xml:space="preserve"><value>Role (Arabic)</value></data>
+  <data name="AdminBackgroundEn" xml:space="preserve"><value>Background (English)</value></data>
+  <data name="AdminBackgroundAr" xml:space="preserve"><value>Background (Arabic)</value></data>
+  <data name="AdminPotentialMotiveEn" xml:space="preserve"><value>Potential motive (English, optional)</value></data>
+  <data name="AdminPotentialMotiveAr" xml:space="preserve"><value>Potential motive (Arabic, optional)</value></data>
+  <data name="AdminPortraitMedia" xml:space="preserve"><value>Portrait media</value></data>
+  <data name="AdminFromCharacter" xml:space="preserve"><value>From character</value></data>
+  <data name="AdminToCharacter" xml:space="preserve"><value>To character</value></data>
+  <data name="AdminRelationshipsTitle" xml:space="preserve"><value>Character relationships</value></data>
+  <data name="AdminMotivesTitle" xml:space="preserve"><value>Motive options</value></data>
+  <data name="AdminTextEn" xml:space="preserve"><value>Text (English)</value></data>
+  <data name="AdminTextAr" xml:space="preserve"><value>Text (Arabic)</value></data>
+  <data name="AdminEvidenceKind" xml:space="preserve"><value>Kind</value></data>
+  <data name="AdminStartsAvailable" xml:space="preserve"><value>Starts available</value></data>
+  <data name="AdminEvidencePagesTitle" xml:space="preserve"><value>Evidence pages / faces</value></data>
+  <data name="AdminPageRole" xml:space="preserve"><value>Face / Role</value></data>
+  <data name="AdminSupportedTools" xml:space="preserve"><value>Supported tools</value></data>
+  <data name="AdminTranscriptionEn" xml:space="preserve"><value>Authored transcription (English)</value></data>
+  <data name="AdminTranscriptionAr" xml:space="preserve"><value>Authored transcription (Arabic)</value></data>
+  <data name="AdminEvidenceDetailEditorTitle" xml:space="preserve"><value>Visual Evidence Detail Editor</value></data>
+  <data name="AdminDetailEditorHint" xml:space="preserve"><value>Select a page, click or drag to anchor the detail pin to the original image, and optionally define a crop region.</value></data>
+  <data name="AdminRequiredTool" xml:space="preserve"><value>Required tool</value></data>
+  <data name="AdminDetailMedia" xml:space="preserve"><value>Detail image override (optional)</value></data>
+  <data name="AdminCropOptional" xml:space="preserve"><value>Optional crop (all 4 values or all blank)</value></data>
+  <data name="AdminCropX" xml:space="preserve"><value>Crop X</value></data>
+  <data name="AdminCropY" xml:space="preserve"><value>Crop Y</value></data>
+  <data name="AdminCropW" xml:space="preserve"><value>Crop Width</value></data>
+  <data name="AdminCropH" xml:space="preserve"><value>Crop Height</value></data>
+  <data name="AdminSetCropAroundPin" xml:space="preserve"><value>Set crop around pin</value></data>
+  <data name="AdminClearCrop" xml:space="preserve"><value>Clear crop</value></data>
+  <data name="AdminCharacterLabel" xml:space="preserve"><value>Character</value></data>
+  <data name="AdminQuestionEn" xml:space="preserve"><value>Question (English)</value></data>
+  <data name="AdminQuestionAr" xml:space="preserve"><value>Question (Arabic)</value></data>
+  <data name="AdminPrivateAnswerEn" xml:space="preserve"><value>Private answer (English)</value></data>
+  <data name="AdminPrivateAnswerAr" xml:space="preserve"><value>Private answer (Arabic)</value></data>
+  <data name="AdminPrivateBadge" xml:space="preserve"><value>Private</value></data>
+  <data name="AdminDisplayTimeEn" xml:space="preserve"><value>Display time (English)</value></data>
+  <data name="AdminDisplayTimeAr" xml:space="preserve"><value>Display time (Arabic)</value></data>
+  <data name="AdminDetailsEn" xml:space="preserve"><value>Details (English)</value></data>
+  <data name="AdminDetailsAr" xml:space="preserve"><value>Details (Arabic)</value></data>
+  <data name="AdminTimelineTitle" xml:space="preserve"><value>Timeline events</value></data>
+  <data name="AdminConditionGroupsTitle" xml:space="preserve"><value>Condition groups</value></data>
+  <data name="AdminConditionMode" xml:space="preserve"><value>Mode (ALL / ANY)</value></data>
+  <data name="AdminConditionsTitle" xml:space="preserve"><value>Conditions</value></data>
+  <data name="AdminConditionKind" xml:space="preserve"><value>Condition type</value></data>
+  <data name="AdminMinimumCount" xml:space="preserve"><value>Minimum count</value></data>
+  <data name="AdminEffectsTitle" xml:space="preserve"><value>Declarative unlock effects</value></data>
+  <data name="AdminEffectTrigger" xml:space="preserve"><value>Trigger</value></data>
+  <data name="AdminEffectTarget" xml:space="preserve"><value>Unlock target</value></data>
+  <data name="AdminComparisonsTitle" xml:space="preserve"><value>Evidence comparison rules</value></data>
+  <data name="AdminFirstEvidence" xml:space="preserve"><value>First evidence</value></data>
+  <data name="AdminSecondEvidence" xml:space="preserve"><value>Second evidence</value></data>
+  <data name="AdminResultEn" xml:space="preserve"><value>Comparison result (English)</value></data>
+  <data name="AdminResultAr" xml:space="preserve"><value>Comparison result (Arabic)</value></data>
+  <data name="AdminContradictionsTitle" xml:space="preserve"><value>Contradiction rules</value></data>
+  <data name="AdminInterviewQuestion" xml:space="preserve"><value>Interview statement</value></data>
+  <data name="AdminEvidenceLabel" xml:space="preserve"><value>Evidence</value></data>
+  <data name="AdminEvidenceDetailOptional" xml:space="preserve"><value>Evidence detail (optional)</value></data>
+  <data name="AdminExplanationEn" xml:space="preserve"><value>Explanation (English)</value></data>
+  <data name="AdminExplanationAr" xml:space="preserve"><value>Explanation (Arabic)</value></data>
+  <data name="AdminPuzzlesTitle" xml:space="preserve"><value>Puzzles</value></data>
+  <data name="AdminPuzzleKind" xml:space="preserve"><value>Puzzle type</value></data>
+  <data name="AdminPromptEn" xml:space="preserve"><value>Prompt (English)</value></data>
+  <data name="AdminPromptAr" xml:space="preserve"><value>Prompt (Arabic)</value></data>
+  <data name="AdminSuccessEn" xml:space="preserve"><value>Success feedback (English)</value></data>
+  <data name="AdminSuccessAr" xml:space="preserve"><value>Success feedback (Arabic)</value></data>
+  <data name="AdminPuzzleOptionsTitle" xml:space="preserve"><value>Puzzle options</value></data>
+  <data name="AdminPuzzleAnswersPrivateTitle" xml:space="preserve"><value>Private accepted answers</value></data>
+  <data name="AdminNumberValue" xml:space="preserve"><value>Numeric value</value></data>
+  <data name="AdminObjectivesTitle" xml:space="preserve"><value>Case objectives</value></data>
+  <data name="AdminIsRequired" xml:space="preserve"><value>Required</value></data>
+  <data name="AdminHintsTitle" xml:space="preserve"><value>Hints</value></data>
+  <data name="AdminHintCost" xml:space="preserve"><value>Hint cost</value></data>
+  <data name="AdminSolutionTitle" xml:space="preserve"><value>Private official solution</value></data>
+  <data name="AdminCorrectSuspect" xml:space="preserve"><value>Correct suspect</value></data>
+  <data name="AdminCorrectMotive" xml:space="preserve"><value>Correct motive</value></data>
+  <data name="AdminSolutionEvidenceTitle" xml:space="preserve"><value>Required &amp; weighted supporting evidence</value></data>
+  <data name="AdminWeightLabel" xml:space="preserve"><value>Weight</value></data>
+  <data name="AdminEvaluationTitle" xml:space="preserve"><value>Evaluation weights (must total 100)</value></data>
+  <data name="AdminSuspectWeight" xml:space="preserve"><value>Suspect weight</value></data>
+  <data name="AdminMotiveWeight" xml:space="preserve"><value>Motive weight</value></data>
+  <data name="AdminEvidenceWeight" xml:space="preserve"><value>Evidence weight</value></data>
+  <data name="AdminHintsWeight" xml:space="preserve"><value>Hints weight</value></data>
+  <data name="AdminWeightsTotalLabel" xml:space="preserve"><value>Current total</value></data>
+  <data name="AdminEndingsTitle" xml:space="preserve"><value>Private ending chapters</value></data>
+  <data name="AdminSlugRequired" xml:space="preserve"><value>Enter a slug.</value></data>
+  <data name="AdminCodeRequired" xml:space="preserve"><value>Enter a case code.</value></data>
+  <data name="AdminCodeFormat" xml:space="preserve"><value>Use uppercase letters, digits, and single hyphens (for example CASE-01).</value></data>
+  <data name="AdminKeyRequired" xml:space="preserve"><value>Enter a key.</value></data>
+  <data name="AdminKeyFormat" xml:space="preserve"><value>Use lowercase letters, digits, and single hyphens (for example main-hall).</value></data>
+  <data name="AdminNameEnRequired" xml:space="preserve"><value>Enter the English name.</value></data>
+  <data name="AdminNameArRequired" xml:space="preserve"><value>Enter the Arabic name.</value></data>
+  <data name="AdminTitleEnRequired" xml:space="preserve"><value>Enter the English title.</value></data>
+  <data name="AdminDuplicateSlug" xml:space="preserve"><value>This slug is already in use.</value></data>
+  <data name="AdminDuplicateCode" xml:space="preserve"><value>This case code is already in use.</value></data>
+  <data name="AdminDuplicateCodeOrSlug" xml:space="preserve"><value>This code or slug is already in use.</value></data>
+  <data name="AdminDuplicateKeyOrOrder" xml:space="preserve"><value>A duplicate key, order, or pair already exists in this case.</value></data>
+  <data name="AdminInvalidReference" xml:space="preserve"><value>Invalid or cross-case reference rejected.</value></data>
+  <data name="AdminInvalidOrReferencedId" xml:space="preserve"><value>Reference invalid or item is still referenced by another record.</value></data>
+  <data name="AdminInvalidCoordinates" xml:space="preserve"><value>Coordinates and crop bounds must be within 0..1.</value></data>
+  <data name="AdminInvalidMediaRole" xml:space="preserve"><value>Selected media does not match the required role and public access level.</value></data>
+  <data name="AdminConstraintViolation" xml:space="preserve"><value>One or more values violate the case schema rules.</value></data>
+  <data name="AdminConcurrencyConflict" xml:space="preserve"><value>This case was modified in another session. Reload the step before saving.</value></data>
+  <data name="AdminPublishedEditBlocked" xml:space="preserve"><value>This change would make a published case incomplete. Fix the validation requirements or revert the case to draft first.</value></data>
+  <data name="AdminSaveFailed" xml:space="preserve"><value>Could not save the changes. Check all fields and try again.</value></data>
+  <data name="AdminInvalidInput" xml:space="preserve"><value>Please correct the highlighted fields.</value></data>
+  <data name="AdminItemInUse" xml:space="preserve"><value>Cannot delete this item while other records reference it.</value></data>
+  <data name="AdminDistinctCharactersRequired" xml:space="preserve"><value>Select two different characters.</value></data>
+  <data name="AdminDistinctEvidenceRequired" xml:space="preserve"><value>Select two different evidence items.</value></data>
+  <data name="AdminPuzzleAnswerValueRequired" xml:space="preserve"><value>Provide a valid answer matching the puzzle type.</value></data>
+  <data name="AdminConditionTargetRequired" xml:space="preserve"><value>Select the target or minimum count required for the chosen condition type.</value></data>
+  <data name="AdminEffectEndpointsRequired" xml:space="preserve"><value>Select both the trigger source and the unlock target.</value></data>
+  <data name="AdminSaveSolutionFirst" xml:space="preserve"><value>Save the official solution before adding supporting evidence.</value></data>
+  <data name="AdminSolutionEvidenceWeightRule" xml:space="preserve"><value>Optional solution evidence must have a weight greater than 0.</value></data>
+  <data name="AdminWeightsSumRule" xml:space="preserve"><value>All four weights must be between 0 and 100 and sum to exactly 100.</value></data>
+  <data name="AdminReachabilitySummary" xml:space="preserve"><value>Reachability summary</value></data>
+  <data name="AdminValidationPassed" xml:space="preserve"><value>All publish checks passed. This case is ready to publish.</value></data>
+  <data name="AdminValidationBlocked" xml:space="preserve"><value>Publish checks found issues that must be resolved before publishing.</value></data>
+  <data name="Issue_Case_NotFound" xml:space="preserve"><value>Case record was not found.</value></data>
+  <data name="Issue_Case_Metadata" xml:space="preserve"><value>Case metadata requires a bilingual category and English/Arabic title, summary, and briefing.</value></data>
+  <data name="Issue_Case_Media" xml:space="preserve"><value>Case requires a PublicCase Cover media asset (and any Map asset must have Map role).</value></data>
+  <data name="Issue_Story_Content" xml:space="preserve"><value>Add at least one complete bilingual story chapter with PublicCase Story media.</value></data>
+  <data name="Issue_Ending_Content" xml:space="preserve"><value>Add at least one complete bilingual ending chapter with Solution Ending media.</value></data>
+  <data name="Issue_Location_Content" xml:space="preserve"><value>Add at least one starting accessible location; all locations need bilingual titles/descriptions, Panorama media, and map media if map coordinates are set.</value></data>
+  <data name="Issue_Location_HotspotContent" xml:space="preserve"><value>All scene hotspots require English and Arabic labels and observations.</value></data>
+  <data name="Issue_Evidence_Content" xml:space="preserve"><value>Add at least one evidence item; all items need bilingual names/descriptions and at least one page.</value></data>
+  <data name="Issue_Evidence_PageContent" xml:space="preserve"><value>All evidence pages require Evidence media; pages with Scanner enabled require bilingual transcriptions.</value></data>
+  <data name="Issue_Evidence_DetailContent" xml:space="preserve"><value>All evidence details require bilingual text and a required tool enabled on their parent page.</value></data>
+  <data name="Issue_Character_Content" xml:space="preserve"><value>Add at least one suspect/character with bilingual name, role, background, and Portrait media.</value></data>
+  <data name="Issue_Motive_Content" xml:space="preserve"><value>Add at least one motive option with English and Arabic text.</value></data>
+  <data name="Issue_Relationship_Content" xml:space="preserve"><value>All character relationships require English and Arabic labels.</value></data>
+  <data name="Issue_Interview_Content" xml:space="preserve"><value>All interview questions require bilingual question and private answer text.</value></data>
+  <data name="Issue_Timeline_Content" xml:space="preserve"><value>All timeline events require bilingual time, title, and details.</value></data>
+  <data name="Issue_Hint_Content" xml:space="preserve"><value>All hints require English and Arabic text.</value></data>
+  <data name="Issue_Comparison_Content" xml:space="preserve"><value>All comparison rules require English and Arabic result text.</value></data>
+  <data name="Issue_Contradiction_Content" xml:space="preserve"><value>All contradiction rules require English and Arabic explanation text.</value></data>
+  <data name="Issue_Puzzle_Content" xml:space="preserve"><value>All puzzles require bilingual prompts/feedback, valid options, and complete private answers.</value></data>
+  <data name="Issue_Condition_EmptyGroup" xml:space="preserve"><value>Every condition group must contain at least one condition.</value></data>
+  <data name="Issue_Objective_Content" xml:space="preserve"><value>All objectives require a condition group and bilingual labels.</value></data>
+  <data name="Issue_Solution_Content" xml:space="preserve"><value>Official solution requires suspect, motive, bilingual explanation, and at least one required supporting evidence item.</value></data>
+  <data name="Issue_Solution_Weights" xml:space="preserve"><value>Evaluation weights must sum to exactly 100.</value></data>
+  <data name="Issue_Media_Files" xml:space="preserve"><value>All case media assets require bilingual alt text and a valid file on disk.</value></data>
+  <data name="Issue_Reachability_RequiredEvidence" xml:space="preserve"><value>One or more required solution evidence items cannot be reached from starting nodes.</value></data>
+  <data name="Issue_Reachability_RequiredObjective" xml:space="preserve"><value>One or more required objectives cannot be completed from starting nodes.</value></data>
+  <data name="Issue_Reachability_UnreachableGate" xml:space="preserve"><value>A condition group gate cannot be satisfied (possible circular dependency or missing unlock path).</value></data>
 </root>

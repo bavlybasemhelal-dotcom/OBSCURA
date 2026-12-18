@@ -45,6 +45,7 @@ internal static class AccountConfiguration
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.SlidingExpiration = false;
             options.Events.OnRedirectToLogin = RedirectToLogin;
+            options.Events.OnRedirectToAccessDenied = RedirectToAccessDenied;
         });
         services.Configure<SecurityStampValidatorOptions>(options =>
             options.ValidationInterval = TimeSpan.Zero);
@@ -73,6 +74,12 @@ internal static class AccountConfiguration
     private static Task RedirectToLogin(RedirectContext<CookieAuthenticationOptions> context)
     {
         var request = context.Request;
+        if (IsAjaxRequest(request))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+
         var admin = context.HttpContext.GetEndpoint()?.Metadata.GetOrderedMetadata<IAuthorizeData>()
             .Any(policy => policy.Roles == AppRoles.Admin) == true;
         var login = request.PathBase.Add(new PathString(admin ? "/Admin/Login" : "/Login"));
@@ -82,4 +89,19 @@ internal static class AccountConfiguration
         context.Response.Redirect(login.ToUriComponent() + QueryString.Create("returnUrl", returnUrl).ToUriComponent());
         return Task.CompletedTask;
     }
+
+    private static Task RedirectToAccessDenied(RedirectContext<CookieAuthenticationOptions> context)
+    {
+        if (IsAjaxRequest(context.Request))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        }
+
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    }
+
+    private static bool IsAjaxRequest(HttpRequest request) =>
+        string.Equals(request.Headers.XRequestedWith, "XMLHttpRequest", StringComparison.OrdinalIgnoreCase);
 }

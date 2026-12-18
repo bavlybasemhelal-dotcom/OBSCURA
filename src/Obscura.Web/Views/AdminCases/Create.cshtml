@@ -1,0 +1,69 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CreateCaseInput
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["AdminCreateCaseTitle"];
+    ViewData["AdminNav"] = "create-case";
+    var categories = ViewData["Categories"] as IReadOnlyList<Category> ?? [];
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
+
+@section WorkspaceNavigation {
+    <partial name="_AdminWorkspaceNav" />
+}
+
+<section class="ob-card" aria-labelledby="create-case-title">
+    <h1 id="create-case-title">@Text["AdminCreateCaseTitle"]</h1>
+
+    <form asp-action="Create" method="post" class="ob-form" data-ob-validation>
+        <div asp-validation-summary="ModelOnly" class="ob-alert ob-tone--danger"></div>
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label asp-for="Code">@Text["AdminCaseCode"]</label>
+                <input asp-for="Code" required pattern="^[A-Z0-9]+(-[A-Z0-9]+)*$" placeholder="CASE-01"
+                       data-ob-error="code-err" data-required-message="@Text["AdminCodeRequired"]" data-invalid-message="@Text["AdminCodeFormat"]" />
+                <span id="code-err" class="ob-field__error" asp-validation-for="Code"></span>
+            </div>
+            <div class="ob-field">
+                <label asp-for="Slug">@Text["AdminCaseSlug"]</label>
+                <input asp-for="Slug" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="missing-ledger"
+                       data-ob-error="slug-err" data-required-message="@Text["AdminSlugRequired"]" data-invalid-message="@Text["AdminKeyFormat"]" />
+                <span id="slug-err" class="ob-field__error" asp-validation-for="Slug"></span>
+            </div>
+            <div class="ob-field">
+                <label asp-for="CategoryId">@Text["AdminCategory"]</label>
+                <select asp-for="CategoryId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.Id">@(isAr ? cat.NameAr : cat.NameEn)</option>
+                    }
+                </select>
+                <span class="ob-field__error" asp-validation-for="CategoryId"></span>
+            </div>
+            <div class="ob-field">
+                <label asp-for="Difficulty">@Text["AdminDifficulty"]</label>
+                <select asp-for="Difficulty">
+                    <option value="@CaseDifficulty.Easy">@Text["AdminDifficultyEasy"]</option>
+                    <option value="@CaseDifficulty.Medium">@Text["AdminDifficultyMedium"]</option>
+                    <option value="@CaseDifficulty.Hard">@Text["AdminDifficultyHard"]</option>
+                </select>
+            </div>
+            <div class="ob-field">
+                <label asp-for="TitleEn">@Text["AdminTitleEn"]</label>
+                <input asp-for="TitleEn" required data-ob-error="title-en-err" data-required-message="@Text["AdminTitleEnRequired"]" />
+                <span id="title-en-err" class="ob-field__error" asp-validation-for="TitleEn"></span>
+            </div>
+            <div class="ob-field">
+                <label asp-for="TitleAr">@Text["AdminTitleAr"]</label>
+                <input asp-for="TitleAr" dir="rtl" />
+            </div>
+        </div>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button">@Text["AdminNewCase"]</button>
+            <a class="ob-button ob-button--secondary" asp-action="Index">@Text["AdminBackToCases"]</a>
+        </div>
+    </form>
+</section>

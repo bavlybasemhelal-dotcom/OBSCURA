@@ -1,0 +1,128 @@
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var endingMedia = Model.Media.Where(m => m.Role == MediaRole.Ending && m.Access == MediaAccess.Solution).ToList();
+    var settings = Model.EvaluationSettings;
+    var nextEndOrder = Model.EndingChapters.Count == 0 ? 0 : Model.EndingChapters.Max(e => e.Order) + 1;
+}
+
+<section class="ob-card" aria-labelledby="sol-title">
+    <h2 id="sol-title">@Text["AdminSolutionTitle"] <span class="ob-badge ob-tone--warning">@Text["AdminPrivateBadge"]</span></h2>
+    <form asp-action="SaveSolution" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label>@Text["AdminCorrectSuspect"]</label>
+                <select name="CorrectCharacterId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var c in Model.Characters)
+                    {
+                        <option value="@c.Id" selected="@(Model.Solution?.CorrectCharacterId == c.Id)">@c.Key (@c.NameEn)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label>@Text["AdminCorrectMotive"]</label>
+                <select name="CorrectMotiveOptionId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in Model.Motives)
+                    {
+                        <option value="@m.Id" selected="@(Model.Solution?.CorrectMotiveOptionId == m.Id)">@m.Key (@m.TextEn)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field"><label>@Text["AdminExplanationEn"]</label><textarea name="ExplanationEn" rows="3">@Model.Solution?.ExplanationEn</textarea></div>
+            <div class="ob-field"><label>@Text["AdminExplanationAr"]</label><textarea name="ExplanationAr" rows="3" dir="rtl">@Model.Solution?.ExplanationAr</textarea></div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+    </form>
+</section>
+
+<section class="ob-card" aria-labelledby="sol-ev-title">
+    <h2 id="sol-ev-title">@Text["AdminSolutionEvidenceTitle"]</h2>
+    @if (Model.Solution is not null && Model.Evidence.Count > 0)
+    {
+        <form asp-action="SaveSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+            <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <div class="ob-grid-3">
+                <div class="ob-field">
+                    <label>@Text["AdminEvidenceLabel"]</label>
+                    <select name="EvidenceId" required>
+                        @foreach (var e in Model.Evidence)
+                        {
+                            <option value="@e.Id">@e.Key (@e.NameEn)</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field"><label>@Text["AdminWeightLabel"]</label><input type="number" name="Weight" value="100" min="0" max="100" required /></div>
+                <div class="ob-field"><label class="ob-check"><input type="checkbox" name="IsRequired" value="true" checked /> <span>@Text["AdminIsRequired"]</span></label></div>
+            </div>
+            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        </form>
+    }
+    @foreach (var se in Model.SolutionEvidence)
+    {
+        var ev = Model.Evidence.FirstOrDefault(e => e.Id == se.EvidenceId);
+        <div class="ob-subcard ob-admin-head">
+            <span><code>@ev?.Key</code> (@ev?.NameEn) — @Text["AdminWeightLabel"]: @se.Weight @(se.IsRequired ? $"[{Text["AdminIsRequired"]}]" : "")</span>
+            <form asp-action="DeleteSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <input type="hidden" name="id" value="@se.Id" />
+                <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+            </form>
+        </div>
+    }
+</section>
+
+<section class="ob-card" aria-labelledby="eval-title">
+    <h2 id="eval-title">@Text["AdminEvaluationTitle"]</h2>
+    <form asp-action="SaveEvaluationSettings" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-weights-form>
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-4">
+            <div class="ob-field"><label>@Text["AdminSuspectWeight"]</label><input type="number" name="SuspectWeight" value="@(settings?.SuspectWeight ?? 40)" min="0" max="100" required data-ob-weight /></div>
+            <div class="ob-field"><label>@Text["AdminMotiveWeight"]</label><input type="number" name="MotiveWeight" value="@(settings?.MotiveWeight ?? 20)" min="0" max="100" required data-ob-weight /></div>
+            <div class="ob-field"><label>@Text["AdminEvidenceWeight"]</label><input type="number" name="EvidenceWeight" value="@(settings?.EvidenceWeight ?? 30)" min="0" max="100" required data-ob-weight /></div>
+            <div class="ob-field"><label>@Text["AdminHintsWeight"]</label><input type="number" name="HintsWeight" value="@(settings?.HintsWeight ?? 10)" min="0" max="100" required data-ob-weight /></div>
+        </div>
+        <p class="ob-badge ob-tone--info">@Text["AdminWeightsTotalLabel"]: <strong data-ob-weight-total>100</strong> / 100</p>
+        <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+    </form>
+</section>
+
+<section class="ob-card" aria-labelledby="end-title">
+    <h2 id="end-title">@Text["AdminEndingsTitle"] <span class="ob-badge ob-tone--warning">@Text["AdminPrivateBadge"]</span></h2>
+    <form asp-action="SaveEndingChapter" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@nextEndOrder" min="0" required /></div>
+            <div class="ob-field">
+                <label>@Text["AdminMediaLabel"] (Ending / Solution)</label>
+                <select name="MediaId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in endingMedia) { <option value="@m.Id">@m.OriginalName</option> }
+                </select>
+            </div>
+            <div class="ob-field"><label>@Text["AdminTitleEn"]</label><input name="TitleEn" /></div>
+            <div class="ob-field"><label>@Text["AdminTitleAr"]</label><input name="TitleAr" dir="rtl" /></div>
+            <div class="ob-field"><label>@Text["AdminBodyEn"]</label><textarea name="BodyEn" rows="3"></textarea></div>
+            <div class="ob-field"><label>@Text["AdminBodyAr"]</label><textarea name="BodyAr" rows="3" dir="rtl"></textarea></div>
+            <div class="ob-field"><label>@Text["AdminCaptionEn"]</label><input name="CaptionEn" /></div>
+            <div class="ob-field"><label>@Text["AdminCaptionAr"]</label><input name="CaptionAr" dir="rtl" /></div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+    </form>
+
+    @foreach (var end in Model.EndingChapters)
+    {
+        <article class="ob-subcard ob-admin-head">
+            <div><strong>#@end.Order — @end.TitleEn / @end.TitleAr</strong><p>@end.BodyEn</p></div>
+            <form asp-action="DeleteEndingChapter" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <input type="hidden" name="id" value="@end.Id" />
+                <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+            </form>
+        </article>
+    }
+</section>

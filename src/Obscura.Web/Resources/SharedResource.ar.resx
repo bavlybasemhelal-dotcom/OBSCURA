@@ -99,4 +99,283 @@
   <data name="GuideInterviewsDescription" xml:space="preserve"><value>اقرأ المقابلات وقارن كل رواية بالأدلة وتسلسل الأحداث. دوّر على التفاصيل اللي بتتعارض.</value></data>
   <data name="GuideDeductionTitle" xml:space="preserve"><value>قدّم استنتاجك</value></data>
   <data name="GuideDeductionDescription" xml:space="preserve"><value>اختار المشتبه به والدافع، وبعدها حدّد الأدلة اللي بتدعم تفسيرك. الاستنتاج الصحيح يكشف النهاية.</value></data>
+  <data name="AdminCasesLink" xml:space="preserve"><value>القضايا</value></data>
+  <data name="AdminCategoriesLink" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="AdminNewCase" xml:space="preserve"><value>قضية جديدة</value></data>
+  <data name="AdminStatsTotalCases" xml:space="preserve"><value>إجمالي القضايا</value></data>
+  <data name="AdminStatsDrafts" xml:space="preserve"><value>المسودات</value></data>
+  <data name="AdminStatsPublished" xml:space="preserve"><value>المنشورة</value></data>
+  <data name="AdminStatsCategories" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="AdminStatsMedia" xml:space="preserve"><value>ملفات الوسائط</value></data>
+  <data name="AdminRecentCases" xml:space="preserve"><value>أحدث القضايا</value></data>
+  <data name="AdminNoCasesYet" xml:space="preserve"><value>لا توجد قضايا بعد. ابدأ بإنشاء مسودة جديدة.</value></data>
+  <data name="AdminCategorySlug" xml:space="preserve"><value>المعرّف اللطيف (Slug)</value></data>
+  <data name="AdminCategoryNameEn" xml:space="preserve"><value>الاسم (إنجليزي)</value></data>
+  <data name="AdminCategoryNameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+  <data name="AdminCategoryDescEn" xml:space="preserve"><value>الوصف (إنجليزي)</value></data>
+  <data name="AdminCategoryDescAr" xml:space="preserve"><value>الوصف (عربي)</value></data>
+  <data name="AdminCreateCategory" xml:space="preserve"><value>إضافة تصنيف</value></data>
+  <data name="AdminEditCategory" xml:space="preserve"><value>تعديل التصنيف</value></data>
+  <data name="AdminDeleteCategory" xml:space="preserve"><value>حذف</value></data>
+  <data name="AdminCategoryCreated" xml:space="preserve"><value>تم إنشاء التصنيف.</value></data>
+  <data name="AdminCategoryUpdated" xml:space="preserve"><value>تم تحديث التصنيف.</value></data>
+  <data name="AdminCategoryDeleted" xml:space="preserve"><value>تم حذف التصنيف.</value></data>
+  <data name="AdminCategoryInUse" xml:space="preserve"><value>لا يمكن حذف تصنيف مرتبط بقضية واحدة أو أكثر.</value></data>
+  <data name="AdminCaseCount" xml:space="preserve"><value>القضايا</value></data>
+  <data name="AdminCaseCode" xml:space="preserve"><value>رمز القضية</value></data>
+  <data name="AdminCaseSlug" xml:space="preserve"><value>معرّف الرابط (Slug)</value></data>
+  <data name="AdminCategory" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="AdminDifficulty" xml:space="preserve"><value>الصعوبة</value></data>
+  <data name="AdminDifficultyEasy" xml:space="preserve"><value>سهل</value></data>
+  <data name="AdminDifficultyMedium" xml:space="preserve"><value>متوسط</value></data>
+  <data name="AdminDifficultyHard" xml:space="preserve"><value>صعب</value></data>
+  <data name="AdminStatus" xml:space="preserve"><value>الحالة</value></data>
+  <data name="AdminStatusDraft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="AdminStatusPublished" xml:space="preserve"><value>منشورة</value></data>
+  <data name="AdminRevision" xml:space="preserve"><value>المراجعة</value></data>
+  <data name="AdminUpdated" xml:space="preserve"><value>آخر تحديث</value></data>
+  <data name="AdminOpenStudio" xml:space="preserve"><value>فتح الاستوديو</value></data>
+  <data name="AdminMediaLibrary" xml:space="preserve"><value>مكتبة الوسائط</value></data>
+  <data name="AdminPreviewCase" xml:space="preserve"><value>معاينة</value></data>
+  <data name="AdminPlaytestCase" xml:space="preserve"><value>تجربة اللعب</value></data>
+  <data name="AdminDeleteCase" xml:space="preserve"><value>حذف القضية</value></data>
+  <data name="AdminConfirmDeleteTitle" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="AdminConfirmDeleteCase" xml:space="preserve"><value>هل تريد حذف هذه القضية وجميع المشاهد والأدلة والقواعد وملفات الوسائط المحلية التابعة لها؟ لا يمكن التراجع.</value></data>
+  <data name="AdminConfirmDeleteItem" xml:space="preserve"><value>هل تريد حذف هذا العنصر؟ العناصر المرتبطة بسجلات أخرى لا تُحذف قبل إزالة الروابط.</value></data>
+  <data name="AdminCancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="AdminConfirm" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="AdminFilterSearch" xml:space="preserve"><value>ابحث بالرمز أو المعرّف أو العنوان</value></data>
+  <data name="AdminFilterAll" xml:space="preserve"><value>الكل</value></data>
+  <data name="AdminFilterApply" xml:space="preserve"><value>تصفية</value></data>
+  <data name="AdminCreateCaseTitle" xml:space="preserve"><value>إنشاء مسودة قضية جديدة</value></data>
+  <data name="AdminCaseCreated" xml:space="preserve"><value>تم إنشاء مسودة القضية.</value></data>
+  <data name="AdminCaseDeleted" xml:space="preserve"><value>تم حذف القضية.</value></data>
+  <data name="AdminCasePublished" xml:space="preserve"><value>تم نشر القضية.</value></data>
+  <data name="AdminCaseUnpublished" xml:space="preserve"><value>تمت إعادة القضية إلى مسودة.</value></data>
+  <data name="AdminPublishAction" xml:space="preserve"><value>نشر القضية</value></data>
+  <data name="AdminUnpublishAction" xml:space="preserve"><value>إرجاع لمسودة</value></data>
+  <data name="AdminPublishBlocked" xml:space="preserve"><value>تعذّر النشر. عالج جميع ملاحظات التحقق أدناه أولًا.</value></data>
+  <data name="AdminPlaytestNotReadyTitle" xml:space="preserve"><value>تجربة المشرف (قيد الإعداد للمرحلة 10)</value></data>
+  <data name="AdminPlaytestNotReadyMessage" xml:space="preserve"><value>محرك تجربة اللعب التفاعلي غير مكتمل في المرحلة 06 بعد. المرحلة 10 تدمج تجربة المحقق الكاملة للمشرف بحالة محلية مؤقتة. استخدم المعاينة والتحقق حاليًا.</value></data>
+  <data name="AdminPreviewNotice" xml:space="preserve"><value>معاينة خاصة بالمشرف فقط. المسودات وتفاصيل الحل السرية محجوبة عن المستخدمين.</value></data>
+  <data name="StepMetadata" xml:space="preserve"><value>١. البيانات الأساسية</value></data>
+  <data name="StepStory" xml:space="preserve"><value>٢. القصة</value></data>
+  <data name="StepMedia" xml:space="preserve"><value>٣. الوسائط</value></data>
+  <data name="StepLocations" xml:space="preserve"><value>٤. المشاهد والخريطة</value></data>
+  <data name="StepCharacters" xml:space="preserve"><value>٥. الشخصيات والدوافع</value></data>
+  <data name="StepEvidence" xml:space="preserve"><value>٦. الأدلة والتفاصيل</value></data>
+  <data name="StepInterrogation" xml:space="preserve"><value>٧. الأسئلة والخط الزمني</value></data>
+  <data name="StepRules" xml:space="preserve"><value>٨. القواعد والألغاز والتلميحات</value></data>
+  <data name="StepSolution" xml:space="preserve"><value>٩. الحل والنهاية</value></data>
+  <data name="StepValidate" xml:space="preserve"><value>١٠. التحقق والنشر</value></data>
+  <data name="AdminSaveDraft" xml:space="preserve"><value>حفظ</value></data>
+  <data name="AdminAdd" xml:space="preserve"><value>إضافة</value></data>
+  <data name="AdminUpdate" xml:space="preserve"><value>تحديث</value></data>
+  <data name="AdminEdit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="AdminDelete" xml:space="preserve"><value>حذف</value></data>
+  <data name="AdminSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="AdminBackToCases" xml:space="preserve"><value>كل القضايا</value></data>
+  <data name="AdminDraftSaved" xml:space="preserve"><value>تم حفظ التغييرات.</value></data>
+  <data name="AdminItemDeleted" xml:space="preserve"><value>تم حذف العنصر.</value></data>
+  <data name="AdminReadyBadge" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="AdminIncompleteBadge" xml:space="preserve"><value>ناقص</value></data>
+  <data name="MediaFileRequired" xml:space="preserve"><value>اختر ملف صورة للرفع.</value></data>
+  <data name="MediaFileTooLarge" xml:space="preserve"><value>حجم الملف يتجاوز الحد الأقصى (١٠ ميجابايت).</value></data>
+  <data name="MediaUnsupportedType" xml:space="preserve"><value>يُسمح فقط بصور PNG وJPEG وWebP.</value></data>
+  <data name="MediaInvalidSignature" xml:space="preserve"><value>بصمة الملف المرفوع لا تطابق صورة PNG أو JPEG أو WebP صالحة.</value></data>
+  <data name="MediaDimensionsOutOfRange" xml:space="preserve"><value>يجب أن تكون أبعاد الصورة بين ١ و٨١٩٢ بكسل.</value></data>
+  <data name="AdminMediaUploaded" xml:space="preserve"><value>تم رفع الصورة والتحقق منها.</value></data>
+  <data name="AdminMediaUpdated" xml:space="preserve"><value>تم تحديث بيانات الصورة.</value></data>
+  <data name="AdminMediaDeleted" xml:space="preserve"><value>تم حذف ملف الوسائط.</value></data>
+  <data name="AdminMediaInUse" xml:space="preserve"><value>ملف الوسائط مستخدم في القضية ولا يمكن حذفه حاليًا.</value></data>
+  <data name="AdminEndingMediaAccessRule" xml:space="preserve"><value>وسائط النهاية يجب أن تكون بمستوى وصول Solution.</value></data>
+  <data name="AdminBilingualRequiredWhenPublished" xml:space="preserve"><value>النصان العربي والإنجليزي مطلوبان أثناء نشر القضية.</value></data>
+  <data name="AdminMediaFileLabel" xml:space="preserve"><value>ملف الصورة (PNG أو JPEG أو WebP، حد أقصى ١٠ ميجابايت)</value></data>
+  <data name="AdminMediaRoleLabel" xml:space="preserve"><value>دور الصورة</value></data>
+  <data name="AdminMediaAccessLabel" xml:space="preserve"><value>مستوى الوصول</value></data>
+  <data name="AdminAltEnLabel" xml:space="preserve"><value>النص البديل (إنجليزي)</value></data>
+  <data name="AdminAltArLabel" xml:space="preserve"><value>النص البديل (عربي)</value></data>
+  <data name="AdminUploadMedia" xml:space="preserve"><value>رفع الصورة</value></data>
+  <data name="AdminMediaDimensions" xml:space="preserve"><value>الأبعاد</value></data>
+  <data name="AdminTitleEn" xml:space="preserve"><value>العنوان (إنجليزي)</value></data>
+  <data name="AdminTitleAr" xml:space="preserve"><value>العنوان (عربي)</value></data>
+  <data name="AdminSummaryEn" xml:space="preserve"><value>الملخص (إنجليزي)</value></data>
+  <data name="AdminSummaryAr" xml:space="preserve"><value>الملخص (عربي)</value></data>
+  <data name="AdminBriefingEn" xml:space="preserve"><value>الإحاطة (إنجليزي)</value></data>
+  <data name="AdminBriefingAr" xml:space="preserve"><value>الإحاطة (عربي)</value></data>
+  <data name="AdminCoverMedia" xml:space="preserve"><value>صورة الغلاف</value></data>
+  <data name="AdminMapMedia" xml:space="preserve"><value>صورة الخريطة (اختياري)</value></data>
+  <data name="AdminNoneOption" xml:space="preserve"><value>بدون</value></data>
+  <data name="AdminOrderLabel" xml:space="preserve"><value>الترتيب</value></data>
+  <data name="AdminBodyEn" xml:space="preserve"><value>النص (إنجليزي)</value></data>
+  <data name="AdminBodyAr" xml:space="preserve"><value>النص (عربي)</value></data>
+  <data name="AdminCaptionEn" xml:space="preserve"><value>التعليق التوضيحي (إنجليزي، اختياري)</value></data>
+  <data name="AdminCaptionAr" xml:space="preserve"><value>التعليق التوضيحي (عربي، اختياري)</value></data>
+  <data name="AdminMediaLabel" xml:space="preserve"><value>الصورة</value></data>
+  <data name="AdminKeyLabel" xml:space="preserve"><value>المفتاح الثابت</value></data>
+  <data name="AdminDescriptionEn" xml:space="preserve"><value>الوصف (إنجليزي)</value></data>
+  <data name="AdminDescriptionAr" xml:space="preserve"><value>الوصف (عربي)</value></data>
+  <data name="AdminPanoramaMedia" xml:space="preserve"><value>صورة المشهد البانورامية</value></data>
+  <data name="AdminStartsAccessible" xml:space="preserve"><value>متاح من البداية</value></data>
+  <data name="AdminConditionGroup" xml:space="preserve"><value>مجموعة شروط (اختياري)</value></data>
+  <data name="AdminMapEditorTitle" xml:space="preserve"><value>محرر خريطة القضية</value></data>
+  <data name="AdminMapEditorHint" xml:space="preserve"><value>اختر موقعًا أدناه، ثم اضغط على الخريطة أو اسحب العلامة لتحديد الإحداثيات المعيارية (0..1).</value></data>
+  <data name="AdminClearMapPoint" xml:space="preserve"><value>مسح نقطة الخريطة</value></data>
+  <data name="AdminSceneEditorTitle" xml:space="preserve"><value>محرر نقاط المشهد المرئي</value></data>
+  <data name="AdminSceneEditorHint" xml:space="preserve"><value>اضغط في أي مكان على صورة المشهد لوضع نقطة تفاعل، أو اسحب العلامات الموجودة. الإحداثيات معيارية (0..1).</value></data>
+  <data name="AdminHotspotsTitle" xml:space="preserve"><value>نقاط التفاعل في المشهد</value></data>
+  <data name="AdminCoordinateX" xml:space="preserve"><value>X (0..1)</value></data>
+  <data name="AdminCoordinateY" xml:space="preserve"><value>Y (0..1)</value></data>
+  <data name="AdminLabelEn" xml:space="preserve"><value>التسمية (إنجليزي)</value></data>
+  <data name="AdminLabelAr" xml:space="preserve"><value>التسمية (عربي)</value></data>
+  <data name="AdminObservationEn" xml:space="preserve"><value>الملاحظة (إنجليزي)</value></data>
+  <data name="AdminObservationAr" xml:space="preserve"><value>الملاحظة (عربي)</value></data>
+  <data name="AdminLinkedEvidence" xml:space="preserve"><value>الدليل المرتبط (اختياري)</value></data>
+  <data name="AdminSelectLocation" xml:space="preserve"><value>الموقع</value></data>
+  <data name="AdminRoleEn" xml:space="preserve"><value>الدور (إنجليزي)</value></data>
+  <data name="AdminRoleAr" xml:space="preserve"><value>الدور (عربي)</value></data>
+  <data name="AdminBackgroundEn" xml:space="preserve"><value>الخلفية (إنجليزي)</value></data>
+  <data name="AdminBackgroundAr" xml:space="preserve"><value>الخلفية (عربي)</value></data>
+  <data name="AdminPotentialMotiveEn" xml:space="preserve"><value>الدافع المحتمل (إنجليزي، اختياري)</value></data>
+  <data name="AdminPotentialMotiveAr" xml:space="preserve"><value>الدافع المحتمل (عربي، اختياري)</value></data>
+  <data name="AdminPortraitMedia" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="AdminFromCharacter" xml:space="preserve"><value>من الشخصية</value></data>
+  <data name="AdminToCharacter" xml:space="preserve"><value>إلى الشخصية</value></data>
+  <data name="AdminRelationshipsTitle" xml:space="preserve"><value>العلاقات بين الشخصيات</value></data>
+  <data name="AdminMotivesTitle" xml:space="preserve"><value>خيارات الدوافع</value></data>
+  <data name="AdminTextEn" xml:space="preserve"><value>النص (إنجليزي)</value></data>
+  <data name="AdminTextAr" xml:space="preserve"><value>النص (عربي)</value></data>
+  <data name="AdminEvidenceKind" xml:space="preserve"><value>النوع</value></data>
+  <data name="AdminStartsAvailable" xml:space="preserve"><value>متاح من البداية</value></data>
+  <data name="AdminEvidencePagesTitle" xml:space="preserve"><value>صفحات / أوجه الدليل</value></data>
+  <data name="AdminPageRole" xml:space="preserve"><value>الوجه / الصفحة</value></data>
+  <data name="AdminSupportedTools" xml:space="preserve"><value>الأدوات المدعومة</value></data>
+  <data name="AdminTranscriptionEn" xml:space="preserve"><value>النص المفرّغ المؤلف (إنجليزي)</value></data>
+  <data name="AdminTranscriptionAr" xml:space="preserve"><value>النص المفرّغ المؤلف (عربي)</value></data>
+  <data name="AdminEvidenceDetailEditorTitle" xml:space="preserve"><value>محرر تفاصيل الدليل المرئي</value></data>
+  <data name="AdminDetailEditorHint" xml:space="preserve"><value>اختر صفحة، واضغط أو اسحب لتثبيت علامة التفصيل على الصورة الأصلية، وحدد نطاق الاقتصاص اختياريًا.</value></data>
+  <data name="AdminRequiredTool" xml:space="preserve"><value>الأداة المطلوبة</value></data>
+  <data name="AdminDetailMedia" xml:space="preserve"><value>صورة تفصيل بديلة (اختياري)</value></data>
+  <data name="AdminCropOptional" xml:space="preserve"><value>اقتصاص اختياري (٤ قيم معًا أو فارغة كلها)</value></data>
+  <data name="AdminCropX" xml:space="preserve"><value>Crop X</value></data>
+  <data name="AdminCropY" xml:space="preserve"><value>Crop Y</value></data>
+  <data name="AdminCropW" xml:space="preserve"><value>العرض</value></data>
+  <data name="AdminCropH" xml:space="preserve"><value>الارتفاع</value></data>
+  <data name="AdminSetCropAroundPin" xml:space="preserve"><value>تحديد اقتصاص حول النقطة</value></data>
+  <data name="AdminClearCrop" xml:space="preserve"><value>مسح الاقتصاص</value></data>
+  <data name="AdminCharacterLabel" xml:space="preserve"><value>الشخصية</value></data>
+  <data name="AdminQuestionEn" xml:space="preserve"><value>السؤال (إنجليزي)</value></data>
+  <data name="AdminQuestionAr" xml:space="preserve"><value>السؤال (عربي)</value></data>
+  <data name="AdminPrivateAnswerEn" xml:space="preserve"><value>الإجابة السرية (إنجليزي)</value></data>
+  <data name="AdminPrivateAnswerAr" xml:space="preserve"><value>الإجابة السرية (عربي)</value></data>
+  <data name="AdminPrivateBadge" xml:space="preserve"><value>سري</value></data>
+  <data name="AdminDisplayTimeEn" xml:space="preserve"><value>الوقت الظاهر (إنجليزي)</value></data>
+  <data name="AdminDisplayTimeAr" xml:space="preserve"><value>الوقت الظاهر (عربي)</value></data>
+  <data name="AdminDetailsEn" xml:space="preserve"><value>التفاصيل (إنجليزي)</value></data>
+  <data name="AdminDetailsAr" xml:space="preserve"><value>التفاصيل (عربي)</value></data>
+  <data name="AdminTimelineTitle" xml:space="preserve"><value>أحداث الخط الزمني</value></data>
+  <data name="AdminConditionGroupsTitle" xml:space="preserve"><value>مجموعات الشروط</value></data>
+  <data name="AdminConditionMode" xml:space="preserve"><value>الوضع (الكل ALL / أي ANY)</value></data>
+  <data name="AdminConditionsTitle" xml:space="preserve"><value>الشروط</value></data>
+  <data name="AdminConditionKind" xml:space="preserve"><value>نوع الشرط</value></data>
+  <data name="AdminMinimumCount" xml:space="preserve"><value>الحد الأدنى للعدد</value></data>
+  <data name="AdminEffectsTitle" xml:space="preserve"><value>تأثيرات الفتح التصريحية</value></data>
+  <data name="AdminEffectTrigger" xml:space="preserve"><value>المُشغّل</value></data>
+  <data name="AdminEffectTarget" xml:space="preserve"><value>الهدف المفتوح</value></data>
+  <data name="AdminComparisonsTitle" xml:space="preserve"><value>قواعد مقارنة الأدلة</value></data>
+  <data name="AdminFirstEvidence" xml:space="preserve"><value>الدليل الأول</value></data>
+  <data name="AdminSecondEvidence" xml:space="preserve"><value>الدليل الثاني</value></data>
+  <data name="AdminResultEn" xml:space="preserve"><value>نتيجة المقارنة (إنجليزي)</value></data>
+  <data name="AdminResultAr" xml:space="preserve"><value>نتيجة المقارنة (عربي)</value></data>
+  <data name="AdminContradictionsTitle" xml:space="preserve"><value>قواعد التناقض</value></data>
+  <data name="AdminInterviewQuestion" xml:space="preserve"><value>تصريح الاستجواب</value></data>
+  <data name="AdminEvidenceLabel" xml:space="preserve"><value>الدليل</value></data>
+  <data name="AdminEvidenceDetailOptional" xml:space="preserve"><value>تفصيل الدليل (اختياري)</value></data>
+  <data name="AdminExplanationEn" xml:space="preserve"><value>التفسير (إنجليزي)</value></data>
+  <data name="AdminExplanationAr" xml:space="preserve"><value>التفسير (عربي)</value></data>
+  <data name="AdminPuzzlesTitle" xml:space="preserve"><value>الألغاز</value></data>
+  <data name="AdminPuzzleKind" xml:space="preserve"><value>نوع اللغز</value></data>
+  <data name="AdminPromptEn" xml:space="preserve"><value>السؤال/التوجيه (إنجليزي)</value></data>
+  <data name="AdminPromptAr" xml:space="preserve"><value>السؤال/التوجيه (عربي)</value></data>
+  <data name="AdminSuccessEn" xml:space="preserve"><value>رسالة النجاح (إنجليزي)</value></data>
+  <data name="AdminSuccessAr" xml:space="preserve"><value>رسالة النجاح (عربي)</value></data>
+  <data name="AdminPuzzleOptionsTitle" xml:space="preserve"><value>خيارات اللغز</value></data>
+  <data name="AdminPuzzleAnswersPrivateTitle" xml:space="preserve"><value>الإجابات الصحيحة السرية</value></data>
+  <data name="AdminNumberValue" xml:space="preserve"><value>القيمة الرقمية</value></data>
+  <data name="AdminObjectivesTitle" xml:space="preserve"><value>أهداف القضية</value></data>
+  <data name="AdminIsRequired" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="AdminHintsTitle" xml:space="preserve"><value>التلميحات</value></data>
+  <data name="AdminHintCost" xml:space="preserve"><value>تكلفة التلميح</value></data>
+  <data name="AdminSolutionTitle" xml:space="preserve"><value>الحل الرسمي السري</value></data>
+  <data name="AdminCorrectSuspect" xml:space="preserve"><value>المشتبه به الصحيح</value></data>
+  <data name="AdminCorrectMotive" xml:space="preserve"><value>الدافع الصحيح</value></data>
+  <data name="AdminSolutionEvidenceTitle" xml:space="preserve"><value>الأدلة الداعمة الإلزامية والموزونة</value></data>
+  <data name="AdminWeightLabel" xml:space="preserve"><value>الوزن</value></data>
+  <data name="AdminEvaluationTitle" xml:space="preserve"><value>أوزان التقييم (مجموعها ١٠٠)</value></data>
+  <data name="AdminSuspectWeight" xml:space="preserve"><value>وزن المشتبه به</value></data>
+  <data name="AdminMotiveWeight" xml:space="preserve"><value>وزن الدافع</value></data>
+  <data name="AdminEvidenceWeight" xml:space="preserve"><value>وزن الأدلة</value></data>
+  <data name="AdminHintsWeight" xml:space="preserve"><value>وزن التلميحات</value></data>
+  <data name="AdminWeightsTotalLabel" xml:space="preserve"><value>المجموع الحالي</value></data>
+  <data name="AdminEndingsTitle" xml:space="preserve"><value>فصول النهاية السرية</value></data>
+  <data name="AdminSlugRequired" xml:space="preserve"><value>أدخل المعرّف اللطيف (Slug).</value></data>
+  <data name="AdminCodeRequired" xml:space="preserve"><value>أدخل رمز القضية.</value></data>
+  <data name="AdminCodeFormat" xml:space="preserve"><value>استخدم أحرفًا إنجليزية كبيرة وأرقامًا وشرطات مفردة (مثل CASE-01).</value></data>
+  <data name="AdminKeyRequired" xml:space="preserve"><value>أدخل المفتاح.</value></data>
+  <data name="AdminKeyFormat" xml:space="preserve"><value>استخدم أحرفًا إنجليزية صغيرة وأرقامًا وشرطات مفردة (مثل main-hall).</value></data>
+  <data name="AdminNameEnRequired" xml:space="preserve"><value>أدخل الاسم بالإنجليزية.</value></data>
+  <data name="AdminNameArRequired" xml:space="preserve"><value>أدخل الاسم بالعربية.</value></data>
+  <data name="AdminTitleEnRequired" xml:space="preserve"><value>أدخل العنوان بالإنجليزية.</value></data>
+  <data name="AdminDuplicateSlug" xml:space="preserve"><value>هذا المعرّف (Slug) مستخدم بالفعل.</value></data>
+  <data name="AdminDuplicateCode" xml:space="preserve"><value>رمز القضية مستخدم بالفعل.</value></data>
+  <data name="AdminDuplicateCodeOrSlug" xml:space="preserve"><value>الرمز أو المعرّف مستخدم بالفعل.</value></data>
+  <data name="AdminDuplicateKeyOrOrder" xml:space="preserve"><value>يوجد مفتاح أو ترتيب أو زوج مكرر في هذه القضية.</value></data>
+  <data name="AdminInvalidReference" xml:space="preserve"><value>تم رفض مرجع غير صالح أو ينتمي لقضية أخرى.</value></data>
+  <data name="AdminInvalidOrReferencedId" xml:space="preserve"><value>المرجع غير صالح أو العنصر ما زال مرتبطًا بسجل آخر.</value></data>
+  <data name="AdminInvalidCoordinates" xml:space="preserve"><value>يجب أن تكون الإحداثيات وحدود الاقتصاص بين 0 و1.</value></data>
+  <data name="AdminInvalidMediaRole" xml:space="preserve"><value>الصورة المختارة لا تطابق الدور ومستوى الوصول المطلوبين.</value></data>
+  <data name="AdminConstraintViolation" xml:space="preserve"><value>توجد قيم تخالف قيود بنية القضية.</value></data>
+  <data name="AdminConcurrencyConflict" xml:space="preserve"><value>تم تعديل القضية في جلسة أخرى. أعد تحميل الصفحة قبل الحفظ.</value></data>
+  <data name="AdminPublishedEditBlocked" xml:space="preserve"><value>هذا التعديل يجعل القضية المنشورة ناقصة. استكمل المتطلبات أو أعد القضية لمسودة أولًا.</value></data>
+  <data name="AdminSaveFailed" xml:space="preserve"><value>تعذّر حفظ التغييرات. راجع الحقول وحاول مرة أخرى.</value></data>
+  <data name="AdminInvalidInput" xml:space="preserve"><value>يرجى تصحيح الحقول المشار إليها.</value></data>
+  <data name="AdminItemInUse" xml:space="preserve"><value>لا يمكن حذف هذا العنصر بينما ترتبط به سجلات أخرى.</value></data>
+  <data name="AdminDistinctCharactersRequired" xml:space="preserve"><value>اختر شخصيتين مختلفتين.</value></data>
+  <data name="AdminDistinctEvidenceRequired" xml:space="preserve"><value>اختر دليلين مختلفين.</value></data>
+  <data name="AdminPuzzleAnswerValueRequired" xml:space="preserve"><value>أدخل إجابة صالحة تطابق نوع اللغز.</value></data>
+  <data name="AdminConditionTargetRequired" xml:space="preserve"><value>حدد الهدف أو الحد الأدنى المطلوب لنوع الشرط المختار.</value></data>
+  <data name="AdminEffectEndpointsRequired" xml:space="preserve"><value>حدد مصدر المُشغّل والهدف المفتوح معًا.</value></data>
+  <data name="AdminSaveSolutionFirst" xml:space="preserve"><value>احفظ الحل الرسمي أولًا قبل إضافة الأدلة الداعمة.</value></data>
+  <data name="AdminSolutionEvidenceWeightRule" xml:space="preserve"><value>الدليل الداعم الاختياري يجب أن يكون وزنه أكبر من 0.</value></data>
+  <data name="AdminWeightsSumRule" xml:space="preserve"><value>الأوزان الأربعة يجب أن تكون بين 0 و100 ومجموعها يساوي 100 بالضبط.</value></data>
+  <data name="AdminReachabilitySummary" xml:space="preserve"><value>ملخص قابلية الوصول</value></data>
+  <data name="AdminValidationPassed" xml:space="preserve"><value>نجحت جميع فحوص النشر. القضية جاهزة للنشر.</value></data>
+  <data name="AdminValidationBlocked" xml:space="preserve"><value>توجد ملاحظات تحقق يجب حلها قبل نشر القضية.</value></data>
+  <data name="Issue_Case_NotFound" xml:space="preserve"><value>سجل القضية غير موجود.</value></data>
+  <data name="Issue_Case_Metadata" xml:space="preserve"><value>البيانات الأساسية تتطلب تصنيفًا ثنائي اللغة وعنوانًا وملخصًا وإحاطة بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Case_Media" xml:space="preserve"><value>القضية تتطلب صورة غلاف عامة (وصورة خريطة بدور Map عند استخدامها).</value></data>
+  <data name="Issue_Story_Content" xml:space="preserve"><value>أضف فصل قصة واحدًا على الأقل مكتملًا باللغتين مع صورة بدور Story.</value></data>
+  <data name="Issue_Ending_Content" xml:space="preserve"><value>أضف فصل نهاية واحدًا على الأقل مكتملًا باللغتين مع صورة بدور Ending ومستوى Solution.</value></data>
+  <data name="Issue_Location_Content" xml:space="preserve"><value>أضف موقعًا متاحًا من البداية على الأقل؛ كل المواقع تتطلب نصًا باللغتين وصورة بانوراما.</value></data>
+  <data name="Issue_Location_HotspotContent" xml:space="preserve"><value>جميع نقاط المشهد تتطلب تسمية وملاحظة بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Evidence_Content" xml:space="preserve"><value>أضف دليلًا واحدًا على الأقل مع نص باللغتين وصفحة واحدة على الأقل.</value></data>
+  <data name="Issue_Evidence_PageContent" xml:space="preserve"><value>كل صفحة دليل تتطلب صورة بدور Evidence، وتفريغًا ثنائي اللغة عند تفعيل الماسح الضوئي.</value></data>
+  <data name="Issue_Evidence_DetailContent" xml:space="preserve"><value>كل تفصيل دليل يتطلب نصًا باللغتين وتفعيل الأداة المطلوبة في صفحته.</value></data>
+  <data name="Issue_Character_Content" xml:space="preserve"><value>أضف شخصية واحدة على الأقل باللغتين وصورة شخصية بدور Portrait.</value></data>
+  <data name="Issue_Motive_Content" xml:space="preserve"><value>أضف خيار دافع واحدًا على الأقل بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Relationship_Content" xml:space="preserve"><value>جميع العلاقات بين الشخصيات تتطلب وصفًا بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Interview_Content" xml:space="preserve"><value>جميع أسئلة الاستجواب تتطلب سؤالًا وإجابة سرية بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Timeline_Content" xml:space="preserve"><value>جميع أحداث الخط الزمني تتطلب وقتًا وعنوانًا وتفاصيل باللغتين.</value></data>
+  <data name="Issue_Hint_Content" xml:space="preserve"><value>جميع التلميحات تتطلب نصًا بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Comparison_Content" xml:space="preserve"><value>جميع قواعد المقارنة تتطلب نتيجة بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Contradiction_Content" xml:space="preserve"><value>جميع قواعد التناقض تتطلب تفسيرًا بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Puzzle_Content" xml:space="preserve"><value>جميع الألغاز تتطلب توجيهًا وردًا وخيارات وإجابات سرية مكتملة باللغتين.</value></data>
+  <data name="Issue_Condition_EmptyGroup" xml:space="preserve"><value>كل مجموعة شروط يجب أن تحتوي على شرط واحد على الأقل.</value></data>
+  <data name="Issue_Objective_Content" xml:space="preserve"><value>جميع الأهداف تتطلب مجموعة شروط وتسمية بالعربية والإنجليزية.</value></data>
+  <data name="Issue_Solution_Content" xml:space="preserve"><value>الحل الرسمي يتطلب المشتبه به والدافع وتفسيرًا باللغتين ودليلًا إلزاميًا واحدًا على الأقل.</value></data>
+  <data name="Issue_Solution_Weights" xml:space="preserve"><value>أوزان التقييم يجب أن تساوي ١٠٠.</value></data>
+  <data name="Issue_Media_Files" xml:space="preserve"><value>جميع ملفات الوسائط تتطلب نصًا بديلًا باللغتين وملفًا فعليًا محفوظًا.</value></data>
+  <data name="Issue_Reachability_RequiredEvidence" xml:space="preserve"><value>يوجد دليل حل إلزامي لا يمكن الوصول إليه من نقاط البداية.</value></data>
+  <data name="Issue_Reachability_RequiredObjective" xml:space="preserve"><value>يوجد هدف إلزامي لا يمكن إكماله من نقاط البداية.</value></data>
+  <data name="Issue_Reachability_UnreachableGate" xml:space="preserve"><value>توجد بوابة شروط غير قابلة للتحقق (سلسلة اعتماد دائرية أو مسار فتح مفقود).</value></data>
 </root>

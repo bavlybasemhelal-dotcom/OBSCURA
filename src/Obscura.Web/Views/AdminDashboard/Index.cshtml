@@ -1,23 +1,116 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.AdminDashboardViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
     Layout = "_WorkspaceLayout";
     ViewData["Title"] = Text["AdminDashboardTitle"];
+    ViewData["AdminNav"] = "dashboard";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 }
 
 @section WorkspaceNavigation {
-    <nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
-        <a asp-controller="AdminDashboard" asp-action="Index" aria-current="page">@Text["AdminDashboardTitle"]</a>
-        <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
-    </nav>
+    <partial name="_AdminWorkspaceNav" />
 }
 
 <section class="ob-card" aria-labelledby="admin-title">
-    <h1 id="admin-title">@ViewData["Title"]</h1>
-    <form asp-controller="AdminDashboard" asp-action="CheckAccess" method="post">
+    <div class="ob-admin-head">
+        <div>
+            <p class="ob-eyebrow">OBSCURA STUDIO</p>
+            <h1 id="admin-title">@ViewData["Title"]</h1>
+        </div>
+        <div class="ob-actions">
+            <a class="ob-button" asp-controller="AdminCases" asp-action="Create">@Text["AdminNewCase"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="AdminCategories" asp-action="Index">@Text["AdminCategoriesLink"]</a>
+        </div>
+    </div>
+
+    <div class="ob-stats-grid">
+        <article class="ob-stat-card">
+            <span class="ob-muted">@Text["AdminStatsTotalCases"]</span>
+            <strong>@Model.TotalCases</strong>
+        </article>
+        <article class="ob-stat-card">
+            <span class="ob-muted">@Text["AdminStatsDrafts"]</span>
+            <strong>@Model.DraftCases</strong>
+        </article>
+        <article class="ob-stat-card">
+            <span class="ob-muted">@Text["AdminStatsPublished"]</span>
+            <strong>@Model.PublishedCases</strong>
+        </article>
+        <article class="ob-stat-card">
+            <span class="ob-muted">@Text["AdminStatsCategories"]</span>
+            <strong>@Model.CategoryCount</strong>
+        </article>
+        <article class="ob-stat-card">
+            <span class="ob-muted">@Text["AdminStatsMedia"]</span>
+            <strong>@Model.MediaCount</strong>
+        </article>
+    </div>
+
+    <form asp-controller="AdminDashboard" asp-action="CheckAccess" method="post" class="ob-actions">
         <button type="submit" class="ob-button ob-button--secondary">@Text["CheckAdminAccess"]</button>
     </form>
     @if (TempData["AdminAccessConfirmed"] is true)
     {
         <p class="ob-alert ob-tone--success" role="status"><span aria-hidden="true">✓</span> @Text["AdminAccessConfirmed"]</p>
+    }
+</section>
+
+<section class="ob-card" aria-labelledby="recent-cases-title">
+    <div class="ob-admin-head">
+        <h2 id="recent-cases-title">@Text["AdminRecentCases"]</h2>
+        <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Index">@Text["AdminCasesLink"]</a>
+    </div>
+
+    @if (Model.RecentCases.Count == 0)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["AdminNoCasesYet"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-table-wrap">
+            <table class="ob-table">
+                <thead>
+                    <tr>
+                        <th>@Text["AdminCaseCode"]</th>
+                        <th>@Text["AdminTitleEn"]</th>
+                        <th>@Text["AdminCategory"]</th>
+                        <th>@Text["AdminDifficulty"]</th>
+                        <th>@Text["AdminStatus"]</th>
+                        <th>@Text["AdminRevision"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.RecentCases)
+                    {
+                        var title = isAr && !string.IsNullOrWhiteSpace(row.TitleAr) ? row.TitleAr : row.TitleEn;
+                        var cat = isAr && !string.IsNullOrWhiteSpace(row.CategoryAr) ? row.CategoryAr : row.CategoryEn;
+                        <tr>
+                            <td><code>@row.Code</code></td>
+                            <td>@title</td>
+                            <td>@(string.IsNullOrWhiteSpace(cat) ? "—" : cat)</td>
+                            <td>@Text[$"AdminDifficulty{row.Difficulty}"]</td>
+                            <td>
+                                <span class="ob-badge @(row.Status == CaseStatus.Published ? "ob-tone--success" : "ob-tone--warning")">
+                                    @(row.Status == CaseStatus.Published ? Text["AdminStatusPublished"] : Text["AdminStatusDraft"])
+                                </span>
+                            </td>
+                            <td>#@row.Revision</td>
+                            <td>
+                                <div class="ob-actions">
+                                    <a class="ob-button ob-button--secondary" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@row.Id" asp-route-step="metadata">@Text["AdminOpenStudio"]</a>
+                                    <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@row.Id">@Text["AdminPreviewCase"]</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
 </section>

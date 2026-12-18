@@ -5,9 +5,23 @@ using Obscura.Web.Models.Cases;
 
 namespace Obscura.Web.Services.Cases;
 
+public sealed class CasePublishBlockedException(IReadOnlyList<string> issues)
+    : InvalidOperationException("Published case edit failed validation.")
+{
+    public IReadOnlyList<string> Issues { get; } = issues;
+}
+
 public sealed class CaseContentWriter(ApplicationDbContext db)
 {
-    public async Task<int> SaveDraftAsync(Guid caseId, int expectedRevision, CancellationToken cancellationToken = default)
+    public Task<int> SaveDraftAsync(Guid caseId, int expectedRevision, CancellationToken cancellationToken = default) =>
+        SaveInternalAsync(caseId, expectedRevision, allowPublished: false, validator: null, cancellationToken);
+
+    public Task<int> SaveEditAsync(Guid caseId, int expectedRevision, CasePublicationValidator? validator,
+        CancellationToken cancellationToken = default) =>
+        SaveInternalAsync(caseId, expectedRevision, allowPublished: true, validator, cancellationToken);
+
+    private async Task<int> SaveInternalAsync(Guid caseId, int expectedRevision, bool allowPublished,
+        CasePublicationValidator? validator, CancellationToken cancellationToken)
     {
         var draft = await db.Cases.FindAsync([caseId], cancellationToken)
             ?? throw new InvalidOperationException("Case not found.");
@@ -16,8 +30,12 @@ public sealed class CaseContentWriter(ApplicationDbContext db)
         var adding = root.State == EntityState.Added;
         var revision = root.Property(x => x.Revision);
 
-        if (root.State == EntityState.Deleted || draft.Status != CaseStatus.Draft ||
-            root.Property(x => x.Status).OriginalValue != CaseStatus.Draft)
+        if (root.State == EntityState.Deleted)
+        {
+            throw new InvalidOperationException("This writer cannot save a deleted case.");
+        }
+
+        if (!allowPublished && (draft.Status != CaseStatus.Draft || root.Property(x => x.Status).OriginalValue != CaseStatus.Draft))
         {
             throw new InvalidOperationException("This writer saves drafts.");
         }
@@ -44,8 +62,31 @@ public sealed class CaseContentWriter(ApplicationDbContext db)
         }
 
         draft.Revision = checked(expectedRevision + 1);
+
+        var ownsTransaction = allowPublished && draft.Status == CaseStatus.Published && validator is not null && db.Database.CurrentTransaction is null;
+        await using var transaction = ownsTransaction ? await db.Database.BeginTransactionAsync(cancellationToken) : null;
+
         // EF commits the revision compare-and-update and all child writes together.
         await db.SaveChangesAsync(cancellationToken);
+
+        if (draft.Status == CaseStatus.Published && validator is not null)
+        {
+            var report = await validator.ValidateForPublishAsync(caseId, cancellationToken);
+            if (!report.IsValid)
+            {
+                if (transaction is not null)
+                {
+                    await transaction.RollbackAsync(cancellationToken);
+                }
+                throw new CasePublishBlockedException(report.Issues);
+            }
+        }
+
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
+
         return draft.Revision;
     }
 

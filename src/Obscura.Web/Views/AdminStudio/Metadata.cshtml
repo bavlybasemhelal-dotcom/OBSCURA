@@ -1,0 +1,99 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var coverMedia = Model.Media.Where(m => m.Role == MediaRole.Cover && m.Access == MediaAccess.PublicCase).ToList();
+    var mapMedia = Model.Media.Where(m => m.Role == MediaRole.Map && m.Access == MediaAccess.PublicCase).ToList();
+}
+
+<section class="ob-card" aria-labelledby="metadata-title">
+    <h2 id="metadata-title">@Text["StepMetadata"]</h2>
+    <form asp-action="SaveMetadata" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation>
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label for="meta-code">@Text["AdminCaseCode"]</label>
+                <input id="meta-code" name="Code" value="@Model.Case.Code" required pattern="^[A-Z0-9]+(-[A-Z0-9]+)*$"
+                       data-ob-error="meta-code-err" data-required-message="@Text["AdminCodeRequired"]" data-invalid-message="@Text["AdminCodeFormat"]" />
+                <span id="meta-code-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="meta-slug">@Text["AdminCaseSlug"]</label>
+                <input id="meta-slug" name="Slug" value="@Model.Case.Slug" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$"
+                       data-ob-error="meta-slug-err" data-required-message="@Text["AdminSlugRequired"]" data-invalid-message="@Text["AdminKeyFormat"]" />
+                <span id="meta-slug-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="meta-cat">@Text["AdminCategory"]</label>
+                <select id="meta-cat" name="CategoryId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <option value="@cat.Id" selected="@(Model.Case.CategoryId == cat.Id)">@(isAr ? cat.NameAr : cat.NameEn)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="meta-diff">@Text["AdminDifficulty"]</label>
+                <select id="meta-diff" name="Difficulty">
+                    <option value="@CaseDifficulty.Easy" selected="@(Model.Case.Difficulty == CaseDifficulty.Easy)">@Text["AdminDifficultyEasy"]</option>
+                    <option value="@CaseDifficulty.Medium" selected="@(Model.Case.Difficulty == CaseDifficulty.Medium)">@Text["AdminDifficultyMedium"]</option>
+                    <option value="@CaseDifficulty.Hard" selected="@(Model.Case.Difficulty == CaseDifficulty.Hard)">@Text["AdminDifficultyHard"]</option>
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="meta-title-en">@Text["AdminTitleEn"]</label>
+                <input id="meta-title-en" name="TitleEn" value="@Model.Case.TitleEn" required
+                       data-ob-error="meta-title-en-err" data-required-message="@Text["AdminTitleEnRequired"]" />
+                <span id="meta-title-en-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="meta-title-ar">@Text["AdminTitleAr"]</label>
+                <input id="meta-title-ar" name="TitleAr" value="@Model.Case.TitleAr" dir="rtl" />
+            </div>
+            <div class="ob-field">
+                <label for="meta-summary-en">@Text["AdminSummaryEn"]</label>
+                <textarea id="meta-summary-en" name="SummaryEn" rows="3">@Model.Case.SummaryEn</textarea>
+            </div>
+            <div class="ob-field">
+                <label for="meta-summary-ar">@Text["AdminSummaryAr"]</label>
+                <textarea id="meta-summary-ar" name="SummaryAr" rows="3" dir="rtl">@Model.Case.SummaryAr</textarea>
+            </div>
+            <div class="ob-field">
+                <label for="meta-brief-en">@Text["AdminBriefingEn"]</label>
+                <textarea id="meta-brief-en" name="BriefingEn" rows="4">@Model.Case.BriefingEn</textarea>
+            </div>
+            <div class="ob-field">
+                <label for="meta-brief-ar">@Text["AdminBriefingAr"]</label>
+                <textarea id="meta-brief-ar" name="BriefingAr" rows="4" dir="rtl">@Model.Case.BriefingAr</textarea>
+            </div>
+            <div class="ob-field">
+                <label for="meta-cover">@Text["AdminCoverMedia"]</label>
+                <select id="meta-cover" name="CoverMediaId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in coverMedia)
+                    {
+                        <option value="@m.Id" selected="@(Model.Case.CoverMediaId == m.Id)">@m.OriginalName (@m.Width×@m.Height)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="meta-map">@Text["AdminMapMedia"]</label>
+                <select id="meta-map" name="MapMediaId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in mapMedia)
+                    {
+                        <option value="@m.Id" selected="@(Model.Case.MapMediaId == m.Id)">@m.OriginalName (@m.Width×@m.Height)</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+            <a class="ob-button ob-button--secondary" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="story">@Text["StepStory"]</a>
+        </div>
+    </form>
+</section>

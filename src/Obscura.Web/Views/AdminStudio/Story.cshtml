@@ -1,0 +1,115 @@
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var storyMedia = Model.Media.Where(m => m.Role == MediaRole.Story && m.Access == MediaAccess.PublicCase).ToList();
+    var nextOrder = Model.StoryChapters.Count == 0 ? 0 : Model.StoryChapters.Max(c => c.Order) + 1;
+}
+
+<section class="ob-card" aria-labelledby="story-add-title">
+    <h2 id="story-add-title">@Text["StepStory"]</h2>
+    <form asp-action="SaveStoryChapter" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation>
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label for="story-order">@Text["AdminOrderLabel"]</label>
+                <input id="story-order" type="number" name="Order" value="@nextOrder" min="0" required />
+            </div>
+            <div class="ob-field">
+                <label for="story-media">@Text["AdminMediaLabel"]</label>
+                <select id="story-media" name="MediaId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in storyMedia)
+                    {
+                        <option value="@m.Id">@m.OriginalName (@m.Width×@m.Height)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="story-title-en">@Text["AdminTitleEn"]</label>
+                <input id="story-title-en" name="TitleEn" />
+            </div>
+            <div class="ob-field">
+                <label for="story-title-ar">@Text["AdminTitleAr"]</label>
+                <input id="story-title-ar" name="TitleAr" dir="rtl" />
+            </div>
+            <div class="ob-field">
+                <label for="story-body-en">@Text["AdminBodyEn"]</label>
+                <textarea id="story-body-en" name="BodyEn" rows="4"></textarea>
+            </div>
+            <div class="ob-field">
+                <label for="story-body-ar">@Text["AdminBodyAr"]</label>
+                <textarea id="story-body-ar" name="BodyAr" rows="4" dir="rtl"></textarea>
+            </div>
+            <div class="ob-field">
+                <label for="story-cap-en">@Text["AdminCaptionEn"]</label>
+                <input id="story-cap-en" name="CaptionEn" />
+            </div>
+            <div class="ob-field">
+                <label for="story-cap-ar">@Text["AdminCaptionAr"]</label>
+                <input id="story-cap-ar" name="CaptionAr" dir="rtl" />
+            </div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+    </form>
+</section>
+
+@foreach (var ch in Model.StoryChapters)
+{
+    <section class="ob-card">
+        <div class="ob-admin-head">
+            <h3>#@ch.Order — @(string.IsNullOrWhiteSpace(ch.TitleEn) ? ch.TitleAr : ch.TitleEn)</h3>
+            <form asp-action="DeleteStoryChapter" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <input type="hidden" name="id" value="@ch.Id" />
+                <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+            </form>
+        </div>
+        <form asp-action="SaveStoryChapter" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+            <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <input type="hidden" name="Id" value="@ch.Id" />
+            <div class="ob-grid-2">
+                <div class="ob-field">
+                    <label>@Text["AdminOrderLabel"]</label>
+                    <input type="number" name="Order" value="@ch.Order" min="0" required />
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminMediaLabel"]</label>
+                    <select name="MediaId">
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var m in storyMedia)
+                        {
+                            <option value="@m.Id" selected="@(ch.MediaId == m.Id)">@m.OriginalName</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminTitleEn"]</label>
+                    <input name="TitleEn" value="@ch.TitleEn" />
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminTitleAr"]</label>
+                    <input name="TitleAr" value="@ch.TitleAr" dir="rtl" />
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminBodyEn"]</label>
+                    <textarea name="BodyEn" rows="3">@ch.BodyEn</textarea>
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminBodyAr"]</label>
+                    <textarea name="BodyAr" rows="3" dir="rtl">@ch.BodyAr</textarea>
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminCaptionEn"]</label>
+                    <input name="CaptionEn" value="@ch.CaptionEn" />
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminCaptionAr"]</label>
+                    <input name="CaptionAr" value="@ch.CaptionAr" dir="rtl" />
+                </div>
+            </div>
+            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
+        </form>
+    </section>
+}

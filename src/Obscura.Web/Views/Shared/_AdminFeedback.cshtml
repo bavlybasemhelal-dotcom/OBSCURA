@@ -1,0 +1,9 @@
+@if (TempData["AdminMessage"] is string okMessage && !string.IsNullOrWhiteSpace(okMessage))
+{
+    <p class="ob-alert ob-tone--success" role="status"><span aria-hidden="true">✓</span> @okMessage</p>
+}
+@if (TempData["AdminError"] is string errMessage && !string.IsNullOrWhiteSpace(errMessage))
+{
+    <p class="ob-alert ob-tone--danger" role="alert"><span aria-hidden="true">!</span> @errMessage</p>
+}
+<div id="ob-studio-live-feedback" class="ob-alert ob-tone--info" role="status" hidden></div>

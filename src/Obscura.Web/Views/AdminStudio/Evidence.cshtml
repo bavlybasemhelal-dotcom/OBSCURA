@@ -1,0 +1,386 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var evMedia = Model.Media.Where(m => m.Role == MediaRole.Evidence && m.Access is MediaAccess.PublicCase or MediaAccess.LockedDetail).ToList();
+    var detailMedia = Model.Media.Where(m => m.Role == MediaRole.Detail && m.Access is MediaAccess.PublicCase or MediaAccess.LockedDetail).ToList();
+    var selectedEv = Model.Evidence.FirstOrDefault(e => e.Id == Model.SelectedEvidenceId);
+    var evPages = selectedEv is null ? [] : Model.EvidencePages.Where(p => p.EvidenceId == selectedEv.Id).OrderBy(p => p.Order).ToList();
+    var selectedPage = evPages.FirstOrDefault(p => p.Id == Model.SelectedPageId) ?? evPages.FirstOrDefault();
+    var pageDetails = selectedPage is null ? [] : Model.EvidenceDetails.Where(d => d.EvidencePageId == selectedPage.Id).ToList();
+    var nextEvOrder = Model.Evidence.Count == 0 ? 0 : Model.Evidence.Max(e => e.Order) + 1;
+    var nextPageOrder = evPages.Count == 0 ? 0 : evPages.Max(p => p.Order) + 1;
+}
+
+<section class="ob-card" aria-labelledby="ev-add-title">
+    <h2 id="ev-add-title">@Text["StepEvidence"]</h2>
+    <form asp-action="SaveEvidence" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation>
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field"><label for="ev-key">@Text["AdminKeyLabel"]</label><input id="ev-key" name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="torn-receipt" /></div>
+            <div class="ob-field"><label for="ev-order">@Text["AdminOrderLabel"]</label><input id="ev-order" type="number" name="Order" value="@nextEvOrder" min="0" required /></div>
+            <div class="ob-field">
+                <label for="ev-kind">@Text["AdminEvidenceKind"]</label>
+                <select id="ev-kind" name="Kind">
+                    @foreach (var k in Enum.GetValues<EvidenceKind>())
+                    {
+                        <option value="@k">@k</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="ev-loc">@Text["AdminSelectLocation"]</label>
+                <select id="ev-loc" name="LocationId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var l in Model.Locations)
+                    {
+                        <option value="@l.Id">@l.Key (@l.TitleEn)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field"><label for="ev-name-en">@Text["AdminNameEnRequired"]</label><input id="ev-name-en" name="NameEn" /></div>
+            <div class="ob-field"><label for="ev-name-ar">@Text["AdminNameArRequired"]</label><input id="ev-name-ar" name="NameAr" dir="rtl" /></div>
+            <div class="ob-field"><label for="ev-desc-en">@Text["AdminDescriptionEn"]</label><textarea id="ev-desc-en" name="DescriptionEn" rows="2"></textarea></div>
+            <div class="ob-field"><label for="ev-desc-ar">@Text["AdminDescriptionAr"]</label><textarea id="ev-desc-ar" name="DescriptionAr" rows="2" dir="rtl"></textarea></div>
+            <div class="ob-field">
+                <label>@Text["AdminConditionGroup"]</label>
+                <select name="ConditionGroupId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var g in Model.ConditionGroups)
+                    {
+                        <option value="@g.Id">@g.Key</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label class="ob-check"><input type="checkbox" name="StartsAvailable" value="true" /> <span>@Text["AdminStartsAvailable"]</span></label>
+            </div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+    </form>
+
+    @if (Model.Evidence.Count > 0)
+    {
+        <div class="ob-tabs" role="navigation" aria-label="@Text["StepEvidence"]">
+            @foreach (var ev in Model.Evidence)
+            {
+                <a class="ob-button @(ev.Id == selectedEv?.Id ? "" : "ob-button--secondary")"
+                   asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="evidence" asp-route-evidenceId="@ev.Id">
+                    <code>@ev.Key</code> — @(isAr && !string.IsNullOrWhiteSpace(ev.NameAr) ? ev.NameAr : ev.NameEn)
+                </a>
+            }
+        </div>
+    }
+</section>
+
+@if (selectedEv is not null)
+{
+    <section class="ob-card" aria-labelledby="ev-edit-title">
+        <div class="ob-admin-head">
+            <h2 id="ev-edit-title"><code>@selectedEv.Key</code> — @(isAr && !string.IsNullOrWhiteSpace(selectedEv.NameAr) ? selectedEv.NameAr : selectedEv.NameEn)</h2>
+            <form asp-action="DeleteEvidence" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <input type="hidden" name="id" value="@selectedEv.Id" />
+                <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+            </form>
+        </div>
+        <form asp-action="SaveEvidence" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+            <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <input type="hidden" name="Id" value="@selectedEv.Id" />
+            <div class="ob-grid-2">
+                <div class="ob-field"><label>@Text["AdminKeyLabel"]</label><input name="Key" value="@selectedEv.Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" /></div>
+                <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@selectedEv.Order" min="0" required /></div>
+                <div class="ob-field">
+                    <label>@Text["AdminEvidenceKind"]</label>
+                    <select name="Kind">
+                        @foreach (var k in Enum.GetValues<EvidenceKind>())
+                        {
+                            <option value="@k" selected="@(selectedEv.Kind == k)">@k</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminSelectLocation"]</label>
+                    <select name="LocationId">
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var l in Model.Locations)
+                        {
+                            <option value="@l.Id" selected="@(selectedEv.LocationId == l.Id)">@l.Key</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field"><label>@Text["AdminNameEnRequired"]</label><input name="NameEn" value="@selectedEv.NameEn" /></div>
+                <div class="ob-field"><label>@Text["AdminNameArRequired"]</label><input name="NameAr" value="@selectedEv.NameAr" dir="rtl" /></div>
+                <div class="ob-field"><label>@Text["AdminDescriptionEn"]</label><textarea name="DescriptionEn" rows="2">@selectedEv.DescriptionEn</textarea></div>
+                <div class="ob-field"><label>@Text["AdminDescriptionAr"]</label><textarea name="DescriptionAr" rows="2" dir="rtl">@selectedEv.DescriptionAr</textarea></div>
+                <div class="ob-field">
+                    <label>@Text["AdminConditionGroup"]</label>
+                    <select name="ConditionGroupId">
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var g in Model.ConditionGroups)
+                        {
+                            <option value="@g.Id" selected="@(selectedEv.ConditionGroupId == g.Id)">@g.Key</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label class="ob-check"><input type="checkbox" name="StartsAvailable" value="true" checked="@selectedEv.StartsAvailable" /> <span>@Text["AdminStartsAvailable"]</span></label>
+                </div>
+            </div>
+            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
+        </form>
+    </section>
+
+    <section class="ob-card" aria-labelledby="ev-pages-title">
+        <h2 id="ev-pages-title">@Text["AdminEvidencePagesTitle"] (@evPages.Count)</h2>
+        <form asp-action="SaveEvidencePage" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+            <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <input type="hidden" name="EvidenceId" value="@selectedEv.Id" />
+            <div class="ob-grid-3">
+                <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@nextPageOrder" min="0" required /></div>
+                <div class="ob-field">
+                    <label>@Text["AdminPageRole"]</label>
+                    <select name="Role">
+                        @foreach (var r in Enum.GetValues<EvidencePageRole>())
+                        {
+                            <option value="@r">@r</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label>@Text["AdminMediaLabel"]</label>
+                    <select name="MediaId">
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var m in evMedia)
+                        {
+                            <option value="@m.Id">@m.OriginalName (@m.Access)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="ob-actions">
+                <span><strong>@Text["AdminSupportedTools"]:</strong></span>
+                <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked /> Magnifier</label>
+                <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" /> Flashlight</label>
+                <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" /> Ultraviolet</label>
+                <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" /> Scanner</label>
+                <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" /> Compare</label>
+            </div>
+            <div class="ob-grid-2">
+                <div class="ob-field"><label>@Text["AdminTranscriptionEn"]</label><textarea name="TranscriptionEn" rows="2"></textarea></div>
+                <div class="ob-field"><label>@Text["AdminTranscriptionAr"]</label><textarea name="TranscriptionAr" rows="2" dir="rtl"></textarea></div>
+            </div>
+            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        </form>
+
+        @foreach (var pg in evPages)
+        {
+            <details class="ob-subcard" open="@(pg.Id == selectedPage?.Id)">
+                <summary>#@pg.Order · <strong>@pg.Role</strong> · Tools: @pg.SupportedTools</summary>
+                <form asp-action="SaveEvidencePage" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+                    <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                    <input type="hidden" name="Id" value="@pg.Id" />
+                    <input type="hidden" name="EvidenceId" value="@selectedEv.Id" />
+                    <div class="ob-grid-3">
+                        <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@pg.Order" min="0" required /></div>
+                        <div class="ob-field">
+                            <label>@Text["AdminPageRole"]</label>
+                            <select name="Role">
+                                @foreach (var r in Enum.GetValues<EvidencePageRole>())
+                                {
+                                    <option value="@r" selected="@(pg.Role == r)">@r</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="ob-field">
+                            <label>@Text["AdminMediaLabel"]</label>
+                            <select name="MediaId">
+                                <option value="">@Text["AdminNoneOption"]</option>
+                                @foreach (var m in evMedia)
+                                {
+                                    <option value="@m.Id" selected="@(pg.MediaId == m.Id)">@m.OriginalName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ob-actions">
+                        <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Magnifier)" /> Magnifier</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Flashlight)" /> Flashlight</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Ultraviolet)" /> Ultraviolet</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Scanner)" /> Scanner</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Compare)" /> Compare</label>
+                    </div>
+                    <div class="ob-grid-2">
+                        <div class="ob-field"><label>@Text["AdminTranscriptionEn"]</label><textarea name="TranscriptionEn" rows="2">@pg.TranscriptionEn</textarea></div>
+                        <div class="ob-field"><label>@Text["AdminTranscriptionAr"]</label><textarea name="TranscriptionAr" rows="2" dir="rtl">@pg.TranscriptionAr</textarea></div>
+                    </div>
+                    <div class="ob-actions">
+                        <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
+                        <a class="ob-button ob-button--secondary" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="evidence" asp-route-evidenceId="@selectedEv.Id" asp-route-pageId="@pg.Id">@Text["AdminEvidenceDetailEditorTitle"]</a>
+                    </div>
+                </form>
+                <form asp-action="DeleteEvidencePage" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                    <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                    <input type="hidden" name="id" value="@pg.Id" />
+                    <input type="hidden" name="evidenceId" value="@selectedEv.Id" />
+                    <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+                </form>
+            </details>
+        }
+    </section>
+
+    @if (selectedPage is not null)
+    {
+        <section class="ob-card" aria-labelledby="detail-editor-title" data-ob-detail-editor>
+            <h2 id="detail-editor-title">@Text["AdminEvidenceDetailEditorTitle"] (#@selectedPage.Order @selectedPage.Role)</h2>
+            <p class="ob-muted">@Text["AdminDetailEditorHint"]</p>
+
+            <div class="ob-editor-split">
+                <div class="ob-canvas-frame">
+                    @if (selectedPage.MediaId is Guid pgMediaId)
+                    {
+                        <div class="ob-canvas" dir="ltr" data-ob-detail-canvas>
+                            <img src="@Url.Action("File", "AdminMedia", new { caseId = Model.Case.Id, mediaId = pgMediaId })" alt="" draggable="false" />
+                            <div class="ob-crop-box" hidden data-ob-crop-box></div>
+                            <span class="ob-pin ob-pin--draft" hidden data-ob-detail-draft-pin>+</span>
+                            @foreach (var d in pageDetails)
+                            {
+                                var xPct = (d.X * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                                var yPct = (d.Y * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                                <button type="button"
+                                        class="ob-pin"
+                                        style="left: @(xPct)%; top: @(yPct)%;"
+                                        data-ob-detail-pin="@d.Id"
+                                        data-key="@d.Key"
+                                        data-x="@d.X.ToString(CultureInfo.InvariantCulture)"
+                                        data-y="@d.Y.ToString(CultureInfo.InvariantCulture)"
+                                        data-label-en="@d.LabelEn"
+                                        data-label-ar="@d.LabelAr"
+                                        data-desc-en="@d.DescriptionEn"
+                                        data-desc-ar="@d.DescriptionAr"
+                                        data-tool="@((int)d.RequiredTool)"
+                                        data-condition-id="@(d.ConditionGroupId?.ToString() ?? "")"
+                                        data-linked-id="@(d.LinkedEvidenceId?.ToString() ?? "")"
+                                        data-detail-media-id="@(d.DetailMediaId?.ToString() ?? "")"
+                                        data-crop-x="@(d.CropX?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                        data-crop-y="@(d.CropY?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                        data-crop-w="@(d.CropWidth?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                        data-crop-h="@(d.CropHeight?.ToString(CultureInfo.InvariantCulture) ?? "")">
+                                    @d.Key
+                                </button>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ob-state">
+                            <span class="ob-state__icon" aria-hidden="true">!</span>
+                            <p>@Text["AdminMediaLabel"] — @Text["AdminNoneOption"]</p>
+                        </div>
+                    }
+                </div>
+
+                <form asp-action="SaveEvidenceDetail" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation data-ob-detail-form>
+                    <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                    <input type="hidden" name="Id" value="" data-ob-dt-id />
+                    <input type="hidden" name="EvidencePageId" value="@selectedPage.Id" />
+                    <div class="ob-field">
+                        <label for="dt-key">@Text["AdminKeyLabel"]</label>
+                        <input id="dt-key" name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="ink-smudge" data-ob-dt-key />
+                    </div>
+                    <div class="ob-grid-2">
+                        <div class="ob-field"><label for="dt-x">@Text["AdminCoordinateX"]</label><input id="dt-x" type="number" step="0.0001" min="0" max="1" name="X" value="0.5000" required data-ob-dt-x /></div>
+                        <div class="ob-field"><label for="dt-y">@Text["AdminCoordinateY"]</label><input id="dt-y" type="number" step="0.0001" min="0" max="1" name="Y" value="0.5000" required data-ob-dt-y /></div>
+                    </div>
+                    <div class="ob-field"><label for="dt-label-en">@Text["AdminLabelEn"]</label><input id="dt-label-en" name="LabelEn" data-ob-dt-label-en /></div>
+                    <div class="ob-field"><label for="dt-label-ar">@Text["AdminLabelAr"]</label><input id="dt-label-ar" name="LabelAr" dir="rtl" data-ob-dt-label-ar /></div>
+                    <div class="ob-field"><label for="dt-desc-en">@Text["AdminDescriptionEn"]</label><textarea id="dt-desc-en" name="DescriptionEn" rows="2" data-ob-dt-desc-en></textarea></div>
+                    <div class="ob-field"><label for="dt-desc-ar">@Text["AdminDescriptionAr"]</label><textarea id="dt-desc-ar" name="DescriptionAr" rows="2" dir="rtl" data-ob-dt-desc-ar></textarea></div>
+                    <div class="ob-field">
+                        <label for="dt-tool">@Text["AdminRequiredTool"]</label>
+                        <select id="dt-tool" name="RequiredTool" data-ob-dt-tool>
+                            <option value="0">None</option>
+                            <option value="1">Magnifier</option>
+                            <option value="2">Flashlight</option>
+                            <option value="4">Ultraviolet</option>
+                            <option value="8">Scanner</option>
+                            <option value="16">Compare</option>
+                        </select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="dt-cond">@Text["AdminConditionGroup"]</label>
+                        <select id="dt-cond" name="ConditionGroupId" data-ob-dt-cond>
+                            <option value="">@Text["AdminNoneOption"]</option>
+                            @foreach (var g in Model.ConditionGroups)
+                            {
+                                <option value="@g.Id">@g.Key</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="dt-linked">@Text["AdminLinkedEvidence"]</label>
+                        <select id="dt-linked" name="LinkedEvidenceId" data-ob-dt-linked>
+                            <option value="">@Text["AdminNoneOption"]</option>
+                            @foreach (var ev in Model.Evidence.Where(e => e.Id != selectedEv.Id))
+                            {
+                                <option value="@ev.Id">@ev.Key (@ev.NameEn)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="dt-media">@Text["AdminDetailMedia"]</label>
+                        <select id="dt-media" name="DetailMediaId" data-ob-dt-media>
+                            <option value="">@Text["AdminNoneOption"]</option>
+                            @foreach (var m in detailMedia)
+                            {
+                                <option value="@m.Id">@m.OriginalName</option>
+                            }
+                        </select>
+                    </div>
+                    <fieldset class="ob-subcard">
+                        <legend>@Text["AdminCropOptional"]</legend>
+                        <div class="ob-grid-2">
+                            <div class="ob-field"><label>@Text["AdminCropX"]</label><input type="number" step="0.0001" min="0" max="1" name="CropX" data-ob-dt-cx /></div>
+                            <div class="ob-field"><label>@Text["AdminCropY"]</label><input type="number" step="0.0001" min="0" max="1" name="CropY" data-ob-dt-cy /></div>
+                            <div class="ob-field"><label>@Text["AdminCropW"]</label><input type="number" step="0.0001" min="0" max="1" name="CropWidth" data-ob-dt-cw /></div>
+                            <div class="ob-field"><label>@Text["AdminCropH"]</label><input type="number" step="0.0001" min="0" max="1" name="CropHeight" data-ob-dt-ch /></div>
+                        </div>
+                        <div class="ob-actions">
+                            <button type="button" class="ob-button ob-button--secondary" data-ob-dt-crop-pin>@Text["AdminSetCropAroundPin"]</button>
+                            <button type="button" class="ob-button ob-button--secondary" data-ob-dt-crop-clear>@Text["AdminClearCrop"]</button>
+                        </div>
+                    </fieldset>
+                    <div class="ob-actions">
+                        <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-dt-reset>@Text["AdminCancel"]</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="ob-list-stack" data-ob-detail-list data-delete-url="@Url.Action("DeleteEvidenceDetail", new { caseId = Model.Case.Id })" data-evidence-id="@selectedEv.Id" data-page-id="@selectedPage.Id" data-edit-label="@Text["AdminEdit"]" data-delete-label="@Text["AdminDelete"]" data-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                @foreach (var d in pageDetails)
+                {
+                    <article class="ob-subcard ob-admin-head" data-detail-row="@d.Id">
+                        <div>
+                            <strong><code>@d.Key</code></strong> — @(isAr && !string.IsNullOrWhiteSpace(d.LabelAr) ? d.LabelAr : d.LabelEn)
+                            <p class="ob-muted"><small>(@d.X.ToString("0.0000", CultureInfo.InvariantCulture), @d.Y.ToString("0.0000", CultureInfo.InvariantCulture)) · @d.RequiredTool</small></p>
+                        </div>
+                        <div class="ob-actions">
+                            <button type="button" class="ob-button ob-button--secondary" data-ob-edit-detail="@d.Id">@Text["AdminEdit"]</button>
+                            <form asp-action="DeleteEvidenceDetail" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]" data-ob-detail-delete>
+                                <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                                <input type="hidden" name="id" value="@d.Id" />
+                                <input type="hidden" name="evidenceId" value="@selectedEv.Id" />
+                                <input type="hidden" name="pageId" value="@selectedPage.Id" />
+                                <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+}

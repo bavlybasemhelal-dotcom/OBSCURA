@@ -32,6 +32,7 @@ builder.Services.AddDbContext<ApplicationDbContext>((services, options) =>
     options.UseNpgsql(configuration.GetConnectionString("Obscura"));
 });
 builder.Services.AddObscuraAccounts();
+builder.Services.AddSingleton<CaseMediaStorage>();
 builder.Services.AddScoped<CaseContentWriter>();
 builder.Services.AddScoped<CasePublicationValidator>();
 builder.Services.AddScoped<PublishedCaseCatalog>();

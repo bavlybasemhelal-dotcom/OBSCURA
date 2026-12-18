@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Obscura.Web.Models.Cases;
 using Obscura.Web.Models.Cases.Private;
 
@@ -5,8 +6,17 @@ namespace Obscura.Web.Services.Cases;
 
 public static class CaseAuthoringRules
 {
+    private static readonly Regex KeyOrSlugRegex = new(@"^[a-z0-9]+(-[a-z0-9]+)*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex CaseCodeRegex = new(@"^[A-Z0-9]+(-[A-Z0-9]+)*$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     public static bool HasBothLanguages(string? english, string? arabic) =>
         !string.IsNullOrWhiteSpace(english) && !string.IsNullOrWhiteSpace(arabic);
+
+    public static bool IsValidKeyOrSlug(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && KeyOrSlugRegex.IsMatch(value);
+
+    public static bool IsValidCaseCode(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && CaseCodeRegex.IsMatch(value);
 
     public static bool IsNormalizedPoint(decimal x, decimal y) =>
         x is >= 0 and <= 1 && y is >= 0 and <= 1;
@@ -20,6 +30,15 @@ public static class CaseAuthoringRules
                 && left + w <= 1 && top + h <= 1,
             _ => false
         };
+
+    public static bool IsSingleToolFlag(EvidenceTools tool) =>
+        tool == EvidenceTools.None || tool is EvidenceTools.Magnifier or EvidenceTools.Flashlight
+            or EvidenceTools.Ultraviolet or EvidenceTools.Scanner or EvidenceTools.Compare;
+
+    public static (Guid First, Guid Second) CanonicalEvidencePair(Guid a, Guid b) =>
+        string.Compare(a.ToString("D"), b.ToString("D"), StringComparison.Ordinal) <= 0
+            ? (a, b)
+            : (b, a);
 
     public static bool HasValidWeights(EvaluationSettings settings)
     {

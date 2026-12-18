@@ -1,27 +1,43 @@
 @using System.Globalization
+@using Microsoft.AspNetCore.Antiforgery
 @using Obscura.Web.Services
 @inject IStringLocalizer<SharedResource> Text
+@inject IAntiforgery Antiforgery
 @{
     var culture = CultureInfo.CurrentUICulture;
     var direction = culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
     var signedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = signedIn && User.IsInRole(AppRoles.Admin);
     var adminShortcut = ViewData["AdminShortcut"] is true;
+    var adminStudio = ViewData["AdminStudio"] is true || isAdmin;
 }
 <!DOCTYPE html>
 <html lang="@culture.Name" dir="@direction">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    @if (isAdmin)
+    {
+        <meta name="ob-csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
+    }
     <title>@ViewData["Title"] | OBSCURA</title>
     <link rel="stylesheet" href="~/css/obscura-theme.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/accounts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/entry.css" asp-append-version="true" />
+    @if (adminStudio)
+    {
+        <link rel="stylesheet" href="~/css/admin-studio.css" asp-append-version="true" />
+    }
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
     @if (ViewData["CinematicEntry"] is true)
     {
         <script type="module" src="~/js/entry.js" asp-append-version="true"></script>
+    }
+    @if (adminStudio)
+    {
+        <script type="module" src="~/js/admin-studio.js" asp-append-version="true"></script>
     }
 </head>
 <body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)">

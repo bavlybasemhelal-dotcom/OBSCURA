@@ -1,0 +1,380 @@
+@using System.Globalization
+@using Obscura.Web.Models.Cases
+@model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_StudioLayout";
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var panoramaMedia = Model.Media.Where(m => m.Role == MediaRole.Panorama && m.Access == MediaAccess.PublicCase).ToList();
+    var selectedLoc = Model.Locations.FirstOrDefault(l => l.Id == Model.SelectedLocationId);
+    var locHotspots = selectedLoc is null ? [] : Model.Hotspots.Where(h => h.LocationId == selectedLoc.Id).ToList();
+    var nextLocOrder = Model.Locations.Count == 0 ? 0 : Model.Locations.Max(l => l.Order) + 1;
+}
+
+<section class="ob-card" aria-labelledby="locations-add-title">
+    <h2 id="locations-add-title">@Text["StepLocations"]</h2>
+    <form asp-action="SaveLocation" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation>
+        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+        <div class="ob-grid-2">
+            <div class="ob-field">
+                <label for="loc-key">@Text["AdminKeyLabel"]</label>
+                <input id="loc-key" name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="main-hall"
+                       data-ob-error="loc-key-err" data-required-message="@Text["AdminKeyRequired"]" data-invalid-message="@Text["AdminKeyFormat"]" />
+                <span id="loc-key-err" class="ob-field__error"></span>
+            </div>
+            <div class="ob-field">
+                <label for="loc-order">@Text["AdminOrderLabel"]</label>
+                <input id="loc-order" type="number" name="Order" value="@nextLocOrder" min="0" required />
+            </div>
+            <div class="ob-field">
+                <label for="loc-title-en">@Text["AdminTitleEn"]</label>
+                <input id="loc-title-en" name="TitleEn" />
+            </div>
+            <div class="ob-field">
+                <label for="loc-title-ar">@Text["AdminTitleAr"]</label>
+                <input id="loc-title-ar" name="TitleAr" dir="rtl" />
+            </div>
+            <div class="ob-field">
+                <label for="loc-desc-en">@Text["AdminDescriptionEn"]</label>
+                <textarea id="loc-desc-en" name="DescriptionEn" rows="2"></textarea>
+            </div>
+            <div class="ob-field">
+                <label for="loc-desc-ar">@Text["AdminDescriptionAr"]</label>
+                <textarea id="loc-desc-ar" name="DescriptionAr" rows="2" dir="rtl"></textarea>
+            </div>
+            <div class="ob-field">
+                <label for="loc-pano">@Text["AdminPanoramaMedia"]</label>
+                <select id="loc-pano" name="PanoramaMediaId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var m in panoramaMedia)
+                    {
+                        <option value="@m.Id">@m.OriginalName (@m.Width×@m.Height)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label for="loc-cond">@Text["AdminConditionGroup"]</label>
+                <select id="loc-cond" name="ConditionGroupId">
+                    <option value="">@Text["AdminNoneOption"]</option>
+                    @foreach (var g in Model.ConditionGroups)
+                    {
+                        <option value="@g.Id">@g.Key (@g.Mode)</option>
+                    }
+                </select>
+            </div>
+            <div class="ob-field">
+                <label class="ob-check">
+                    <input type="checkbox" name="StartsAccessible" value="true" checked />
+                    <span>@Text["AdminStartsAccessible"]</span>
+                </label>
+            </div>
+        </div>
+        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+    </form>
+
+    @if (Model.Locations.Count > 0)
+    {
+        <div class="ob-list-stack">
+            @foreach (var loc in Model.Locations)
+            {
+                <details class="ob-subcard" open="@(loc.Id == Model.SelectedLocationId)">
+                    <summary>
+                        <strong>#@loc.Order · <code>@loc.Key</code></strong> — @(isAr && !string.IsNullOrWhiteSpace(loc.TitleAr) ? loc.TitleAr : loc.TitleEn)
+                        @if (loc.StartsAccessible)
+                        {
+                            <span class="ob-badge ob-tone--info">@Text["AdminStartsAccessible"]</span>
+                        }
+                    </summary>
+                    <form asp-action="SaveLocation" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+                        <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                        <input type="hidden" name="Id" value="@loc.Id" />
+                        <div class="ob-grid-2">
+                            <div class="ob-field">
+                                <label>@Text["AdminKeyLabel"]</label>
+                                <input name="Key" value="@loc.Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" />
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminOrderLabel"]</label>
+                                <input type="number" name="Order" value="@loc.Order" min="0" required />
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminTitleEn"]</label>
+                                <input name="TitleEn" value="@loc.TitleEn" />
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminTitleAr"]</label>
+                                <input name="TitleAr" value="@loc.TitleAr" dir="rtl" />
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminDescriptionEn"]</label>
+                                <textarea name="DescriptionEn" rows="2">@loc.DescriptionEn</textarea>
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminDescriptionAr"]</label>
+                                <textarea name="DescriptionAr" rows="2" dir="rtl">@loc.DescriptionAr</textarea>
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminPanoramaMedia"]</label>
+                                <select name="PanoramaMediaId">
+                                    <option value="">@Text["AdminNoneOption"]</option>
+                                    @foreach (var m in panoramaMedia)
+                                    {
+                                        <option value="@m.Id" selected="@(loc.PanoramaMediaId == m.Id)">@m.OriginalName</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminConditionGroup"]</label>
+                                <select name="ConditionGroupId">
+                                    <option value="">@Text["AdminNoneOption"]</option>
+                                    @foreach (var g in Model.ConditionGroups)
+                                    {
+                                        <option value="@g.Id" selected="@(loc.ConditionGroupId == g.Id)">@g.Key (@g.Mode)</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminCoordinateX"]</label>
+                                <input type="number" step="0.0001" min="0" max="1" name="MapX" value="@(loc.MapX?.ToString(CultureInfo.InvariantCulture))" />
+                            </div>
+                            <div class="ob-field">
+                                <label>@Text["AdminCoordinateY"]</label>
+                                <input type="number" step="0.0001" min="0" max="1" name="MapY" value="@(loc.MapY?.ToString(CultureInfo.InvariantCulture))" />
+                            </div>
+                            <div class="ob-field">
+                                <label class="ob-check">
+                                    <input type="checkbox" name="StartsAccessible" value="true" checked="@loc.StartsAccessible" />
+                                    <span>@Text["AdminStartsAccessible"]</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="ob-actions">
+                            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
+                            <a class="ob-button ob-button--secondary" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="locations" asp-route-locationId="@loc.Id">@Text["AdminSceneEditorTitle"]</a>
+                        </div>
+                    </form>
+                    <form asp-action="DeleteLocation" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+                        <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                        <input type="hidden" name="id" value="@loc.Id" />
+                        <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+                    </form>
+                </details>
+            }
+        </div>
+    }
+</section>
+
+@if (Model.Case.MapMediaId is Guid mapMediaId && Model.Locations.Count > 0)
+{
+    <section class="ob-card" aria-labelledby="map-editor-title" data-ob-map-editor>
+        <h2 id="map-editor-title">@Text["AdminMapEditorTitle"]</h2>
+        <p class="ob-muted">@Text["AdminMapEditorHint"]</p>
+
+        <form asp-action="SaveMapPosition" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-ajax-map>
+            <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <div class="ob-grid-3">
+                <div class="ob-field">
+                    <label for="map-loc-select">@Text["AdminSelectLocation"]</label>
+                    <select id="map-loc-select" name="LocationId" data-ob-map-location>
+                        @foreach (var loc in Model.Locations)
+                        {
+                            <option value="@loc.Id"
+                                    data-map-x="@(loc.MapX?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                    data-map-y="@(loc.MapY?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                    selected="@(loc.Id == Model.SelectedLocationId)">
+                                @loc.Key (@(isAr && !string.IsNullOrWhiteSpace(loc.TitleAr) ? loc.TitleAr : loc.TitleEn))
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label for="map-x-input">@Text["AdminCoordinateX"]</label>
+                    <input id="map-x-input" type="number" step="0.0001" min="0" max="1" name="MapX"
+                           value="@(selectedLoc?.MapX?.ToString(CultureInfo.InvariantCulture))" data-ob-map-x />
+                </div>
+                <div class="ob-field">
+                    <label for="map-y-input">@Text["AdminCoordinateY"]</label>
+                    <input id="map-y-input" type="number" step="0.0001" min="0" max="1" name="MapY"
+                           value="@(selectedLoc?.MapY?.ToString(CultureInfo.InvariantCulture))" data-ob-map-y />
+                </div>
+            </div>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-clear-map>@Text["AdminClearMapPoint"]</button>
+            </div>
+        </form>
+
+        <div class="ob-canvas-frame">
+            <div class="ob-canvas" dir="ltr" data-ob-map-canvas>
+                <img src="@Url.Action("File", "AdminMedia", new { caseId = Model.Case.Id, mediaId = mapMediaId })" alt="" draggable="false" />
+                @foreach (var loc in Model.Locations.Where(l => l.MapX.HasValue && l.MapY.HasValue))
+                {
+                    var xPct = (loc.MapX!.Value * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                    var yPct = (loc.MapY!.Value * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                    <button type="button"
+                            class="ob-pin @(loc.Id == Model.SelectedLocationId ? "is-selected" : "")"
+                            style="left: @(xPct)%; top: @(yPct)%;"
+                            data-ob-map-pin="@loc.Id"
+                            data-x="@loc.MapX.Value.ToString(CultureInfo.InvariantCulture)"
+                            data-y="@loc.MapY.Value.ToString(CultureInfo.InvariantCulture)">
+                        @loc.Key
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="ob-card" aria-labelledby="scene-editor-title" data-ob-scene-editor data-case-id="@Model.Case.Id">
+    <div class="ob-admin-head">
+        <div>
+            <h2 id="scene-editor-title">@Text["AdminSceneEditorTitle"]</h2>
+            <p class="ob-muted">@Text["AdminSceneEditorHint"]</p>
+        </div>
+        @if (Model.Locations.Count > 0)
+        {
+            <div class="ob-tabs" role="navigation" aria-label="@Text["AdminSelectLocation"]">
+                @foreach (var loc in Model.Locations)
+                {
+                    <a class="ob-button @(loc.Id == selectedLoc?.Id ? "" : "ob-button--secondary")"
+                       asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="locations" asp-route-locationId="@loc.Id">
+                        @(isAr && !string.IsNullOrWhiteSpace(loc.TitleAr) ? loc.TitleAr : loc.TitleEn) (@loc.Key)
+                    </a>
+                }
+            </div>
+        }
+    </div>
+
+    @if (selectedLoc is null)
+    {
+        <div class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">◇</span>
+            <p>@Text["EmptyTitle"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="ob-editor-split">
+            <div class="ob-canvas-frame">
+                @if (selectedLoc.PanoramaMediaId is Guid panoId)
+                {
+                    <div class="ob-canvas" dir="ltr" data-ob-scene-canvas>
+                        <img src="@Url.Action("File", "AdminMedia", new { caseId = Model.Case.Id, mediaId = panoId })" alt="" draggable="false" />
+                        <span class="ob-pin ob-pin--draft" hidden data-ob-draft-pin>+</span>
+                        @foreach (var spot in locHotspots)
+                        {
+                            var xPct = (spot.X * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                            var yPct = (spot.Y * 100m).ToString("0.####", CultureInfo.InvariantCulture);
+                            <button type="button"
+                                    class="ob-pin"
+                                    style="left: @(xPct)%; top: @(yPct)%;"
+                                    data-ob-hotspot-pin="@spot.Id"
+                                    data-key="@spot.Key"
+                                    data-x="@spot.X.ToString(CultureInfo.InvariantCulture)"
+                                    data-y="@spot.Y.ToString(CultureInfo.InvariantCulture)"
+                                    data-label-en="@spot.LabelEn"
+                                    data-label-ar="@spot.LabelAr"
+                                    data-obs-en="@spot.ObservationEn"
+                                    data-obs-ar="@spot.ObservationAr"
+                                    data-evidence-id="@(spot.EvidenceId?.ToString() ?? "")"
+                                    data-condition-id="@(spot.ConditionGroupId?.ToString() ?? "")">
+                                @spot.Key
+                            </button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="ob-state">
+                        <span class="ob-state__icon" aria-hidden="true">!</span>
+                        <p>@Text["AdminPanoramaMedia"] — @Text["AdminNoneOption"]</p>
+                    </div>
+                }
+            </div>
+
+            <form asp-action="SaveHotspot" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-validation data-ob-hotspot-form>
+                <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                <input type="hidden" name="Id" value="" data-ob-hs-id />
+                <input type="hidden" name="LocationId" value="@selectedLoc.Id" />
+                <div class="ob-field">
+                    <label for="hs-key">@Text["AdminKeyLabel"]</label>
+                    <input id="hs-key" name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="desk-drawer" data-ob-hs-key
+                           data-ob-error="hs-key-err" data-required-message="@Text["AdminKeyRequired"]" data-invalid-message="@Text["AdminKeyFormat"]" />
+                    <span id="hs-key-err" class="ob-field__error"></span>
+                </div>
+                <div class="ob-grid-2">
+                    <div class="ob-field">
+                        <label for="hs-x">@Text["AdminCoordinateX"]</label>
+                        <input id="hs-x" type="number" step="0.0001" min="0" max="1" name="X" value="0.5000" required data-ob-hs-x />
+                    </div>
+                    <div class="ob-field">
+                        <label for="hs-y">@Text["AdminCoordinateY"]</label>
+                        <input id="hs-y" type="number" step="0.0001" min="0" max="1" name="Y" value="0.5000" required data-ob-hs-y />
+                    </div>
+                </div>
+                <div class="ob-field">
+                    <label for="hs-label-en">@Text["AdminLabelEn"]</label>
+                    <input id="hs-label-en" name="LabelEn" data-ob-hs-label-en />
+                </div>
+                <div class="ob-field">
+                    <label for="hs-label-ar">@Text["AdminLabelAr"]</label>
+                    <input id="hs-label-ar" name="LabelAr" dir="rtl" data-ob-hs-label-ar />
+                </div>
+                <div class="ob-field">
+                    <label for="hs-obs-en">@Text["AdminObservationEn"]</label>
+                    <textarea id="hs-obs-en" name="ObservationEn" rows="2" data-ob-hs-obs-en></textarea>
+                </div>
+                <div class="ob-field">
+                    <label for="hs-obs-ar">@Text["AdminObservationAr"]</label>
+                    <textarea id="hs-obs-ar" name="ObservationAr" rows="2" dir="rtl" data-ob-hs-obs-ar></textarea>
+                </div>
+                <div class="ob-field">
+                    <label for="hs-ev">@Text["AdminLinkedEvidence"]</label>
+                    <select id="hs-ev" name="EvidenceId" data-ob-hs-evidence>
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var ev in Model.Evidence)
+                        {
+                            <option value="@ev.Id">@ev.Key (@(isAr && !string.IsNullOrWhiteSpace(ev.NameAr) ? ev.NameAr : ev.NameEn))</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-field">
+                    <label for="hs-cg">@Text["AdminConditionGroup"]</label>
+                    <select id="hs-cg" name="ConditionGroupId" data-ob-hs-condition>
+                        <option value="">@Text["AdminNoneOption"]</option>
+                        @foreach (var g in Model.ConditionGroups)
+                        {
+                            <option value="@g.Id">@g.Key (@g.Mode)</option>
+                        }
+                    </select>
+                </div>
+                <div class="ob-actions">
+                    <button type="submit" class="ob-button">@Text["AdminSave"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-hs-reset>@Text["AdminCancel"]</button>
+                </div>
+            </form>
+        </div>
+
+        <h3>@Text["AdminHotspotsTitle"] (<span data-ob-hotspot-count>@locHotspots.Count</span>)</h3>
+        <div class="ob-list-stack" data-ob-hotspot-list data-delete-url="@Url.Action("DeleteHotspot", new { caseId = Model.Case.Id })" data-location-id="@selectedLoc.Id" data-edit-label="@Text["AdminEdit"]" data-delete-label="@Text["AdminDelete"]" data-confirm-message="@Text["AdminConfirmDeleteItem"]">
+            @foreach (var spot in locHotspots)
+            {
+                <article class="ob-subcard ob-admin-head" data-hotspot-row="@spot.Id">
+                    <div>
+                        <strong><code>@spot.Key</code></strong> — @(isAr && !string.IsNullOrWhiteSpace(spot.LabelAr) ? spot.LabelAr : spot.LabelEn)
+                        <p class="ob-muted"><small>(@spot.X.ToString("0.0000", CultureInfo.InvariantCulture), @spot.Y.ToString("0.0000", CultureInfo.InvariantCulture))</small></p>
+                    </div>
+                    <div class="ob-actions">
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-edit-hotspot="@spot.Id">@Text["AdminEdit"]</button>
+                        <form asp-action="DeleteHotspot" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]" data-ob-hotspot-delete>
+                            <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+                            <input type="hidden" name="id" value="@spot.Id" />
+                            <input type="hidden" name="locationId" value="@selectedLoc.Id" />
+                            <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

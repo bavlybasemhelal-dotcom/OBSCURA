@@ -1,0 +1,19 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var current = ViewData["AdminNav"] as string ?? "";
+}
+<nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
+    <a asp-controller="AdminDashboard" asp-action="Index" aria-current="@(current == "dashboard" ? "page" : null)">@Text["AdminDashboardTitle"]</a>
+    <a asp-controller="AdminCases" asp-action="Index" aria-current="@(current == "cases" ? "page" : null)">@Text["AdminCasesLink"]</a>
+    <a asp-controller="AdminCategories" asp-action="Index" aria-current="@(current == "categories" ? "page" : null)">@Text["AdminCategoriesLink"]</a>
+    <a asp-controller="AdminCases" asp-action="Create" aria-current="@(current == "create-case" ? "page" : null)">@Text["AdminNewCase"]</a>
+    <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+</nav>
+<dialog id="ob-confirm-dialog" class="ob-dialog" aria-labelledby="ob-confirm-title">
+    <h2 id="ob-confirm-title">@Text["AdminConfirmDeleteTitle"]</h2>
+    <p id="ob-confirm-message">@Text["AdminConfirmDeleteItem"]</p>
+    <div class="ob-actions">
+        <button type="button" class="ob-button ob-button--danger" id="ob-confirm-accept">@Text["AdminConfirm"]</button>
+        <button type="button" class="ob-button ob-button--secondary" id="ob-confirm-cancel">@Text["AdminCancel"]</button>
+    </div>
+</dialog>
