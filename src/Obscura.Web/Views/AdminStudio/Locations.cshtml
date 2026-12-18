@@ -58,7 +58,7 @@
                     <option value="">@Text["AdminNoneOption"]</option>
                     @foreach (var g in Model.ConditionGroups)
                     {
-                        <option value="@g.Id">@g.Key (@g.Mode)</option>
+                        <option value="@g.Id">@g.Key (@Text[$"ConditionMode.{g.Mode}"])</option>
                     }
                 </select>
             </div>
@@ -85,7 +85,7 @@
                             <span class="ob-badge ob-tone--info">@Text["AdminStartsAccessible"]</span>
                         }
                     </summary>
-                    <form asp-action="SaveLocation" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+                    <form asp-action="SaveLocation" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-location-form="@loc.Id">
                         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                         <input type="hidden" name="Id" value="@loc.Id" />
                         <div class="ob-grid-2">
@@ -129,16 +129,18 @@
                                     <option value="">@Text["AdminNoneOption"]</option>
                                     @foreach (var g in Model.ConditionGroups)
                                     {
-                                        <option value="@g.Id" selected="@(loc.ConditionGroupId == g.Id)">@g.Key (@g.Mode)</option>
+                                        <option value="@g.Id" selected="@(loc.ConditionGroupId == g.Id)">@g.Key (@Text[$"ConditionMode.{g.Mode}"])</option>
                                     }
                                 </select>
                             </div>
                             <div class="ob-field">
                                 <label>@Text["AdminCoordinateX"]</label>
+                                <input type="hidden" name="__Invariant" value="MapX" />
                                 <input type="number" step="0.0001" min="0" max="1" name="MapX" value="@(loc.MapX?.ToString(CultureInfo.InvariantCulture))" />
                             </div>
                             <div class="ob-field">
                                 <label>@Text["AdminCoordinateY"]</label>
+                                <input type="hidden" name="__Invariant" value="MapY" />
                                 <input type="number" step="0.0001" min="0" max="1" name="MapY" value="@(loc.MapY?.ToString(CultureInfo.InvariantCulture))" />
                             </div>
                             <div class="ob-field">
@@ -179,6 +181,7 @@
                         @foreach (var loc in Model.Locations)
                         {
                             <option value="@loc.Id"
+                                    data-map-key="@loc.Key"
                                     data-map-x="@(loc.MapX?.ToString(CultureInfo.InvariantCulture) ?? "")"
                                     data-map-y="@(loc.MapY?.ToString(CultureInfo.InvariantCulture) ?? "")"
                                     selected="@(loc.Id == Model.SelectedLocationId)">
@@ -189,11 +192,13 @@
                 </div>
                 <div class="ob-field">
                     <label for="map-x-input">@Text["AdminCoordinateX"]</label>
+                    <input type="hidden" name="__Invariant" value="MapX" />
                     <input id="map-x-input" type="number" step="0.0001" min="0" max="1" name="MapX"
                            value="@(selectedLoc?.MapX?.ToString(CultureInfo.InvariantCulture))" data-ob-map-x />
                 </div>
                 <div class="ob-field">
                     <label for="map-y-input">@Text["AdminCoordinateY"]</label>
+                    <input type="hidden" name="__Invariant" value="MapY" />
                     <input id="map-y-input" type="number" step="0.0001" min="0" max="1" name="MapY"
                            value="@(selectedLoc?.MapY?.ToString(CultureInfo.InvariantCulture))" data-ob-map-y />
                 </div>
@@ -305,10 +310,12 @@
                 <div class="ob-grid-2">
                     <div class="ob-field">
                         <label for="hs-x">@Text["AdminCoordinateX"]</label>
+                        <input type="hidden" name="__Invariant" value="X" />
                         <input id="hs-x" type="number" step="0.0001" min="0" max="1" name="X" value="0.5000" required data-ob-hs-x />
                     </div>
                     <div class="ob-field">
                         <label for="hs-y">@Text["AdminCoordinateY"]</label>
+                        <input type="hidden" name="__Invariant" value="Y" />
                         <input id="hs-y" type="number" step="0.0001" min="0" max="1" name="Y" value="0.5000" required data-ob-hs-y />
                     </div>
                 </div>
@@ -344,7 +351,7 @@
                         <option value="">@Text["AdminNoneOption"]</option>
                         @foreach (var g in Model.ConditionGroups)
                         {
-                            <option value="@g.Id">@g.Key (@g.Mode)</option>
+                            <option value="@g.Id">@g.Key (@Text[$"ConditionMode.{g.Mode}"])</option>
                         }
                     </select>
                 </div>

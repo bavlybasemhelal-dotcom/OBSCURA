@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Npgsql;
 using Obscura.Web.Data;
 using Obscura.Web.Models.Cases;
 using Obscura.Web.Services;
@@ -18,10 +19,11 @@ public sealed class AdminMediaController(
     CaseContentWriter writer,
     CasePublicationValidator validator,
     CaseMediaStorage storage,
+    ILogger<AdminMediaController> logger,
     IStringLocalizer<SharedResource> text) : Controller
 {
     [HttpGet("")]
-    public async Task<IActionResult> Index(Guid caseId, MediaRole? role, CancellationToken cancellationToken)
+    public async Task<IActionResult> Index([FromRoute] Guid caseId, MediaRole? role, CancellationToken cancellationToken)
     {
         var caseFile = await db.Cases.AsNoTracking().SingleOrDefaultAsync(c => c.Id == caseId, cancellationToken);
         if (caseFile is null)
@@ -48,9 +50,14 @@ public sealed class AdminMediaController(
     [HttpPost("Upload")]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(CaseMediaStorage.MaxFileBytes + 262_144)]
-    public async Task<IActionResult> Upload(Guid caseId, MediaUploadInput input, int expectedRevision,
+    public async Task<IActionResult> Upload([FromRoute] Guid caseId, MediaUploadInput input, int expectedRevision,
         CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid)
+        {
+            return UploadFailure(caseId, text["AdminSaveFailed"].Value);
+        }
+
         var caseFile = await db.Cases.AsNoTracking().SingleOrDefaultAsync(c => c.Id == caseId, cancellationToken);
         if (caseFile is null)
         {
@@ -68,7 +75,16 @@ public sealed class AdminMediaController(
             return UploadFailure(caseId, text["AdminBilingualRequiredWhenPublished"].Value);
         }
 
-        var saveResult = await storage.SaveUploadedImageAsync(caseId, input.Role, input.File, cancellationToken);
+        MediaSaveOutcome saveResult;
+        try
+        {
+            saveResult = await storage.SaveUploadedImageAsync(caseId, input.Role, input.File, cancellationToken);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning(ex, "Could not store a local media upload for case {CaseId}.", caseId);
+            return UploadFailure(caseId, text["AdminSaveFailed"].Value);
+        }
         if (!saveResult.Succeeded || saveResult.Media is null)
         {
             return UploadFailure(caseId, text[saveResult.ErrorKey ?? "MediaInvalidSignature"].Value);
@@ -91,52 +107,65 @@ public sealed class AdminMediaController(
         };
 
         db.CaseMedia.Add(entity);
+        int newRevision;
         try
         {
-            var newRevision = await writer.SaveEditAsync(caseId, expectedRevision, validator, cancellationToken);
-            if (IsAjax())
-            {
-                return Json(new
-                {
-                    ok = true,
-                    revision = newRevision,
-                    media = new
-                    {
-                        id = entity.Id,
-                        entity.OriginalName,
-                        entity.ContentType,
-                        entity.Width,
-                        entity.Height,
-                        entity.SizeBytes,
-                        role = entity.Role.ToString(),
-                        access = entity.Access.ToString(),
-                        entity.AltEn,
-                        entity.AltAr,
-                        url = Url.Action(nameof(File), new { caseId, mediaId = entity.Id })
-                    }
-                });
-            }
-
-            TempData["AdminMessage"] = text["AdminMediaUploaded"].Value;
-            return RedirectToAction(nameof(Index), new { caseId });
+            newRevision = await writer.SaveEditAsync(caseId, expectedRevision, validator, cancellationToken);
         }
         catch (DbUpdateConcurrencyException)
         {
             storage.DeleteFile(caseId, stored.StorageName);
             return UploadFailure(caseId, text["AdminConcurrencyConflict"].Value, StatusCodes.Status409Conflict);
         }
-        catch (Exception)
+        catch (CasePublishBlockedException)
         {
             storage.DeleteFile(caseId, stored.StorageName);
+            return UploadFailure(caseId, text["AdminPublishedEditBlocked"].Value);
+        }
+        catch (Exception ex) when (ex is DbUpdateException or NpgsqlException or InvalidOperationException)
+        {
+            storage.DeleteFile(caseId, stored.StorageName);
+            logger.LogWarning(ex, "Could not save upload metadata for case {CaseId}.", caseId);
             return UploadFailure(caseId, text["AdminSaveFailed"].Value);
         }
+
+        if (IsAjax())
+        {
+            return Json(new
+            {
+                ok = true,
+                revision = newRevision,
+                media = new
+                {
+                    id = entity.Id,
+                    entity.OriginalName,
+                    entity.ContentType,
+                    entity.Width,
+                    entity.Height,
+                    entity.SizeBytes,
+                    role = entity.Role.ToString(),
+                    access = entity.Access.ToString(),
+                    entity.AltEn,
+                    entity.AltAr,
+                    url = Url.Action(nameof(File), new { caseId, mediaId = entity.Id })
+                }
+            });
+        }
+
+        TempData["AdminMessage"] = text["AdminMediaUploaded"].Value;
+        return RedirectToAction(nameof(Index), new { caseId });
     }
 
     [HttpPost("{mediaId:guid}/Update")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Update(Guid caseId, Guid mediaId, MediaUpdateInput input, int expectedRevision,
+    public async Task<IActionResult> Update([FromRoute] Guid caseId, [FromRoute] Guid mediaId, MediaUpdateInput input, int expectedRevision,
         CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid)
+        {
+            return UploadFailure(caseId, text["AdminSaveFailed"].Value);
+        }
+
         var media = await db.CaseMedia.SingleOrDefaultAsync(m => m.CaseId == caseId && m.Id == mediaId, cancellationToken);
         if (media is null)
         {
@@ -177,7 +206,7 @@ public sealed class AdminMediaController(
 
     [HttpPost("{mediaId:guid}/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(Guid caseId, Guid mediaId, int expectedRevision,
+    public async Task<IActionResult> Delete([FromRoute] Guid caseId, [FromRoute] Guid mediaId, int expectedRevision,
         CancellationToken cancellationToken)
     {
         var media = await db.CaseMedia.SingleOrDefaultAsync(m => m.CaseId == caseId && m.Id == mediaId, cancellationToken);
@@ -218,7 +247,7 @@ public sealed class AdminMediaController(
     }
 
     [HttpGet("{mediaId:guid}/File")]
-    public async Task<IActionResult> File(Guid caseId, Guid mediaId, CancellationToken cancellationToken)
+    public async Task<IActionResult> File([FromRoute] Guid caseId, [FromRoute] Guid mediaId, CancellationToken cancellationToken)
     {
         var media = await db.CaseMedia.AsNoTracking()
             .SingleOrDefaultAsync(m => m.CaseId == caseId && m.Id == mediaId, cancellationToken);

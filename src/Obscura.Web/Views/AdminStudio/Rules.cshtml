@@ -27,8 +27,8 @@
             <div class="ob-field">
                 <label>@Text["AdminConditionMode"]</label>
                 <select name="Mode">
-                    <option value="@ConditionMode.All">All (AND)</option>
-                    <option value="@ConditionMode.Any">Any (OR)</option>
+                    <option value="@ConditionMode.All">@Text["ConditionMode.All"]</option>
+                    <option value="@ConditionMode.Any">@Text["ConditionMode.Any"]</option>
                 </select>
             </div>
         </div>
@@ -40,15 +40,15 @@
         var rows = Model.Conditions.Where(c => c.ConditionGroupId == g.Id).OrderBy(c => c.Order).ToList();
         var nextCondOrder = rows.Count == 0 ? 0 : rows.Max(r => r.Order) + 1;
         <details class="ob-subcard" open>
-            <summary><strong><code>@g.Key</code></strong> · @g.Mode (@rows.Count)</summary>
+            <summary><strong><code>@g.Key</code></strong> · @Text[$"ConditionMode.{g.Mode}"] (@rows.Count)</summary>
             <div class="ob-actions">
                 <form asp-action="SaveConditionGroup" asp-route-caseId="@Model.Case.Id" method="post" class="ob-actions">
                     <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                     <input type="hidden" name="Id" value="@g.Id" />
                     <input name="Key" value="@g.Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" aria-label="@Text["AdminKeyLabel"]" />
                     <select name="Mode" aria-label="@Text["AdminConditionMode"]">
-                        <option value="@ConditionMode.All" selected="@(g.Mode == ConditionMode.All)">All</option>
-                        <option value="@ConditionMode.Any" selected="@(g.Mode == ConditionMode.Any)">Any</option>
+                        <option value="@ConditionMode.All" selected="@(g.Mode == ConditionMode.All)">@Text["ConditionMode.All"]</option>
+                        <option value="@ConditionMode.Any" selected="@(g.Mode == ConditionMode.Any)">@Text["ConditionMode.Any"]</option>
                     </select>
                     <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
                 </form>
@@ -59,7 +59,8 @@
                 </form>
             </div>
 
-            <form asp-action="SaveCondition" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-condition-form>
+            <form asp-action="SaveCondition" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-condition-form id="edit-condition-@g.Id" data-ob-item-form>
+                <input type="hidden" name="Id" />
                 <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="ConditionGroupId" value="@g.Id" />
                 <div class="ob-grid-3">
@@ -69,7 +70,7 @@
                         <select name="Kind" data-ob-cond-kind>
                             @foreach (var k in Enum.GetValues<ConditionKind>())
                             {
-                                <option value="@k">@k</option>
+                                <option value="@k">@Text[$"ConditionKind.{k}"]</option>
                             }
                         </select>
                     </div>
@@ -134,13 +135,18 @@
                         <input type="number" name="MinimumCount" min="1" max="100" value="1" />
                     </div>
                 </div>
-                <button type="submit" class="ob-button ob-button--secondary">@Text["AdminAdd"]</button>
+                <div class="ob-actions">
+                    <button type="submit" class="ob-button ob-button--secondary" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+                </div>
             </form>
 
             @foreach (var c in rows)
             {
                 <div class="ob-admin-head ob-row-line">
-                    <span>#@c.Order · <strong>@c.Kind</strong></span>
+                    <span>#@c.Order · <strong>@Text[$"ConditionKind.{c.Kind}"]</strong></span>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-condition-@g.Id" aria-controls="edit-condition-@g.Id"
+                            data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { c.Id, c.Order, Kind = c.Kind.ToString(), c.EvidenceId, c.EvidenceDetailId, c.InterviewQuestionId, c.PuzzleId, c.ContradictionRuleId, c.LocationId, c.ObjectiveId, c.ComparisonRuleId, c.MinimumCount })">@Text["AdminEdit"]</button>
                     <form asp-action="DeleteCondition" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                         <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                         <input type="hidden" name="id" value="@c.Id" />
@@ -154,13 +160,14 @@
 
 <section id="rule-effects" class="ob-card" aria-labelledby="eff-title">
     <h2 id="eff-title">@Text["AdminEffectsTitle"]</h2>
-    <form asp-action="SaveEffect" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-effect-form>
+    <form asp-action="SaveEffect" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-effect-form id="edit-effect" data-ob-item-form>
+        <input type="hidden" name="Id" />
         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
         <div class="ob-grid-2">
             <div class="ob-field">
                 <label>@Text["AdminEffectTrigger"]</label>
                 <select name="Trigger" data-ob-eff-trigger>
-                    @foreach (var t in Enum.GetValues<EffectTrigger>()) { <option value="@t">@t</option> }
+                    @foreach (var t in Enum.GetValues<EffectTrigger>()) { <option value="@t">@Text[$"EffectTrigger.{t}"]</option> }
                 </select>
             </div>
             <div class="ob-field" data-ob-eff-source="SceneHotspot">
@@ -216,7 +223,7 @@
             <div class="ob-field">
                 <label>@Text["AdminEffectTarget"]</label>
                 <select name="Target" data-ob-eff-target>
-                    @foreach (var tgt in Enum.GetValues<EffectTarget>()) { <option value="@tgt">@tgt</option> }
+                    @foreach (var tgt in Enum.GetValues<EffectTarget>()) { <option value="@tgt">@Text[$"EffectTarget.{tgt}"]</option> }
                 </select>
             </div>
             <div class="ob-field" data-ob-eff-dest="Evidence">
@@ -255,13 +262,18 @@
                 </select>
             </div>
         </div>
-        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+        </div>
     </form>
 
     @foreach (var ef in Model.Effects)
     {
         <div class="ob-subcard ob-admin-head">
-            <span><strong>@ef.Trigger</strong> → <strong>@ef.Target</strong></span>
+            <span><strong>@Text[$"EffectTrigger.{ef.Trigger}"]</strong> → <strong>@Text[$"EffectTarget.{ef.Target}"]</strong></span>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-effect" aria-controls="edit-effect"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { ef.Id, Trigger = ef.Trigger.ToString(), ef.SceneHotspotId, ef.SourceDetailId, ef.SourceQuestionId, ef.PuzzleId, ef.ComparisonRuleId, ef.ContradictionRuleId, ef.ConditionGroupId, Target = ef.Target.ToString(), ef.EvidenceId, ef.EvidenceDetailId, ef.InterviewQuestionId, ef.LocationId, ef.ObjectiveId })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteEffect" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@ef.Id" />
@@ -275,7 +287,8 @@
     <h2 id="comp-title">@Text["AdminComparisonsTitle"]</h2>
     @if (Model.Evidence.Count >= 2)
     {
-        <form asp-action="SaveComparison" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+        <form asp-action="SaveComparison" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-comparison" data-ob-item-form>
+            <input type="hidden" name="Id" />
             <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
             <div class="ob-grid-2">
                 <div class="ob-field">
@@ -300,7 +313,10 @@
                     </select>
                 </div>
             </div>
-            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+            </div>
         </form>
     }
     @foreach (var cmp in Model.Comparisons)
@@ -309,6 +325,8 @@
         var e2 = Model.Evidence.FirstOrDefault(e => e.Id == cmp.SecondEvidenceId);
         <article class="ob-subcard ob-admin-head">
             <div><strong>@(e1?.Key) ↔ @(e2?.Key)</strong><p>@cmp.ResultEn / @cmp.ResultAr</p></div>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-comparison" aria-controls="edit-comparison"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { cmp.Id, cmp.FirstEvidenceId, cmp.SecondEvidenceId, cmp.ResultEn, cmp.ResultAr, cmp.ConditionGroupId })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteComparison" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@cmp.Id" />
@@ -322,7 +340,8 @@
     <h2 id="contra-title">@Text["AdminContradictionsTitle"]</h2>
     @if (Model.Questions.Count > 0 && Model.Evidence.Count > 0)
     {
-        <form asp-action="SaveContradiction" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-contradiction-form>
+        <form asp-action="SaveContradiction" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" data-ob-contradiction-form id="edit-contradiction" data-ob-item-form>
+            <input type="hidden" name="Id" />
             <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
             <div class="ob-grid-3">
                 <div class="ob-field">
@@ -349,7 +368,10 @@
                 <div class="ob-field"><label>@Text["AdminExplanationEn"]</label><textarea name="ExplanationEn" rows="2"></textarea></div>
                 <div class="ob-field"><label>@Text["AdminExplanationAr"]</label><textarea name="ExplanationAr" rows="2" dir="rtl"></textarea></div>
             </div>
-            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+            </div>
         </form>
     }
     @foreach (var ct in Model.Contradictions)
@@ -358,6 +380,8 @@
         var ev = Model.Evidence.FirstOrDefault(x => x.Id == ct.EvidenceId);
         <article class="ob-subcard ob-admin-head">
             <div><strong>@(q?.Key) × @(ev?.Key)</strong><p>@ct.ExplanationEn / @ct.ExplanationAr</p></div>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-contradiction" aria-controls="edit-contradiction"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { ct.Id, ct.InterviewQuestionId, ct.EvidenceId, ct.EvidenceDetailId, ct.ExplanationEn, ct.ExplanationAr })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteContradiction" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@ct.Id" />
@@ -369,7 +393,8 @@
 
 <section id="rule-puzzles" class="ob-card" aria-labelledby="puz-title">
     <h2 id="puz-title">@Text["AdminPuzzlesTitle"]</h2>
-    <form asp-action="SavePuzzle" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+    <form asp-action="SavePuzzle" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-puzzle" data-ob-item-form>
+        <input type="hidden" name="Id" />
         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
         <div class="ob-grid-2">
             <div class="ob-field"><label>@Text["AdminKeyLabel"]</label><input name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="safe-lock" /></div>
@@ -377,7 +402,7 @@
             <div class="ob-field">
                 <label>@Text["AdminPuzzleKind"]</label>
                 <select name="Kind">
-                    @foreach (var pk in Enum.GetValues<PuzzleKind>()) { <option value="@pk">@pk</option> }
+                    @foreach (var pk in Enum.GetValues<PuzzleKind>()) { <option value="@pk">@Text[$"PuzzleKind.{pk}"]</option> }
                 </select>
             </div>
             <div class="ob-field">
@@ -392,7 +417,10 @@
             <div class="ob-field"><label>@Text["AdminSuccessEn"]</label><input name="SuccessEn" /></div>
             <div class="ob-field"><label>@Text["AdminSuccessAr"]</label><input name="SuccessAr" dir="rtl" /></div>
         </div>
-        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+        </div>
     </form>
 
     @foreach (var pz in Model.Puzzles)
@@ -402,7 +430,9 @@
         var nextOptOrder = opts.Count == 0 ? 0 : opts.Max(o => o.Order) + 1;
         var nextAnsOrder = ansList.Count == 0 ? 0 : ansList.Max(a => a.Order) + 1;
         <details class="ob-subcard" open>
-            <summary>#@pz.Order · <strong><code>@pz.Key</code> (@pz.Kind)</strong> — @pz.PromptEn</summary>
+            <summary>#@pz.Order · <strong><code>@pz.Key</code> (@Text[$"PuzzleKind.{pz.Kind}"])</strong> — @pz.PromptEn</summary>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-puzzle" aria-controls="edit-puzzle"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { pz.Id, pz.Key, pz.Order, Kind = pz.Kind.ToString(), pz.ConditionGroupId, pz.PromptEn, pz.PromptAr, pz.SuccessEn, pz.SuccessAr })">@Text["AdminEdit"]</button>
             <form asp-action="DeletePuzzle" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@pz.Id" />
@@ -412,7 +442,8 @@
             @if (pz.Kind is PuzzleKind.Choice or PuzzleKind.Order)
             {
                 <h4>@Text["AdminPuzzleOptionsTitle"] (@opts.Count)</h4>
-                <form asp-action="SavePuzzleOption" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+                <form asp-action="SavePuzzleOption" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-puzzle-option-@pz.Id" data-ob-item-form>
+                    <input type="hidden" name="Id" />
                     <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                     <input type="hidden" name="PuzzleId" value="@pz.Id" />
                     <div class="ob-grid-2">
@@ -421,13 +452,18 @@
                         <div class="ob-field"><label>@Text["AdminTextEn"]</label><input name="TextEn" /></div>
                         <div class="ob-field"><label>@Text["AdminTextAr"]</label><input name="TextAr" dir="rtl" /></div>
                     </div>
-                    <button type="submit" class="ob-button ob-button--secondary">@Text["AdminAdd"]</button>
+                    <div class="ob-actions">
+                        <button type="submit" class="ob-button ob-button--secondary" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+                    </div>
                 </form>
                 @foreach (var o in opts)
                 {
                     <div class="ob-admin-head ob-row-line">
                         <span>#@o.Order <code>@o.Key</code>: @o.TextEn / @o.TextAr</span>
-                        <form asp-action="DeletePuzzleOption" asp-route-caseId="@Model.Case.Id" method="post">
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-puzzle-option-@pz.Id" aria-controls="edit-puzzle-option-@pz.Id"
+                                data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { o.Id, o.Key, o.Order, o.TextEn, o.TextAr })">@Text["AdminEdit"]</button>
+                        <form asp-action="DeletePuzzleOption" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                             <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                             <input type="hidden" name="id" value="@o.Id" />
                             <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
@@ -437,7 +473,8 @@
             }
 
             <h4>@Text["AdminPuzzleAnswersPrivateTitle"] <span class="ob-badge ob-tone--warning">@Text["AdminPrivateBadge"]</span></h4>
-            <form asp-action="SavePuzzleAnswer" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+            <form asp-action="SavePuzzleAnswer" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-puzzle-answer-@pz.Id" data-ob-item-form>
+                <input type="hidden" name="Id" />
                 <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="PuzzleId" value="@pz.Id" />
                 <div class="ob-grid-2">
@@ -458,17 +495,23 @@
                     }
                     else
                     {
+                        <input type="hidden" name="__Invariant" value="Number" />
                         <div class="ob-field"><label>@Text["AdminNumberValue"]</label><input type="number" step="0.000001" name="Number" required /></div>
                     }
                 </div>
-                <button type="submit" class="ob-button ob-button--secondary">@Text["AdminAdd"]</button>
+                <div class="ob-actions">
+                    <button type="submit" class="ob-button ob-button--secondary" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+                </div>
             </form>
             @foreach (var a in ansList)
             {
                 var opt = opts.FirstOrDefault(o => o.Id == a.PuzzleOptionId);
                 <div class="ob-admin-head ob-row-line">
                     <span>#@a.Order: @(opt?.Key ?? a.Number?.ToString() ?? $"{a.TextEn} / {a.TextAr}")</span>
-                    <form asp-action="DeletePuzzleAnswer" asp-route-caseId="@Model.Case.Id" method="post">
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-puzzle-answer-@pz.Id" aria-controls="edit-puzzle-answer-@pz.Id"
+                            data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { a.Id, a.Order, a.PuzzleOptionId, a.TextEn, a.TextAr, a.Number })">@Text["AdminEdit"]</button>
+                    <form asp-action="DeletePuzzleAnswer" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                         <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                         <input type="hidden" name="id" value="@a.Id" />
                         <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
@@ -481,7 +524,8 @@
 
 <section id="rule-objectives" class="ob-card" aria-labelledby="obj-title">
     <h2 id="obj-title">@Text["AdminObjectivesTitle"]</h2>
-    <form asp-action="SaveObjective" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+    <form asp-action="SaveObjective" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-objective" data-ob-item-form>
+        <input type="hidden" name="Id" />
         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
         <div class="ob-grid-2">
             <div class="ob-field"><label>@Text["AdminKeyLabel"]</label><input name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="find-ledger" /></div>
@@ -497,12 +541,17 @@
             </div>
             <div class="ob-field"><label class="ob-check"><input type="checkbox" name="IsRequired" value="true" checked /> <span>@Text["AdminIsRequired"]</span></label></div>
         </div>
-        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+        </div>
     </form>
     @foreach (var obj in Model.Objectives)
     {
         <div class="ob-subcard ob-admin-head">
             <span>#@obj.Order <code>@obj.Key</code> — @obj.LabelEn / @obj.LabelAr @(obj.IsRequired ? $"[{Text["AdminIsRequired"]}]" : "")</span>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-objective" aria-controls="edit-objective"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { obj.Id, obj.Key, obj.Order, obj.LabelEn, obj.LabelAr, obj.ConditionGroupId, obj.IsRequired })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteObjective" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@obj.Id" />
@@ -514,7 +563,8 @@
 
 <section id="rule-hints" class="ob-card" aria-labelledby="hint-title">
     <h2 id="hint-title">@Text["AdminHintsTitle"]</h2>
-    <form asp-action="SaveHint" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+    <form asp-action="SaveHint" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-hint" data-ob-item-form>
+        <input type="hidden" name="Id" />
         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
         <div class="ob-grid-3">
             <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@nextHintOrder" min="0" required /></div>
@@ -531,12 +581,17 @@
             <div class="ob-field"><label>@Text["AdminTextEn"]</label><textarea name="TextEn" rows="2"></textarea></div>
             <div class="ob-field"><label>@Text["AdminTextAr"]</label><textarea name="TextAr" rows="2" dir="rtl"></textarea></div>
         </div>
-        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+        </div>
     </form>
     @foreach (var h in Model.Hints)
     {
         <div class="ob-subcard ob-admin-head">
             <span>#@h.Order (Cost: @h.Cost) — @h.TextEn / @h.TextAr</span>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-hint" aria-controls="edit-hint"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { h.Id, h.Order, h.Cost, h.ConditionGroupId, h.TextEn, h.TextAr })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteHint" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@h.Id" />

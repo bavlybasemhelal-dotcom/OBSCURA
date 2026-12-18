@@ -38,13 +38,21 @@
         </div>
         <button type="submit" class="ob-button">@Text["AdminSave"]</button>
     </form>
+    @if (Model.Solution is not null)
+    {
+        <form asp-action="DeleteSolution" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+            <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+        </form>
+    }
 </section>
 
 <section class="ob-card" aria-labelledby="sol-ev-title">
     <h2 id="sol-ev-title">@Text["AdminSolutionEvidenceTitle"]</h2>
     @if (Model.Solution is not null && Model.Evidence.Count > 0)
     {
-        <form asp-action="SaveSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+        <form asp-action="SaveSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-solution-evidence" data-ob-item-form>
+            <input type="hidden" name="Id" />
             <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
             <div class="ob-grid-3">
                 <div class="ob-field">
@@ -59,7 +67,10 @@
                 <div class="ob-field"><label>@Text["AdminWeightLabel"]</label><input type="number" name="Weight" value="100" min="0" max="100" required /></div>
                 <div class="ob-field"><label class="ob-check"><input type="checkbox" name="IsRequired" value="true" checked /> <span>@Text["AdminIsRequired"]</span></label></div>
             </div>
-            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+            </div>
         </form>
     }
     @foreach (var se in Model.SolutionEvidence)
@@ -67,7 +78,9 @@
         var ev = Model.Evidence.FirstOrDefault(e => e.Id == se.EvidenceId);
         <div class="ob-subcard ob-admin-head">
             <span><code>@ev?.Key</code> (@ev?.NameEn) — @Text["AdminWeightLabel"]: @se.Weight @(se.IsRequired ? $"[{Text["AdminIsRequired"]}]" : "")</span>
-            <form asp-action="DeleteSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post">
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-solution-evidence" aria-controls="edit-solution-evidence"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { se.Id, se.EvidenceId, se.Weight, se.IsRequired })">@Text["AdminEdit"]</button>
+            <form asp-action="DeleteSolutionEvidence" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@se.Id" />
                 <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
@@ -89,11 +102,19 @@
         <p class="ob-badge ob-tone--info">@Text["AdminWeightsTotalLabel"]: <strong data-ob-weight-total>100</strong> / 100</p>
         <button type="submit" class="ob-button">@Text["AdminSave"]</button>
     </form>
+    @if (settings is not null)
+    {
+        <form asp-action="DeleteEvaluationSettings" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
+            <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
+            <button type="submit" class="ob-button ob-button--danger">@Text["AdminDelete"]</button>
+        </form>
+    }
 </section>
 
 <section class="ob-card" aria-labelledby="end-title">
     <h2 id="end-title">@Text["AdminEndingsTitle"] <span class="ob-badge ob-tone--warning">@Text["AdminPrivateBadge"]</span></h2>
-    <form asp-action="SaveEndingChapter" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+    <form asp-action="SaveEndingChapter" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-ending-chapter" data-ob-item-form>
+        <input type="hidden" name="Id" />
         <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
         <div class="ob-grid-2">
             <div class="ob-field"><label>@Text["AdminOrderLabel"]</label><input type="number" name="Order" value="@nextEndOrder" min="0" required /></div>
@@ -111,13 +132,18 @@
             <div class="ob-field"><label>@Text["AdminCaptionEn"]</label><input name="CaptionEn" /></div>
             <div class="ob-field"><label>@Text["AdminCaptionAr"]</label><input name="CaptionAr" dir="rtl" /></div>
         </div>
-        <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+        </div>
     </form>
 
     @foreach (var end in Model.EndingChapters)
     {
         <article class="ob-subcard ob-admin-head">
             <div><strong>#@end.Order — @end.TitleEn / @end.TitleAr</strong><p>@end.BodyEn</p></div>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-ending-chapter" aria-controls="edit-ending-chapter"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { end.Id, end.Order, end.MediaId, end.TitleEn, end.TitleAr, end.BodyEn, end.BodyAr, end.CaptionEn, end.CaptionAr })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteEndingChapter" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@end.Id" />

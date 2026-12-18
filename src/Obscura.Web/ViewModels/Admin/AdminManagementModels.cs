@@ -82,9 +82,8 @@ public sealed class CreateCaseInput
 
     public CaseDifficulty Difficulty { get; set; } = CaseDifficulty.Easy;
 
-    [Required(ErrorMessage = "AdminTitleEnRequired")]
     [StringLength(200)]
-    public string TitleEn { get; set; } = "";
+    public string? TitleEn { get; set; }
 
     [StringLength(200)]
     public string? TitleAr { get; set; }

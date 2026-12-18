@@ -7,7 +7,7 @@ namespace Obscura.Tests.Fixtures;
 public static class TestOnlySampleCaseFixture
 {
     // Valid 1x1 transparent PNG bytes for test-only upload and media inspection (not an official seed).
-    public static byte[] CreateMinimalPng(int width = 1, int height = 1)
+    public static byte[] CreateMinimalPng()
     {
         var bytes = new byte[]
         {
@@ -26,14 +26,6 @@ public static class TestOnlySampleCaseFixture
             0x49, 0x45, 0x4E, 0x44, // IEND
             0xAE, 0x42, 0x60, 0x82  // CRC
         };
-        bytes[16] = (byte)((width >> 24) & 0xFF);
-        bytes[17] = (byte)((width >> 16) & 0xFF);
-        bytes[18] = (byte)((width >> 8) & 0xFF);
-        bytes[19] = (byte)(width & 0xFF);
-        bytes[20] = (byte)((height >> 24) & 0xFF);
-        bytes[21] = (byte)((height >> 16) & 0xFF);
-        bytes[22] = (byte)((height >> 8) & 0xFF);
-        bytes[23] = (byte)(height & 0xFF);
         return bytes;
     }
 

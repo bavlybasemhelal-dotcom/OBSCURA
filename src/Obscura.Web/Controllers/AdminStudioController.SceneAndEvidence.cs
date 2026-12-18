@@ -10,7 +10,7 @@ public sealed partial class AdminStudioController
 {
     [HttpPost("Metadata")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveMetadata(Guid caseId, CaseMetadataInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveMetadata([FromRoute] Guid caseId, CaseMetadataInput input, CancellationToken cancellationToken)
     {
         input.Code = Clean(input.Code).ToUpperInvariant();
         input.Slug = CleanKey(input.Slug);
@@ -69,7 +69,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Story/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveStoryChapter(Guid caseId, StoryChapterInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveStoryChapter([FromRoute] Guid caseId, StoryChapterInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -103,7 +103,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Story/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteStoryChapter(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteStoryChapter([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.StoryChapters.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null)
@@ -117,7 +117,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Locations/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveLocation(Guid caseId, LocationInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveLocation([FromRoute] Guid caseId, LocationInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid)
@@ -162,7 +162,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Locations/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteLocation(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteLocation([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Locations.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -181,8 +181,13 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Locations/MapPosition")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveMapPosition(Guid caseId, MapPositionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveMapPosition([FromRoute] Guid caseId, MapPositionInput input, CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid)
+        {
+            return FirstModelError(caseId, "locations");
+        }
+
         var entity = await db.Locations.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == input.LocationId, cancellationToken);
         if (entity is null)
         {
@@ -205,7 +210,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Hotspots/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveHotspot(Guid caseId, SceneHotspotInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveHotspot([FromRoute] Guid caseId, SceneHotspotInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid)
@@ -267,7 +272,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Hotspots/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteHotspot(Guid caseId, Guid id, Guid locationId, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteHotspot([FromRoute] Guid caseId, Guid id, Guid locationId, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.SceneHotspots.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -285,7 +290,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Evidence/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEvidence(Guid caseId, EvidenceInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEvidence([FromRoute] Guid caseId, EvidenceInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid)
@@ -323,7 +328,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Evidence/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteEvidence(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteEvidence([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Evidence.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -347,7 +352,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("EvidencePages/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEvidencePage(Guid caseId, EvidencePageInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEvidencePage([FromRoute] Guid caseId, EvidencePageInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
         {
@@ -385,7 +390,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("EvidencePages/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteEvidencePage(Guid caseId, Guid id, Guid evidenceId, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteEvidencePage([FromRoute] Guid caseId, Guid id, Guid evidenceId, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.EvidencePages.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -402,7 +407,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("EvidenceDetails/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEvidenceDetail(Guid caseId, EvidenceDetailInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEvidenceDetail([FromRoute] Guid caseId, EvidenceDetailInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid)
@@ -488,7 +493,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("EvidenceDetails/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteEvidenceDetail(Guid caseId, Guid id, Guid evidenceId, Guid pageId, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteEvidenceDetail([FromRoute] Guid caseId, Guid id, Guid evidenceId, Guid pageId, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.EvidenceDetails.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();

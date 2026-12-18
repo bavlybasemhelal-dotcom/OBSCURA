@@ -33,7 +33,8 @@ public static class CaseReachabilityValidator
         IReadOnlyCollection<CaseCondition> conditions,
         IReadOnlyCollection<CaseEffect> effects,
         IReadOnlyCollection<Objective> objectives,
-        IReadOnlyCollection<SolutionEvidence> solutionEvidence)
+        IReadOnlyCollection<SolutionEvidence> solutionEvidence,
+        IEnumerable<Guid>? additionalGateIds = null)
     {
         var conditionsByGroup = conditions.ToLookup(c => c.ConditionGroupId);
         var hotspotsByLocation = hotspots.ToLookup(h => h.LocationId);
@@ -56,6 +57,7 @@ public static class CaseReachabilityValidator
         var completedObjectives = new HashSet<Guid>();
         var satisfiedGroups = new HashSet<Guid>();
         var firedEffects = new HashSet<Guid>();
+        var deductionSolved = false;
 
         bool IsGroupSatisfied(Guid? groupId) =>
             groupId is not Guid id || satisfiedGroups.Contains(id);
@@ -71,7 +73,7 @@ public static class CaseReachabilityValidator
             ConditionKind.CompletedObjective => condition.ObjectiveId is Guid oid && completedObjectives.Contains(oid),
             ConditionKind.MadeComparison => condition.ComparisonRuleId is Guid rid && madeComparisons.Contains(rid),
             ConditionKind.RecordedTheory => true,
-            ConditionKind.CorrectDeduction => false, // Post-deduction only; cannot gate pre-deduction clues.
+            ConditionKind.CorrectDeduction => deductionSolved,
             _ => false
         };
 
@@ -130,174 +132,178 @@ public static class CaseReachabilityValidator
             }
         }
 
-        var changed = true;
-        var maxIterations = 256;
-        while (changed && maxIterations-- > 0)
+        void DiscoverReachableContent()
         {
-            changed = false;
-
-            foreach (var group in conditionGroups)
+            var changed = true;
+            while (changed)
             {
-                if (satisfiedGroups.Contains(group.Id))
-                {
-                    continue;
-                }
+                changed = false;
 
-                var rows = conditionsByGroup[group.Id].ToArray();
-                if (rows.Length == 0)
+                foreach (var group in conditionGroups)
                 {
-                    continue;
-                }
-
-                var ok = group.Mode == ConditionMode.All
-                    ? rows.All(IsConditionSatisfied)
-                    : rows.Any(IsConditionSatisfied);
-
-                if (ok)
-                {
-                    satisfiedGroups.Add(group.Id);
-                    FireEffectsForTrigger(EffectTrigger.ConditionGroup, group.Id);
-                    changed = true;
-                }
-            }
-
-            foreach (var location in locations)
-            {
-                if (!accessibleLocations.Contains(location.Id) && location.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
-                {
-                    accessibleLocations.Add(location.Id);
-                    changed = true;
-                }
-
-                if (!accessibleLocations.Contains(location.Id))
-                {
-                    continue;
-                }
-
-                foreach (var spot in hotspotsByLocation[location.Id])
-                {
-                    if (!IsGroupSatisfied(spot.ConditionGroupId))
+                    if (satisfiedGroups.Contains(group.Id))
                     {
                         continue;
                     }
 
-                    if (spot.EvidenceId is Guid eid && discoveredEvidence.Add(eid))
+                    var rows = conditionsByGroup[group.Id].ToArray();
+                    if (rows.Length == 0)
                     {
+                        continue;
+                    }
+
+                    var ok = group.Mode == ConditionMode.All
+                        ? rows.All(IsConditionSatisfied)
+                        : rows.Any(IsConditionSatisfied);
+
+                    if (ok)
+                    {
+                        satisfiedGroups.Add(group.Id);
+                        FireEffectsForTrigger(EffectTrigger.ConditionGroup, group.Id);
+                        changed = true;
+                    }
+                }
+
+                foreach (var location in locations)
+                {
+                    if (!accessibleLocations.Contains(location.Id) && location.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
+                    {
+                        accessibleLocations.Add(location.Id);
                         changed = true;
                     }
 
-                    var beforeEffects = firedEffects.Count;
-                    FireEffectsForTrigger(EffectTrigger.SceneHotspot, spot.Id);
-                    if (firedEffects.Count != beforeEffects)
+                    if (!accessibleLocations.Contains(location.Id))
                     {
-                        changed = true;
+                        continue;
                     }
-                }
-            }
 
-            foreach (var item in evidence)
-            {
-                if (!discoveredEvidence.Contains(item.Id) && item.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
-                {
-                    discoveredEvidence.Add(item.Id);
-                    changed = true;
-                }
-
-                if (!discoveredEvidence.Contains(item.Id))
-                {
-                    continue;
-                }
-
-                foreach (var detail in detailsByEvidence[item.Id])
-                {
-                    if (detail.ConditionGroupId is null || satisfiedGroups.Contains(detail.ConditionGroupId.Value) || unlockedDetails.Contains(detail.Id))
+                    foreach (var spot in hotspotsByLocation[location.Id])
                     {
-                        if (inspectedDetails.Add(detail.Id))
+                        if (!IsGroupSatisfied(spot.ConditionGroupId))
                         {
-                            changed = true;
+                            continue;
                         }
 
-                        if (detail.LinkedEvidenceId is Guid linkedId && discoveredEvidence.Add(linkedId))
+                        if (spot.EvidenceId is Guid eid && discoveredEvidence.Add(eid))
                         {
                             changed = true;
                         }
 
                         var beforeEffects = firedEffects.Count;
-                        FireEffectsForTrigger(EffectTrigger.EvidenceDetail, detail.Id);
+                        FireEffectsForTrigger(EffectTrigger.SceneHotspot, spot.Id);
                         if (firedEffects.Count != beforeEffects)
                         {
                             changed = true;
                         }
                     }
                 }
-            }
 
-            foreach (var question in questions)
-            {
-                if (!unlockedQuestions.Contains(question.Id) && question.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
+                foreach (var item in evidence)
                 {
-                    unlockedQuestions.Add(question.Id);
-                    changed = true;
+                    if (!discoveredEvidence.Contains(item.Id) && item.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
+                    {
+                        discoveredEvidence.Add(item.Id);
+                        changed = true;
+                    }
+
+                    if (!discoveredEvidence.Contains(item.Id))
+                    {
+                        continue;
+                    }
+
+                    foreach (var detail in detailsByEvidence[item.Id])
+                    {
+                        if (detail.ConditionGroupId is null || satisfiedGroups.Contains(detail.ConditionGroupId.Value) || unlockedDetails.Contains(detail.Id))
+                        {
+                            if (inspectedDetails.Add(detail.Id))
+                            {
+                                changed = true;
+                            }
+
+                            if (detail.LinkedEvidenceId is Guid linkedId && discoveredEvidence.Add(linkedId))
+                            {
+                                changed = true;
+                            }
+
+                            var beforeEffects = firedEffects.Count;
+                            FireEffectsForTrigger(EffectTrigger.EvidenceDetail, detail.Id);
+                            if (firedEffects.Count != beforeEffects)
+                            {
+                                changed = true;
+                            }
+                        }
+                    }
                 }
 
-                if (unlockedQuestions.Contains(question.Id) && answeredQuestions.Add(question.Id))
+                foreach (var question in questions)
                 {
-                    FireEffectsForTrigger(EffectTrigger.InterviewQuestion, question.Id);
-                    changed = true;
-                }
-            }
+                    if (!unlockedQuestions.Contains(question.Id) && question.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
+                    {
+                        unlockedQuestions.Add(question.Id);
+                        changed = true;
+                    }
 
-            foreach (var puzzle in puzzles)
-            {
-                if (!unlockedPuzzles.Contains(puzzle.Id) && puzzle.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
-                {
-                    unlockedPuzzles.Add(puzzle.Id);
-                    changed = true;
+                    if (unlockedQuestions.Contains(question.Id) && answeredQuestions.Add(question.Id))
+                    {
+                        FireEffectsForTrigger(EffectTrigger.InterviewQuestion, question.Id);
+                        changed = true;
+                    }
                 }
 
-                if (unlockedPuzzles.Contains(puzzle.Id) && solvedPuzzles.Add(puzzle.Id))
+                foreach (var puzzle in puzzles)
                 {
-                    FireEffectsForTrigger(EffectTrigger.Puzzle, puzzle.Id);
-                    changed = true;
-                }
-            }
+                    if (!unlockedPuzzles.Contains(puzzle.Id) && puzzle.ConditionGroupId is Guid gid && satisfiedGroups.Contains(gid))
+                    {
+                        unlockedPuzzles.Add(puzzle.Id);
+                        changed = true;
+                    }
 
-            foreach (var comparison in comparisons)
-            {
-                if (discoveredEvidence.Contains(comparison.FirstEvidenceId)
-                    && discoveredEvidence.Contains(comparison.SecondEvidenceId)
-                    && IsGroupSatisfied(comparison.ConditionGroupId)
-                    && madeComparisons.Add(comparison.Id))
-                {
-                    FireEffectsForTrigger(EffectTrigger.Comparison, comparison.Id);
-                    changed = true;
+                    if (unlockedPuzzles.Contains(puzzle.Id) && solvedPuzzles.Add(puzzle.Id))
+                    {
+                        FireEffectsForTrigger(EffectTrigger.Puzzle, puzzle.Id);
+                        changed = true;
+                    }
                 }
-            }
 
-            foreach (var contradiction in contradictions)
-            {
-                var hasDetail = contradiction.EvidenceDetailId is not Guid did || inspectedDetails.Contains(did);
-                if (answeredQuestions.Contains(contradiction.InterviewQuestionId)
-                    && discoveredEvidence.Contains(contradiction.EvidenceId)
-                    && hasDetail
-                    && confirmedContradictions.Add(contradiction.Id))
+                foreach (var comparison in comparisons)
                 {
-                    FireEffectsForTrigger(EffectTrigger.Contradiction, contradiction.Id);
-                    changed = true;
+                    if (discoveredEvidence.Contains(comparison.FirstEvidenceId)
+                        && discoveredEvidence.Contains(comparison.SecondEvidenceId)
+                        && IsGroupSatisfied(comparison.ConditionGroupId)
+                        && madeComparisons.Add(comparison.Id))
+                    {
+                        FireEffectsForTrigger(EffectTrigger.Comparison, comparison.Id);
+                        changed = true;
+                    }
                 }
-            }
 
-            foreach (var objective in objectives)
-            {
-                if (!completedObjectives.Contains(objective.Id)
-                    && objective.ConditionGroupId is Guid gid
-                    && satisfiedGroups.Contains(gid))
+                foreach (var contradiction in contradictions)
                 {
-                    completedObjectives.Add(objective.Id);
-                    changed = true;
+                    var hasDetail = contradiction.EvidenceDetailId is not Guid did || inspectedDetails.Contains(did);
+                    if (answeredQuestions.Contains(contradiction.InterviewQuestionId)
+                        && discoveredEvidence.Contains(contradiction.EvidenceId)
+                        && hasDetail
+                        && confirmedContradictions.Add(contradiction.Id))
+                    {
+                        FireEffectsForTrigger(EffectTrigger.Contradiction, contradiction.Id);
+                        changed = true;
+                    }
+                }
+
+                foreach (var objective in objectives)
+                {
+                    if (!completedObjectives.Contains(objective.Id)
+                        && objective.ConditionGroupId is Guid gid
+                        && satisfiedGroups.Contains(gid))
+                    {
+                        completedObjectives.Add(objective.Id);
+                        changed = true;
+                    }
                 }
             }
         }
+
+        DiscoverReachableContent();
 
         var issues = new List<string>();
 
@@ -311,8 +317,15 @@ public static class CaseReachabilityValidator
             issues.Add("Reachability.RequiredObjective");
         }
 
+        // Required proof and objectives must be achievable before the official solution.
+        if (issues.Count == 0)
+        {
+            deductionSolved = true;
+            DiscoverReachableContent();
+        }
+
         // Any condition group actively gating an item/objective/effect that can never become satisfied indicates an impossible/circular chain.
-        var usedGroupIds = new HashSet<Guid>();
+        var usedGroupIds = new HashSet<Guid>(additionalGateIds ?? []);
         foreach (var id in locations.Where(x => x.ConditionGroupId.HasValue).Select(x => x.ConditionGroupId!.Value)) usedGroupIds.Add(id);
         foreach (var id in hotspots.Where(x => x.ConditionGroupId.HasValue).Select(x => x.ConditionGroupId!.Value)) usedGroupIds.Add(id);
         foreach (var id in evidence.Where(x => x.ConditionGroupId.HasValue).Select(x => x.ConditionGroupId!.Value)) usedGroupIds.Add(id);

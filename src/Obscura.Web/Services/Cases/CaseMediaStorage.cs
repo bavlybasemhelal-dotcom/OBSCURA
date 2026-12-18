@@ -27,16 +27,23 @@ public sealed class CaseMediaStorage
         @"^[a-z0-9][a-z0-9_-]{0,119}\.(png|jpe?g|webp)$",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
+    private readonly ILogger<CaseMediaStorage> logger;
     public string RootPath { get; }
 
-    public CaseMediaStorage(IWebHostEnvironment environment, IConfiguration configuration)
+    public CaseMediaStorage(IWebHostEnvironment environment, IConfiguration configuration, ILogger<CaseMediaStorage> logger)
     {
+        this.logger = logger;
         var configured = configuration["Storage:CaseMediaPath"];
         var relativeOrAbsolute = string.IsNullOrWhiteSpace(configured) ? "App_Data/case-media" : configured.Trim();
         var combined = Path.IsPathRooted(relativeOrAbsolute)
             ? relativeOrAbsolute
             : Path.Combine(environment.ContentRootPath, relativeOrAbsolute);
         RootPath = Path.GetFullPath(combined);
+        var webRoot = Path.GetFullPath(environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot"));
+        if (IsWithin(RootPath, webRoot) || IsWithin(webRoot, RootPath))
+        {
+            throw new InvalidOperationException("Case media must use a dedicated directory outside the web root.");
+        }
     }
 
     public async Task<MediaSaveOutcome> SaveUploadedImageAsync(
@@ -105,8 +112,21 @@ public sealed class CaseMediaStorage
         var targetPath = ResolveMediaPath(caseId, storageName);
 
         buffer.Position = 0;
-        await using var output = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true);
-        await buffer.CopyToAsync(output, cancellationToken);
+        var created = false;
+        try
+        {
+            await using var output = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+            created = true;
+            await buffer.CopyToAsync(output, cancellationToken);
+        }
+        catch
+        {
+            if (created)
+            {
+                DeleteFile(caseId, storageName);
+            }
+            throw;
+        }
 
         return MediaSaveOutcome.Ok(new StoredMediaInfo(
             storageName,
@@ -179,9 +199,14 @@ public sealed class CaseMediaStorage
         }
 
         var path = ResolveMediaPath(caseId, storageName);
-        return File.Exists(path)
-            ? new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, useAsync: true)
-            : null;
+        try
+        {
+            return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 65536, useAsync: true);
+        }
+        catch (IOException ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return null;
+        }
     }
 
     public void DeleteFile(Guid caseId, string storageName)
@@ -192,18 +217,32 @@ public sealed class CaseMediaStorage
         }
 
         var path = ResolveMediaPath(caseId, storageName);
-        if (File.Exists(path))
+        try
         {
             File.Delete(path);
+        }
+        catch (DirectoryNotFoundException)
+        {
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning(ex, "Could not remove a local media file for case {CaseId}.", caseId);
         }
     }
 
     public void DeleteCaseDirectory(Guid caseId)
     {
         var caseDir = ResolveCaseDirectory(caseId);
-        if (Directory.Exists(caseDir))
+        try
         {
             Directory.Delete(caseDir, recursive: true);
+        }
+        catch (DirectoryNotFoundException)
+        {
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            logger.LogWarning(ex, "Could not remove the local media directory for case {CaseId}.", caseId);
         }
     }
 
@@ -229,12 +268,18 @@ public sealed class CaseMediaStorage
 
     private static void EnsureUnderRoot(string candidate, string root)
     {
-        var normalizedRoot = root.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
-            + Path.DirectorySeparatorChar;
-        if (!candidate.StartsWith(normalizedRoot, StringComparison.OrdinalIgnoreCase))
+        if (!IsWithin(candidate, root) || Path.GetRelativePath(root, candidate) == ".")
         {
             throw new InvalidOperationException("Media path escapes the configured storage root.");
         }
+    }
+
+    private static bool IsWithin(string candidate, string root)
+    {
+        var relative = Path.GetRelativePath(root, candidate);
+        return !Path.IsPathRooted(relative)
+            && relative != ".."
+            && !relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal);
     }
 
     private static bool ExtensionMatchesMime(string extension, string mime) => (extension, mime) switch
@@ -283,7 +328,7 @@ public sealed class CaseMediaStorage
     {
         width = 0;
         height = 0;
-        if (data.Length < 24)
+        if (data.Length < 33)
         {
             return false;
         }
@@ -294,8 +339,7 @@ public sealed class CaseMediaStorage
             return false;
         }
 
-        // First chunk must be IHDR ("IHDR" = 49 48 44 52)
-        if (data[12] != (byte)'I' || data[13] != (byte)'H' || data[14] != (byte)'D' || data[15] != (byte)'R')
+        if (BinaryPrimitives.ReadUInt32BigEndian(data[8..12]) != 13 || !data[12..16].SequenceEqual("IHDR"u8))
         {
             return false;
         }
@@ -307,9 +351,23 @@ public sealed class CaseMediaStorage
             return false;
         }
 
-        width = (int)w;
-        height = (int)h;
-        return true;
+        var hasImageData = false;
+        for (var offset = 33; data.Length - offset >= 12;)
+        {
+            var length = BinaryPrimitives.ReadUInt32BigEndian(data.Slice(offset, 4));
+            if (length > data.Length - offset - 12) return false;
+            var kind = data.Slice(offset + 4, 4);
+            offset += 12 + (int)length;
+            if (kind.SequenceEqual("IDAT"u8) && length > 0) hasImageData = true;
+            if (kind.SequenceEqual("IEND"u8))
+            {
+                if (!hasImageData || length != 0 || offset != data.Length) return false;
+                width = (int)w;
+                height = (int)h;
+                return true;
+            }
+        }
+        return false;
     }
 
     private static bool TryReadJpeg(ReadOnlySpan<byte> data, out int width, out int height)
@@ -345,7 +403,7 @@ public sealed class CaseMediaStorage
                 continue;
             }
 
-            if (marker == 0xD9 || marker == 0xDA)
+            if (marker == 0xD9)
             {
                 return false;
             }
@@ -361,6 +419,12 @@ public sealed class CaseMediaStorage
                 return false;
             }
 
+            if (marker == 0xDA)
+            {
+                return width > 0 && height > 0 && segmentLength >= 6
+                    && data.Length > i + segmentLength + 2 && data[^2] == 0xFF && data[^1] == 0xD9;
+            }
+
             var isSof = marker is (>= 0xC0 and <= 0xC3) or (>= 0xC5 and <= 0xC7) or (>= 0xC9 and <= 0xCB) or (>= 0xCD and <= 0xCF);
             if (isSof)
             {
@@ -371,7 +435,6 @@ public sealed class CaseMediaStorage
 
                 height = BinaryPrimitives.ReadUInt16BigEndian(data.Slice(i + 3, 2));
                 width = BinaryPrimitives.ReadUInt16BigEndian(data.Slice(i + 5, 2));
-                return width > 0 && height > 0;
             }
 
             i += segmentLength;
@@ -384,7 +447,7 @@ public sealed class CaseMediaStorage
     {
         width = 0;
         height = 0;
-        if (data.Length < 30)
+        if (data.Length < 20)
         {
             return false;
         }
@@ -395,11 +458,17 @@ public sealed class CaseMediaStorage
             return false;
         }
 
-        var chunk = data.Slice(12, 4);
-        if (chunk[0] == (byte)'V' && chunk[1] == (byte)'P' && chunk[2] == (byte)'8' && chunk[3] == (byte)' ')
+        if (BinaryPrimitives.ReadUInt32LittleEndian(data[4..8]) != data.Length - 8) return false;
+
+        var chunk = data[12..16];
+        var length = BinaryPrimitives.ReadUInt32LittleEndian(data[16..20]);
+        var paddedChunkLength = (long)length + (length & 1);
+        if (paddedChunkLength > data.Length - 20) return false;
+        if (chunk.SequenceEqual("VP8 "u8))
         {
             // Lossy VP8: frame tag (3 bytes at 20..22), sync code 9D 01 2A at 23..25
-            if (data[23] != 0x9D || data[24] != 0x01 || data[25] != 0x2A)
+            if (length <= 10 || paddedChunkLength != data.Length - 20
+                || data[23] != 0x9D || data[24] != 0x01 || data[25] != 0x2A)
             {
                 return false;
             }
@@ -409,21 +478,36 @@ public sealed class CaseMediaStorage
             return width > 0 && height > 0;
         }
 
-        if (chunk[0] == (byte)'V' && chunk[1] == (byte)'P' && chunk[2] == (byte)'8' && chunk[3] == (byte)'L')
+        if (chunk.SequenceEqual("VP8L"u8))
         {
-            if (data.Length < 25 || data[20] != 0x2F)
+            if (length <= 5 || paddedChunkLength != data.Length - 20 || data[20] != 0x2F)
             {
                 return false;
             }
 
             var bits = BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(21, 4));
+            if ((bits >> 29) != 0) return false;
             width = (int)(bits & 0x3FFF) + 1;
             height = (int)((bits >> 14) & 0x3FFF) + 1;
             return width > 0 && height > 0;
         }
 
-        if (chunk[0] == (byte)'V' && chunk[1] == (byte)'P' && chunk[2] == (byte)'8' && chunk[3] == (byte)'X')
+        if (chunk.SequenceEqual("VP8X"u8) && length == 10)
         {
+            var hasFrame = false;
+            var offset = 30;
+            for (; data.Length - offset >= 8;)
+            {
+                var kind = data.Slice(offset, 4);
+                var size = BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(offset + 4, 4));
+                var paddedLength = (long)size + (size & 1);
+                if (paddedLength > data.Length - offset - 8) return false;
+                hasFrame |= (kind.SequenceEqual("VP8 "u8) && size > 10)
+                    || (kind.SequenceEqual("VP8L"u8) && size > 5)
+                    || (kind.SequenceEqual("ANMF"u8) && size > 16);
+                offset += 8 + (int)paddedLength;
+            }
+            if (!hasFrame || offset != data.Length) return false;
             width = (data[24] | (data[25] << 8) | (data[26] << 16)) + 1;
             height = (data[27] | (data[28] << 8) | (data[29] << 16)) + 1;
             return width > 0 && height > 0;

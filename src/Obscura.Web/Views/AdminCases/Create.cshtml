@@ -53,12 +53,13 @@
             </div>
             <div class="ob-field">
                 <label asp-for="TitleEn">@Text["AdminTitleEn"]</label>
-                <input asp-for="TitleEn" required data-ob-error="title-en-err" data-required-message="@Text["AdminTitleEnRequired"]" />
+                <input asp-for="TitleEn" />
                 <span id="title-en-err" class="ob-field__error" asp-validation-for="TitleEn"></span>
             </div>
             <div class="ob-field">
                 <label asp-for="TitleAr">@Text["AdminTitleAr"]</label>
                 <input asp-for="TitleAr" dir="rtl" />
+                <span class="ob-field__error" asp-validation-for="TitleAr"></span>
             </div>
         </div>
         <div class="ob-actions">

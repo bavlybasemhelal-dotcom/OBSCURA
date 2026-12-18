@@ -69,7 +69,7 @@
                 <thead>
                     <tr>
                         <th>@Text["AdminCaseCode"]</th>
-                        <th>@Text["AdminTitleEn"]</th>
+                        <th>@Text["AdminCaseTitle"]</th>
                         <th>@Text["AdminCategory"]</th>
                         <th>@Text["AdminDifficulty"]</th>
                         <th>@Text["AdminStatus"]</th>
@@ -80,7 +80,8 @@
                 <tbody>
                     @foreach (var row in Model.Cases)
                     {
-                        var title = isAr && !string.IsNullOrWhiteSpace(row.TitleAr) ? row.TitleAr : row.TitleEn;
+                        var title = isAr || string.IsNullOrWhiteSpace(row.TitleEn) ? row.TitleAr : row.TitleEn;
+                        if (string.IsNullOrWhiteSpace(title)) title = row.TitleEn;
                         var cat = isAr && !string.IsNullOrWhiteSpace(row.CategoryAr) ? row.CategoryAr : row.CategoryEn;
                         <tr>
                             <td><code>@row.Code</code><br /><small class="ob-muted">@row.Slug</small></td>
@@ -99,6 +100,7 @@
                                     <a class="ob-button ob-button--secondary" asp-controller="AdminMedia" asp-action="Index" asp-route-caseId="@row.Id">@Text["AdminMediaLibrary"]</a>
                                     <a class="ob-button ob-button--secondary" asp-action="Preview" asp-route-caseId="@row.Id">@Text["AdminPreviewCase"]</a>
                                     <form asp-action="Delete" asp-route-caseId="@row.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteCase"]">
+                                        <input type="hidden" name="expectedRevision" value="@row.Revision" />
                                         <button type="submit" class="ob-button ob-button--danger">@Text["AdminDeleteCase"]</button>
                                     </form>
                                 </div>

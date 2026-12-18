@@ -5,7 +5,8 @@
 @{
     Layout = "_WorkspaceLayout";
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
-    var title = isAr && !string.IsNullOrWhiteSpace(Model.Case.TitleAr) ? Model.Case.TitleAr : Model.Case.TitleEn;
+    var title = isAr || string.IsNullOrWhiteSpace(Model.Case.TitleEn) ? Model.Case.TitleAr : Model.Case.TitleEn;
+    if (string.IsNullOrWhiteSpace(title)) title = Model.Case.TitleEn;
     ViewData["Title"] = $"{Model.Case.Code} — {title}";
     ViewData["AdminNav"] = "cases";
     ViewData["AdminStudio"] = true;

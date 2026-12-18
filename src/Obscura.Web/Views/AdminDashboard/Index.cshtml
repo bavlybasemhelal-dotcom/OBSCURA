@@ -77,7 +77,7 @@
                 <thead>
                     <tr>
                         <th>@Text["AdminCaseCode"]</th>
-                        <th>@Text["AdminTitleEn"]</th>
+                        <th>@Text["AdminCaseTitle"]</th>
                         <th>@Text["AdminCategory"]</th>
                         <th>@Text["AdminDifficulty"]</th>
                         <th>@Text["AdminStatus"]</th>
@@ -88,7 +88,8 @@
                 <tbody>
                     @foreach (var row in Model.RecentCases)
                     {
-                        var title = isAr && !string.IsNullOrWhiteSpace(row.TitleAr) ? row.TitleAr : row.TitleEn;
+                        var title = isAr || string.IsNullOrWhiteSpace(row.TitleEn) ? row.TitleAr : row.TitleEn;
+                        if (string.IsNullOrWhiteSpace(title)) title = row.TitleEn;
                         var cat = isAr && !string.IsNullOrWhiteSpace(row.CategoryAr) ? row.CategoryAr : row.CategoryEn;
                         <tr>
                             <td><code>@row.Code</code></td>

@@ -27,7 +27,7 @@
                 <select id="ev-kind" name="Kind">
                     @foreach (var k in Enum.GetValues<EvidenceKind>())
                     {
-                        <option value="@k">@k</option>
+                        <option value="@k">@Text[$"EvidenceKind.{k}"]</option>
                     }
                 </select>
             </div>
@@ -98,7 +98,7 @@
                     <select name="Kind">
                         @foreach (var k in Enum.GetValues<EvidenceKind>())
                         {
-                            <option value="@k" selected="@(selectedEv.Kind == k)">@k</option>
+                            <option value="@k" selected="@(selectedEv.Kind == k)">@Text[$"EvidenceKind.{k}"]</option>
                         }
                     </select>
                 </div>
@@ -146,7 +146,7 @@
                     <select name="Role">
                         @foreach (var r in Enum.GetValues<EvidencePageRole>())
                         {
-                            <option value="@r">@r</option>
+                            <option value="@r">@Text[$"EvidencePageRole.{r}"]</option>
                         }
                     </select>
                 </div>
@@ -156,18 +156,18 @@
                         <option value="">@Text["AdminNoneOption"]</option>
                         @foreach (var m in evMedia)
                         {
-                            <option value="@m.Id">@m.OriginalName (@m.Access)</option>
+                            <option value="@m.Id">@m.OriginalName (@Text[$"MediaAccess.{m.Access}"])</option>
                         }
                     </select>
                 </div>
             </div>
             <div class="ob-actions">
                 <span><strong>@Text["AdminSupportedTools"]:</strong></span>
-                <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked /> Magnifier</label>
-                <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" /> Flashlight</label>
-                <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" /> Ultraviolet</label>
-                <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" /> Scanner</label>
-                <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" /> Compare</label>
+                <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked /> @Text["EvidenceTools.Magnifier"]</label>
+                <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" /> @Text["EvidenceTools.Flashlight"]</label>
+                <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" /> @Text["EvidenceTools.Ultraviolet"]</label>
+                <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" /> @Text["EvidenceTools.Scanner"]</label>
+                <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" /> @Text["EvidenceTools.Compare"]</label>
             </div>
             <div class="ob-grid-2">
                 <div class="ob-field"><label>@Text["AdminTranscriptionEn"]</label><textarea name="TranscriptionEn" rows="2"></textarea></div>
@@ -179,7 +179,7 @@
         @foreach (var pg in evPages)
         {
             <details class="ob-subcard" open="@(pg.Id == selectedPage?.Id)">
-                <summary>#@pg.Order · <strong>@pg.Role</strong> · Tools: @pg.SupportedTools</summary>
+                <summary>#@pg.Order · <strong>@Text[$"EvidencePageRole.{pg.Role}"]</strong> · @Text["AdminSupportedTools"] · @(pg.SupportedTools == EvidenceTools.None ? Text["EvidenceTools.None"].Value : string.Join(" / ", Enum.GetValues<EvidenceTools>().Where(tool => tool != EvidenceTools.None && pg.SupportedTools.HasFlag(tool)).Select(tool => Text[$"EvidenceTools.{tool}"].Value)))</summary>
                 <form asp-action="SaveEvidencePage" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
                     <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                     <input type="hidden" name="Id" value="@pg.Id" />
@@ -191,7 +191,7 @@
                             <select name="Role">
                                 @foreach (var r in Enum.GetValues<EvidencePageRole>())
                                 {
-                                    <option value="@r" selected="@(pg.Role == r)">@r</option>
+                                    <option value="@r" selected="@(pg.Role == r)">@Text[$"EvidencePageRole.{r}"]</option>
                                 }
                             </select>
                         </div>
@@ -207,11 +207,11 @@
                         </div>
                     </div>
                     <div class="ob-actions">
-                        <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Magnifier)" /> Magnifier</label>
-                        <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Flashlight)" /> Flashlight</label>
-                        <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Ultraviolet)" /> Ultraviolet</label>
-                        <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Scanner)" /> Scanner</label>
-                        <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Compare)" /> Compare</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolMagnifier" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Magnifier)" /> @Text["EvidenceTools.Magnifier"]</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolFlashlight" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Flashlight)" /> @Text["EvidenceTools.Flashlight"]</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolUltraviolet" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Ultraviolet)" /> @Text["EvidenceTools.Ultraviolet"]</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolScanner" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Scanner)" /> @Text["EvidenceTools.Scanner"]</label>
+                        <label class="ob-check"><input type="checkbox" name="ToolCompare" value="true" checked="@pg.SupportedTools.HasFlag(EvidenceTools.Compare)" /> @Text["EvidenceTools.Compare"]</label>
                     </div>
                     <div class="ob-grid-2">
                         <div class="ob-field"><label>@Text["AdminTranscriptionEn"]</label><textarea name="TranscriptionEn" rows="2">@pg.TranscriptionEn</textarea></div>
@@ -235,7 +235,7 @@
     @if (selectedPage is not null)
     {
         <section class="ob-card" aria-labelledby="detail-editor-title" data-ob-detail-editor>
-            <h2 id="detail-editor-title">@Text["AdminEvidenceDetailEditorTitle"] (#@selectedPage.Order @selectedPage.Role)</h2>
+            <h2 id="detail-editor-title">@Text["AdminEvidenceDetailEditorTitle"] (#@selectedPage.Order @Text[$"EvidencePageRole.{selectedPage.Role}"])</h2>
             <p class="ob-muted">@Text["AdminDetailEditorHint"]</p>
 
             <div class="ob-editor-split">
@@ -292,7 +292,9 @@
                         <input id="dt-key" name="Key" required pattern="^[a-z0-9]+(-[a-z0-9]+)*$" placeholder="ink-smudge" data-ob-dt-key />
                     </div>
                     <div class="ob-grid-2">
+                        <input type="hidden" name="__Invariant" value="X" />
                         <div class="ob-field"><label for="dt-x">@Text["AdminCoordinateX"]</label><input id="dt-x" type="number" step="0.0001" min="0" max="1" name="X" value="0.5000" required data-ob-dt-x /></div>
+                        <input type="hidden" name="__Invariant" value="Y" />
                         <div class="ob-field"><label for="dt-y">@Text["AdminCoordinateY"]</label><input id="dt-y" type="number" step="0.0001" min="0" max="1" name="Y" value="0.5000" required data-ob-dt-y /></div>
                     </div>
                     <div class="ob-field"><label for="dt-label-en">@Text["AdminLabelEn"]</label><input id="dt-label-en" name="LabelEn" data-ob-dt-label-en /></div>
@@ -302,12 +304,12 @@
                     <div class="ob-field">
                         <label for="dt-tool">@Text["AdminRequiredTool"]</label>
                         <select id="dt-tool" name="RequiredTool" data-ob-dt-tool>
-                            <option value="0">None</option>
-                            <option value="1">Magnifier</option>
-                            <option value="2">Flashlight</option>
-                            <option value="4">Ultraviolet</option>
-                            <option value="8">Scanner</option>
-                            <option value="16">Compare</option>
+                            <option value="0">@Text["EvidenceTools.None"]</option>
+                            <option value="1">@Text["EvidenceTools.Magnifier"]</option>
+                            <option value="2">@Text["EvidenceTools.Flashlight"]</option>
+                            <option value="4">@Text["EvidenceTools.Ultraviolet"]</option>
+                            <option value="8">@Text["EvidenceTools.Scanner"]</option>
+                            <option value="16">@Text["EvidenceTools.Compare"]</option>
                         </select>
                     </div>
                     <div class="ob-field">
@@ -343,9 +345,13 @@
                     <fieldset class="ob-subcard">
                         <legend>@Text["AdminCropOptional"]</legend>
                         <div class="ob-grid-2">
+                            <input type="hidden" name="__Invariant" value="CropX" />
                             <div class="ob-field"><label>@Text["AdminCropX"]</label><input type="number" step="0.0001" min="0" max="1" name="CropX" data-ob-dt-cx /></div>
+                            <input type="hidden" name="__Invariant" value="CropY" />
                             <div class="ob-field"><label>@Text["AdminCropY"]</label><input type="number" step="0.0001" min="0" max="1" name="CropY" data-ob-dt-cy /></div>
+                            <input type="hidden" name="__Invariant" value="CropWidth" />
                             <div class="ob-field"><label>@Text["AdminCropW"]</label><input type="number" step="0.0001" min="0" max="1" name="CropWidth" data-ob-dt-cw /></div>
+                            <input type="hidden" name="__Invariant" value="CropHeight" />
                             <div class="ob-field"><label>@Text["AdminCropH"]</label><input type="number" step="0.0001" min="0" max="1" name="CropHeight" data-ob-dt-ch /></div>
                         </div>
                         <div class="ob-actions">

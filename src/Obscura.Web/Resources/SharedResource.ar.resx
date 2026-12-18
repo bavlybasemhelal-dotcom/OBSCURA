@@ -326,6 +326,9 @@
   <data name="AdminNameEnRequired" xml:space="preserve"><value>أدخل الاسم بالإنجليزية.</value></data>
   <data name="AdminNameArRequired" xml:space="preserve"><value>أدخل الاسم بالعربية.</value></data>
   <data name="AdminTitleEnRequired" xml:space="preserve"><value>أدخل العنوان بالإنجليزية.</value></data>
+  <data name="AdminDraftTitleRequired" xml:space="preserve"><value>أدخل عنوانًا بالعربية أو الإنجليزية لإنشاء مسودة.</value></data>
+  <data name="AdminCaseTitle" xml:space="preserve"><value>عنوان القضية</value></data>
+  <data name="AdminPuzzleKindInUse" xml:space="preserve"><value>احذف إجابات اللغز وخياراته الحالية قبل تغيير نوعه.</value></data>
   <data name="AdminDuplicateSlug" xml:space="preserve"><value>هذا المعرّف (Slug) مستخدم بالفعل.</value></data>
   <data name="AdminDuplicateCode" xml:space="preserve"><value>رمز القضية مستخدم بالفعل.</value></data>
   <data name="AdminDuplicateCodeOrSlug" xml:space="preserve"><value>الرمز أو المعرّف مستخدم بالفعل.</value></data>
@@ -378,4 +381,57 @@
   <data name="Issue_Reachability_RequiredEvidence" xml:space="preserve"><value>يوجد دليل حل إلزامي لا يمكن الوصول إليه من نقاط البداية.</value></data>
   <data name="Issue_Reachability_RequiredObjective" xml:space="preserve"><value>يوجد هدف إلزامي لا يمكن إكماله من نقاط البداية.</value></data>
   <data name="Issue_Reachability_UnreachableGate" xml:space="preserve"><value>توجد بوابة شروط غير قابلة للتحقق (سلسلة اعتماد دائرية أو مسار فتح مفقود).</value></data>
+  <data name="MediaRole.Cover" xml:space="preserve"><value>غلاف</value></data>
+  <data name="MediaRole.Story" xml:space="preserve"><value>قصة</value></data>
+  <data name="MediaRole.Panorama" xml:space="preserve"><value>صورة موقع بانورامية</value></data>
+  <data name="MediaRole.Map" xml:space="preserve"><value>خريطة</value></data>
+  <data name="MediaRole.Portrait" xml:space="preserve"><value>صورة شخصية</value></data>
+  <data name="MediaRole.Evidence" xml:space="preserve"><value>دليل</value></data>
+  <data name="MediaRole.Detail" xml:space="preserve"><value>تفصيل دليل</value></data>
+  <data name="MediaRole.Ending" xml:space="preserve"><value>نهاية</value></data>
+  <data name="MediaAccess.PublicCase" xml:space="preserve"><value>محتوى القضية</value></data>
+  <data name="MediaAccess.LockedDetail" xml:space="preserve"><value>تفصيل مقفول</value></data>
+  <data name="MediaAccess.Solution" xml:space="preserve"><value>الحل الخاص</value></data>
+  <data name="EvidenceKind.Document" xml:space="preserve"><value>مستند</value></data>
+  <data name="EvidenceKind.Photograph" xml:space="preserve"><value>صورة فوتوغرافية</value></data>
+  <data name="EvidenceKind.Object" xml:space="preserve"><value>غرض</value></data>
+  <data name="EvidenceKind.Record" xml:space="preserve"><value>سجل</value></data>
+  <data name="EvidenceKind.Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="EvidencePageRole.Page" xml:space="preserve"><value>صفحة</value></data>
+  <data name="EvidencePageRole.Front" xml:space="preserve"><value>الوجه الأمامي</value></data>
+  <data name="EvidencePageRole.Back" xml:space="preserve"><value>الوجه الخلفي</value></data>
+  <data name="EvidenceTools.None" xml:space="preserve"><value>بدون أداة</value></data>
+  <data name="EvidenceTools.Magnifier" xml:space="preserve"><value>عدسة مكبرة</value></data>
+  <data name="EvidenceTools.Flashlight" xml:space="preserve"><value>مصباح يدوي</value></data>
+  <data name="EvidenceTools.Ultraviolet" xml:space="preserve"><value>الأشعة فوق البنفسجية</value></data>
+  <data name="EvidenceTools.Scanner" xml:space="preserve"><value>ماسح ضوئي</value></data>
+  <data name="EvidenceTools.Compare" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="PuzzleKind.Choice" xml:space="preserve"><value>اختيار من متعدد</value></data>
+  <data name="PuzzleKind.Text" xml:space="preserve"><value>نص</value></data>
+  <data name="PuzzleKind.Number" xml:space="preserve"><value>رقم</value></data>
+  <data name="PuzzleKind.Order" xml:space="preserve"><value>ترتيب</value></data>
+  <data name="ConditionMode.All" xml:space="preserve"><value>كل الشروط</value></data>
+  <data name="ConditionMode.Any" xml:space="preserve"><value>أي شرط</value></data>
+  <data name="ConditionKind.DiscoveredEvidence" xml:space="preserve"><value>اكتشاف دليل</value></data>
+  <data name="ConditionKind.InspectedDetail" xml:space="preserve"><value>فحص تفصيل</value></data>
+  <data name="ConditionKind.AnsweredQuestion" xml:space="preserve"><value>الإجابة عن سؤال</value></data>
+  <data name="ConditionKind.SolvedPuzzle" xml:space="preserve"><value>حل لغز</value></data>
+  <data name="ConditionKind.ConfirmedContradiction" xml:space="preserve"><value>تأكيد تناقض</value></data>
+  <data name="ConditionKind.ExploredLocation" xml:space="preserve"><value>استكشاف موقع</value></data>
+  <data name="ConditionKind.CompletedObjective" xml:space="preserve"><value>إكمال هدف</value></data>
+  <data name="ConditionKind.MadeComparison" xml:space="preserve"><value>مقارنة دليلين</value></data>
+  <data name="ConditionKind.RecordedTheory" xml:space="preserve"><value>تسجيل فرضية</value></data>
+  <data name="ConditionKind.CorrectDeduction" xml:space="preserve"><value>استنتاج صحيح</value></data>
+  <data name="EffectTrigger.SceneHotspot" xml:space="preserve"><value>نقطة تفاعل في المشهد</value></data>
+  <data name="EffectTrigger.EvidenceDetail" xml:space="preserve"><value>تفصيل دليل</value></data>
+  <data name="EffectTrigger.InterviewQuestion" xml:space="preserve"><value>سؤال استجواب</value></data>
+  <data name="EffectTrigger.Puzzle" xml:space="preserve"><value>لغز</value></data>
+  <data name="EffectTrigger.Comparison" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="EffectTrigger.Contradiction" xml:space="preserve"><value>تناقض</value></data>
+  <data name="EffectTrigger.ConditionGroup" xml:space="preserve"><value>مجموعة شروط</value></data>
+  <data name="EffectTarget.Evidence" xml:space="preserve"><value>دليل</value></data>
+  <data name="EffectTarget.EvidenceDetail" xml:space="preserve"><value>تفصيل دليل</value></data>
+  <data name="EffectTarget.InterviewQuestion" xml:space="preserve"><value>سؤال استجواب</value></data>
+  <data name="EffectTarget.Location" xml:space="preserve"><value>موقع</value></data>
+  <data name="EffectTarget.Objective" xml:space="preserve"><value>هدف</value></data>
 </root>

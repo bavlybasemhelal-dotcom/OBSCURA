@@ -140,10 +140,13 @@ function setupMapEditor() {
   const clearBtn = root.querySelector("[data-ob-clear-map]");
   if (!canvas || !form || !select || !xInput || !yInput) return;
 
+  const pendingPositions = new Map();
+
   function syncInputsFromSelected() {
     const opt = select.selectedOptions[0];
-    xInput.value = opt?.dataset.mapX ?? "";
-    yInput.value = opt?.dataset.mapY ?? "";
+    const pending = pendingPositions.get(select.value);
+    xInput.value = pending?.x ?? opt?.dataset.mapX ?? "";
+    yInput.value = pending?.y ?? opt?.dataset.mapY ?? "";
     for (const pin of canvas.querySelectorAll("[data-ob-map-pin]")) {
       pin.classList.toggle("is-selected", pin.dataset.obMapPin === select.value);
     }
@@ -164,7 +167,6 @@ function setupMapEditor() {
     pin.style.top = `${y * 100}%`;
     pin.dataset.x = x.toFixed(4);
     pin.dataset.y = y.toFixed(4);
-    syncInputsFromSelected();
   }
 
   function bindMapPin(pin) {
@@ -175,8 +177,8 @@ function setupMapEditor() {
     });
     attachDrag(pin, canvas, (x, y) => {
       select.value = pin.dataset.obMapPin;
-      xInput.value = x.toFixed(4);
-      yInput.value = y.toFixed(4);
+      pendingPositions.set(select.value, { x: x.toFixed(4), y: y.toFixed(4) });
+      syncInputsFromSelected();
     });
   }
 
@@ -184,36 +186,57 @@ function setupMapEditor() {
   select.addEventListener("change", syncInputsFromSelected);
 
   canvas.addEventListener("click", event => {
+    if (!select.value) return;
     const { x, y } = normalizedCoordsFromPointer(canvas, event.clientX, event.clientY);
-    xInput.value = x.toFixed(4);
-    yInput.value = y.toFixed(4);
-    const label = select.selectedOptions[0]?.textContent?.split(" ")[0] || "loc";
+    pendingPositions.set(select.value, { x: x.toFixed(4), y: y.toFixed(4) });
+    const label = select.selectedOptions[0].dataset.mapKey;
     ensurePin(select.value, label, x, y);
+    syncInputsFromSelected();
   });
 
   clearBtn?.addEventListener("click", () => {
-    xInput.value = "";
-    yInput.value = "";
+    if (!select.value) return;
+    pendingPositions.set(select.value, { x: "", y: "" });
     canvas.querySelector(`[data-ob-map-pin="${CSS.escape(select.value)}"]`)?.remove();
+    syncInputsFromSelected();
   });
+
+  for (const input of [xInput, yInput]) {
+    input.addEventListener("input", () => {
+      if (select.value) pendingPositions.set(select.value, { x: xInput.value, y: yInput.value });
+    });
+  }
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
+    const locationId = select.value;
+    const submittedPosition = pendingPositions.get(locationId);
+    const submit = form.querySelector("button[type=submit]");
+    submit.disabled = true;
     try {
       const payload = await postAjaxForm(form);
-      const opt = select.selectedOptions[0];
-      if (opt) {
-        opt.dataset.mapX = payload.data.mapX ?? "";
-        opt.dataset.mapY = payload.data.mapY ?? "";
+      const opt = Array.from(select.options).find(option => option.value === payload.data.id);
+      opt.dataset.mapX = payload.data.mapX ?? "";
+      opt.dataset.mapY = payload.data.mapY ?? "";
+      const locationForm = document.querySelector(`[data-ob-location-form="${CSS.escape(payload.data.id)}"]`);
+      if (locationForm) {
+        locationForm.elements.namedItem("MapX").value = payload.data.mapX ?? "";
+        locationForm.elements.namedItem("MapY").value = payload.data.mapY ?? "";
       }
-      if (payload.data.mapX != null && payload.data.mapY != null) {
-        ensurePin(payload.data.id, payload.data.key, Number(payload.data.mapX), Number(payload.data.mapY));
-      } else {
-        canvas.querySelector(`[data-ob-map-pin="${CSS.escape(payload.data.id)}"]`)?.remove();
+      if (pendingPositions.get(locationId) === submittedPosition) {
+        pendingPositions.delete(locationId);
+        if (payload.data.mapX != null && payload.data.mapY != null) {
+          ensurePin(payload.data.id, payload.data.key, Number(payload.data.mapX), Number(payload.data.mapY));
+        } else {
+          canvas.querySelector(`[data-ob-map-pin="${CSS.escape(payload.data.id)}"]`)?.remove();
+        }
       }
+      syncInputsFromSelected();
       showLiveFeedback(payload.message);
     } catch (err) {
       showLiveFeedback(err.message, true);
+    } finally {
+      submit.disabled = false;
     }
   });
 }
@@ -724,6 +747,62 @@ function setupEvidenceDetailEditor() {
   [xInput, yInput, cxInput, cyInput, cwInput, chInput].forEach(el => el.addEventListener("input", updateVisuals));
 }
 
+function setupItemEditors() {
+  const editButtons = document.querySelectorAll("[data-ob-item-edit]");
+  const activeEdits = new WeakMap();
+
+  function resetEditor(form) {
+    const revision = form.elements.namedItem("ExpectedRevision");
+    const currentRevision = revision.value;
+    form.reset();
+    revision.value = currentRevision;
+    for (const select of form.querySelectorAll("select")) {
+      select.dispatchEvent(new Event("change"));
+    }
+  }
+
+  for (const button of editButtons) {
+    button.addEventListener("click", () => {
+      const form = document.getElementById(button.dataset.obItemEdit);
+      resetEditor(form);
+      for (const [name, value] of Object.entries(JSON.parse(button.dataset.obItemValues))) {
+        const field = form.elements.namedItem(name);
+        if (!field) continue;
+        if (field.type === "checkbox") {
+          field.checked = value === true;
+        } else {
+          field.value = value ?? "";
+        }
+      }
+      for (const select of form.querySelectorAll("select")) {
+        select.dispatchEvent(new Event("change"));
+      }
+      const submit = form.querySelector("[data-ob-item-submit]");
+      activeEdits.set(form, { button, addLabel: submit.dataset.addLabel ?? submit.textContent });
+      submit.dataset.addLabel = activeEdits.get(form).addLabel;
+      submit.textContent = submit.dataset.saveLabel;
+      form.querySelector("[data-ob-item-cancel]").hidden = false;
+      const firstField = Array.from(form.elements).find(field => (
+        ["INPUT", "SELECT", "TEXTAREA"].includes(field.tagName)
+        && field.type !== "hidden" && !field.closest("[hidden]")
+      ));
+      firstField?.focus();
+    });
+  }
+
+  for (const form of document.querySelectorAll("[data-ob-item-form]")) {
+    const cancel = form.querySelector("[data-ob-item-cancel]");
+    cancel.addEventListener("click", () => {
+      const edit = activeEdits.get(form);
+      resetEditor(form);
+      form.querySelector("[data-ob-item-submit]").textContent = edit.addLabel;
+      cancel.hidden = true;
+      activeEdits.delete(form);
+      edit.button.focus();
+    });
+  }
+}
+
 function setupRulesDynamicControls() {
   for (const form of document.querySelectorAll("[data-ob-condition-form]")) {
     const kindSelect = form.querySelector("[data-ob-cond-kind]");
@@ -794,3 +873,4 @@ setupMapEditor();
 setupSceneHotspotEditor();
 setupEvidenceDetailEditor();
 setupRulesDynamicControls();
+setupItemEditors();

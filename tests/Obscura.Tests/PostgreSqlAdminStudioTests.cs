@@ -132,6 +132,7 @@ public sealed class PostgreSqlAdminStudioTests
 
                 // 4. Upload valid PNG media (Cover + Panorama + Evidence + Ending).
                 var coverId = await UploadValidPngAsync(admin, caseAId!.Value, MediaRole.Cover, MediaAccess.PublicCase, "cover.png");
+                var mapId = await UploadValidPngAsync(admin, caseAId.Value, MediaRole.Map, MediaAccess.PublicCase, "map.png");
                 var panoId = await UploadValidPngAsync(admin, caseAId.Value, MediaRole.Panorama, MediaAccess.PublicCase, "room.png");
                 var evMediaId = await UploadValidPngAsync(admin, caseAId.Value, MediaRole.Evidence, MediaAccess.PublicCase, "doc.png");
                 var storyId = await UploadValidPngAsync(admin, caseAId.Value, MediaRole.Story, MediaAccess.PublicCase, "story.png");
@@ -173,7 +174,8 @@ public sealed class PostgreSqlAdminStudioTests
                     ["SummaryAr"] = "ملخص عربي",
                     ["BriefingEn"] = "Briefing EN",
                     ["BriefingAr"] = "إحاطة عربية",
-                    ["CoverMediaId"] = coverId.ToString()
+                    ["CoverMediaId"] = coverId.ToString(),
+                    ["MapMediaId"] = mapId.ToString()
                 });
 
                 await using (var scope = factory.Services.CreateAsyncScope())
@@ -202,6 +204,50 @@ public sealed class PostgreSqlAdminStudioTests
                     var loc = await db.Locations.AsNoTracking().SingleAsync(l => l.CaseId == caseAId && l.Key == "study");
                     locAId = loc.Id;
                     rev = (await db.Cases.AsNoTracking().SingleAsync(c => c.Id == caseAId)).Revision;
+                }
+
+                var locationsUrl = $"/Admin/Cases/{caseAId}/Studio/locations";
+                var mapPositionUrl = $"/Admin/Cases/{caseAId}/Studio/Locations/MapPosition?culture=ar&ui-culture=ar";
+                var token = await GetAntiforgeryTokenAsync(admin, locationsUrl);
+                using (var arabicMap = new HttpRequestMessage(HttpMethod.Post, mapPositionUrl))
+                {
+                    arabicMap.Headers.Add("X-Requested-With", "XMLHttpRequest");
+                    arabicMap.Headers.Add("RequestVerificationToken", token);
+                    arabicMap.Content = new FormUrlEncodedContent(new KeyValuePair<string, string>[]
+                    {
+                        new("ExpectedRevision", rev.ToString()),
+                        new("LocationId", locAId.ToString()),
+                        new("__Invariant", "MapX"),
+                        new("__Invariant", "MapY"),
+                        new("MapX", "0.2500"),
+                        new("MapY", "0.7500")
+                    });
+                    using var result = await admin.SendAsync(arabicMap);
+                    Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+                    rev++;
+                }
+
+                using (var malformedMap = new HttpRequestMessage(HttpMethod.Post, mapPositionUrl))
+                {
+                    malformedMap.Headers.Add("X-Requested-With", "XMLHttpRequest");
+                    malformedMap.Headers.Add("RequestVerificationToken", token);
+                    malformedMap.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+                    {
+                        ["ExpectedRevision"] = rev.ToString(),
+                        ["LocationId"] = locAId.ToString(),
+                        ["MapX"] = "invalid",
+                        ["MapY"] = "invalid"
+                    });
+                    using var result = await admin.SendAsync(malformedMap);
+                    Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
+                }
+
+                await using (var scope = factory.Services.CreateAsyncScope())
+                {
+                    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                    var loc = await db.Locations.AsNoTracking().SingleAsync(l => l.Id == locAId);
+                    Assert.Equal(0.25m, loc.MapX);
+                    Assert.Equal(0.75m, loc.MapY);
                 }
 
                 // Save Evidence
@@ -315,8 +361,17 @@ public sealed class PostgreSqlAdminStudioTests
                 Assert.Equal(CaseStatus.Published, published.Status);
                 Assert.True(await db.Cases.AsNoTracking().AnyAsync(c => c.Id == caseBId && c.Status == CaseStatus.Draft));
 
+                await PostFormAsync(adminAfterRestart, "/Admin/Cases", $"/Admin/Cases/{caseAId}/Delete", new()
+                {
+                    ["expectedRevision"] = (published.Revision - 1).ToString()
+                });
+                Assert.True(await db.Cases.AsNoTracking().AnyAsync(c => c.Id == caseAId));
+
                 // Delete Case A and confirm Case B and its rows remain intact.
-                await PostFormAsync(adminAfterRestart, "/Admin/Cases", $"/Admin/Cases/{caseAId}/Delete", []);
+                await PostFormAsync(adminAfterRestart, "/Admin/Cases", $"/Admin/Cases/{caseAId}/Delete", new()
+                {
+                    ["expectedRevision"] = published.Revision.ToString()
+                });
                 Assert.False(await db.Cases.AsNoTracking().AnyAsync(c => c.Id == caseAId));
                 Assert.True(await db.Cases.AsNoTracking().AnyAsync(c => c.Id == caseBId));
                 Assert.False(Directory.Exists(Path.Combine(tempMediaDir, caseAId!.Value.ToString("N"))));
@@ -349,7 +404,7 @@ public sealed class PostgreSqlAdminStudioTests
         form.Add(new StringContent($"Alt EN {fileName}"), "AltEn");
         form.Add(new StringContent($"نص بديل {fileName}"), "AltAr");
 
-        var png = new ByteArrayContent(TestOnlySampleCaseFixture.CreateMinimalPng(320, 180));
+        var png = new ByteArrayContent(TestOnlySampleCaseFixture.CreateMinimalPng());
         png.Headers.ContentType = MediaTypeHeaderValue.Parse("image/png");
         form.Add(png, "File", fileName);
 

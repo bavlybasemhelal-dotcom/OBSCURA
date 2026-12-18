@@ -116,6 +116,11 @@ public sealed class AdminCasesController(
 
         ViewData["Categories"] = await db.Categories.AsNoTracking().OrderBy(c => c.NameEn).ToListAsync(cancellationToken);
 
+        if (input.TitleEn.Length == 0 && input.TitleAr.Length == 0)
+        {
+            ModelState.AddModelError(nameof(input.TitleEn), text["AdminDraftTitleRequired"]);
+        }
+
         if (!ModelState.IsValid)
         {
             return View(input);
@@ -146,7 +151,7 @@ public sealed class AdminCasesController(
             CategoryId = input.CategoryId,
             Difficulty = input.Difficulty,
             TitleEn = input.TitleEn,
-            TitleAr = input.TitleAr ?? "",
+            TitleAr = input.TitleAr,
             Status = CaseStatus.Draft
         };
 
@@ -176,12 +181,20 @@ public sealed class AdminCasesController(
 
     [HttpPost("{caseId:guid}/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(Guid caseId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Delete([FromRoute] Guid caseId, int expectedRevision, CancellationToken cancellationToken)
     {
-        var deleted = await db.Cases.Where(c => c.Id == caseId).ExecuteDeleteAsync(cancellationToken);
+        var deleted = await db.Cases
+            .Where(c => c.Id == caseId && c.Revision == expectedRevision)
+            .ExecuteDeleteAsync(cancellationToken);
         if (deleted == 0)
         {
-            return NotFound();
+            if (!await db.Cases.AnyAsync(c => c.Id == caseId, cancellationToken))
+            {
+                return NotFound();
+            }
+
+            TempData["AdminError"] = text["AdminConcurrencyConflict"].Value;
+            return RedirectToAction(nameof(Index));
         }
 
         mediaStorage.DeleteCaseDirectory(caseId);
@@ -191,7 +204,7 @@ public sealed class AdminCasesController(
 
     [HttpPost("{caseId:guid}/Publish")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Publish(Guid caseId, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> Publish([FromRoute] Guid caseId, int expectedRevision, CancellationToken cancellationToken)
     {
         var draft = await db.Cases.FindAsync([caseId], cancellationToken);
         if (draft is null)
@@ -234,7 +247,7 @@ public sealed class AdminCasesController(
 
     [HttpPost("{caseId:guid}/Unpublish")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Unpublish(Guid caseId, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> Unpublish([FromRoute] Guid caseId, int expectedRevision, CancellationToken cancellationToken)
     {
         var draft = await db.Cases.FindAsync([caseId], cancellationToken);
         if (draft is null)
@@ -253,7 +266,15 @@ public sealed class AdminCasesController(
             draft.Status = CaseStatus.Draft;
             draft.UpdatedAt = DateTimeOffset.UtcNow;
             draft.Revision = checked(expectedRevision + 1);
-            await db.SaveChangesAsync(cancellationToken);
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                TempData["AdminError"] = text["AdminConcurrencyConflict"].Value;
+                return RedirectToAction("Step", "AdminStudio", new { caseId, step = "validate" });
+            }
         }
 
         TempData["AdminMessage"] = text["AdminCaseUnpublished"].Value;
@@ -261,7 +282,7 @@ public sealed class AdminCasesController(
     }
 
     [HttpGet("{caseId:guid}/Preview")]
-    public async Task<IActionResult> Preview(Guid caseId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Preview([FromRoute] Guid caseId, CancellationToken cancellationToken)
     {
         var caseFile = await db.Cases.AsNoTracking().SingleOrDefaultAsync(c => c.Id == caseId, cancellationToken);
         if (caseFile is null)
@@ -293,7 +314,7 @@ public sealed class AdminCasesController(
     }
 
     [HttpGet("{caseId:guid}/Playtest")]
-    public async Task<IActionResult> Playtest(Guid caseId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Playtest([FromRoute] Guid caseId, CancellationToken cancellationToken)
     {
         var caseFile = await db.Cases.AsNoTracking().SingleOrDefaultAsync(c => c.Id == caseId, cancellationToken);
         if (caseFile is null)

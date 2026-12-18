@@ -37,7 +37,7 @@
                 <select id="media-role" name="Role" data-ob-media-role>
                     @foreach (var role in Enum.GetValues<MediaRole>())
                     {
-                        <option value="@role">@role</option>
+                        <option value="@role">@Text[$"MediaRole.{role}"]</option>
                     }
                 </select>
             </div>
@@ -46,7 +46,7 @@
                 <select id="media-access" name="Access" data-ob-media-access>
                     @foreach (var access in Enum.GetValues<MediaAccess>())
                     {
-                        <option value="@access">@access</option>
+                        <option value="@access">@Text[$"MediaAccess.{access}"]</option>
                     }
                 </select>
             </div>
@@ -78,9 +78,9 @@
             @foreach (var item in Model.Items)
             {
                 <article class="ob-subcard">
-                    <img class="ob-media-thumb" src="@Url.Action("File", new { caseId = Model.Case.Id, mediaId = item.Id })" alt="@item.AltEn" loading="lazy" />
+                    <img class="ob-media-thumb" src="@Url.Action("File", new { caseId = Model.Case.Id, mediaId = item.Id })" alt="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? item.AltAr : item.AltEn)" loading="lazy" />
                     <p><strong>@item.OriginalName</strong></p>
-                    <p class="ob-muted"><small>@item.Role · @item.Access · @item.Width×@item.Height · @(item.SizeBytes / 1024) KB</small></p>
+                    <p class="ob-muted"><small>@Text[$"MediaRole.{item.Role}"] · @Text[$"MediaAccess.{item.Access}"] · @item.Width×@item.Height · @(item.SizeBytes / 1024) KB</small></p>
                     <form asp-action="Update" asp-route-caseId="@Model.Case.Id" asp-route-mediaId="@item.Id" method="post" class="ob-form">
                         <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" />
                         <input type="hidden" name="MediaId" value="@item.Id" />
@@ -89,7 +89,7 @@
                             <select name="Role">
                                 @foreach (var role in Enum.GetValues<MediaRole>())
                                 {
-                                    <option value="@role" selected="@(item.Role == role)">@role</option>
+                                    <option value="@role" selected="@(item.Role == role)">@Text[$"MediaRole.{role}"]</option>
                                 }
                             </select>
                         </div>
@@ -98,7 +98,7 @@
                             <select name="Access">
                                 @foreach (var access in Enum.GetValues<MediaAccess>())
                                 {
-                                    <option value="@access" selected="@(item.Access == access)">@access</option>
+                                    <option value="@access" selected="@(item.Access == access)">@Text[$"MediaAccess.{access}"]</option>
                                 }
                             </select>
                         </div>

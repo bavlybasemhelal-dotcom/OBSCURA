@@ -26,12 +26,12 @@ public sealed partial class AdminStudioController(
     };
 
     [HttpGet("")]
-    public IActionResult Index(Guid caseId) => RedirectToAction(nameof(Step), new { caseId, step = "metadata" });
+    public IActionResult Index([FromRoute] Guid caseId) => RedirectToAction(nameof(Step), new { caseId, step = "metadata" });
 
     [HttpGet("{step}")]
     public async Task<IActionResult> Step(
-        Guid caseId,
-        string step,
+        [FromRoute] Guid caseId,
+        [FromRoute] string step,
         Guid? locationId,
         Guid? evidenceId,
         Guid? pageId,

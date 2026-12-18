@@ -134,7 +134,10 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
         var reachability = CaseReachabilityValidator.Analyze(
             locations, hotspots, evidence, details, questions, puzzles,
             comparisons, contradictions, conditionGroups, conditionsList,
-            effects, objectives, proof);
+            effects, objectives, proof,
+            hints.Select(hint => hint.ConditionGroupId)
+                .Concat(relationships.Select(relationship => relationship.ConditionGroupId))
+                .OfType<Guid>());
 
         if (includeReachabilityAndAssets)
         {

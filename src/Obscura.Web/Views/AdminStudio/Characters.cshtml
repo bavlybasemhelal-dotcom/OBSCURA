@@ -113,7 +113,8 @@
     <h2 id="rel-title">@Text["AdminRelationshipsTitle"]</h2>
     @if (Model.Characters.Count >= 2)
     {
-        <form asp-action="SaveRelationship" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form">
+        <form asp-action="SaveRelationship" asp-route-caseId="@Model.Case.Id" method="post" class="ob-form" id="edit-relationship" data-ob-item-form>
+            <input type="hidden" name="Id" />
             <input type="hidden" name="ExpectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
             <div class="ob-grid-2">
                 <div class="ob-field">
@@ -147,7 +148,10 @@
                     </select>
                 </div>
             </div>
-            <button type="submit" class="ob-button">@Text["AdminAdd"]</button>
+            <div class="ob-actions">
+                <button type="submit" class="ob-button" data-ob-item-submit data-save-label="@Text["AdminSave"]">@Text["AdminAdd"]</button>
+                <button type="button" class="ob-button ob-button--secondary" data-ob-item-cancel hidden>@Text["AdminCancel"]</button>
+            </div>
         </form>
     }
 
@@ -159,6 +163,8 @@
             <div>
                 <strong>@(fromC?.Key) → @(toC?.Key)</strong>: @rel.LabelEn / @rel.LabelAr
             </div>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-item-edit="edit-relationship" aria-controls="edit-relationship"
+                    data-ob-item-values="@System.Text.Json.JsonSerializer.Serialize(new { rel.Id, rel.FromCharacterId, rel.ToCharacterId, rel.LabelEn, rel.LabelAr, rel.ConditionGroupId })">@Text["AdminEdit"]</button>
             <form asp-action="DeleteRelationship" asp-route-caseId="@Model.Case.Id" method="post" data-ob-confirm-message="@Text["AdminConfirmDeleteItem"]">
                 <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" data-ob-revision-input />
                 <input type="hidden" name="id" value="@rel.Id" />

@@ -11,7 +11,7 @@ public sealed partial class AdminStudioController
 {
     [HttpPost("Characters/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveCharacter(Guid caseId, CharacterInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveCharacter([FromRoute] Guid caseId, CharacterInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "characters");
@@ -46,7 +46,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Characters/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteCharacter(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteCharacter([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Characters.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -64,7 +64,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Relationships/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveRelationship(Guid caseId, RelationshipInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveRelationship([FromRoute] Guid caseId, RelationshipInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "characters");
         if (input.FromCharacterId == input.ToCharacterId)
@@ -96,7 +96,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Relationships/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteRelationship(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteRelationship([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.CharacterRelationships.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -107,7 +107,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Motives/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveMotive(Guid caseId, MotiveOptionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveMotive([FromRoute] Guid caseId, MotiveOptionInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "characters");
@@ -135,7 +135,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Motives/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteMotive(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteMotive([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.MotiveOptions.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -151,7 +151,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Questions/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveQuestion(Guid caseId, InterviewQuestionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveQuestion([FromRoute] Guid caseId, InterviewQuestionInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "interrogation");
@@ -192,7 +192,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Questions/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteQuestion(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteQuestion([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var question = await db.InterviewQuestions.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (question is null) return NotFound();
@@ -217,7 +217,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Timeline/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveTimelineEvent(Guid caseId, TimelineEventInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveTimelineEvent([FromRoute] Guid caseId, TimelineEventInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "interrogation");
@@ -251,7 +251,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Timeline/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteTimelineEvent(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteTimelineEvent([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.TimelineEvents.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -262,7 +262,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Hints/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveHint(Guid caseId, HintInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveHint([FromRoute] Guid caseId, HintInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
 
@@ -290,7 +290,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Hints/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteHint(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteHint([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Hints.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -301,7 +301,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Comparisons/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveComparison(Guid caseId, ComparisonRuleInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveComparison([FromRoute] Guid caseId, ComparisonRuleInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
         if (input.FirstEvidenceId == input.SecondEvidenceId)
@@ -335,7 +335,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Comparisons/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteComparison(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteComparison([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.ComparisonRules.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -352,7 +352,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Contradictions/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveContradiction(Guid caseId, ContradictionRuleInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveContradiction([FromRoute] Guid caseId, ContradictionRuleInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
 
@@ -386,7 +386,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Contradictions/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteContradiction(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteContradiction([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.ContradictionRules.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -403,7 +403,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Puzzles/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SavePuzzle(Guid caseId, PuzzleInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SavePuzzle([FromRoute] Guid caseId, PuzzleInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
@@ -413,6 +413,12 @@ public sealed partial class AdminStudioController
         {
             var found = await db.Puzzles.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
             if (found is null) return NotFound();
+            if (found.Kind != input.Kind &&
+                (await db.PuzzleOptions.AnyAsync(x => x.CaseId == caseId && x.PuzzleId == id, cancellationToken)
+                 || await db.PuzzleAnswers.AnyAsync(x => x.CaseId == caseId && x.PuzzleId == id, cancellationToken)))
+            {
+                return Failure(caseId, "rules", text["AdminPuzzleKindInUse"].Value);
+            }
             entity = found;
         }
         else
@@ -435,7 +441,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Puzzles/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeletePuzzle(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeletePuzzle([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Puzzles.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -457,7 +463,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("PuzzleOptions/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SavePuzzleOption(Guid caseId, PuzzleOptionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SavePuzzleOption([FromRoute] Guid caseId, PuzzleOptionInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
@@ -485,7 +491,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("PuzzleOptions/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeletePuzzleOption(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeletePuzzleOption([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.PuzzleOptions.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -501,7 +507,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("PuzzleAnswers/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SavePuzzleAnswer(Guid caseId, PuzzleAnswerInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SavePuzzleAnswer([FromRoute] Guid caseId, PuzzleAnswerInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
 
@@ -562,7 +568,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("PuzzleAnswers/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeletePuzzleAnswer(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeletePuzzleAnswer([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.PuzzleAnswers.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -573,7 +579,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("ConditionGroups/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveConditionGroup(Guid caseId, ConditionGroupInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveConditionGroup([FromRoute] Guid caseId, ConditionGroupInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
@@ -599,7 +605,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("ConditionGroups/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConditionGroup(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteConditionGroup([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.ConditionGroups.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -628,7 +634,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Conditions/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveCondition(Guid caseId, CaseConditionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveCondition([FromRoute] Guid caseId, CaseConditionInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
 
@@ -682,7 +688,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Conditions/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteCondition(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteCondition([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.CaseConditions.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -693,7 +699,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Effects/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEffect(Guid caseId, CaseEffectInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEffect([FromRoute] Guid caseId, CaseEffectInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
 
@@ -757,7 +763,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Effects/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteEffect(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteEffect([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.CaseEffects.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -768,7 +774,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Objectives/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveObjective(Guid caseId, ObjectiveInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveObjective([FromRoute] Guid caseId, ObjectiveInput input, CancellationToken cancellationToken)
     {
         input.Key = CleanKey(input.Key);
         if (!ModelState.IsValid) return FirstModelError(caseId, "rules");
@@ -798,7 +804,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Objectives/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteObjective(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteObjective([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.Objectives.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -815,7 +821,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Solution/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveSolution(Guid caseId, SolutionInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveSolution([FromRoute] Guid caseId, SolutionInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "solution");
 
@@ -834,9 +840,25 @@ public sealed partial class AdminStudioController
         return await CommitAsync(caseId, input.ExpectedRevision, "solution", "AdminDraftSaved", cancellationToken);
     }
 
+    [HttpPost("Solution/Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteSolution([FromRoute] Guid caseId, int expectedRevision, CancellationToken cancellationToken)
+    {
+        var entity = await db.CaseSolutions.SingleOrDefaultAsync(x => x.CaseId == caseId, cancellationToken);
+        if (entity is null) return NotFound();
+
+        if (await db.SolutionEvidence.AnyAsync(x => x.CaseId == caseId && x.CaseSolutionId == entity.Id, cancellationToken))
+        {
+            return Failure(caseId, "solution", text["AdminItemInUse"].Value);
+        }
+
+        db.CaseSolutions.Remove(entity);
+        return await CommitAsync(caseId, expectedRevision, "solution", "AdminItemDeleted", cancellationToken);
+    }
+
     [HttpPost("SolutionEvidence/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveSolutionEvidence(Guid caseId, SolutionEvidenceInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveSolutionEvidence([FromRoute] Guid caseId, SolutionEvidenceInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "solution");
 
@@ -873,7 +895,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("SolutionEvidence/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteSolutionEvidence(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteSolutionEvidence([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.SolutionEvidence.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();
@@ -884,7 +906,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Evaluation/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEvaluationSettings(Guid caseId, EvaluationSettingsInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEvaluationSettings([FromRoute] Guid caseId, EvaluationSettingsInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "solution");
 
@@ -908,9 +930,20 @@ public sealed partial class AdminStudioController
         return await CommitAsync(caseId, input.ExpectedRevision, "solution", "AdminDraftSaved", cancellationToken);
     }
 
+    [HttpPost("Evaluation/Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteEvaluationSettings([FromRoute] Guid caseId, int expectedRevision, CancellationToken cancellationToken)
+    {
+        var entity = await db.EvaluationSettings.SingleOrDefaultAsync(x => x.CaseId == caseId, cancellationToken);
+        if (entity is null) return NotFound();
+
+        db.EvaluationSettings.Remove(entity);
+        return await CommitAsync(caseId, expectedRevision, "solution", "AdminItemDeleted", cancellationToken);
+    }
+
     [HttpPost("Endings/Save")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveEndingChapter(Guid caseId, EndingChapterInput input, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveEndingChapter([FromRoute] Guid caseId, EndingChapterInput input, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return FirstModelError(caseId, "solution");
 
@@ -947,7 +980,7 @@ public sealed partial class AdminStudioController
 
     [HttpPost("Endings/Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteEndingChapter(Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteEndingChapter([FromRoute] Guid caseId, Guid id, int expectedRevision, CancellationToken cancellationToken)
     {
         var entity = await db.EndingChapters.SingleOrDefaultAsync(x => x.CaseId == caseId && x.Id == id, cancellationToken);
         if (entity is null) return NotFound();

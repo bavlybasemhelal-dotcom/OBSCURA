@@ -7,7 +7,11 @@
     ViewData["Title"] = $"{Text["AdminPreviewCase"]} — {Model.Case.Code}";
     ViewData["AdminNav"] = "cases";
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
-    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    string Pick(string? en, string? ar)
+    {
+        var preferred = isAr ? ar : en;
+        return !string.IsNullOrWhiteSpace(preferred) ? preferred : (isAr ? en : ar) ?? "";
+    }
 }
 
 @section WorkspaceNavigation {
@@ -80,7 +84,7 @@
             <ul>
                 @foreach (var e in Model.Evidence)
                 {
-                    <li><strong>@Pick(e.NameEn, e.NameAr)</strong> (<code>@e.Kind</code>)</li>
+                    <li><strong>@Pick(e.NameEn, e.NameAr)</strong> (<code>@Text[$"EvidenceKind.{e.Kind}"]</code>)</li>
                 }
             </ul>
         </div>
