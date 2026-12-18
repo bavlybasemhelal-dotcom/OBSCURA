@@ -1,0 +1,46 @@
+@model Obscura.Web.ViewModels.OnboardingPresentation
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var title = Text[Model.TextKey + "Title"];
+    ViewData["Title"] = title;
+    ViewData["CinematicEntry"] = true;
+}
+<section class="cinematic-frame intro" data-cinematic-frame aria-labelledby="intro-title">
+    <partial name="_CinematicImage" model="Model.Image" />
+    <div class="cinematic-copy">
+        <p class="ob-eyebrow">@Text["IntroTitle"]</p>
+        <p class="intro-progress">
+            <span class="ob-visually-hidden">@Text["IntroProgress", Model.Chapter, Model.Total]</span>
+            <span dir="ltr" aria-hidden="true">@Model.Chapter / @Model.Total</span>
+            <span class="intro-progress__marks" aria-hidden="true">
+                @for (var chapter = 1; chapter <= Model.Total; chapter++)
+                {
+                    <span class="@(chapter <= Model.Chapter ? "is-filled" : null) @(chapter == Model.Chapter ? "is-current" : null)"></span>
+                }
+            </span>
+        </p>
+        <h1 id="intro-title">@title</h1>
+        <p class="cinematic-description">@Text[Model.TextKey + "Description"]</p>
+        <div class="ob-actions intro-actions">
+            @if (Model.Chapter > 1)
+            {
+                <a class="ob-button ob-button--secondary" asp-action="Onboarding"
+                   asp-route-chapter="@(Model.Chapter - 1)">@Text["IntroBack"]</a>
+            }
+            @if (Model.Chapter < Model.Total)
+            {
+                <a class="ob-button" asp-action="Onboarding"
+                   asp-route-chapter="@(Model.Chapter + 1)">@Text["IntroNext"]</a>
+                <form asp-action="CompleteOnboarding" method="post">
+                    <button type="submit" class="intro-skip">@Text["IntroSkip"]</button>
+                </form>
+            }
+            else
+            {
+                <form asp-action="CompleteOnboarding" method="post">
+                    <button type="submit" class="ob-button">@Text["IntroFinish"]</button>
+                </form>
+            }
+        </div>
+    </div>
+</section>

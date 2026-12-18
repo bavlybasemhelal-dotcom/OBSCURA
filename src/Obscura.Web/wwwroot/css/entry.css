@@ -1,0 +1,189 @@
+/* Public landing, introduction and field guide */
+.cinematic-frame {
+  --cinematic-height: clamp(35rem, 67vh, 44rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--cinematic-height);
+  overflow: clip;
+  background: var(--ob-background);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+}
+
+/* Keep the same physical copy column over the quiet part of each photograph. */
+.cinematic-frame:dir(rtl) { flex-direction: row-reverse; }
+
+.cinematic-visual {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--cinematic-height);
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--ob-surface-raised), var(--ob-background) 80%);
+}
+
+.cinematic-visual img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+
+.cinematic-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,
+      var(--ob-background) 0%,
+      color-mix(in srgb, var(--ob-background) 94%, transparent) 24%,
+      color-mix(in srgb, var(--ob-background) 67%, transparent) 44%,
+      transparent 77%),
+    linear-gradient(to top, var(--ob-background), color-mix(in srgb, var(--ob-background) 72%, transparent) 6%, transparent 42%);
+  pointer-events: none;
+}
+
+.cinematic-visual__message {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 1rem;
+  inset-block-end: .85rem;
+  max-inline-size: calc(100% - 2rem);
+  color: var(--ob-text);
+  font-size: .88rem;
+}
+.cinematic-visual__message span {
+  display: inline-block;
+  padding: .4rem .65rem;
+  border: 1px solid var(--ob-border);
+  background: var(--ob-background);
+}
+.cinematic-visual .cinematic-image-failed { visibility: hidden; }
+
+.cinematic-copy {
+  position: relative;
+  z-index: 1;
+  inline-size: min(55%, 45rem);
+  padding: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.cinematic-copy h1,
+.entry-guide__header h1 {
+  font-weight: 500;
+  font-size: clamp(2.45rem, 5.4vw, 5.85rem);
+  text-wrap: balance;
+}
+
+.cinematic-copy h1 { margin-block: .28em .33em; line-height: 1.06; }
+.landing h1 { font-size: clamp(2.75rem, 6vw, 6.55rem); max-inline-size: 12ch; }
+:lang(ar) .cinematic-copy h1 { line-height: 1.34; }
+
+.cinematic-description {
+  max-inline-size: 38ch;
+  color: var(--ob-text);
+  font-size: clamp(1.02rem, 1.5vw, 1.23rem);
+}
+
+.landing-actions, .intro-actions { margin-block-start: 1.4rem; }
+.landing-account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.4rem;
+  margin-block-start: .7rem;
+}
+.landing-account a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.intro-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-block-start: .7rem;
+  color: var(--ob-text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: .9rem;
+}
+.intro-progress__marks { display: inline-flex; gap: .25rem; }
+.intro-progress__marks > span {
+  inline-size: 1.45rem;
+  block-size: .25rem;
+  border-radius: .2rem;
+  background: var(--ob-border);
+}
+.intro-progress__marks > .is-filled { background: var(--ob-accent); }
+.intro-progress__marks > .is-current { outline: 1px solid var(--ob-accent-hover); outline-offset: 2px; }
+.intro-actions form { margin: 0; }
+
+.intro-skip {
+  min-block-size: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ob-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.entry-guide { display: grid; gap: clamp(1.2rem, 4vw, 2.7rem); }
+.entry-guide__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.entry-guide__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-inline-start: 1.75rem;
+}
+.entry-guide__steps .ob-card { display: list-item; padding: clamp(1rem, 3vw, 1.8rem); }
+.entry-guide__steps li::marker { color: var(--ob-accent); font-weight: 650; }
+.entry-guide__steps p { margin-block-start: .65rem; color: var(--ob-text-muted); }
+
+@media (max-width: 58rem) {
+  .cinematic-frame { display: grid; min-block-size: auto; }
+  .cinematic-visual {
+    position: relative;
+    block-size: auto;
+    aspect-ratio: 2 / 1;
+    min-block-size: 10rem;
+    max-block-size: 22rem;
+  }
+  .cinematic-visual::after {
+    background: linear-gradient(to top, var(--ob-background), transparent 35%);
+  }
+  .cinematic-copy { inline-size: 100%; padding-block-start: .65rem; }
+}
+
+@media (max-width: 39rem) {
+  .entry-guide__steps { grid-template-columns: minmax(0, 1fr); }
+  .cinematic-visual { aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-visual img {
+    transform: translate(var(--entry-offset-x, 0), var(--entry-offset-y, 0)) scale(1.06);
+    transition: transform 260ms ease-out;
+    animation: entry-image-reveal 320ms ease-out;
+  }
+  .cinematic-copy { animation: entry-copy-reveal 320ms ease-out; }
+  @keyframes entry-image-reveal {
+    from { opacity: .38; }
+    to { opacity: 1; }
+  }
+  @keyframes entry-copy-reveal {
+    from { opacity: .8; transform: translateY(.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

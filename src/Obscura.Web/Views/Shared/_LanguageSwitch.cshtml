@@ -1,0 +1,20 @@
+@using System.Globalization
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var culture = CultureInfo.CurrentUICulture.Name;
+    var request = Context.Request;
+    var query = QueryString.Create(request.Query.Where(item =>
+        !string.Equals(item.Key, "culture", StringComparison.OrdinalIgnoreCase) &&
+        !string.Equals(item.Key, "ui-culture", StringComparison.OrdinalIgnoreCase)));
+    var returnUrl = request.PathBase.Add(request.Path).ToUriComponent() + query.ToUriComponent();
+}
+<form class="ob-language" asp-controller="Locale" asp-action="SetLanguage" method="post" data-ob-locale>
+    <fieldset>
+        <legend class="ob-visually-hidden">@Text["LanguageNavigation"]</legend>
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" name="culture" value="en" lang="en" dir="ltr"
+                aria-current="@(culture == "en" ? "true" : null)">English</button>
+        <button type="submit" name="culture" value="ar" lang="ar" dir="rtl"
+                aria-current="@(culture == "ar" ? "true" : null)">العربية</button>
+    </fieldset>
+</form>

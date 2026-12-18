@@ -1,0 +1,49 @@
+/* Account forms and session navigation */
+.site-header__controls,
+.site-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+}
+
+.site-account form { margin: 0; }
+.site-account a { padding-block: .5rem; }
+
+.site-brand[data-ob-admin-shortcut] { touch-action: manipulation; }
+
+.auth-card {
+  inline-size: min(100%, 34rem);
+  margin-inline: auto;
+  gap: 1.35rem;
+  padding: clamp(1.1rem, 4vw, 2.25rem);
+}
+
+.auth-card h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); }
+.auth-card > a { justify-self: start; }
+.auth-card .ob-form > .ob-button { justify-self: start; }
+
+.auth-password {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.auth-password input {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.auth-password__toggle {
+  min-block-size: 2.75rem;
+  padding-inline: .65rem;
+  background: var(--ob-surface-raised);
+  color: var(--ob-text);
+  border: 1px solid var(--ob-control-border);
+  border-radius: .4rem;
+}
+
+.auth-password__toggle:hover { color: var(--ob-accent-hover); }
+.auth-errors.validation-summary-valid { display: none; }
+.auth-errors { color: var(--ob-danger); }
+.auth-errors ul { margin: 0; padding-inline-start: 1.2rem; }

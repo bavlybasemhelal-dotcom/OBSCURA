@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="LanguageNavigation" xml:space="preserve"><value>اللغة</value></data>
+  <data name="BrandHome" xml:space="preserve"><value>الرئيسية في OBSCURA</value></data>
+  <data name="HomeLink" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="BrandTagline" xml:space="preserve"><value>كل تفصيل يحمل دليلًا.</value></data>
+  <data name="SkipToContent" xml:space="preserve"><value>انتقل إلى المحتوى</value></data>
+  <data name="WorkspaceNavigation" xml:space="preserve"><value>التنقل في مساحة العمل</value></data>
+  <data name="ShowcaseSections" xml:space="preserve"><value>أقسام المكونات</value></data>
+  <data name="DevelopmentLabel" xml:space="preserve"><value>معاينة التطوير</value></data>
+  <data name="ShowcaseTitle" xml:space="preserve"><value>مكونات الواجهة</value></data>
+  <data name="ControlsTitle" xml:space="preserve"><value>النماذج والحوارات</value></data>
+  <data name="PatternsTitle" xml:space="preserve"><value>الحالات والإرشادات</value></data>
+  <data name="StatesTitle" xml:space="preserve"><value>حالات المحتوى</value></data>
+  <data name="ReferenceLabel" xml:space="preserve"><value>اسم المرجع</value></data>
+  <data name="ReferenceRequired" xml:space="preserve"><value>أدخل اسم المرجع.</value></data>
+  <data name="ReferenceLength" xml:space="preserve"><value>استخدم من ٤ إلى ٤٨ حرفًا.</value></data>
+  <data name="ValidateButton" xml:space="preserve"><value>تحقّق</value></data>
+  <data name="FormAccepted" xml:space="preserve"><value>اسم المرجع صالح.</value></data>
+  <data name="OpenDialog" xml:space="preserve"><value>افتح الحوار</value></data>
+  <data name="DialogTitle" xml:space="preserve"><value>راجع المرجع</value></data>
+  <data name="DialogMessage" xml:space="preserve"><value>استخدم اسمًا قصيرًا وواضحًا للتعرّف على المرجع.</value></data>
+  <data name="CloseDialog" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="TabStatus" xml:space="preserve"><value>تسميات الحالة</value></data>
+  <data name="TabGuidance" xml:space="preserve"><value>إرشادات داخل الصفحة</value></data>
+  <data name="StatusSuccess" xml:space="preserve"><value>جاهز</value></data>
+  <data name="StatusWarning" xml:space="preserve"><value>يحتاج مراجعة</value></data>
+  <data name="StatusDanger" xml:space="preserve"><value>خطأ</value></data>
+  <data name="StatusInfo" xml:space="preserve"><value>معلومة</value></data>
+  <data name="InfoMessage" xml:space="preserve"><value>يسهل العثور على المراجع لما توصف أسماؤها المصدر.</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>القائمة فارغة</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>المحتوى غير متاح</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>تحقّق من الاتصال وحاول مرة أخرى.</value></data>
+  <data name="LoadingTitle" xml:space="preserve"><value>جارٍ تحميل المحتوى</value></data>
+  <data name="EmailLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="EmailRequired" xml:space="preserve"><value>أدخل بريدك الإلكتروني.</value></data>
+  <data name="EmailInvalid" xml:space="preserve"><value>أدخل عنوان بريد إلكتروني صالح.</value></data>
+  <data name="PasswordLabel" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>أدخل كلمة المرور.</value></data>
+  <data name="PasswordMaximum" xml:space="preserve"><value>استخدم ١٢٨ حرفًا أو أقل.</value></data>
+  <data name="PasswordPolicy" xml:space="preserve"><value>استخدم من ١٢ إلى ١٢٨ حرفًا، مع حرف كبير وحرف صغير ورقم ورمز.</value></data>
+  <data name="ConfirmationLabel" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="ConfirmationRequired" xml:space="preserve"><value>أعد إدخال كلمة المرور.</value></data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve"><value>كلمتا المرور لازم يتطابقوا.</value></data>
+  <data name="ShowPassword" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="HidePassword" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
+  <data name="AccountNavigation" xml:space="preserve"><value>الحساب</value></data>
+  <data name="LoginTitle" xml:space="preserve"><value>دخول المحقق</value></data>
+  <data name="AdminLoginTitle" xml:space="preserve"><value>دخول المشرف</value></data>
+  <data name="BackToPlayerLogin" xml:space="preserve"><value>انتقل إلى دخول المحقق</value></data>
+  <data name="AdminShortcutLabel" xml:space="preserve"><value>دخول مشرف OBSCURA. اضغط مرتين أو استخدم Enter.</value></data>
+  <data name="RegisterTitle" xml:space="preserve"><value>أنشئ حسابًا</value></data>
+  <data name="SignInAction" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="LogoutAction" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="LoginFailed" xml:space="preserve"><value>تعذّر تسجيل الدخول. راجع البيانات وحاول مرة أخرى.</value></data>
+  <data name="AccountAlreadyExists" xml:space="preserve"><value>البريد الإلكتروني مسجّل بالفعل.</value></data>
+  <data name="RegistrationUnavailable" xml:space="preserve"><value>إنشاء الحساب غير متاح حاليًا. حاول مرة أخرى لاحقًا.</value></data>
+  <data name="RegistrationSetupRequired" xml:space="preserve"><value>إعداد الحسابات لسه ما اكتملش. أوقف OBSCURA وشغّل Setup-OBSCURA-Stage04.cmd، وبعدها افتح الموقع تاني.</value></data>
+  <data name="TooManyAccountAttempts" xml:space="preserve"><value>محاولات كثيرة. انتظر دقيقة وحاول مرة أخرى.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>الدخول غير مسموح</value></data>
+  <data name="AccessDeniedMessage" xml:space="preserve"><value>حسابك ما عندوش صلاحية لفتح الصفحة دي.</value></data>
+  <data name="AdminDashboardTitle" xml:space="preserve"><value>لوحة المشرف</value></data>
+  <data name="InvestigatorDashboardTitle" xml:space="preserve"><value>لوحة المحقق</value></data>
+  <data name="InvestigatorWelcome" xml:space="preserve"><value>أنت مسجّل دخولك كمحقق.</value></data>
+  <data name="CheckAdminAccess" xml:space="preserve"><value>تحقّق من صلاحية المشرف</value></data>
+  <data name="AdminAccessConfirmed" xml:space="preserve"><value>تم التحقّق من صلاحية المشرف.</value></data>
+  <data name="LandingEyebrow" xml:space="preserve"><value>ملف القضية</value></data>
+  <data name="LandingDescription" xml:space="preserve"><value>استكشف المكان، وتتبّع الأدلة، وراجع كل رواية قبل ما تقرر إيه اللي حصل.</value></data>
+  <data name="IntroTitle" xml:space="preserve"><value>المقدمة</value></data>
+  <data name="IntroStart" xml:space="preserve"><value>ابدأ المقدمة</value></data>
+  <data name="IntroReplay" xml:space="preserve"><value>أعد المقدمة</value></data>
+  <data name="IntroBack" xml:space="preserve"><value>السابق</value></data>
+  <data name="IntroNext" xml:space="preserve"><value>التالي</value></data>
+  <data name="IntroSkip" xml:space="preserve"><value>تخطَّ المقدمة</value></data>
+  <data name="IntroFinish" xml:space="preserve"><value>أنهِ المقدمة</value></data>
+  <data name="IntroProgress" xml:space="preserve"><value>الفصل {0} من {1}</value></data>
+  <data name="IntroWelcomeTitle" xml:space="preserve"><value>أهلًا بك، أيها المحقق.</value></data>
+  <data name="IntroWelcomeDescription" xml:space="preserve"><value>كل قضية بتبدأ بسؤال. خُد وقتك في استكشاف المكان وحدّد إيه اللي يستحق نظرة أقرب.</value></data>
+  <data name="IntroWelcomeAlt" xml:space="preserve"><value>مكتب أرشيف يضيئه مصباح قراءة نحاسي.</value></data>
+  <data name="IntroCluesTitle" xml:space="preserve"><value>كل دليل بيحكي حكاية.</value></data>
+  <data name="IntroCluesDescription" xml:space="preserve"><value>دقّق في التفاصيل واحتفظ باللي ممكن يفيدك. ملاحظة صغيرة ممكن تغيّر اتجاه التحقيق كله.</value></data>
+  <data name="IntroCluesAlt" xml:space="preserve"><value>عدسة مكبّرة فوق بطاقة أرشيف وصورة.</value></data>
+  <data name="IntroAccountsTitle" xml:space="preserve"><value>راجع كل رواية.</value></data>
+  <data name="IntroAccountsDescription" xml:space="preserve"><value>اسمع كل رواية وقارنها باللي لقيته. أي تناقض يفتح لك سؤال تاني.</value></data>
+  <data name="IntroAccountsAlt" xml:space="preserve"><value>كرسيان متقابلان على جانبي طاولة مقابلة خالية.</value></data>
+  <data name="IntroTruthTitle" xml:space="preserve"><value>اكشف الحقيقة.</value></data>
+  <data name="IntroTruthDescription" xml:space="preserve"><value>اجمع الوقائع واختار التفسير اللي الأدلة بتدعمه. قوة استنتاجك جاية من قوة أدلتك.</value></data>
+  <data name="IntroTruthAlt" xml:space="preserve"><value>صور وبطاقات أرشيف مرتبة في شعاع ضوء الصباح.</value></data>
+  <data name="EntryImageLoading" xml:space="preserve"><value>جارٍ تحميل المشهد</value></data>
+  <data name="EntryImageUnavailable" xml:space="preserve"><value>تعذّر تحميل صورة المشهد.</value></data>
+  <data name="HowToPlayTitle" xml:space="preserve"><value>طريقة اللعب</value></data>
+  <data name="GuideSceneTitle" xml:space="preserve"><value>استكشف المكان</value></data>
+  <data name="GuideSceneDescription" xml:space="preserve"><value>حرّك المشهد عشان تشوف أماكن مختلفة، وقرّب الصورة لفحص التفاصيل. افتح النقاط المعلّمة لقراءة الملاحظات.</value></data>
+  <data name="GuideEvidenceTitle" xml:space="preserve"><value>اجمع الأدلة</value></data>
+  <data name="GuideEvidenceDescription" xml:space="preserve"><value>اجمع الأدلة المرتبطة بالقضية وافحص تفاصيلها. خليك متابع كل دليل بيدعم إيه.</value></data>
+  <data name="GuideInterviewsTitle" xml:space="preserve"><value>قارن الروايات</value></data>
+  <data name="GuideInterviewsDescription" xml:space="preserve"><value>اقرأ المقابلات وقارن كل رواية بالأدلة وتسلسل الأحداث. دوّر على التفاصيل اللي بتتعارض.</value></data>
+  <data name="GuideDeductionTitle" xml:space="preserve"><value>قدّم استنتاجك</value></data>
+  <data name="GuideDeductionDescription" xml:space="preserve"><value>اختار المشتبه به والدافع، وبعدها حدّد الأدلة اللي بتدعم تفسيرك. الاستنتاج الصحيح يكشف النهاية.</value></data>
+</root>

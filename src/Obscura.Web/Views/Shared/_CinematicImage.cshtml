@@ -1,0 +1,10 @@
+@model Obscura.Web.ViewModels.CinematicImage
+@inject IStringLocalizer<SharedResource> Text
+<div class="cinematic-visual" data-cinematic-visual>
+    <img src="@($"~/images/onboarding/{Model.File}")" asp-append-version="true" width="1672" height="941"
+         alt="@Text[Model.DescriptionKey]" fetchpriority="high" decoding="async" />
+    <div class="cinematic-visual__message" role="status">
+        <span data-image-loading hidden>@Text["EntryImageLoading"]</span>
+        <span data-image-error hidden>@Text["EntryImageUnavailable"]</span>
+    </div>
+</div>

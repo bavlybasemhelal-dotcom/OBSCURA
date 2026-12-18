@@ -1,0 +1,18 @@
+**/[Bb]in/
+**/[Oo]bj/
+.vs/
+TestResults/
+*.user
+*.suo
+
+.env
+.env.*
+secrets.json
+appsettings.Local.json
+
+# Local case media and development database exports
+**/App_Data/
+*.dump
+*.backup
+*.sql.gz
+/dev-db/

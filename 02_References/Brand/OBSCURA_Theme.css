@@ -1,0 +1,70 @@
+/* OBSCURA — Noir Investigation design tokens
+   Import locally in ASP.NET Core MVC (wwwroot/css/obscura-theme.css).
+   Suggested tokens only; does not change the existing V5 prototype. */
+:root {
+  color-scheme: dark;
+  --ob-background: #09111D;
+  --ob-surface: #111D2B;
+  --ob-surface-raised: #1B2B37;
+  --ob-border: #344454;
+  --ob-accent: #D6AC66;
+  --ob-accent-hover: #E7C383;
+  --ob-text: #F5E8CF;
+  --ob-text-muted: #A5B1BE;
+  --ob-success: #79CBA8;
+  --ob-danger: #E77C80;
+  --ob-warning: #F1C47B;
+  --ob-info: #7CB9DE;
+  --ob-radius: 12px;
+  --ob-font-display: Georgia, "Times New Roman", serif;
+  --ob-font-body: "Segoe UI", Arial, sans-serif;
+}
+.ob-theme {
+  background-color: var(--ob-background);
+  color: var(--ob-text);
+  font-family: var(--ob-font-body);
+  line-height: 1.55;
+}
+.ob-theme h1, .ob-theme h2, .ob-display {
+  font-family: var(--ob-font-display);
+  font-weight: 600;
+}
+.ob-surface {
+  background-color: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  padding: 1rem;
+}
+.ob-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .7em 1.1em;
+  border: 1px solid var(--ob-accent);
+  border-radius: 8px;
+  color: var(--ob-background);
+  background: var(--ob-accent);
+  font: 600 1rem var(--ob-font-body);
+  cursor: pointer;
+  text-decoration: none;
+}
+.ob-button:hover { background: var(--ob-accent-hover); }
+.ob-button:focus-visible,
+.ob-theme a:focus-visible,
+.ob-theme input:focus-visible,
+.ob-theme select:focus-visible {
+  outline: 2px solid var(--ob-info);
+  outline-offset: 3px;
+}
+.ob-button--secondary {
+  background: var(--ob-surface-raised);
+  border-color: var(--ob-border);
+  color: var(--ob-text);
+}
+.ob-button--secondary:hover { background: var(--ob-surface); }
+.ob-muted { color: var(--ob-text-muted); }
+.ob-success { color: var(--ob-success); }
+.ob-danger { color: var(--ob-danger); }
+.ob-warning { color: var(--ob-warning); }
+.ob-info { color: var(--ob-info); }
+/* Always combine status color with a text label or icon. */

@@ -1,0 +1,53 @@
+# Package manifest — Manual Test Policy
+
+This manifest verifies handoff files, not completed application. Codex compile-only build; owner-run acceptance.
+
+| Path | Bytes | SHA-256 |
+|---|---:|---|
+| 00_START/00_FIRST_MESSAGE.txt | 1881 | `12744d0a8068409a330c99cc5d8c93dce2c42c5650ea5f7285ad64d91fcd1453` |
+| 00_START/ROADMAP_AR.md | 5067 | `596ab3e1f8b9f76c0efbb3dd81a08fd22c21b7c9fa0989a4ae3b5b41818852cd` |
+| 00_START/START_HERE_AR.md | 6309 | `428768c087c578b0fb525f54c5b12bdd747d520973f5fb5141a3125dc03a4b8f` |
+| 01_Specifications/01_PROJECT_REQUIREMENTS.md | 9591 | `7498563f8e54ca00df400dbcc3af2977366c342efa2a6e371b4159dc3a90ceb7` |
+| 01_Specifications/02_UX_AND_BRAND.md | 4865 | `0e90168c13371a4064ace002aa688fb5e082bf89a5b3b6cb6a5000dcbedb380d` |
+| 01_Specifications/03_DATA_AND_SECURITY.md | 9095 | `160f38b180068c8492c6d36b33eb8245ded8dbd4ea544bd593f7c24828064c83` |
+| 01_Specifications/04_SCREEN_CATALOGUE.md | 2857 | `3374d9580d6d2d6c8fc3d7be8b22a33a83aa63c65e2b1dafe4350964b09aafdf` |
+| 01_Specifications/05_DECISION_LOG_AR.md | 3468 | `667934a237921bdc7e7146403af761da0bf8dc1f3054f003ca3e466db520d6cf` |
+| 02_References/Assignment/WebDesignProject.pdf | 105444 | `61f5c17c5930c881e6b3fafb1ddb53aaf4436e65d35a3da92bc9b35ea6e639cb` |
+| 02_References/Brand/OBSCURA_Brand_Guide.png | 416530 | `b7359cc91dd8f3dcdb53f82d09518cffbb8e7b3ba50d9592c1a21a6ceefec730` |
+| 02_References/Brand/OBSCURA_Logo_Transparent.png | 1327855 | `670f1ec0b43c6620df39d560e3dacd94ecb963bd1ba9c742ca8b7bd0f53d4ba9` |
+| 02_References/Brand/OBSCURA_Theme.css | 2035 | `00e73b4454cb10b6a6faee480e1b8c663d81cf03096b4b8c43b0bc242e8bf6cb` |
+| 02_References/V5/DetectiveLab_V5_Evidence_Preview.png | 1691053 | `7cabbb16287470fd911ab5b6b23a82aec3aa0ff20467799883bc42ad6a50d901` |
+| 02_References/V5/DetectiveLab_V5_Prototype.html | 2604711 | `dea59f2fb12d08957678b6559885c3a72f950a627f20aa0b0f94c5011e59fa68` |
+| 02_References/V5/DetectiveLab_V5_Site_Map.png | 1097308 | `51a01f4333e6920a1e5ff7b491f2c6b7ed7713388f3f90f47e1225c57aee7d88` |
+| 03_Stages/01_Project_Foundation/OVERVIEW_AR.md | 1719 | `fd4f89f8758016327344bcfb567a2c690c797139ea9c9bf458c1c68104681d60` |
+| 03_Stages/01_Project_Foundation/PROMPT.md | 6838 | `aa7bd3ec2050493af2549d8cd879990abf80f4f162beec3c89b455a8fe5c8688` |
+| 03_Stages/02_Database_Architecture/OVERVIEW_AR.md | 1777 | `19bfa33ecd50e58e40328bf046411395ae142893cb28015b7292b101f237b183` |
+| 03_Stages/02_Database_Architecture/PROMPT.md | 6965 | `bc6fd02016151ffe5253a7f0ed24706e3f0b0e1e7d5b45a35f3ec58caea47e77` |
+| 03_Stages/03_Design_System/OVERVIEW_AR.md | 1696 | `ba8483f1777b6b15d326dba422ef0f32bcb58b87da5d56d8f710485d433fce76` |
+| 03_Stages/03_Design_System/PROMPT.md | 6657 | `b852ac0e4aecc6e52cb6cf006c268cd35061a51b6cd3a601a6e0b07702185869` |
+| 03_Stages/04_Authentication_Authorization/OVERVIEW_AR.md | 1828 | `ccd062682f6adb57b8c4fe7c2e340805942007ba6d57c4fd0e364aec323695d8` |
+| 03_Stages/04_Authentication_Authorization/PROMPT.md | 7018 | `5580e0ce7f1ac756b71bc9c050f180802d61ffe245e4198aa99e00231c80131c` |
+| 03_Stages/05_Landing_Onboarding/OVERVIEW_AR.md | 1657 | `0529ae021ac96e5da814849664bb0deb38bf202090773a11e5d238dd7589d069` |
+| 03_Stages/05_Landing_Onboarding/PROMPT.md | 6496 | `331f5801890790cd9699c34156a924643af077b0e2b401f80136c61ad2cd4fc7` |
+| 03_Stages/06_Admin_Case_Studio/OVERVIEW_AR.md | 1990 | `00b8466644c6350530892c55a31ebf5030015f83bb66ba834132cc075ccf6713` |
+| 03_Stages/06_Admin_Case_Studio/PROMPT.md | 7912 | `190dbb2f1fd113d28c9ed674cb7814090d761849221e0de5bc358cfb54ff1fdf` |
+| 03_Stages/07_Case_Journey/OVERVIEW_AR.md | 1702 | `44bc9ccb3b8fe72a48f2257f73059734e166c34c1f0c95edb24951ee2ea4b8d1` |
+| 03_Stages/07_Case_Journey/PROMPT.md | 6703 | `3f938b31259fc8a8700c6e83889aae5d452d82b56844e5bff2f40d495c5cd561` |
+| 03_Stages/08_Investigation_Engine/OVERVIEW_AR.md | 1917 | `1969bc992bb0ac835e043b0857552b351e78d1eacf14d2bc8fd405541046f42f` |
+| 03_Stages/08_Investigation_Engine/PROMPT.md | 7919 | `dadf3a3165a2484cffd324da76b73b7bf2174da64cd08c4be11dce14d1e6bf90` |
+| 03_Stages/09_Advanced_Investigation/OVERVIEW_AR.md | 1880 | `feb263d0f96eb0e4a5510d86dceef92189603e851e38ad4bc8063e462b839089` |
+| 03_Stages/09_Advanced_Investigation/PROMPT.md | 7854 | `07694f8bfcdf7f8bc5d82e84a9b965d70029efe97a0256d2083ad7f6ca579785` |
+| 03_Stages/10_Results_Progress/OVERVIEW_AR.md | 1884 | `0281de78db37c9fdb04a90eeb24b903f6ab3e8380f1c6dba41a5909e3f4aebee` |
+| 03_Stages/10_Results_Progress/PROMPT.md | 8185 | `51288e07abf5ab9d4821d217364ca8712e91caab4a675d29d74e58eb659ed2d5` |
+| 03_Stages/11_Case_Content_Production/OVERVIEW_AR.md | 1923 | `5b67af8c17690736a5501f73eaee6e91b26cfa21d34193a2cec561b701b993c2` |
+| 03_Stages/11_Case_Content_Production/PROMPT.md | 8247 | `27053b049d3dac929cd9e21a700db53cdec5bc0832182e6d537c773d4daf07f0` |
+| 03_Stages/12_Quality_Final_Polish/OVERVIEW_AR.md | 1882 | `53d2befec11afb93eef363247cfb0b99880ea7102ea1d67ade20c0e0011aeab3` |
+| 03_Stages/12_Quality_Final_Polish/PROMPT.md | 7965 | `a8881dec75f67bffef455960954ef8eb30439f8c501df3ea4a55e7191412da4b` |
+| 03_Stages/13_Code_Explanation_Defense/OVERVIEW_AR.md | 2043 | `14b5d7b6646573829ba7c4db64f2441e8b8340f0d4f4024c7b7d0d1ed527b377` |
+| 03_Stages/13_Code_Explanation_Defense/PROMPT.md | 9274 | `8b0d1cb482933ddae1f6b269f97f7bb73b5567d8dfbd1526b1432f201e61015a` |
+| 04_Content/CASE_PACKAGE_CONTRACT.md | 3375 | `8f70b3e3eb0830fa52f38ae91c6fb62df9fd4dde09b0d9c43bc3acc21b183986` |
+| 04_Content/CASE_ROSTER.md | 4217 | `34c0364070098ec50b7d24c430f570420e187f775123fa1d4bdf5ec76415ee14` |
+| 05_QA/ACCEPTANCE_MATRIX.md | 4615 | `c784c18d508584e7596bdf2a167a16219907893c0d2b8bb1c14913934267b25c` |
+| 05_QA/DEMO_PLAN_AR.md | 2386 | `58077a11db59c400d7573ebd1057aeb9ace4e7bd28981a9b16ba1459a7cc647e` |
+| AGENTS.md | 8242 | `9ac90b9889423561120f121bf25024574ab540c931212908c284d7b6dc9ab6e2` |
+| OBSCURA_Stage_Controller.html | 280525 | `937f02517b78ab3d2184a2066d79cb579dc879d44b66953a443b560eb61b586e` |

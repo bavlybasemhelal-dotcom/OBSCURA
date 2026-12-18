@@ -1,0 +1,9 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = Text["AccessDeniedTitle"];
+}
+<section class="ob-card auth-card" aria-labelledby="denied-title">
+    <h1 id="denied-title">@ViewData["Title"]</h1>
+    <p>@Text["AccessDeniedMessage"]</p>
+    <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+</section>

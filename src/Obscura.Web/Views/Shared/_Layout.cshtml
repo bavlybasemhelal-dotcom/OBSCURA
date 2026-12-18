@@ -1,0 +1,71 @@
+@using System.Globalization
+@using Obscura.Web.Services
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var culture = CultureInfo.CurrentUICulture;
+    var direction = culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var adminShortcut = ViewData["AdminShortcut"] is true;
+}
+<!DOCTYPE html>
+<html lang="@culture.Name" dir="@direction">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | OBSCURA</title>
+    <link rel="stylesheet" href="~/css/obscura-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/accounts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/entry.css" asp-append-version="true" />
+    <script type="module" src="~/js/site.js" asp-append-version="true"></script>
+    @if (ViewData["CinematicEntry"] is true)
+    {
+        <script type="module" src="~/js/entry.js" asp-append-version="true"></script>
+    }
+</head>
+<body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)">
+    <a class="ob-skip-link" href="#main-content">@Text["SkipToContent"]</a>
+    <header class="site-header">
+        <div class="ob-container site-header__inner">
+            <a class="site-brand" asp-controller="@(adminShortcut ? "Account" : "Home")"
+               asp-action="@(adminShortcut ? "AdminLogin" : "Index")"
+               data-ob-admin-shortcut="@(adminShortcut ? "true" : null)"
+               aria-label="@Text[adminShortcut ? "AdminShortcutLabel" : "BrandHome"]">
+                <img src="~/images/obscura-logo.png" asp-append-version="true" width="60" height="40" alt="" />
+                <span dir="ltr">OBSCURA</span>
+            </a>
+            <div class="site-header__controls">
+                <partial name="_LanguageSwitch" />
+                @if (signedIn || (!adminShortcut && ViewData["IsAdminLogin"] is not true))
+                {
+                    <nav class="site-account" aria-label="@Text["AccountNavigation"]">
+                        @if (signedIn)
+                        {
+                            <a asp-controller="@(User.IsInRole(AppRoles.Admin) ? "AdminDashboard" : "InvestigatorDashboard")"
+                               asp-action="Index">@Text[User.IsInRole(AppRoles.Admin) ? "AdminDashboardTitle" : "InvestigatorDashboardTitle"]</a>
+                            <form asp-controller="Account" asp-action="Logout" method="post" data-ob-logout>
+                                <button type="submit" class="ob-button ob-button--secondary">@Text["LogoutAction"]</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login">@Text["LoginTitle"]</a>
+                            <a asp-controller="Account" asp-action="Register">@Text["RegisterTitle"]</a>
+                        }
+                    </nav>
+                }
+            </div>
+        </div>
+    </header>
+    <main id="main-content" class="ob-container site-content @(ViewData["CinematicEntry"] is true ? null : "ob-enter")" tabindex="-1">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="ob-container site-footer__inner">
+            <span class="site-footer__brand" dir="ltr">OBSCURA</span>
+            <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+        </div>
+    </footer>
+</body>
+</html>

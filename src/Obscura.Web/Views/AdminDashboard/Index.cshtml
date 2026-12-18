@@ -1,0 +1,23 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["AdminDashboardTitle"];
+}
+
+@section WorkspaceNavigation {
+    <nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
+        <a asp-controller="AdminDashboard" asp-action="Index" aria-current="page">@Text["AdminDashboardTitle"]</a>
+        <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+    </nav>
+}
+
+<section class="ob-card" aria-labelledby="admin-title">
+    <h1 id="admin-title">@ViewData["Title"]</h1>
+    <form asp-controller="AdminDashboard" asp-action="CheckAccess" method="post">
+        <button type="submit" class="ob-button ob-button--secondary">@Text["CheckAdminAccess"]</button>
+    </form>
+    @if (TempData["AdminAccessConfirmed"] is true)
+    {
+        <p class="ob-alert ob-tone--success" role="status"><span aria-hidden="true">✓</span> @Text["AdminAccessConfirmed"]</p>
+    }
+</section>

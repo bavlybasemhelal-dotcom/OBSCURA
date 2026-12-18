@@ -1,0 +1,25 @@
+@model Obscura.Web.ViewModels.RegisterInput
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = Text["RegisterTitle"];
+    ViewData["IsRegistration"] = true;
+}
+<section class="ob-card auth-card" aria-labelledby="auth-title">
+    <h1 id="auth-title">@ViewData["Title"]</h1>
+    <form class="ob-form" asp-controller="Account" asp-action="Register" method="post" data-ob-validation>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
+        <partial name="_CredentialsFields" model="Model" />
+        <div class="ob-field">
+            <label asp-for="ConfirmPassword">@Text["ConfirmationLabel"]</label>
+            <input asp-for="ConfirmPassword" type="password" required maxlength="128" autocomplete="new-password"
+                   aria-invalid="@(ViewData.ModelState["ConfirmPassword"]?.Errors.Count > 0 ? "true" : null)"
+                   aria-describedby="confirmation-error" data-ob-error="confirmation-error"
+                   data-required-message="@Text["ConfirmationRequired"]"
+                   data-invalid-message="@Text["PasswordMaximum"]" />
+            <span asp-validation-for="ConfirmPassword" id="confirmation-error" class="ob-field__error" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="ob-button">@Text["RegisterTitle"]</button>
+    </form>
+    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@Text["LoginTitle"]</a>
+</section>

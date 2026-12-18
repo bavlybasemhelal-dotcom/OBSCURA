@@ -1,0 +1,12 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_Layout";
+}
+<div class="ob-workspace">
+    <aside class="ob-workspace__rail" aria-label="@Text["WorkspaceNavigation"]">
+        @await RenderSectionAsync("WorkspaceNavigation", required: true)
+    </aside>
+    <div class="ob-workspace__body">
+        @RenderBody()
+    </div>
+</div>

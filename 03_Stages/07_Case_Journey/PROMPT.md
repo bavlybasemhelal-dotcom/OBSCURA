@@ -1,0 +1,33 @@
+# OBSCURA — Stage 07 / Case Journey
+
+You are Codex implementing the real OBSCURA ASP.NET Core MVC course project. Execute ONLY this stage. Read AGENTS.md, 01_Specifications/*, 05_QA/ACCEPTANCE_MATRIX.md, original assignment, and all prior actual stage reports. Inspect the real source tree and existing tests before changing code. The V5 HTML is design/reference only: no mock role navigation, no sample hard-coded investigation engine, no public demo account. Use the approved logo/theme, bilingual EN/AR, PostgreSQL + EF Core/Npgsql + Identity, MVC Razor/CSS/vanilla JavaScript, local/offline, no audio. Preserve User read-only case access and browser-only gameplay progress. No secrets in source, no external APIs/CDNs, no invented test success. Choose simple understandable code for two students. If a requirement cannot be completed in this stage, report BLOCKED with why and the concrete next action; don't silently drop it. Run compile-only build and static source inspection, never execute app or tests; record actual build commands/results, changed files, migration source/commands, known issues and owner manual acceptance instructions in docs/stage-reports/07.md. Stop after the stage and wait for my review. Do not start the following stage.
+
+## Mandatory execution policy — USER TESTS, CODEX BUILDS ONLY
+The owner explicitly wants to save Codex usage by personally testing the application. This policy overrides any older testing wording anywhere in this pack or a stage report. You may inspect source/files, author code and test source, restore required packages, scaffold design-time migrations if needed, and run `dotnet build` (compile-only; no test or launch side effects) to fix compile errors. Static source/config/asset inspection is allowed. **Do NOT execute the application or any functional/runtime tests**: no `dotnet run`, `dotnet watch`, `dotnet test`, test runners, browser automation (Playwright/Selenium/Cypress), browser previews, live screenshots, HTTP/curl requests to the app, live endpoint/DB probes, starting services, applying DB migrations or running seed/import scripts. Do not use a build target that launches or tests runtime. Generate migration/seed code and the exact safe commands for the owner to execute, without applying them yourself. Never launch the app just to verify a feature. Do not bypass this by changing tools or running tests indirectly. Image creation/inspection for design assets and static documentation generation are allowed as implementation, not app testing.
+At the end of this stage: report the actual build result, source changes, clear step-by-step owner manual test checklist (prerequisites, actual commands and routes, role, sample data, expected result, negatives, regression and cleanup). Label runtime/UI/DB checks `PENDING_OWNER_TEST` until the owner personally provides results; do not report PASS without evidence, and do not treat a successful build as a functional pass. Test source may be supplied for optional owner execution, not executed by you. If the owner reports a specific bug, inspect/fix code and re-build only; give focused retest steps. Stop after the report. Wait for the owner's explicit approval before the next stage. This applies to all 13 stages, including final polish and documentation; no automatic exception.
+
+## Stage goal
+User يسجل ويختار قضية منشورة ويقرأ القصة والملخص ويبدأ التحقيق.
+
+## Implementation tasks
+1. Replace user dashboard shell with role-specific real investigator homepage: published case summaries, current/continue indicator from local progress when available, entry into library. Library efficient server queries/filter/search (case type/category/difficulty), EN/AR labels, empty/no-results, responsive imagery, no spoilers. User view only and no case-content mutation.
+2. Implement case public-protected read services/DTOs projecting only published case metadata and permitted assets; deny draft/foreign records and private solution data. Use real case ID or stable slug from DB, no case switches/hard-coded routes. When case is unpublished/deleted, safe user state and error. Admin preview via admin-only route.
+3. Implement ordered bilingual Case Story with images, chapter navigation, ability to re-read, then Case Briefing (premise, known roles/objectives, no solution). Cinematic transitions without forced delays. Resolve original images via authorized local media (ending/private assets denied).
+4. Build Investigation Room with useful links for actual implemented tools and progress summary; future stage tools may display honest unavailable state only during development, removed before final. Preserve current case/locale, no preview sidebar/demo mode. Basic shared per-case user state navigation and progress contract ready for Stage 08; no DB write.
+5. Build controllers/views/JS using shared layout, EN/AR/RTL, responsive and accessible. Prepare optional integration test source / manual checks for query filters, case-specific story order, draft restriction, forged IDs, role-specific dashboard, no official solution serialized in HTML or JS. Prepare scoped test-only case instructions, not official seed/run.
+
+
+## Owner acceptance checklist (runtime/UI/DB checks performed by the owner ONLY; PENDING_OWNER_TEST until reported)
+- Logged-in User can browse/filter published test cases, click through their actual story→briefing→room; no official solution exposure.
+- New DB case with different story/content renders without code changes; unpublished/foreign data blocked.
+- Admin preview protected; owner verifies EN/AR and mobile layout/readability.
+- No user-side case-write endpoint or progress DB writes. Q04/Q06/Q09.
+
+
+## Final report required
+- Actual source paths and concise design/implementation decisions.
+- Actual compile-only build commands and outputs; exact owner-run setup/migration/seed/app/test commands as applicable, marked not executed by Codex. Do not invent.
+- Step-by-step manual verification for the owner, including prerequisites, commands, exact routes, login role, sample steps, expected results, negative checks and regression/cleanup. Do not execute these yourself.
+- Any remaining issues/missing assets; compile PASS/FAIL as observed. Runtime/UI/DB checks PENDING_OWNER_TEST until the owner supplies outcomes; record their reported results separately.
+- Summarize what changed and what code paths were preserved; do not assert functional regression passed. No DB writes by Codex, only this stage implemented.
+- Stop after the report and await my personal test results/explicit approval. Fix reported bugs with source changes and compile-only build; hand back retest instructions.

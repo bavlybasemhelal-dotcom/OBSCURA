@@ -1,0 +1,17 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["InvestigatorDashboardTitle"];
+}
+
+@section WorkspaceNavigation {
+    <nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
+        <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="page">@Text["InvestigatorDashboardTitle"]</a>
+        <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
+    </nav>
+}
+
+<section class="ob-card" aria-labelledby="investigator-title">
+    <h1 id="investigator-title">@ViewData["Title"]</h1>
+    <p>@Text["InvestigatorWelcome"]</p>
+</section>

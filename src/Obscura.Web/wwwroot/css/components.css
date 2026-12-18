@@ -1,0 +1,155 @@
+/* Controls, feedback and content states */
+.ob-language fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .18rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+}
+
+.ob-language button {
+  min-block-size: 2.75rem;
+  padding-inline: .66rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  color: var(--ob-text-muted);
+  background: transparent;
+}
+
+.ob-language button:hover { color: var(--ob-text); }
+.ob-language button[aria-current="true"] {
+  border-color: var(--ob-accent);
+  background: var(--ob-surface-raised);
+  color: var(--ob-accent-hover);
+}
+
+.ob-button {
+  justify-content: center;
+  min-block-size: 2.75rem;
+}
+
+.ob-button--secondary { border-color: var(--ob-control-border); }
+.ob-button:disabled { opacity: .58; cursor: default; }
+
+.ob-card {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 1.7rem);
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  overflow-wrap: anywhere;
+}
+
+.ob-card h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+
+.ob-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.ob-form, .ob-field { display: grid; gap: .45rem; }
+.ob-form { gap: 1rem; }
+.ob-field { max-inline-size: 36rem; }
+
+.ob-field label { color: var(--ob-text); font-weight: 650; }
+
+.ob-field :is(input, select, textarea):not([type="hidden"]) {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .65rem .75rem;
+  color: var(--ob-text);
+  background: var(--ob-background);
+  border: 1px solid var(--ob-control-border);
+  border-radius: .4rem;
+}
+
+.ob-field input[aria-invalid="true"] { border-color: var(--ob-danger); }
+.ob-field__hint { color: var(--ob-text-muted); font-size: .93rem; }
+.ob-field__error { color: var(--ob-danger); font-weight: 600; }
+.ob-field__error:empty { display: none; }
+
+.ob-alert,
+.ob-badge {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  color: var(--ob-tone, var(--ob-text));
+  background: var(--ob-surface-raised);
+  border: 1px solid var(--ob-tone, var(--ob-border));
+}
+
+.ob-alert { padding: .7rem .9rem; border-radius: .5rem; }
+.ob-badge { padding: .24rem .68rem; border-radius: 2rem; font-size: .87rem; font-weight: 650; }
+.ob-tone--success { --ob-tone: var(--ob-success); }
+.ob-tone--warning { --ob-tone: var(--ob-warning); }
+.ob-tone--danger { --ob-tone: var(--ob-danger); }
+.ob-tone--info { --ob-tone: var(--ob-info); }
+
+.ob-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding-block-end: .35rem;
+  border-block-end: 1px solid var(--ob-border);
+}
+
+.ob-tabs button {
+  min-block-size: 2.75rem;
+  padding: .45rem .9rem;
+  color: var(--ob-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+}
+
+.ob-tabs button:hover { color: var(--ob-text); }
+.ob-tabs button[aria-selected="true"] {
+  color: var(--ob-accent-hover);
+  background: var(--ob-surface-raised);
+  border-color: var(--ob-accent);
+}
+
+.ob-tab-panel { padding-block-start: 1rem; }
+
+.ob-state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+}
+
+.ob-state {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .5rem;
+  padding: .95rem;
+  border: 1px solid var(--ob-border);
+  border-radius: .5rem;
+  background: var(--ob-background);
+}
+
+.ob-state p { color: var(--ob-text-muted); }
+.ob-state__icon { color: var(--ob-tone, var(--ob-text-muted)); font-size: 1.35rem; line-height: 1; }
+
+.ob-loading {
+  display: inline-block;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+.ob-dialog {
+  inline-size: min(calc(100% - 2rem), 29rem);
+  max-block-size: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  color: var(--ob-text);
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-accent);
+  border-radius: var(--ob-radius);
+}
+
+.ob-dialog::backdrop { background: color-mix(in srgb, var(--ob-background) 86%, transparent); }
+.ob-dialog p { color: var(--ob-text-muted); margin-block: .85rem 1.25rem; }

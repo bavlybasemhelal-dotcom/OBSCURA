@@ -1,0 +1,25 @@
+@model Obscura.Web.ViewModels.LoginInput
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var admin = ViewData["IsAdminLogin"] is true;
+    var title = Text[admin ? "AdminLoginTitle" : "LoginTitle"];
+    ViewData["Title"] = title;
+}
+<section class="ob-card auth-card" aria-labelledby="auth-title">
+    <h1 id="auth-title">@title</h1>
+    <form class="ob-form" asp-controller="Account" asp-action="@(admin ? "AdminLogin" : "Login")"
+          method="post" data-ob-validation>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
+        <partial name="_CredentialsFields" model="Model" />
+        <button type="submit" class="ob-button">@Text["SignInAction"]</button>
+    </form>
+    @if (admin)
+    {
+        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@Text["BackToPlayerLogin"]</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">@Text["RegisterTitle"]</a>
+    }
+</section>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="LanguageNavigation" xml:space="preserve"><value>Language</value></data>
+  <data name="BrandHome" xml:space="preserve"><value>OBSCURA home</value></data>
+  <data name="HomeLink" xml:space="preserve"><value>Home</value></data>
+  <data name="BrandTagline" xml:space="preserve"><value>Every detail holds a clue.</value></data>
+  <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="WorkspaceNavigation" xml:space="preserve"><value>Workspace navigation</value></data>
+  <data name="ShowcaseSections" xml:space="preserve"><value>Component sections</value></data>
+  <data name="DevelopmentLabel" xml:space="preserve"><value>Development preview</value></data>
+  <data name="ShowcaseTitle" xml:space="preserve"><value>Interface components</value></data>
+  <data name="ControlsTitle" xml:space="preserve"><value>Forms and dialogs</value></data>
+  <data name="PatternsTitle" xml:space="preserve"><value>Status and guidance</value></data>
+  <data name="StatesTitle" xml:space="preserve"><value>Content states</value></data>
+  <data name="ReferenceLabel" xml:space="preserve"><value>Reference name</value></data>
+  <data name="ReferenceRequired" xml:space="preserve"><value>Enter a reference name.</value></data>
+  <data name="ReferenceLength" xml:space="preserve"><value>Use 4 to 48 characters.</value></data>
+  <data name="ValidateButton" xml:space="preserve"><value>Validate</value></data>
+  <data name="FormAccepted" xml:space="preserve"><value>The reference name is valid.</value></data>
+  <data name="OpenDialog" xml:space="preserve"><value>Open dialog</value></data>
+  <data name="DialogTitle" xml:space="preserve"><value>Review the reference</value></data>
+  <data name="DialogMessage" xml:space="preserve"><value>Use a short, descriptive name to identify the reference.</value></data>
+  <data name="CloseDialog" xml:space="preserve"><value>Close</value></data>
+  <data name="TabStatus" xml:space="preserve"><value>Status labels</value></data>
+  <data name="TabGuidance" xml:space="preserve"><value>Inline guidance</value></data>
+  <data name="StatusSuccess" xml:space="preserve"><value>Ready</value></data>
+  <data name="StatusWarning" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="StatusDanger" xml:space="preserve"><value>Error</value></data>
+  <data name="StatusInfo" xml:space="preserve"><value>Information</value></data>
+  <data name="InfoMessage" xml:space="preserve"><value>References are easier to find when their names describe the source.</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No entries yet</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Content unavailable</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Check the connection and try again.</value></data>
+  <data name="LoadingTitle" xml:space="preserve"><value>Loading content</value></data>
+  <data name="EmailLabel" xml:space="preserve"><value>Email address</value></data>
+  <data name="EmailRequired" xml:space="preserve"><value>Enter your email address.</value></data>
+  <data name="EmailInvalid" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="PasswordLabel" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordRequired" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="PasswordMaximum" xml:space="preserve"><value>Use no more than 128 characters.</value></data>
+  <data name="PasswordPolicy" xml:space="preserve"><value>Use 12 to 128 characters with uppercase and lowercase letters, a number, and a symbol.</value></data>
+  <data name="ConfirmationLabel" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="ConfirmationRequired" xml:space="preserve"><value>Confirm your password.</value></data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve"><value>The passwords must match.</value></data>
+  <data name="ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="HidePassword" xml:space="preserve"><value>Hide password</value></data>
+  <data name="AccountNavigation" xml:space="preserve"><value>Account</value></data>
+  <data name="LoginTitle" xml:space="preserve"><value>Sign in</value></data>
+  <data name="AdminLoginTitle" xml:space="preserve"><value>Admin sign-in</value></data>
+  <data name="BackToPlayerLogin" xml:space="preserve"><value>Go to investigator sign-in</value></data>
+  <data name="AdminShortcutLabel" xml:space="preserve"><value>OBSCURA administrator sign-in. Double-click, double-tap, or press Enter.</value></data>
+  <data name="RegisterTitle" xml:space="preserve"><value>Create an account</value></data>
+  <data name="SignInAction" xml:space="preserve"><value>Sign in</value></data>
+  <data name="LogoutAction" xml:space="preserve"><value>Sign out</value></data>
+  <data name="LoginFailed" xml:space="preserve"><value>Sign-in failed. Check your credentials and try again.</value></data>
+  <data name="AccountAlreadyExists" xml:space="preserve"><value>An account already exists for this email address.</value></data>
+  <data name="RegistrationUnavailable" xml:space="preserve"><value>Account creation is unavailable. Try again later.</value></data>
+  <data name="RegistrationSetupRequired" xml:space="preserve"><value>Account setup is incomplete. Stop OBSCURA, run Setup-OBSCURA-Stage04.cmd, then reopen the site.</value></data>
+  <data name="TooManyAccountAttempts" xml:space="preserve"><value>Too many account requests. Wait a minute and try again.</value></data>
+  <data name="AccessDeniedTitle" xml:space="preserve"><value>Access denied</value></data>
+  <data name="AccessDeniedMessage" xml:space="preserve"><value>Your account does not have access to this page.</value></data>
+  <data name="AdminDashboardTitle" xml:space="preserve"><value>Admin dashboard</value></data>
+  <data name="InvestigatorDashboardTitle" xml:space="preserve"><value>Investigator dashboard</value></data>
+  <data name="InvestigatorWelcome" xml:space="preserve"><value>You are signed in as an investigator.</value></data>
+  <data name="CheckAdminAccess" xml:space="preserve"><value>Check admin access</value></data>
+  <data name="AdminAccessConfirmed" xml:space="preserve"><value>Admin access confirmed.</value></data>
+  <data name="LandingEyebrow" xml:space="preserve"><value>The case file</value></data>
+  <data name="LandingDescription" xml:space="preserve"><value>Explore a scene, follow the evidence, and test each account before you decide what happened.</value></data>
+  <data name="IntroTitle" xml:space="preserve"><value>Introduction</value></data>
+  <data name="IntroStart" xml:space="preserve"><value>Start the introduction</value></data>
+  <data name="IntroReplay" xml:space="preserve"><value>Replay the introduction</value></data>
+  <data name="IntroBack" xml:space="preserve"><value>Back</value></data>
+  <data name="IntroNext" xml:space="preserve"><value>Next</value></data>
+  <data name="IntroSkip" xml:space="preserve"><value>Skip introduction</value></data>
+  <data name="IntroFinish" xml:space="preserve"><value>Finish introduction</value></data>
+  <data name="IntroProgress" xml:space="preserve"><value>Chapter {0} of {1}</value></data>
+  <data name="IntroWelcomeTitle" xml:space="preserve"><value>Welcome, detective.</value></data>
+  <data name="IntroWelcomeDescription" xml:space="preserve"><value>A case starts with a question. Take a moment to look around and decide what deserves a closer look.</value></data>
+  <data name="IntroWelcomeAlt" xml:space="preserve"><value>An archive desk lit by a brass reading lamp.</value></data>
+  <data name="IntroCluesTitle" xml:space="preserve"><value>Every clue tells a story.</value></data>
+  <data name="IntroCluesDescription" xml:space="preserve"><value>Look closely and keep the details that might matter. A small observation can change the rest of the investigation.</value></data>
+  <data name="IntroCluesAlt" xml:space="preserve"><value>A magnifying glass over an unmarked archive tag and a photograph.</value></data>
+  <data name="IntroAccountsTitle" xml:space="preserve"><value>Question every account.</value></data>
+  <data name="IntroAccountsDescription" xml:space="preserve"><value>Listen to each account and compare it with what you found. A contradiction gives you another question to ask.</value></data>
+  <data name="IntroAccountsAlt" xml:space="preserve"><value>Two chairs face each other across an empty interview table.</value></data>
+  <data name="IntroTruthTitle" xml:space="preserve"><value>Uncover the truth.</value></data>
+  <data name="IntroTruthDescription" xml:space="preserve"><value>Bring the facts together and choose the explanation they support. Your deduction is as strong as the evidence behind it.</value></data>
+  <data name="IntroTruthAlt" xml:space="preserve"><value>Photographs and archive cards arranged in a beam of dawn light.</value></data>
+  <data name="EntryImageLoading" xml:space="preserve"><value>Loading the scene</value></data>
+  <data name="EntryImageUnavailable" xml:space="preserve"><value>The scene image could not load.</value></data>
+  <data name="HowToPlayTitle" xml:space="preserve"><value>How to play</value></data>
+  <data name="GuideSceneTitle" xml:space="preserve"><value>Explore the scene</value></data>
+  <data name="GuideSceneDescription" xml:space="preserve"><value>Pan to inspect different areas and zoom in on details. Open marked points to read what you notice.</value></data>
+  <data name="GuideEvidenceTitle" xml:space="preserve"><value>Collect the evidence</value></data>
+  <data name="GuideEvidenceDescription" xml:space="preserve"><value>Collect relevant clues and examine their details. Keep track of what each one supports.</value></data>
+  <data name="GuideInterviewsTitle" xml:space="preserve"><value>Compare the accounts</value></data>
+  <data name="GuideInterviewsDescription" xml:space="preserve"><value>Read the interviews and compare each statement with the evidence and timeline. Look for details that disagree.</value></data>
+  <data name="GuideDeductionTitle" xml:space="preserve"><value>Submit your deduction</value></data>
+  <data name="GuideDeductionDescription" xml:space="preserve"><value>Choose the suspect and motive, then select the evidence that supports your explanation. A correct deduction reveals the resolution.</value></data>
+</root>

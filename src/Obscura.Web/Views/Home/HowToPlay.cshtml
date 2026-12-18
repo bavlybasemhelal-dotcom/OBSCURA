@@ -1,0 +1,20 @@
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = Text["HowToPlayTitle"];
+    var steps = new[] { "Scene", "Evidence", "Interviews", "Deduction" };
+}
+<section class="entry-guide" aria-labelledby="guide-title">
+    <header class="entry-guide__header">
+        <h1 id="guide-title">@Text["HowToPlayTitle"]</h1>
+        <a class="ob-button ob-button--secondary" asp-action="Onboarding">@Text["IntroReplay"]</a>
+    </header>
+    <ol class="entry-guide__steps">
+        @foreach (var step in steps)
+        {
+            <li class="ob-card">
+                <h2>@Text["Guide" + step + "Title"]</h2>
+                <p>@Text["Guide" + step + "Description"]</p>
+            </li>
+        }
+    </ol>
+</section>

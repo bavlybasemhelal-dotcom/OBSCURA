@@ -1,0 +1,103 @@
+@model Obscura.Web.ViewModels.DesignShowcaseInput
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    ViewData["Title"] = Text["ShowcaseTitle"];
+    var statuses = new[]
+    {
+        (Tone: "success", Icon: "✓", Label: "StatusSuccess"),
+        (Tone: "warning", Icon: "!", Label: "StatusWarning"),
+        (Tone: "danger", Icon: "×", Label: "StatusDanger"),
+        (Tone: "info", Icon: "i", Label: "StatusInfo")
+    };
+}
+
+@section WorkspaceNavigation {
+    <nav class="ob-workspace__nav" aria-label="@Text["ShowcaseSections"]">
+        <a href="#controls">@Text["ControlsTitle"]</a>
+        <a href="#patterns">@Text["PatternsTitle"]</a>
+        <a href="#states">@Text["StatesTitle"]</a>
+    </nav>
+}
+
+<header class="showcase-heading">
+    <p class="ob-eyebrow">@Text["DevelopmentLabel"]</p>
+    <h1>@Text["ShowcaseTitle"]</h1>
+</header>
+
+<section id="controls" class="ob-card" aria-labelledby="controls-title">
+    <h2 id="controls-title">@Text["ControlsTitle"]</h2>
+    <form class="ob-form" asp-controller="DesignShowcase" asp-action="Index" asp-fragment="controls"
+          method="post" data-ob-validation>
+        <div class="ob-field">
+            <label asp-for="Reference">@Text["ReferenceLabel"]</label>
+            <input asp-for="Reference" required minlength="4" maxlength="48" autocomplete="off"
+                   aria-describedby="reference-hint reference-error"
+                   aria-invalid="@(ViewData.ModelState["Reference"]?.Errors.Count > 0 ? "true" : null)"
+                   data-ob-error="reference-error" data-required-message="@Text["ReferenceRequired"]"
+                   data-invalid-message="@Text["ReferenceLength"]" />
+            <span id="reference-hint" class="ob-field__hint">@Text["ReferenceLength"]</span>
+            <span id="reference-error" asp-validation-for="Reference" class="ob-field__error" aria-live="polite"></span>
+        </div>
+        <div class="ob-actions">
+            <button type="submit" class="ob-button">@Text["ValidateButton"]</button>
+            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="component-dialog"
+                    aria-haspopup="dialog" hidden>@Text["OpenDialog"]</button>
+        </div>
+    </form>
+    @if (ViewData["FormAccepted"] is true)
+    {
+        <p class="ob-alert ob-tone--success" role="status"><span aria-hidden="true">✓</span> @Text["FormAccepted"]</p>
+    }
+</section>
+
+<section id="patterns" class="ob-card" aria-labelledby="patterns-title">
+    <h2 id="patterns-title">@Text["PatternsTitle"]</h2>
+    <div data-ob-tabs>
+        <div class="ob-tabs" data-tab-list aria-label="@Text["PatternsTitle"]" hidden>
+            <button id="tab-status" type="button" aria-controls="panel-status">@Text["TabStatus"]</button>
+            <button id="tab-guidance" type="button" aria-controls="panel-guidance">@Text["TabGuidance"]</button>
+        </div>
+        <div id="panel-status" class="ob-tab-panel">
+            <div class="ob-actions">
+                @foreach (var item in statuses)
+                {
+                    <span class="ob-badge ob-tone--@item.Tone"><span aria-hidden="true">@item.Icon</span> @Text[item.Label]</span>
+                }
+            </div>
+        </div>
+        <div id="panel-guidance" class="ob-tab-panel">
+            <div class="ob-alert ob-tone--info">
+                <span aria-hidden="true">i</span>
+                <p><strong>@Text["StatusInfo"]</strong> @Text["InfoMessage"]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="states" class="ob-card" aria-labelledby="states-title">
+    <h2 id="states-title">@Text["StatesTitle"]</h2>
+    <div class="ob-state-grid">
+        <section class="ob-state">
+            <span class="ob-state__icon" aria-hidden="true">○</span>
+            <h3>@Text["EmptyTitle"]</h3>
+        </section>
+        <section class="ob-state ob-tone--danger">
+            <span class="ob-state__icon" aria-hidden="true">×</span>
+            <h3>@Text["ErrorTitle"]</h3>
+            <p>@Text["ErrorMessage"]</p>
+        </section>
+        <section class="ob-state ob-tone--info">
+            <span class="ob-state__icon ob-loading" aria-hidden="true"></span>
+            <h3>@Text["LoadingTitle"]</h3>
+        </section>
+    </div>
+</section>
+
+<dialog id="component-dialog" class="ob-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+    <h2 id="dialog-title">@Text["DialogTitle"]</h2>
+    <p id="dialog-body">@Text["DialogMessage"]</p>
+    <form method="dialog" class="ob-actions">
+        <button class="ob-button" autofocus>@Text["CloseDialog"]</button>
+    </form>
+</dialog>
