@@ -109,7 +109,7 @@
                     <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-in aria-label="@Text["EngineZoomIn"]">+</button>
                     <button type="button" class="ob-button ob-button--secondary" data-ob-fit>@Text["EngineFit"]</button>
                     <button type="button" class="ob-button ob-button--secondary" data-ob-reset>@Text["EngineResetView"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-expand>@Text["EngineExpand"]</button>
+                    <button type="button" class="ob-button ob-button--secondary" data-ob-expand aria-expanded="false">@Text["EngineExpand"]</button>
                 </div>
                 <p class="ob-muted ob-stage-hint">@Text["EnginePanHint"]</p>
             </div>
@@ -119,6 +119,7 @@
                     <img class="ob-stage-image" data-ob-stage-image alt="" draggable="false" />
                     <div class="ob-stage-pins" data-ob-stage-pins></div>
                 </div>
+                <partial name="_StageImageStatus" />
             </div>
         </div>
 

@@ -14,7 +14,11 @@
         <a asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@playtestCaseId">@Text["AdminPreviewCase"]</a>
     </div>
 }
-<nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
+<button type="button" class="ob-button ob-button--secondary ob-workspace__toggle"
+        aria-controls="case-workspace-navigation" aria-expanded="true" data-ob-case-nav-toggle hidden>
+    @Text["JourneyRoomNavLabel"]
+</button>
+<nav id="case-workspace-navigation" class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
     <a href="@links.Action("Room")" aria-current="@(current == "room" ? "page" : null)">@Text["JourneyRoomTitle"]</a>
     <a href="@links.Action("Scenes")" aria-current="@(current == "scenes" ? "page" : null)">@Text["EngineNavScenes"]</a>
     <a href="@links.Action("Map")" aria-current="@(current == "map" ? "page" : null)">@Text["EngineNavMap"]</a>

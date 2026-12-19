@@ -54,6 +54,8 @@
 }
 
 .ob-table-wrap {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow-x: auto;
   border: 1px solid var(--ob-border);
   border-radius: .5rem;
@@ -123,6 +125,7 @@
   align-items: center;
   gap: .4rem;
   min-block-size: 2.5rem;
+  max-inline-size: 100%;
   padding: .35rem .7rem;
   border: 1px solid var(--ob-border);
   border-radius: .45rem;
@@ -131,6 +134,7 @@
   text-decoration: none;
   font-size: .92rem;
 }
+.ob-step > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .ob-step:hover { color: var(--ob-text); border-color: var(--ob-accent); }
 .ob-step.is-active {
   color: var(--ob-background);

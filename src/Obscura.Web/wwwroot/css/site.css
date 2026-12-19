@@ -122,14 +122,22 @@ h1, h2, h3 { line-height: 1.24; }
   min-block-size: 2.75rem;
   padding: .55rem .75rem;
   border-radius: .35rem;
+  overflow-wrap: anywhere;
 }
 .ob-workspace__nav a:hover { background: var(--ob-surface-raised); }
+.ob-workspace__nav a[aria-current="page"] {
+  background: var(--ob-surface-raised);
+  color: var(--ob-accent-hover);
+  font-weight: 650;
+}
+.ob-workspace__toggle { inline-size: 100%; }
 .ob-workspace__body { display: grid; gap: 1.25rem; min-inline-size: 0; }
 .showcase-heading h1 { margin-block-start: .4rem; font-size: clamp(2rem, 5vw, 3.6rem); }
 
 @media (max-width: 52rem) {
   .ob-workspace { grid-template-columns: minmax(0, 1fr); }
   .ob-workspace__nav { display: flex; flex-wrap: wrap; }
+  .ob-workspace__toggle[aria-expanded="true"] { margin-block-end: .5rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -16,7 +16,6 @@ public sealed class CaseMapViewModel
 public sealed class EvidenceViewerViewModel
 {
     public required EvidenceViewerDto Viewer { get; init; }
-    public bool ShowStage09CompareNotice { get; init; }
 }
 
 public sealed class EvidenceBoardViewModel

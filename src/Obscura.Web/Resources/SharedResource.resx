@@ -155,9 +155,8 @@
   <data name="AdminPublishAction" xml:space="preserve"><value>Publish case</value></data>
   <data name="AdminUnpublishAction" xml:space="preserve"><value>Revert to draft</value></data>
   <data name="AdminPublishBlocked" xml:space="preserve"><value>Cannot publish yet. Resolve all validation issues below first.</value></data>
-  <data name="AdminPlaytestNotReadyTitle" xml:space="preserve"><value>Admin Playtest (Pending Stage 10)</value></data>
-  <data name="AdminPlaytestNotReadyMessage" xml:space="preserve"><value>Interactive investigator playtest is not implemented yet in Stage 06. Stage 10 integrates the full investigator engine with admin-scoped temporary playtest state. Use Admin Preview and Validation in the meantime.</value></data>
   <data name="AdminPreviewNotice" xml:space="preserve"><value>Admin-only preview. Draft content and solution spoilers are strictly restricted to the Admin role.</value></data>
+  <data name="AdminStudioStepsLabel" xml:space="preserve"><value>Case studio steps</value></data>
   <data name="StepMetadata" xml:space="preserve"><value>1. Metadata</value></data>
   <data name="StepStory" xml:space="preserve"><value>2. Story</value></data>
   <data name="StepMedia" xml:space="preserve"><value>3. Media</value></data>
@@ -501,16 +500,11 @@
   <data name="JourneyRoomLocationsStat" xml:space="preserve"><value>Locations explored</value></data>
   <data name="JourneyRoomObjectivesStat" xml:space="preserve"><value>Objectives tracked</value></data>
   <data name="JourneyRoomActiveTools" xml:space="preserve"><value>Available case sections</value></data>
-  <data name="JourneyRoomUpcomingTools" xml:space="preserve"><value>Upcoming investigation tools (Development preview)</value></data>
-  <data name="JourneyRoomToolUnavailableDev" xml:space="preserve"><value>Not implemented yet in Stage 07</value></data>
   <data name="JourneyToolScenes" xml:space="preserve"><value>Crime Scene Explorer &amp; Map</value></data>
   <data name="JourneyToolEvidence" xml:space="preserve"><value>Evidence Viewer &amp; Board</value></data>
   <data name="JourneyToolInterviews" xml:space="preserve"><value>Suspects, Interrogation &amp; Timeline</value></data>
   <data name="JourneyToolAnalysis" xml:space="preserve"><value>Comparisons, Contradictions &amp; Puzzles</value></data>
   <data name="JourneyToolDeduction" xml:space="preserve"><value>Final Deduction &amp; Reconstruction</value></data>
-  <data name="JourneyStage08Tag" xml:space="preserve"><value>Stage 08</value></data>
-  <data name="JourneyStage09Tag" xml:space="preserve"><value>Stage 09</value></data>
-  <data name="JourneyStage10Tag" xml:space="preserve"><value>Stage 10</value></data>
   <data name="JourneyCaseUnavailableTitle" xml:space="preserve"><value>Case unavailable</value></data>
   <data name="JourneyCaseUnavailableBody" xml:space="preserve"><value>This case file is not published or is no longer available. Choose another case from the Case Library.</value></data>
   <data name="EngineNavScenes" xml:space="preserve"><value>Crime Scene Explorer</value></data>
@@ -549,7 +543,7 @@
   <data name="EngineToolFlashlight" xml:space="preserve"><value>Flashlight</value></data>
   <data name="EngineToolUltraviolet" xml:space="preserve"><value>UV Light</value></data>
   <data name="EngineToolScanner" xml:space="preserve"><value>Scanner (Transcription)</value></data>
-  <data name="EngineToolCompare" xml:space="preserve"><value>Compare (Stage 09)</value></data>
+  <data name="EngineToolCompare" xml:space="preserve"><value>Compare evidence</value></data>
   <data name="EngineToolUnsupported" xml:space="preserve"><value>Not supported on this page</value></data>
   <data name="EngineToolRequiredPrompt" xml:space="preserve"><value>Activate {0} in the toolkit to inspect this detail.</value></data>
   <data name="EngineTranscriptionHeading" xml:space="preserve"><value>Authored transcription</value></data>
@@ -591,7 +585,6 @@
   <data name="AdvNavHints" xml:space="preserve"><value>Hint Center</value></data>
   <data name="AdvNavTheories" xml:space="preserve"><value>Theory Builder</value></data>
   <data name="AdvNavObjectives" xml:space="preserve"><value>Objectives</value></data>
-  <data name="AdvRoomStage10Notice" xml:space="preserve"><value>Available in Stage 10 (Final Deduction &amp; Case Results).</value></data>
   <data name="AdvSelectOption" xml:space="preserve"><value>Select…</value></data>
   <data name="AdvServerCheckError" xml:space="preserve"><value>Could not complete the check. Refresh the page and try again.</value></data>
   <data name="AdvContradictionLockedError" xml:space="preserve"><value>Ask the selected question, discover the evidence, and inspect any selected detail first.</value></data>
@@ -719,7 +712,7 @@
   <data name="AdvTheoryOpposeLabel" xml:space="preserve"><value>Opposes / doubts</value></data>
   <data name="AdvTheorySendDeduction" xml:space="preserve"><value>Prepare for deduction</value></data>
   <data name="AdvTheorySelectedDeduction" xml:space="preserve"><value>Selected for deduction</value></data>
-  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>This hypothesis is staged locally for final deduction (Stage 10) without asserting truth.</value></data>
+  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>This hypothesis is ready to use in your deduction.</value></data>
   <data name="AdvTheoryValidationError" xml:space="preserve"><value>Enter a title and choose both a suspect and a motive.</value></data>
   <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>Live status of required and optional case objectives derived from your current investigation progress.</value></data>
   <data name="AdvObjectivesEmpty" xml:space="preserve"><value>No objectives are defined for this case.</value></data>

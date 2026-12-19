@@ -45,11 +45,22 @@ if (progressMod && transformMod && rulesMod) {
     imageRequests.delete(image);
   }
 
-  function showCaseImage(image, data, mediaId, alt, inspection, onError) {
+  function showCaseImage(image, data, mediaId, alt, inspection, setStatus) {
     releaseImage(image);
     image.removeAttribute("src");
     image.alt = alt ?? "";
-    if (!mediaId) return;
+    if (!mediaId) {
+      setStatus("error");
+      return;
+    }
+
+    const controller = new AbortController();
+    const request = { controller, url: null };
+    imageRequests.set(image, request);
+    const eventOptions = { once: true, signal: controller.signal };
+    image.addEventListener("load", () => setStatus("ready"), eventOptions);
+    image.addEventListener("error", () => setStatus("error"), eventOptions);
+    setStatus("loading");
 
     const url = data.mediaUrlPrefix + mediaId;
     if (!inspection) {
@@ -57,9 +68,6 @@ if (progressMod && transformMod && rulesMod) {
       return;
     }
 
-    const controller = new AbortController();
-    const request = { controller, url: null };
-    imageRequests.set(image, request);
     fetch(url + "/Inspect", {
       method: "POST",
       headers: {
@@ -81,7 +89,7 @@ if (progressMod && transformMod && rulesMod) {
         image.src = request.url;
       })
       .catch(() => {
-        if (!controller.signal.aborted) onError();
+        if (!controller.signal.aborted) setStatus("error");
       });
   }
 
@@ -89,6 +97,7 @@ if (progressMod && transformMod && rulesMod) {
     const viewport = container.querySelector("[data-ob-stage-viewport]");
     const layer = container.querySelector("[data-ob-stage-layer]");
     const image = container.querySelector("[data-ob-stage-image]");
+    const imageStatus = container.querySelector("[data-ob-stage-image-status]");
     const zoomReadout = container.querySelector("[data-ob-zoom-readout]");
     const zoomInBtn = container.querySelector("[data-ob-zoom-in]");
     const zoomOutBtn = container.querySelector("[data-ob-zoom-out]");
@@ -153,6 +162,13 @@ if (progressMod && transformMod && rulesMod) {
       const { vw, vh, cw, ch } = metrics();
       state = focusNormalizedPoint(normX, normY, Math.max(state.scale, targetScale), vw, vh, cw, ch, state.rotation, 1, 4);
       applyTransform();
+    }
+
+    function setImageStatus(status) {
+      viewport.dataset.imageState = status;
+      imageStatus.textContent = status === "loading" ? imageStatus.dataset.loading
+        : status === "error" ? imageStatus.dataset.unavailable : "";
+      imageStatus.hidden = status === "ready";
     }
 
     viewport.addEventListener("wheel", event => {
@@ -261,22 +277,44 @@ if (progressMod && transformMod && rulesMod) {
     resetBtn?.addEventListener("click", reset);
     rotateBtn?.addEventListener("click", rotate90);
 
-    expandBtn?.addEventListener("click", () => {
-      const expanded = container.classList.toggle("is-expanded");
-      expandBtn.textContent = expanded ? (options.collapseLabel || "Exit") : (options.expandLabel || "Expand");
+    function setExpanded(expanded) {
+      container.classList.toggle("is-expanded", expanded);
+      expandBtn.textContent = expanded ? options.collapseLabel : options.expandLabel;
       expandBtn.setAttribute("aria-expanded", String(expanded));
+      if (expanded) {
+        container.setAttribute("role", "dialog");
+        container.setAttribute("aria-modal", "true");
+        container.setAttribute("aria-label", viewport.getAttribute("aria-label"));
+      } else {
+        container.removeAttribute("role");
+        container.removeAttribute("aria-modal");
+        container.removeAttribute("aria-label");
+        expandBtn.focus();
+      }
       requestAnimationFrame(applyTransform);
+    }
+
+    expandBtn?.addEventListener("click", () => {
+      setExpanded(!container.classList.contains("is-expanded"));
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && container.classList.contains("is-expanded")) {
-        container.classList.remove("is-expanded");
-        if (expandBtn) {
-          expandBtn.textContent = options.expandLabel || "Expand";
-          expandBtn.setAttribute("aria-expanded", "false");
-          expandBtn.focus();
+      if (!container.classList.contains("is-expanded")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setExpanded(false);
+      } else if (event.key === "Tab") {
+        const focusable = [...container.querySelectorAll('button:not(:disabled), [tabindex="0"]')]
+          .filter(element => getComputedStyle(element).visibility === "visible" && element.getClientRects().length > 0);
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
         }
-        requestAnimationFrame(applyTransform);
       }
     });
 
@@ -287,6 +325,7 @@ if (progressMod && transformMod && rulesMod) {
 
     return {
       image,
+      setImageStatus,
       applyTransform,
       setScale,
       fit,
@@ -466,13 +505,7 @@ if (progressMod && transformMod && rulesMod) {
       obsEvEl.replaceChildren();
       obsEvEl.hidden = true;
       stage.reset();
-      if (loc.mediaId) {
-        stage.image.src = `${data.mediaUrlPrefix}${loc.mediaId}`;
-        stage.image.alt = loc.alt || loc.title;
-      } else {
-        stage.image.removeAttribute("src");
-        stage.image.alt = "";
-      }
+      showCaseImage(stage.image, data, loc.mediaId, loc.alt || loc.title, null, stage.setImageStatus);
       renderLocationTabs();
       renderHotspots();
       updateDiscoveryBadge();
@@ -681,8 +714,11 @@ if (progressMod && transformMod && rulesMod) {
       clearCropPreview();
     }
 
-    function showImageError() {
-      showNotice(root, root.dataset.imageUnavailable);
+    function showCropImageStatus(status) {
+      if (status !== "error") return;
+      clearCropPreview();
+      detailWarnEl.textContent = root.dataset.imageUnavailable;
+      detailWarnEl.hidden = false;
     }
 
     function renderCropPreview(detail, page) {
@@ -694,7 +730,7 @@ if (progressMod && transformMod && rulesMod) {
         const inspection = detail.needsInspection
           ? { pageId: page.id, detailId: detail.id, tool: detail.requiredTool }
           : null;
-        showCaseImage(img, data, detail.detailMediaId, detail.detailMediaAlt || detail.label, inspection, showImageError);
+        showCaseImage(img, data, detail.detailMediaId, detail.detailMediaAlt || detail.label, inspection, showCropImageStatus);
         return;
       }
 
@@ -717,7 +753,7 @@ if (progressMod && transformMod && rulesMod) {
       cropPreviewEl.appendChild(wrap);
       cropPreviewEl.hidden = false;
       const inspection = page.needsInspection ? { pageId: page.id, tool: 0 } : null;
-      showCaseImage(img, data, page.mediaId, detail.label, inspection, showImageError);
+      showCaseImage(img, data, page.mediaId, detail.label, inspection, showCropImageStatus);
     }
 
     function renderDetails() {
@@ -821,7 +857,7 @@ if (progressMod && transformMod && rulesMod) {
       stage.reset();
       clearDetail();
       const inspection = page?.needsInspection ? { pageId: page.id, tool: 0 } : null;
-      showCaseImage(stage.image, data, page?.mediaId, page?.alt || activeEvidence?.name, inspection, showImageError);
+      showCaseImage(stage.image, data, page?.mediaId, page?.alt || activeEvidence?.name, inspection, stage.setImageStatus);
 
       applyToolVisuals();
     }

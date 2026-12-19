@@ -16,8 +16,7 @@ public sealed class CasesController(
     InvestigationEngineReader engineReader,
     AdvancedInvestigationReader advancedReader,
     CaseResultsService resultsService,
-    CaseMediaStorage storage,
-    IWebHostEnvironment environment) : Controller
+    CaseMediaStorage storage) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index(
@@ -103,11 +102,7 @@ public sealed class CasesController(
             return UnavailableCase();
         }
 
-        return View(new InvestigationRoomViewModel
-        {
-            Room = room,
-            ShowDevelopmentUpcomingTools = environment.IsDevelopment()
-        });
+        return View(new InvestigationRoomViewModel { Room = room });
     }
 
     [HttpGet("{slug}/Scenes/{locationKey?}")]
@@ -145,11 +140,7 @@ public sealed class CasesController(
             return UnavailableCase();
         }
 
-        return View(new EvidenceViewerViewModel
-        {
-            Viewer = viewer,
-            ShowStage09CompareNotice = environment.IsDevelopment()
-        });
+        return View(new EvidenceViewerViewModel { Viewer = viewer });
     }
 
     [HttpGet("{slug}/Board")]

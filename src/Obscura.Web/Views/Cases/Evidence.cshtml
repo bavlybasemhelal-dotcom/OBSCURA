@@ -88,7 +88,7 @@
          data-detail-inspected="@Text["EngineDetailInspected"]"
          data-detail-prompt="@Text["EngineDetailPrompt"]"
          data-transcription-empty="@Text["EngineTranscriptionEmpty"]"
-         data-image-unavailable="@Text["EngineImageUnavailable"]"
+        data-image-unavailable="@Text["EngineImageUnavailable"]"
          data-evidence-locked="@Text["EngineEvidenceLocked"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
          data-expand-label="@Text["EngineExpand"]"
@@ -157,7 +157,7 @@
                         <button type="button" class="ob-button ob-button--secondary" data-ob-rotate>@Text["EngineRotate"]</button>
                         <button type="button" class="ob-button ob-button--secondary" data-ob-fit>@Text["EngineFit"]</button>
                         <button type="button" class="ob-button ob-button--secondary" data-ob-reset>@Text["EngineResetView"]</button>
-                        <button type="button" class="ob-button ob-button--secondary" data-ob-expand>@Text["EngineExpand"]</button>
+                        <button type="button" class="ob-button ob-button--secondary" data-ob-expand aria-expanded="false">@Text["EngineExpand"]</button>
                     </div>
                 </div>
 
@@ -168,6 +168,7 @@
                     </div>
                     <div class="ob-flashlight-mask" data-ob-flashlight-mask hidden aria-hidden="true"></div>
                     <div class="ob-uv-overlay" data-ob-uv-overlay hidden aria-hidden="true"></div>
+                    <partial name="_StageImageStatus" />
                 </div>
             </div>
 

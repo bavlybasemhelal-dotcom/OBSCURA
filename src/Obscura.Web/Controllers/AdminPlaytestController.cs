@@ -21,7 +21,6 @@ public sealed class AdminPlaytestController(
     InvestigationEngineReader engineReader,
     AdvancedInvestigationReader advancedReader,
     CaseResultsService resultsService,
-    CasePublicationValidator validator,
     CaseMediaStorage storage) : Controller
 {
     [HttpGet("")]
@@ -33,12 +32,7 @@ public sealed class AdminPlaytestController(
         EnablePlaytest(caseId);
         var room = await reader.GetRoomAsync("", cancellationToken);
         if (room is null) return NotFound();
-        ViewData["PlaytestValidation"] = await validator.ValidateForPublishAsync(caseId, cancellationToken);
-        return View("~/Views/Cases/Room.cshtml", new InvestigationRoomViewModel
-        {
-            Room = room,
-            ShowDevelopmentUpcomingTools = false
-        });
+        return View("~/Views/Cases/Room.cshtml", new InvestigationRoomViewModel { Room = room });
     }
 
     [HttpGet("Story/{chapter:int?}")]

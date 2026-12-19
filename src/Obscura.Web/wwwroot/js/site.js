@@ -152,6 +152,36 @@ function setupSessionControls() {
   }
 }
 
+function setupCaseNavigation(toggle) {
+  const navigation = document.getElementById(toggle.getAttribute("aria-controls"));
+  if (!navigation) return;
+
+  const narrow = window.matchMedia("(max-width: 52rem)");
+  function setExpanded(expanded) {
+    if (!expanded && navigation.contains(document.activeElement)) toggle.focus();
+    navigation.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
+  }
+
+  function adaptToWidth() {
+    if (narrow.matches) {
+      toggle.hidden = false;
+      setExpanded(false);
+    } else {
+      setExpanded(true);
+      if (document.activeElement === toggle) {
+        (navigation.querySelector('[aria-current="page"]') ?? navigation.querySelector("a"))?.focus();
+      }
+      toggle.hidden = true;
+    }
+  }
+
+  toggle.addEventListener("click", () => setExpanded(navigation.hidden));
+  narrow.addEventListener("change", adaptToWidth);
+  adaptToWidth();
+}
+
 document.querySelectorAll("[data-ob-password-toggle]").forEach(setupPasswordToggle);
 document.querySelectorAll('[data-ob-admin-shortcut="true"]').forEach(setupAdminShortcut);
+document.querySelectorAll("[data-ob-case-nav-toggle]").forEach(setupCaseNavigation);
 setupSessionControls();

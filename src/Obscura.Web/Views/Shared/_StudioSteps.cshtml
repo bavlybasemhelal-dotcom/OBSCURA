@@ -1,0 +1,32 @@
+@model Obscura.Web.ViewModels.Admin.CaseStudioNavigation
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var steps = new (string Key, string LabelKey)[]
+    {
+        ("metadata", "StepMetadata"),
+        ("story", "StepStory"),
+        ("media", "StepMedia"),
+        ("locations", "StepLocations"),
+        ("characters", "StepCharacters"),
+        ("evidence", "StepEvidence"),
+        ("interrogation", "StepInterrogation"),
+        ("rules", "StepRules"),
+        ("solution", "StepSolution"),
+        ("validate", "StepValidate")
+    };
+}
+<nav class="ob-stepper" aria-label="@Text["AdminStudioStepsLabel"]">
+    @foreach (var step in steps)
+    {
+        var active = string.Equals(Model.ActiveStep, step.Key, StringComparison.OrdinalIgnoreCase);
+        var ready = Model.StepReady.TryGetValue(step.Key, out var ok) && ok;
+        var url = step.Key == "media"
+            ? Url.Action("Index", "AdminMedia", new { caseId = Model.CaseId })
+            : Url.Action("Step", "AdminStudio", new { caseId = Model.CaseId, step = step.Key });
+        <a class="ob-step @(active ? "is-active" : "") @(ready ? "is-ready" : "")"
+           href="@url" aria-current="@(active ? "step" : null)">
+            <span class="ob-step__dot" aria-hidden="true">@(ready ? "✓" : "○")</span>
+            <span>@Text[step.LabelKey]</span>
+        </a>
+    }
+</nav>

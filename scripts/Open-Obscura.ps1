@@ -84,12 +84,9 @@ CREATE DATABASE "$database" OWNER "$database";
 
 try {
     Set-Location -LiteralPath $repoRoot
-    $compiledApp = Join-Path $repoRoot 'src/Obscura.Web/bin/Release/net11.0/Obscura.Web.dll'
-    if ($testStage -or $Stage11Cases -or -not (Test-Path -LiteralPath $compiledApp)) {
-        & dotnet build $project --configuration Release
-        if ($LASTEXITCODE -ne 0) {
-            throw 'The OBSCURA build failed.'
-        }
+    & dotnet build $project --configuration Release
+    if ($LASTEXITCODE -ne 0) {
+        throw 'The OBSCURA build failed.'
     }
 
     if ([string]::IsNullOrWhiteSpace($env:ConnectionStrings__Obscura)) {

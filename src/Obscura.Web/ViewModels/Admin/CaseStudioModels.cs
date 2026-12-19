@@ -527,6 +527,8 @@ public sealed class EndingChapterInput : RevisionBoundInput
     public string? CaptionAr { get; set; }
 }
 
+public sealed record CaseStudioNavigation(Guid CaseId, string ActiveStep, IReadOnlyDictionary<string, bool> StepReady);
+
 public sealed class CaseStudioShellViewModel
 {
     public required CaseFile Case { get; init; }

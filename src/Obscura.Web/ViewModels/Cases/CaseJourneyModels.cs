@@ -35,5 +35,4 @@ public sealed class CaseBriefingViewModel
 public sealed class InvestigationRoomViewModel
 {
     public required InvestigationRoomDto Room { get; init; }
-    public bool ShowDevelopmentUpcomingTools { get; init; }
 }

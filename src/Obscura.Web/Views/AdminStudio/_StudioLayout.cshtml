@@ -1,5 +1,6 @@
 @using System.Globalization
 @using Obscura.Web.Models.Cases
+@using Obscura.Web.ViewModels.Admin
 @model Obscura.Web.ViewModels.Admin.CaseStudioShellViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
@@ -11,19 +12,6 @@
     ViewData["AdminNav"] = "cases";
     ViewData["AdminStudio"] = true;
 
-    var steps = new (string Key, string LabelKey, bool IsMediaLink)[]
-    {
-        ("metadata", "StepMetadata", false),
-        ("story", "StepStory", false),
-        ("media", "StepMedia", true),
-        ("locations", "StepLocations", false),
-        ("characters", "StepCharacters", false),
-        ("evidence", "StepEvidence", false),
-        ("interrogation", "StepInterrogation", false),
-        ("rules", "StepRules", false),
-        ("solution", "StepSolution", false),
-        ("validate", "StepValidate", false)
-    };
 }
 
 @section WorkspaceNavigation {
@@ -46,30 +34,7 @@
         </div>
     </div>
 
-    <nav class="ob-stepper" aria-label="@Text["WorkspaceNavigation"]">
-        @foreach (var s in steps)
-        {
-            var ready = Model.StepReady.TryGetValue(s.Key, out var ok) && ok;
-            var active = string.Equals(Model.ActiveStep, s.Key, StringComparison.OrdinalIgnoreCase);
-            if (s.IsMediaLink)
-            {
-                <a class="ob-step @(ready ? "is-ready" : "")" asp-controller="AdminMedia" asp-action="Index" asp-route-caseId="@Model.Case.Id">
-                    <span class="ob-step__dot" aria-hidden="true">@(ready ? "✓" : "○")</span>
-                    <span>@Text[s.LabelKey]</span>
-                </a>
-            }
-            else
-            {
-                <a class="ob-step @(active ? "is-active" : "") @(ready ? "is-ready" : "")"
-                   asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="@s.Key"
-                   aria-current="@(active ? "step" : null)">
-                    <span class="ob-step__dot" aria-hidden="true">@(ready ? "✓" : "○")</span>
-                    <span>@Text[s.LabelKey]</span>
-                </a>
-            }
-        }
-    </nav>
-
+    <partial name="_StudioSteps" model="@(new CaseStudioNavigation(Model.Case.Id, Model.ActiveStep, Model.StepReady))" />
     <partial name="_AdminFeedback" />
 </section>
 

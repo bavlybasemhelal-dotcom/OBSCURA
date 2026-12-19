@@ -50,12 +50,13 @@
 .ob-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .ob-form, .ob-field { display: grid; gap: .45rem; }
 .ob-form { gap: 1rem; }
-.ob-field { max-inline-size: 36rem; }
+.ob-field { min-inline-size: 0; max-inline-size: 36rem; }
 
 .ob-field label { color: var(--ob-text); font-weight: 650; }
 
 .ob-field :is(input, select, textarea):not([type="hidden"]) {
   inline-size: 100%;
+  min-inline-size: 0;
   min-block-size: 2.75rem;
   padding: .65rem .75rem;
   color: var(--ob-text);

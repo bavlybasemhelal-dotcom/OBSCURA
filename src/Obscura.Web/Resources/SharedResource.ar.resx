@@ -155,9 +155,8 @@
   <data name="AdminPublishAction" xml:space="preserve"><value>نشر القضية</value></data>
   <data name="AdminUnpublishAction" xml:space="preserve"><value>إرجاع لمسودة</value></data>
   <data name="AdminPublishBlocked" xml:space="preserve"><value>تعذّر النشر. عالج جميع ملاحظات التحقق أدناه أولًا.</value></data>
-  <data name="AdminPlaytestNotReadyTitle" xml:space="preserve"><value>تجربة المشرف (قيد الإعداد للمرحلة 10)</value></data>
-  <data name="AdminPlaytestNotReadyMessage" xml:space="preserve"><value>محرك تجربة اللعب التفاعلي غير مكتمل في المرحلة 06 بعد. المرحلة 10 تدمج تجربة المحقق الكاملة للمشرف بحالة محلية مؤقتة. استخدم المعاينة والتحقق حاليًا.</value></data>
   <data name="AdminPreviewNotice" xml:space="preserve"><value>معاينة خاصة بالمشرف فقط. المسودات وتفاصيل الحل السرية محجوبة عن المستخدمين.</value></data>
+  <data name="AdminStudioStepsLabel" xml:space="preserve"><value>خطوات إعداد القضية</value></data>
   <data name="StepMetadata" xml:space="preserve"><value>١. البيانات الأساسية</value></data>
   <data name="StepStory" xml:space="preserve"><value>٢. القصة</value></data>
   <data name="StepMedia" xml:space="preserve"><value>٣. الوسائط</value></data>
@@ -501,16 +500,11 @@
   <data name="JourneyRoomLocationsStat" xml:space="preserve"><value>المواقع المستكشفة</value></data>
   <data name="JourneyRoomObjectivesStat" xml:space="preserve"><value>الأهداف المتتبّعة</value></data>
   <data name="JourneyRoomActiveTools" xml:space="preserve"><value>أقسام القضية المتاحة</value></data>
-  <data name="JourneyRoomUpcomingTools" xml:space="preserve"><value>أدوات التحقيق القادمة (معاينة تطوير)</value></data>
-  <data name="JourneyRoomToolUnavailableDev" xml:space="preserve"><value>غير مفعّلة بعد في المرحلة 07</value></data>
   <data name="JourneyToolScenes" xml:space="preserve"><value>مستكشف مسرح الجريمة والخريطة</value></data>
   <data name="JourneyToolEvidence" xml:space="preserve"><value>عارض الأدلة ولوحة الأدلة</value></data>
   <data name="JourneyToolInterviews" xml:space="preserve"><value>المشتبهون والاستجواب والخط الزمني</value></data>
   <data name="JourneyToolAnalysis" xml:space="preserve"><value>المقارنات والتناقضات والألغاز</value></data>
   <data name="JourneyToolDeduction" xml:space="preserve"><value>تقديم الاستنتاج وإعادة البناء</value></data>
-  <data name="JourneyStage08Tag" xml:space="preserve"><value>المرحلة 08</value></data>
-  <data name="JourneyStage09Tag" xml:space="preserve"><value>المرحلة 09</value></data>
-  <data name="JourneyStage10Tag" xml:space="preserve"><value>المرحلة 10</value></data>
   <data name="JourneyCaseUnavailableTitle" xml:space="preserve"><value>القضية غير متاحة</value></data>
   <data name="JourneyCaseUnavailableBody" xml:space="preserve"><value>ملف هذه القضية غير منشور أو لم يعد متاحًا. اختر قضية أخرى من مكتبة القضايا.</value></data>
   <data name="EngineNavScenes" xml:space="preserve"><value>مستكشف مسرح الجريمة</value></data>
@@ -549,7 +543,7 @@
   <data name="EngineToolFlashlight" xml:space="preserve"><value>كشاف ضوئي</value></data>
   <data name="EngineToolUltraviolet" xml:space="preserve"><value>ضوء UV</value></data>
   <data name="EngineToolScanner" xml:space="preserve"><value>الماسح (التفريغ النصي)</value></data>
-  <data name="EngineToolCompare" xml:space="preserve"><value>مقارنة (المرحلة 09)</value></data>
+  <data name="EngineToolCompare" xml:space="preserve"><value>قارن الأدلة</value></data>
   <data name="EngineToolUnsupported" xml:space="preserve"><value>غير مدعومة لهذه الصفحة</value></data>
   <data name="EngineToolRequiredPrompt" xml:space="preserve"><value>فعّل أداة {0} من شريط الأدوات لفحص هذا التفصيل.</value></data>
   <data name="EngineTranscriptionHeading" xml:space="preserve"><value>التفريغ النصي المؤلَّف</value></data>
@@ -591,7 +585,6 @@
   <data name="AdvNavHints" xml:space="preserve"><value>مركز التلميحات</value></data>
   <data name="AdvNavTheories" xml:space="preserve"><value>بناء النظريات</value></data>
   <data name="AdvNavObjectives" xml:space="preserve"><value>أهداف القضية</value></data>
-  <data name="AdvRoomStage10Notice" xml:space="preserve"><value>تُفعَّل في المرحلة 10 (الاستنتاج النهائي ونتائج القضية).</value></data>
   <data name="AdvSelectOption" xml:space="preserve"><value>اختر…</value></data>
   <data name="AdvServerCheckError" xml:space="preserve"><value>تعذّر إتمام التحقق. حدّث الصفحة وحاول مرة أخرى.</value></data>
   <data name="AdvContradictionLockedError" xml:space="preserve"><value>اطرح السؤال المختار واكتشف الدليل وافحص التفصيل المختار أولًا.</value></data>
@@ -719,7 +712,7 @@
   <data name="AdvTheoryOpposeLabel" xml:space="preserve"><value>يعارضها / شكوك</value></data>
   <data name="AdvTheorySendDeduction" xml:space="preserve"><value>تجهيز للاستنتاج</value></data>
   <data name="AdvTheorySelectedDeduction" xml:space="preserve"><value>مختارة للاستنتاج</value></data>
-  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>تم تجهيز هذه الفرضية محليًا للاستنتاج النهائي (المرحلة 10) دون الجزم بصحتها.</value></data>
+  <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>الفرضية جاهزة للاستخدام في استنتاجك.</value></data>
   <data name="AdvTheoryValidationError" xml:space="preserve"><value>أدخل عنوانًا واختر مشتبهًا به ودافعًا.</value></data>
   <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>حالة حية لأهداف القضية المطلوبة والاختيارية بناءً على تقدمك الحالي في التحقيق.</value></data>
   <data name="AdvObjectivesEmpty" xml:space="preserve"><value>لا توجد أهداف محددة لهذه القضية.</value></data>

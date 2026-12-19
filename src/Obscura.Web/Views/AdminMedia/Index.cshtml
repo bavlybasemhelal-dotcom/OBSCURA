@@ -1,4 +1,5 @@
 @using Obscura.Web.Models.Cases
+@using Obscura.Web.ViewModels.Admin
 @model Obscura.Web.ViewModels.Admin.MediaLibraryViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
@@ -18,11 +19,11 @@
             <h1 id="media-title">@Text["AdminMediaLibrary"]</h1>
         </div>
         <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@Model.Case.Id" asp-route-step="metadata">@Text["AdminOpenStudio"]</a>
             <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Index">@Text["AdminBackToCases"]</a>
         </div>
     </div>
 
+    <partial name="_StudioSteps" model="@(new CaseStudioNavigation(Model.Case.Id, "media", Model.StepReady))" />
     <partial name="_AdminFeedback" />
 
     <form asp-action="Upload" asp-route-caseId="@Model.Case.Id" method="post" enctype="multipart/form-data" class="ob-form" data-ob-validation data-ob-media-upload>
@@ -77,6 +78,7 @@
         <div class="ob-media-grid">
             @foreach (var item in Model.Items)
             {
+                var fieldId = $"media-{item.Id:N}";
                 <article class="ob-subcard">
                     <img class="ob-media-thumb" src="@Url.Action("File", new { caseId = Model.Case.Id, mediaId = item.Id })" alt="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? item.AltAr : item.AltEn)" loading="lazy" />
                     <p><strong>@item.OriginalName</strong></p>
@@ -85,8 +87,8 @@
                         <input type="hidden" name="expectedRevision" value="@Model.Case.Revision" />
                         <input type="hidden" name="MediaId" value="@item.Id" />
                         <div class="ob-field">
-                            <label>@Text["AdminMediaRoleLabel"]</label>
-                            <select name="Role">
+                            <label for="@($"{fieldId}-role")">@Text["AdminMediaRoleLabel"]</label>
+                            <select id="@($"{fieldId}-role")" name="Role">
                                 @foreach (var role in Enum.GetValues<MediaRole>())
                                 {
                                     <option value="@role" selected="@(item.Role == role)">@Text[$"MediaRole.{role}"]</option>
@@ -94,8 +96,8 @@
                             </select>
                         </div>
                         <div class="ob-field">
-                            <label>@Text["AdminMediaAccessLabel"]</label>
-                            <select name="Access">
+                            <label for="@($"{fieldId}-access")">@Text["AdminMediaAccessLabel"]</label>
+                            <select id="@($"{fieldId}-access")" name="Access">
                                 @foreach (var access in Enum.GetValues<MediaAccess>())
                                 {
                                     <option value="@access" selected="@(item.Access == access)">@Text[$"MediaAccess.{access}"]</option>
@@ -103,12 +105,12 @@
                             </select>
                         </div>
                         <div class="ob-field">
-                            <label>@Text["AdminAltEnLabel"]</label>
-                            <input name="AltEn" value="@item.AltEn" />
+                            <label for="@($"{fieldId}-alt-en")">@Text["AdminAltEnLabel"]</label>
+                            <input id="@($"{fieldId}-alt-en")" name="AltEn" value="@item.AltEn" />
                         </div>
                         <div class="ob-field">
-                            <label>@Text["AdminAltArLabel"]</label>
-                            <input name="AltAr" value="@item.AltAr" dir="rtl" />
+                            <label for="@($"{fieldId}-alt-ar")">@Text["AdminAltArLabel"]</label>
+                            <input id="@($"{fieldId}-alt-ar")" name="AltAr" value="@item.AltAr" dir="rtl" />
                         </div>
                         <div class="ob-actions">
                             <button type="submit" class="ob-button ob-button--secondary">@Text["AdminUpdate"]</button>
