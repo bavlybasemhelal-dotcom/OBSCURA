@@ -1,0 +1,181 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model CaseDebriefViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var d = Model.Debrief;
+    var links = new CaseWorkspaceLinks(Url, ViewData, d.Case.Slug);
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(d.Case.TitleEn, d.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["ResDebriefTitle"]}";
+    ViewData["CaseSlug"] = d.Case.Slug;
+    ViewData["CaseNav"] = "deduction";
+    ViewData["CaseStoryCount"] = d.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = d.Case.Id,
+        slug = d.Case.Slug,
+        revision = d.Case.Revision,
+        isPlaytest = links.IsPlaytest,
+        totals = new
+        {
+            locations = d.TotalLocations,
+            evidence = d.TotalEvidence,
+            details = d.TotalDetails,
+            questions = d.TotalQuestions,
+            puzzles = d.TotalPuzzles,
+            hints = d.TotalHints,
+            objectives = d.TotalObjectives
+        },
+        objectives = d.Objectives.Select(o => new
+        {
+            id = o.Id,
+            label = Pick(o.LabelEn, o.LabelAr),
+            isRequired = o.IsRequired
+        })
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="debrief-title"
+         data-ob-debrief-root
+         data-ob-payload="@payloadJson"
+         data-reset-done="@Text["JourneyRoomResetDone"]"
+         data-status-done="@Text["AdvObjectiveCompleted"]"
+         data-status-pending="@Text["JourneyRoomStatusPending"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@d.Case.Code · @caseTitle</p>
+            <h1 id="debrief-title">@Text["ResDebriefTitle"]</h1>
+            <p class="ob-muted">@Text["ResDebriefSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            @if (d.EndingChapterCount > 0)
+            {
+                <a class="ob-button ob-button--secondary" href="@links.Action("Reconstruction", new { chapter = 1, ticket = d.Ticket })">
+                    @Text["ResRereadReconstruction"]
+                </a>
+            }
+            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-debrief-reset-dialog" hidden>
+                @Text["ResRestartCaseAction"]
+            </button>
+            @if (links.IsPlaytest)
+            {
+                <a class="ob-button" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@d.Case.Id" asp-route-step="validate">
+                    @Text["AdminBackToValidation"]
+                </a>
+            }
+            else
+            {
+                <a class="ob-button" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+            }
+        </div>
+    </div>
+
+    <p class="ob-alert ob-tone--success" role="status">@Text["ResVerifiedSolvedBanner"]</p>
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+
+    <h2>@Text["ResVerifiedScoreHeading"]</h2>
+    <div class="ob-score-grid">
+        <article class="ob-journey-stat ob-score-total">
+            <span class="ob-muted">@Text["ResScoreTotal"]</span>
+            <strong dir="ltr">@d.VerifiedScore.TotalScore / 100</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreSuspect"]</span>
+            <strong dir="ltr">@d.VerifiedScore.SuspectScore / @d.VerifiedScore.SuspectWeight</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreMotive"]</span>
+            <strong dir="ltr">@d.VerifiedScore.MotiveScore / @d.VerifiedScore.MotiveWeight</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreEvidence"]</span>
+            <strong dir="ltr">@d.VerifiedScore.EvidenceScore / @d.VerifiedScore.EvidenceWeight</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreHints"]</span>
+            <strong dir="ltr">@d.VerifiedScore.HintsScore / @d.VerifiedScore.HintsWeight</strong>
+        </article>
+    </div>
+
+    <section class="ob-observation-card" aria-labelledby="official-solution-heading">
+        <h2 id="official-solution-heading">@Text["ResOfficialSolutionHeading"]</h2>
+        <p><strong>@Text["AdvTheorySuspectLabel"]:</strong> @Pick(d.OfficialCulpritEn, d.OfficialCulpritAr)</p>
+        <p><strong>@Text["AdvTheoryMotiveLabel"]:</strong> @Pick(d.OfficialMotiveEn, d.OfficialMotiveAr)</p>
+        <p>@Pick(d.OfficialExplanationEn, d.OfficialExplanationAr)</p>
+
+        @if (d.OfficialProof.Count > 0)
+        {
+            <h3>@Text["ResOfficialProofHeading"]</h3>
+            <ul class="ob-objective-list">
+                @foreach (var proof in d.OfficialProof)
+                {
+                    <li>
+                        <span>@Pick(proof.NameEn, proof.NameAr)</span>
+                        <span class="ob-badge @(proof.IsRequired ? "ob-tone--warning" : "ob-tone--info")">
+                            @(proof.IsRequired ? Text["JourneyObjectiveRequired"] : Text["JourneyObjectiveOptional"])
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="ob-observation-card" aria-labelledby="local-metrics-heading">
+        <h2 id="local-metrics-heading">@Text["ResLocalMetricsHeading"]</h2>
+        <p class="ob-muted">@Text["ResLocalMetricsNote"]</p>
+        <div class="ob-journey-stats">
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["ResMetricTime"]</span>
+                <strong dir="ltr" data-ob-metric-time>00:00</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["ResMetricAttempts"]</span>
+                <strong dir="ltr" data-ob-metric-attempts>0</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["JourneyRoomEvidenceStat"]</span>
+                <strong dir="ltr" data-ob-metric-evidence>0 / @d.TotalEvidence</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["ResMetricDetails"]</span>
+                <strong dir="ltr" data-ob-metric-details>0 / @d.TotalDetails</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["AdvQuestionsCountLabel"]</span>
+                <strong dir="ltr" data-ob-metric-questions>0 / @d.TotalQuestions</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["AdvHintsCountLabel"]</span>
+                <strong dir="ltr" data-ob-metric-hints>0 / @d.TotalHints</strong>
+            </article>
+            <article class="ob-journey-stat">
+                <span class="ob-muted">@Text["JourneyRoomObjectivesStat"]</span>
+                <strong dir="ltr" data-ob-metric-objectives>0 / @d.TotalObjectives</strong>
+            </article>
+        </div>
+        <ul class="ob-objective-list" data-ob-debrief-objectives></ul>
+    </section>
+</section>
+
+<dialog id="ob-debrief-reset-dialog" class="ob-dialog" aria-labelledby="debrief-reset-title">
+    <h2 id="debrief-reset-title">@Text["JourneyRoomResetConfirmTitle"]</h2>
+    <p>@Text["JourneyRoomResetConfirmBody"]</p>
+    <div class="ob-actions">
+        <button type="button" class="ob-button" id="ob-debrief-reset-confirm" data-redirect-url="@links.Action("Room")">
+            @Text["JourneyRoomResetConfirmAccept"]
+        </button>
+        <form method="dialog">
+            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminCancel"]</button>
+        </form>
+    </div>
+</dialog>

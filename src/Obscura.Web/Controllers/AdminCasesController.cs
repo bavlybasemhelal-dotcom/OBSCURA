@@ -312,17 +312,4 @@ public sealed class AdminCasesController(
             Solution = await db.CaseSolutions.AsNoTracking().SingleOrDefaultAsync(x => x.CaseId == caseId, cancellationToken)
         });
     }
-
-    [HttpGet("{caseId:guid}/Playtest")]
-    public async Task<IActionResult> Playtest([FromRoute] Guid caseId, CancellationToken cancellationToken)
-    {
-        var caseFile = await db.Cases.AsNoTracking().SingleOrDefaultAsync(c => c.Id == caseId, cancellationToken);
-        if (caseFile is null)
-        {
-            return NotFound();
-        }
-
-        ViewData["ValidationReport"] = await validator.ValidateForPublishAsync(caseId, cancellationToken);
-        return View(caseFile);
-    }
 }

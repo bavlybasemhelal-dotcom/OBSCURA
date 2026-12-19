@@ -5,6 +5,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var b = Model.Board;
+    var links = new Obscura.Web.ViewModels.Cases.CaseWorkspaceLinks(Url, ViewData, b.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(b.Case.TitleEn, b.Case.TitleAr);
@@ -18,8 +19,8 @@
         caseId = b.Case.Id,
         slug = b.Case.Slug,
         revision = b.Case.Revision,
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = Guid.Empty })![..^36],
-        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = b.Case.Slug }) + "/",
+        mediaUrlPrefix = links.MediaPrefix(),
+        evidenceUrlPrefix = links.Action("Evidence") + "/",
         objectives = b.Objectives.Select(o => new
         {
             id = o.Id,
@@ -73,7 +74,7 @@
         </div>
         <div class="ob-actions">
             <button type="button" class="ob-button ob-button--secondary" data-ob-board-arrange>@Text["EngineBoardResetLayout"]</button>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@b.Case.Slug">@Text["EngineNavEvidence"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
         </div>
     </div>
 
@@ -84,7 +85,7 @@
     <div class="ob-state" data-ob-board-empty hidden>
         <span class="ob-state__icon" aria-hidden="true">◇</span>
         <p>@Text["EngineInventoryEmpty"]</p>
-        <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@b.Case.Slug">@Text["EngineNavScenes"]</a>
+        <a class="ob-button" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
     </div>
 
     <div data-ob-board-main hidden>

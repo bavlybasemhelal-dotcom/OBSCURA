@@ -88,6 +88,10 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
             HasBothLanguages(row.TitleEn, row.TitleAr) && HasBothLanguages(row.DescriptionEn, row.DescriptionAr)
             && PublicMedia(row.PanoramaMediaId, MediaRole.Panorama)
             && (row.MapX is null || draft.MapMediaId.HasValue)), "Location.Content");
+        Check(locations.All(row =>
+                (row.MapX is null && row.MapY is null)
+                || (row.MapX is decimal mx && row.MapY is decimal my && IsNormalizedPoint(mx, my)))
+            && hotspots.All(row => IsNormalizedPoint(row.X, row.Y)), "Location.Coordinates");
 
         var evidenceWithPages = pages.Select(row => row.EvidenceId).ToHashSet();
         Check(evidence.Count > 0 && evidence.All(row => HasBothLanguages(row.NameEn, row.NameAr)
@@ -101,6 +105,8 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
             && HasBothLanguages(row.DescriptionEn, row.DescriptionAr)
             && pagesById.TryGetValue(row.EvidencePageId, out var page) && page.SupportedTools.HasFlag(row.RequiredTool)
             && (row.DetailMediaId is null || InvestigationMedia(row.DetailMediaId, MediaRole.Detail))), "Evidence.DetailContent");
+        Check(details.All(row => IsNormalizedPoint(row.X, row.Y)
+            && IsOptionalCropInBounds(row.CropX, row.CropY, row.CropWidth, row.CropHeight)), "Evidence.DetailCoordinates");
         Check(hotspots.All(row => HasBothLanguages(row.LabelEn, row.LabelAr)
             && HasBothLanguages(row.ObservationEn, row.ObservationAr)), "Location.HotspotContent");
 
@@ -126,10 +132,41 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
         Check(conditionGroups.All(row => conditions[row.Id].Any()), "Condition.EmptyGroup");
         Check(objectives.All(row => row.ConditionGroupId.HasValue
             && HasBothLanguages(row.LabelEn, row.LabelAr)), "Objective.Content");
-        Check(solution is not null && solution.CorrectCharacterId.HasValue && solution.CorrectMotiveOptionId.HasValue
-            && HasBothLanguages(solution.ExplanationEn, solution.ExplanationAr) && proof.Any(row => row.IsRequired),
+        var suspectIds = suspects.Select(s => s.Id).ToHashSet();
+        var motiveIds = motives.Select(m => m.Id).ToHashSet();
+        var evidenceIds = evidence.Select(e => e.Id).ToHashSet();
+        Check(solution is not null
+            && solution.CorrectCharacterId is Guid culpritId && suspectIds.Contains(culpritId)
+            && solution.CorrectMotiveOptionId is Guid motiveId && motiveIds.Contains(motiveId)
+            && HasBothLanguages(solution.ExplanationEn, solution.ExplanationAr)
+            && proof.Any(row => row.IsRequired)
+            && proof.All(row => evidenceIds.Contains(row.EvidenceId)),
             "Solution.Content");
         Check(settings is not null && HasValidWeights(settings), "Solution.Weights");
+
+        // Guard against accidental verbatim solution spoilers in public case text or mislabeled ending media.
+        var hasSpoiler = mediaList.Any(m => m.Role == MediaRole.Ending && m.Access != MediaAccess.Solution);
+        if (!hasSpoiler && solution is not null)
+        {
+            var publicTexts = new List<string?> { draft.SummaryEn, draft.SummaryAr, draft.BriefingEn, draft.BriefingAr };
+            foreach (var ch in chapters)
+            {
+                publicTexts.Add(ch.BodyEn);
+                publicTexts.Add(ch.BodyAr);
+            }
+
+            var expEn = solution.ExplanationEn?.Trim() ?? "";
+            var expAr = solution.ExplanationAr?.Trim() ?? "";
+            if (expEn.Length >= 20 && publicTexts.Any(t => !string.IsNullOrWhiteSpace(t) && t.Contains(expEn, StringComparison.OrdinalIgnoreCase)))
+            {
+                hasSpoiler = true;
+            }
+            if (expAr.Length >= 20 && publicTexts.Any(t => !string.IsNullOrWhiteSpace(t) && t.Contains(expAr, StringComparison.OrdinalIgnoreCase)))
+            {
+                hasSpoiler = true;
+            }
+        }
+        Check(!hasSpoiler, "Case.SpoilerExposure");
 
         var reachability = CaseReachabilityValidator.Analyze(
             locations, hotspots, evidence, details, questions, puzzles,
@@ -160,15 +197,15 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
             ["metadata"] = !issueSet.Contains("Case.Metadata") && !issueSet.Contains("Case.Media"),
             ["story"] = !issueSet.Contains("Story.Content"),
             ["media"] = mediaList.Count > 0 && !issueSet.Contains("Media.Files") && mediaList.All(m => HasBothLanguages(m.AltEn, m.AltAr)),
-            ["locations"] = !issueSet.Contains("Location.Content") && !issueSet.Contains("Location.HotspotContent"),
+            ["locations"] = !issueSet.Contains("Location.Content") && !issueSet.Contains("Location.HotspotContent") && !issueSet.Contains("Location.Coordinates"),
             ["characters"] = !issueSet.Contains("Character.Content") && !issueSet.Contains("Motive.Content") && !issueSet.Contains("Relationship.Content"),
-            ["evidence"] = !issueSet.Contains("Evidence.Content") && !issueSet.Contains("Evidence.PageContent") && !issueSet.Contains("Evidence.DetailContent"),
+            ["evidence"] = !issueSet.Contains("Evidence.Content") && !issueSet.Contains("Evidence.PageContent") && !issueSet.Contains("Evidence.DetailContent") && !issueSet.Contains("Evidence.DetailCoordinates"),
             ["interrogation"] = !issueSet.Contains("Interview.Content") && !issueSet.Contains("Timeline.Content"),
             ["rules"] = !issueSet.Contains("Hint.Content") && !issueSet.Contains("Comparison.Content") && !issueSet.Contains("Contradiction.Content")
                 && !issueSet.Contains("Puzzle.Content") && !issueSet.Contains("Condition.EmptyGroup") && !issueSet.Contains("Objective.Content")
                 && !issueSet.Contains("Reachability.UnreachableGate") && !issueSet.Contains("Reachability.RequiredObjective"),
             ["solution"] = !issueSet.Contains("Solution.Content") && !issueSet.Contains("Solution.Weights")
-                && !issueSet.Contains("Ending.Content") && !issueSet.Contains("Reachability.RequiredEvidence")
+                && !issueSet.Contains("Ending.Content") && !issueSet.Contains("Reachability.RequiredEvidence") && !issueSet.Contains("Case.SpoilerExposure")
         };
 
         return new CaseValidationReport(issues.Count == 0, issues, reachability, stepReady);

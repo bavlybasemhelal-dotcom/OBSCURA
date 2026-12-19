@@ -1,7 +1,9 @@
 @using System.Globalization
+@using Obscura.Web.ViewModels.Cases
 @model Obscura.Web.ViewModels.Cases.CaseStoryViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
+    var links = new CaseWorkspaceLinks(Url, ViewData, Model.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     var caseTitle = isAr && !string.IsNullOrWhiteSpace(Model.Case.TitleAr) ? Model.Case.TitleAr : Model.Case.TitleEn;
     var chapterTitle = isAr && !string.IsNullOrWhiteSpace(Model.Chapter.TitleAr) ? Model.Chapter.TitleAr : Model.Chapter.TitleEn;
@@ -23,7 +25,14 @@
          data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
 
     <div class="ob-story-bar">
-        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        @if (links.IsPlaytest)
+        {
+            <a class="ob-button ob-button--secondary" href="@links.Action("Room")">@Text["JourneyRoomTitle"]</a>
+        }
+        else
+        {
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        }
         <div class="ob-story-bar__meta">
             <span class="ob-eyebrow">@Model.Case.Code · @caseTitle</span>
             <p class="intro-progress">
@@ -46,7 +55,7 @@
         @if (Model.Chapter.MediaId is Guid mediaId)
         {
             <figure class="ob-story-stage__figure" data-ob-story-visual>
-                <img src="@Url.Action("Media", "Cases", new { slug = Model.Case.Slug, mediaId })"
+                <img src="@links.MediaUrl(mediaId)"
                      alt="@mediaAlt" fetchpriority="high" decoding="async" />
                 @if (!string.IsNullOrWhiteSpace(caption))
                 {
@@ -68,25 +77,23 @@
             <nav class="ob-actions ob-story-stage__actions" aria-label="@Text["JourneyStoryEyebrow"]">
                 @if (Model.Chapter.ChapterNumber > 1)
                 {
-                    <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story"
-                       asp-route-slug="@Model.Case.Slug" asp-route-chapter="@(Model.Chapter.ChapterNumber - 1)">
+                    <a class="ob-button ob-button--secondary" href="@links.Action("Story", new { chapter = Model.Chapter.ChapterNumber - 1 })">
                         @Text["JourneyStoryPrevious"]
                     </a>
                 }
 
                 @if (Model.Chapter.ChapterNumber < Model.Chapter.TotalChapters)
                 {
-                    <a class="ob-button" asp-controller="Cases" asp-action="Story"
-                       asp-route-slug="@Model.Case.Slug" asp-route-chapter="@(Model.Chapter.ChapterNumber + 1)">
+                    <a class="ob-button" href="@links.Action("Story", new { chapter = Model.Chapter.ChapterNumber + 1 })">
                         @Text["JourneyStoryNext"]
                     </a>
-                    <a class="intro-skip" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Case.Slug">
+                    <a class="intro-skip" href="@links.Action("Briefing")">
                         @Text["JourneyStorySkipToBriefing"]
                     </a>
                 }
                 else
                 {
-                    <a class="ob-button" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@Model.Case.Slug">
+                    <a class="ob-button" href="@links.Action("Briefing")">
                         @Text["JourneyStoryProceedBriefing"]
                     </a>
                 }

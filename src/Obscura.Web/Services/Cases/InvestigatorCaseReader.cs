@@ -118,6 +118,12 @@ public sealed record PublicMediaFileDto(
 
 public sealed class InvestigatorCaseReader(ApplicationDbContext db)
 {
+    private Guid? _adminPlaytestCaseId;
+
+    // Scoped strictly to AdminPlaytestController ([Authorize(Roles = Admin)]) so draft cases can be playtested
+    // through the exact same reader logic while User routes always enforce Status == Published.
+    internal void EnableAdminPlaytestForCase(Guid caseId) => _adminPlaytestCaseId = caseId;
+
     public async Task<IReadOnlyList<PublicCategoryDto>> GetCategoriesAsync(CancellationToken cancellationToken = default) =>
         await db.Categories.AsNoTracking()
             .Where(category => db.Cases.Any(c => c.CategoryId == category.Id && c.Status == CaseStatus.Published))
@@ -353,11 +359,14 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
         CancellationToken cancellationToken = default)
     {
         var normalized = slug.Trim().ToLowerInvariant();
+        var playtestId = _adminPlaytestCaseId;
 
         // Each file must be actively referenced by a screen available in the investigation workflow.
         var media = from asset in db.CaseMedia.AsNoTracking()
                     join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
-                    where entry.Slug == normalized && entry.Status == CaseStatus.Published
+                    where (playtestId.HasValue
+                            ? entry.Id == playtestId.Value
+                            : entry.Slug == normalized && entry.Status == CaseStatus.Published)
                         && asset.Id == mediaId
                         && asset.Access == MediaAccess.PublicCase
                         && ((asset.Role == MediaRole.Cover && entry.CoverMediaId == asset.Id)
@@ -381,12 +390,16 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
         Guid? detailId, int revision, EvidenceTools tool, CancellationToken cancellationToken)
     {
         var normalized = slug.Trim().ToLowerInvariant();
+        var playtestId = _adminPlaytestCaseId;
         var page = db.EvidencePages.AsNoTracking().Where(p => p.Id == pageId);
 
         var media = from asset in db.CaseMedia.AsNoTracking()
                     join entry in db.Cases.AsNoTracking() on asset.CaseId equals entry.Id
                     from p in page.Where(p => p.CaseId == entry.Id)
-                    where entry.Slug == normalized && entry.Status == CaseStatus.Published && entry.Revision == revision
+                    where (playtestId.HasValue
+                            ? entry.Id == playtestId.Value
+                            : entry.Slug == normalized && entry.Status == CaseStatus.Published)
+                        && entry.Revision == revision
                         && asset.Id == mediaId && asset.Access == MediaAccess.LockedDetail
                         && ((detailId == null && asset.Role == MediaRole.Evidence && p.MediaId == asset.Id)
                             || (detailId != null && asset.Role == MediaRole.Detail && (p.SupportedTools & tool) == tool
@@ -400,6 +413,12 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
 
     private async Task<CaseFile?> FindPublishedCaseAsync(string slug, CancellationToken cancellationToken)
     {
+        if (_adminPlaytestCaseId is Guid playtestId)
+        {
+            return await db.Cases.AsNoTracking()
+                .SingleOrDefaultAsync(c => c.Id == playtestId, cancellationToken);
+        }
+
         if (string.IsNullOrWhiteSpace(slug))
         {
             return null;

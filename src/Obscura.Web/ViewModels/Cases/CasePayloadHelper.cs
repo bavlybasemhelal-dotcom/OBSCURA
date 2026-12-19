@@ -1,6 +1,40 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Routing;
 using Obscura.Web.Services.Cases;
 
 namespace Obscura.Web.ViewModels.Cases;
+
+public sealed class CaseWorkspaceLinks(IUrlHelper url, ViewDataDictionary viewData, string slug)
+{
+    public Guid? PlaytestCaseId { get; } = viewData["PlaytestCaseId"] is Guid id ? id : null;
+    public bool IsPlaytest => PlaytestCaseId.HasValue;
+    public string ControllerName => IsPlaytest ? "AdminPlaytest" : "Cases";
+
+    public string Action(string action, object? extra = null)
+    {
+        var values = new RouteValueDictionary(extra);
+        if (PlaytestCaseId is Guid caseId)
+        {
+            values["caseId"] = caseId;
+        }
+        else
+        {
+            values["slug"] = slug;
+        }
+
+        return url.Action(action, ControllerName, values) ?? "#";
+    }
+
+    public string MediaPrefix() =>
+        Action("Media", new { mediaId = Guid.Empty })[..^36];
+
+    public string MediaUrl(Guid mediaId) =>
+        Action("Media", new { mediaId });
+
+    public string EndingMediaUrl(Guid mediaId, string ticket) =>
+        Action("EndingMedia", new { mediaId, ticket });
+}
 
 public static class CasePayloadHelper
 {

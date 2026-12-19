@@ -268,6 +268,10 @@ public sealed record ClientProgressSnapshotInput(
 
 public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
 {
+    private Guid? _adminPlaytestCaseId;
+
+    internal void EnableAdminPlaytestForCase(Guid caseId) => _adminPlaytestCaseId = caseId;
+
     public async Task<SuspectsWorkspaceDto?> GetSuspectsAsync(string slug, CancellationToken cancellationToken = default)
     {
         var published = await FindPublishedCaseAsync(slug, cancellationToken);
@@ -1085,6 +1089,12 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
 
     private async Task<CaseFile?> FindPublishedCaseAsync(string slug, CancellationToken cancellationToken)
     {
+        if (_adminPlaytestCaseId is Guid playtestId)
+        {
+            return await db.Cases.AsNoTracking()
+                .SingleOrDefaultAsync(c => c.Id == playtestId, cancellationToken);
+        }
+
         if (string.IsNullOrWhiteSpace(slug)) return null;
         var normalized = slug.Trim().ToLowerInvariant();
         return await db.Cases.AsNoTracking()

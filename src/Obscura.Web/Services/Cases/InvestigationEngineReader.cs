@@ -195,6 +195,10 @@ public sealed record EvidenceBoardDto(
 
 public sealed class InvestigationEngineReader(ApplicationDbContext db)
 {
+    private Guid? _adminPlaytestCaseId;
+
+    internal void EnableAdminPlaytestForCase(Guid caseId) => _adminPlaytestCaseId = caseId;
+
     public async Task<SceneExplorerDto?> GetSceneExplorerAsync(string slug, string? locationKey,
         CancellationToken cancellationToken = default)
     {
@@ -470,6 +474,12 @@ public sealed class InvestigationEngineReader(ApplicationDbContext db)
 
     private async Task<CaseFile?> FindPublishedCaseAsync(string slug, CancellationToken cancellationToken)
     {
+        if (_adminPlaytestCaseId is Guid playtestId)
+        {
+            return await db.Cases.AsNoTracking()
+                .SingleOrDefaultAsync(c => c.Id == playtestId, cancellationToken);
+        }
+
         if (string.IsNullOrWhiteSpace(slug)) return null;
         var normalized = slug.Trim().ToLowerInvariant();
         return await db.Cases.AsNoTracking()

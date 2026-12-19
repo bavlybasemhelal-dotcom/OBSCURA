@@ -1,9 +1,11 @@
 @using System.Globalization
+@using Obscura.Web.ViewModels.Cases
 @model Obscura.Web.ViewModels.Cases.InvestigationRoomViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
     Layout = "_WorkspaceLayout";
     var r = Model.Room;
+    var links = new CaseWorkspaceLinks(Url, ViewData, r.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     var caseTitle = isAr && !string.IsNullOrWhiteSpace(r.Case.TitleAr) ? r.Case.TitleAr : r.Case.TitleEn;
     var category = isAr && !string.IsNullOrWhiteSpace(r.Case.CategoryNameAr) ? r.Case.CategoryNameAr : r.Case.CategoryNameEn;
@@ -52,6 +54,10 @@
         </div>
     </div>
 
+    @if (links.IsPlaytest)
+    {
+        <p class="ob-alert ob-tone--warning" role="note">@Text["AdminPlaytestActiveBanner"]</p>
+    }
     <p class="ob-alert ob-tone--info" role="note">@Text["JourneyRoomLocalNotice"]</p>
     <partial name="_JourneyStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
@@ -87,99 +93,106 @@
         <article class="ob-tool-card">
             <h3>@Text["EngineNavScenes"]</h3>
             <p class="ob-muted">@Text["JourneyLocationsLabel"]: @r.TotalLocations</p>
-            <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button" href="@links.Action("Scenes")">
                 @Text["EngineNavScenes"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["EngineNavMap"]</h3>
             <p class="ob-muted">@Text["JourneyStartingLocations"]: @r.StartingLocationIds.Count / @r.TotalLocations</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Map" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Map")">
                 @Text["EngineNavMap"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["EngineNavEvidence"]</h3>
             <p class="ob-muted">@Text["AdminEvidenceLabel"]: @r.TotalEvidence</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">
                 @Text["EngineNavEvidence"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["EngineNavBoard"]</h3>
             <p class="ob-muted">@Text["EngineBoardLinksHeading"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Board" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Board")">
                 @Text["EngineNavBoard"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavSuspects"]</h3>
             <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Suspects" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Suspects")">
                 @Text["AdvNavSuspects"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavInterrogation"]</h3>
             <p class="ob-muted">@Text["AdvQuestionsCountLabel"]: @r.TotalQuestions</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">
                 @Text["AdvNavInterrogation"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavTimeline"]</h3>
             <p class="ob-muted">@Text["AdvTimelineEventsCountLabel"]: @r.TotalTimelineEvents</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Timeline" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Timeline")">
                 @Text["AdvNavTimeline"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavCompare"]</h3>
             <p class="ob-muted">@Text["AdvCompareShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Compare" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Compare")">
                 @Text["AdvNavCompare"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavContradictions"]</h3>
             <p class="ob-muted">@Text["AdvContradictionsShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">
                 @Text["AdvNavContradictions"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavPuzzles"]</h3>
             <p class="ob-muted">@Text["AdminPuzzlesTitle"]: @r.TotalPuzzles</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Puzzles" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Puzzles")">
                 @Text["AdvNavPuzzles"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavNotebook"]</h3>
             <p class="ob-muted">@Text["AdvNotebookShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Notebook" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Notebook")">
                 @Text["AdvNavNotebook"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavHints"]</h3>
             <p class="ob-muted">@Text["AdvHintsCountLabel"]: @r.TotalHints</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Hints" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Hints")">
                 @Text["AdvNavHints"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavTheories"]</h3>
             <p class="ob-muted">@Text["AdvTheoriesShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Theories" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Theories")">
                 @Text["AdvNavTheories"]
             </a>
         </article>
         <article class="ob-tool-card">
             <h3>@Text["AdvNavObjectives"]</h3>
             <p class="ob-muted">@Text["JourneyRoomObjectivesStat"]: @r.Objectives.Count</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Objectives" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">
                 @Text["AdvNavObjectives"]
+            </a>
+        </article>
+        <article class="ob-tool-card">
+            <h3>@Text["ResNavDeduction"]</h3>
+            <p class="ob-muted">@Text["ResDeductionShortDesc"]</p>
+            <a class="ob-button" href="@links.Action("Deduction")">
+                @Text["ResNavDeduction"]
             </a>
         </article>
         @if (r.StoryChapterCount > 0)
@@ -187,7 +200,7 @@
             <article class="ob-tool-card">
                 <h3>@Text["JourneyStoryEyebrow"]</h3>
                 <p class="ob-muted">@Text["JourneyChaptersLabel"]: @r.StoryChapterCount</p>
-                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story" asp-route-slug="@r.Case.Slug" asp-route-chapter="1">
+                <a class="ob-button ob-button--secondary" href="@links.Action("Story", new { chapter = 1 })">
                     @Text["JourneyStoryReread"]
                 </a>
             </article>
@@ -195,7 +208,7 @@
         <article class="ob-tool-card">
             <h3>@Text["JourneyBriefingTitle"]</h3>
             <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Briefing" asp-route-slug="@r.Case.Slug">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Briefing")">
                 @Text["JourneyBriefingTitle"]
             </a>
         </article>
@@ -218,22 +231,6 @@
                 </li>
             }
         </ul>
-    </section>
-}
-
-@if (Model.ShowDevelopmentUpcomingTools)
-{
-    <section class="ob-card" aria-labelledby="room-upcoming-title">
-        <h2 id="room-upcoming-title">@Text["JourneyRoomUpcomingTools"]</h2>
-        <div class="ob-tool-grid">
-            <article class="ob-tool-card ob-tool-card--unavailable" aria-disabled="true">
-                <div class="ob-journey-head">
-                    <h3>@Text["JourneyToolDeduction"]</h3>
-                    <span class="ob-badge ob-tone--warning">@Text["JourneyStage10Tag"]</span>
-                </div>
-                <p class="ob-muted">@Text["AdvRoomStage10Notice"]</p>
-            </article>
-        </div>
     </section>
 }
 

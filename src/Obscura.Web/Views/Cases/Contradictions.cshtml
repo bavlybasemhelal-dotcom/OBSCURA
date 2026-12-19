@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -21,7 +22,7 @@
         revision = w.Case.Revision,
         isAr,
         requestedQuestionId = w.RequestedQuestionId,
-        checkUrl = Url.Action("CheckContradiction", "Cases", new { slug = w.Case.Slug }),
+        checkUrl = links.Action("CheckContradiction"),
         characters = w.Characters.Select(c => new
         {
             id = c.Id,
@@ -78,8 +79,8 @@
             <p class="ob-muted">@Text["AdvContradictionsSubtitle"]</p>
         </div>
         <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@w.Case.Slug">@Text["EngineNavEvidence"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
         </div>
     </div>
 
@@ -92,8 +93,8 @@
         <span class="ob-state__icon" aria-hidden="true">◇</span>
         <p>@Text["AdvContradictionPrerequisites"]</p>
         <div class="ob-actions">
-            <a class="ob-button" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@w.Case.Slug">@Text["EngineNavScenes"]</a>
+            <a class="ob-button" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
         </div>
     </div>
 

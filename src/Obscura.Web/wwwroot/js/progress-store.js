@@ -350,6 +350,8 @@ export function createProgressStore(env = {}) {
       hintCount: 0,
       hintCostTotal: 0,
       attempts: 0,
+      elapsedSeconds: 0,
+      lastDeductionSummary: null,
       board: { positions: {}, links: [], markedIds: [] },
       notes: [],
       theories: [],
@@ -392,6 +394,14 @@ export function createProgressStore(env = {}) {
         revealedHints: sanitizeRevealedHints(raw.revealedHints),
         hintCount: Number.isSafeInteger(raw.hintCount) && raw.hintCount >= 0 ? raw.hintCount : 0,
         hintCostTotal: Number.isSafeInteger(raw.hintCostTotal) && raw.hintCostTotal >= 0 ? raw.hintCostTotal : 0,
+        attempts: Number.isSafeInteger(raw.attempts) && raw.attempts >= 0 ? Math.min(raw.attempts, 1000) : 0,
+        elapsedSeconds: Number.isSafeInteger(raw.elapsedSeconds) && raw.elapsedSeconds >= 0 ? Math.min(raw.elapsedSeconds, 864000) : 0,
+        lastDeductionSummary: raw.lastDeductionSummary && typeof raw.lastDeductionSummary === "object"
+          ? {
+              solved: Boolean(raw.lastDeductionSummary.solved),
+              totalScore: Number.isSafeInteger(raw.lastDeductionSummary.totalScore) ? Math.min(Math.max(raw.lastDeductionSummary.totalScore, 0), 100) : 0
+            }
+          : null,
         board: sanitizeBoard(raw.board),
         notes: sanitizeNotes(raw.notes),
         theories: sanitizeTheories(raw.theories),
@@ -504,7 +514,7 @@ export function isSafeCaseRoute(route, slug, parentUrl = "") {
   const prefix = parentUrl + "/Cases/" + slug + "/";
   if (!route.startsWith(prefix)) return false;
   const tail = route.slice(prefix.length);
-  return /^(?:Story\/[1-9]\d*|Briefing|Room|Map|Board|Suspects|Timeline|Compare|Contradictions|Puzzles|Notebook|Hints|Theories|Objectives|Interrogation(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Scenes(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Evidence(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(tail);
+  return /^(?:Story\/[1-9]\d*|Briefing|Room|Map|Board|Suspects|Timeline|Compare|Contradictions|Puzzles|Notebook|Hints|Theories|Objectives|Deduction|Interrogation(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Scenes(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?|Evidence(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(tail);
 }
 
 const defaultStore = createProgressStore();

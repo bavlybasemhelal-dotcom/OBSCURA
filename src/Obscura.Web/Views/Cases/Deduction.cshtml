@@ -1,0 +1,156 @@
+@using System.Globalization
+@using System.Text.Json
+@using Obscura.Web.ViewModels.Cases
+@model DeductionWorkspaceViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    Layout = "_WorkspaceLayout";
+    var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["ResNavDeduction"]}";
+    ViewData["CaseSlug"] = w.Case.Slug;
+    ViewData["CaseNav"] = "deduction";
+    ViewData["CaseStoryCount"] = w.StoryChapterCount;
+
+    var payloadJson = JsonSerializer.Serialize(new
+    {
+        caseId = w.Case.Id,
+        slug = w.Case.Slug,
+        revision = w.Case.Revision,
+        isAr,
+        isPlaytest = links.IsPlaytest,
+        evaluateUrl = links.Action("EvaluateDeduction"),
+        suspects = w.Suspects.Select(s => new
+        {
+            id = s.Id,
+            name = Pick(s.NameEn, s.NameAr),
+            role = Pick(s.RoleEn, s.RoleAr)
+        }),
+        motives = w.Motives.Select(m => new
+        {
+            id = m.Id,
+            text = Pick(m.TextEn, m.TextAr)
+        }),
+        evidence = w.EvidenceIndex.Select(ev => new
+        {
+            id = ev.Id,
+            key = ev.Key,
+            name = Pick(ev.NameEn, ev.NameAr),
+            startsAvailable = ev.StartsAvailable,
+            conditionGroupId = ev.ConditionGroupId
+        }),
+        conditionGroups = CasePayloadHelper.ProjectConditionGroups(w.ConditionGroups),
+        effects = CasePayloadHelper.ProjectEffects(w.Effects),
+        objectives = CasePayloadHelper.ProjectObjectives(w.Objectives)
+    });
+}
+
+@section WorkspaceNavigation {
+    <partial name="_CaseWorkspaceNav" />
+}
+
+<section class="ob-card ob-adv-shell"
+         aria-labelledby="deduction-title"
+         data-ob-deduction-root
+         data-ob-payload="@payloadJson"
+         data-select-placeholder="@Text["AdvSelectOption"]"
+         data-no-evidence="@Text["ResDeductionNoEvidence"]"
+         data-validation-error="@Text["ResDeductionValidationError"]"
+         data-request-error="@Text["AdvServerCheckError"]"
+         data-missing-solution="@Text["ResDeductionMissingSolution"]"
+         data-theory-loaded="@Text["ResDeductionTheoryLoaded"]"
+         data-correct-heading="@Text["ResResultCorrectHeading"]"
+         data-incorrect-heading="@Text["ResResultIncorrectHeading"]"
+         data-guidance-suspect-ok="@Text["ResGuideSuspectOk"]"
+         data-guidance-suspect-bad="@Text["ResGuideSuspectBad"]"
+         data-guidance-motive-ok="@Text["ResGuideMotiveOk"]"
+         data-guidance-motive-bad="@Text["ResGuideMotiveBad"]"
+         data-guidance-evidence-ok="@Text["ResGuideEvidenceOk"]"
+         data-guidance-evidence-missing="@Text["ResGuideEvidenceMissing"]"
+         data-guidance-evidence-irrelevant="@Text["ResGuideEvidenceIrrelevant"]"
+         data-label-suspect="@Text["ResScoreSuspect"]"
+         data-label-motive="@Text["ResScoreMotive"]"
+         data-label-evidence="@Text["ResScoreEvidence"]"
+         data-label-hints="@Text["ResScoreHints"]"
+         data-label-total="@Text["ResScoreTotal"]"
+         data-open-reconstruction="@Text["ResOpenReconstruction"]"
+         data-open-debrief="@Text["ResOpenDebrief"]"
+         data-retry-hint="@Text["ResRetryGuidance"]"
+         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
+         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
+    <div class="ob-journey-head">
+        <div>
+            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+            <h1 id="deduction-title">@Text["ResNavDeduction"]</h1>
+            <p class="ob-muted">@Text["ResDeductionSubtitle"]</p>
+        </div>
+        <div class="ob-actions">
+            <button type="button" class="ob-button ob-button--secondary" data-ob-load-theory hidden>
+                @Text["ResLoadTheoryAction"]
+            </button>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Theories")">@Text["AdvNavTheories"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
+        </div>
+    </div>
+
+    <div class="ob-journey-stats" aria-label="@Text["ResWeightsHeading"]">
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreSuspect"]</span>
+            <strong dir="ltr">@w.SuspectWeight%</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreMotive"]</span>
+            <strong dir="ltr">@w.MotiveWeight%</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreEvidence"]</span>
+            <strong dir="ltr">@w.EvidenceWeight%</strong>
+        </article>
+        <article class="ob-journey-stat">
+            <span class="ob-muted">@Text["ResScoreHints"]</span>
+            <strong dir="ltr">@w.HintsWeight%</strong>
+        </article>
+    </div>
+
+    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
+    <p class="ob-alert ob-tone--info" data-ob-deduction-info hidden role="status"></p>
+    <p class="ob-alert ob-tone--danger" data-ob-deduction-error hidden role="alert"></p>
+
+    <div class="ob-deduction-layout">
+        <form class="ob-observation-card ob-form" data-ob-deduction-form>
+            <h2>@Text["ResDeductionFormHeading"]</h2>
+            <p class="ob-muted">@Text["ResDeductionPenaltyNote"]</p>
+
+            <div class="ob-field">
+                <label for="deduct-suspect">@Text["AdvTheorySuspectLabel"]</label>
+                <select id="deduct-suspect" data-ob-deduct-suspect required></select>
+            </div>
+
+            <div class="ob-field">
+                <label for="deduct-motive">@Text["AdvTheoryMotiveLabel"]</label>
+                <select id="deduct-motive" data-ob-deduct-motive required></select>
+            </div>
+
+            <fieldset class="ob-fieldset">
+                <legend>@Text["ResDeductionEvidenceLegend"]</legend>
+                <div class="ob-check-grid" data-ob-deduct-evidence-checks></div>
+            </fieldset>
+
+            <div class="ob-actions">
+                <button type="submit" class="ob-button" data-ob-deduct-submit>@Text["ResSubmitDeductionAction"]</button>
+            </div>
+        </form>
+
+        <section class="ob-observation-card ob-result-panel" aria-labelledby="deduction-result-heading" data-ob-result-panel hidden>
+            <h2 id="deduction-result-heading" data-ob-result-heading></h2>
+            <div class="ob-score-grid" data-ob-score-grid></div>
+            <ul class="ob-guidance-list" data-ob-guidance-list></ul>
+            <p class="ob-muted" data-ob-retry-note hidden></p>
+            <div class="ob-actions" data-ob-result-actions></div>
+        </section>
+    </div>
+</section>

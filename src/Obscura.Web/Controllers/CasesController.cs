@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Obscura.Web.Models.Cases;
@@ -14,6 +15,7 @@ public sealed class CasesController(
     InvestigatorCaseReader reader,
     InvestigationEngineReader engineReader,
     AdvancedInvestigationReader advancedReader,
+    CaseResultsService resultsService,
     CaseMediaStorage storage,
     IWebHostEnvironment environment) : Controller
 {
@@ -428,6 +430,123 @@ public sealed class CasesController(
         var media = await reader.GetInspectionMediaAsync(slug, mediaId, input.PageId, input.DetailId,
             input.Revision, input.Tool, cancellationToken);
         return OpenMedia(media);
+    }
+
+    [HttpGet("{slug}/Deduction")]
+    public async Task<IActionResult> Deduction([FromRoute] string slug, CancellationToken cancellationToken)
+    {
+        var workspace = await resultsService.GetPublishedDeductionAsync(slug, cancellationToken);
+        return workspace is null
+            ? UnavailableCase()
+            : View(new DeductionWorkspaceViewModel { Workspace = workspace });
+    }
+
+    [HttpPost("{slug}/Deduction/Evaluate")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16384)]
+    public async Task<IActionResult> EvaluateDeduction([FromRoute] string slug, [FromBody] EvaluateDeductionInput? input,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId) || !ModelState.IsValid || input is null || input.Revision < 1)
+        {
+            return BadRequest();
+        }
+
+        var result = await resultsService.EvaluatePublishedDeductionAsync(
+            slug, userId, input.CharacterId, input.MotiveOptionId, input.EvidenceIds,
+            input.Revision, input.HintCount, input.HintCostUsed, cancellationToken);
+
+        return result.Status switch
+        {
+            DeductionRequestStatus.NotFound => NotFound(),
+            DeductionRequestStatus.InvalidInput => BadRequest(),
+            DeductionRequestStatus.MissingSolution => StatusCode(StatusCodes.Status409Conflict),
+            _ => Ok(BuildEvaluationPayload(slug, playtestCaseId: null, result))
+        };
+    }
+
+    [HttpGet("{slug}/Reconstruction/{chapter:int?}")]
+    public async Task<IActionResult> Reconstruction([FromRoute] string slug, [FromRoute] int chapter = 1,
+        [FromQuery] string? ticket = null, CancellationToken cancellationToken = default)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+        var (data, forbidden, outOfRange) = await resultsService.GetPublishedReconstructionAsync(
+            slug, userId, ticket, chapter, cancellationToken);
+
+        if (forbidden) return SolutionLocked(slug);
+        if (data is null || outOfRange) return UnavailableCase();
+        return View(new CaseReconstructionViewModel { Reconstruction = data });
+    }
+
+    [HttpGet("{slug}/Debrief")]
+    public async Task<IActionResult> Debrief([FromRoute] string slug, [FromQuery] string? ticket = null,
+        CancellationToken cancellationToken = default)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+        var (data, forbidden) = await resultsService.GetPublishedDebriefAsync(slug, userId, ticket, cancellationToken);
+
+        if (forbidden) return SolutionLocked(slug);
+        if (data is null) return UnavailableCase();
+        return View(new CaseDebriefViewModel { Debrief = data });
+    }
+
+    [HttpGet("{slug}/EndingMedia/{mediaId:guid}")]
+    public async Task<IActionResult> EndingMedia([FromRoute] string slug, [FromRoute] Guid mediaId,
+        [FromQuery] string? ticket = null, CancellationToken cancellationToken = default)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+        var (media, forbidden) = await resultsService.GetAuthorizedEndingMediaAsync(
+            slug, caseId: null, allowDraft: false, userId, isAdminPlaytest: false, mediaId, ticket, cancellationToken);
+
+        if (forbidden) return StatusCode(StatusCodes.Status403Forbidden);
+        return OpenMedia(media);
+    }
+
+    private object BuildEvaluationPayload(string slug, Guid? playtestCaseId, EvaluateDeductionResult result)
+    {
+        var o = result.Outcome!;
+        return new
+        {
+            isCorrect = o.IsCorrect,
+            suspectCorrect = o.SuspectCorrect,
+            motiveCorrect = o.MotiveCorrect,
+            evidenceComplete = o.EvidenceComplete,
+            hasIrrelevantEvidence = o.HasIrrelevantEvidence,
+            matchedRequiredCount = o.MatchedRequiredCount,
+            totalRequiredCount = o.TotalRequiredCount,
+            matchedOptionalCount = o.MatchedOptionalCount,
+            irrelevantCount = o.IrrelevantCount,
+            scores = new
+            {
+                suspectScore = o.Scores.SuspectScore,
+                suspectWeight = o.Scores.SuspectWeight,
+                motiveScore = o.Scores.MotiveScore,
+                motiveWeight = o.Scores.MotiveWeight,
+                evidenceScore = o.Scores.EvidenceScore,
+                evidenceWeight = o.Scores.EvidenceWeight,
+                hintsScore = o.Scores.HintsScore,
+                hintsWeight = o.Scores.HintsWeight,
+                totalScore = o.Scores.TotalScore
+            },
+            ticket = o.IsCorrect ? result.Ticket : null,
+            reconstructionUrl = o.IsCorrect && result.Ticket is not null
+                ? (playtestCaseId is Guid pid
+                    ? Url.Action("Reconstruction", "AdminPlaytest", new { caseId = pid, chapter = 1, ticket = result.Ticket })
+                    : Url.Action(nameof(Reconstruction), new { slug, chapter = 1, ticket = result.Ticket }))
+                : null,
+            debriefUrl = o.IsCorrect && result.Ticket is not null
+                ? (playtestCaseId is Guid pid2
+                    ? Url.Action("Debrief", "AdminPlaytest", new { caseId = pid2, ticket = result.Ticket })
+                    : Url.Action(nameof(Debrief), new { slug, ticket = result.Ticket }))
+                : null
+        };
+    }
+
+    private IActionResult SolutionLocked(string slug)
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View("SolutionLocked", new SolutionLockedViewModel { CaseSlug = slug });
     }
 
     private IActionResult OpenMedia(PublicMediaFileDto? media)

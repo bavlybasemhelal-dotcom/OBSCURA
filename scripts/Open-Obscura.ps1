@@ -1,10 +1,10 @@
-﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests)
+﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests, [switch]$Stage10Tests)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repoRoot 'src/Obscura.Web/Obscura.Web.csproj'
 $psql = Join-Path $env:ProgramFiles 'PostgreSQL/18/bin/psql.exe'
-$testStage = if ($Stage09Tests) { '09' } elseif ($Stage08Tests) { '08' } elseif ($Stage07Tests) { '07' }
+$testStage = if ($Stage10Tests) { '10' } elseif ($Stage09Tests) { '09' } elseif ($Stage08Tests) { '08' } elseif ($Stage07Tests) { '07' }
 
 function New-LocalPostgreSqlDatabase {
     if (-not (Test-Path -LiteralPath $psql)) {
@@ -120,6 +120,10 @@ try {
         }
         if ($Stage09Tests) {
             Write-Host 'Advanced investigation test case: http://localhost:5080/Cases/st09-test-ledger/Room'
+        }
+        if ($Stage10Tests) {
+            Write-Host 'End-to-end test case (User): http://localhost:5080/Cases/st10-test-verdict/Room'
+            Write-Host 'Draft playtest case (Admin): http://localhost:5080/Admin/Cases'
         }
     }
 

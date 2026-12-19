@@ -41,7 +41,7 @@
                 @(Model.Case.Status == CaseStatus.Published ? Text["AdminStatusPublished"] : Text["AdminStatusDraft"])
             </span>
             <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@Model.Case.Id">@Text["AdminPreviewCase"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Playtest" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="AdminPlaytest" asp-action="Room" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
             <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Index">@Text["AdminBackToCases"]</a>
         </div>
     </div>

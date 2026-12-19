@@ -5,6 +5,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var m = Model.Map;
+    var links = new Obscura.Web.ViewModels.Cases.CaseWorkspaceLinks(Url, ViewData, m.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(m.Case.TitleEn, m.Case.TitleAr);
@@ -19,7 +20,7 @@
         caseId = m.Case.Id,
         slug = m.Case.Slug,
         revision = m.Case.Revision,
-        scenesUrlPrefix = Url.Action("Scenes", "Cases", new { slug = m.Case.Slug }) + "/",
+        scenesUrlPrefix = links.Action("Scenes") + "/",
         evidence = m.EvidenceIndex.Select(ev => new
         {
             id = ev.Id,
@@ -66,7 +67,7 @@
             <p class="ob-eyebrow">@m.Case.Code · @caseTitle</p>
             <h1 id="map-title">@Text["EngineNavMap"]</h1>
         </div>
-        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@m.Case.Slug">@Text["EngineNavScenes"]</a>
+        <a class="ob-button ob-button--secondary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
     </div>
 
     <partial name="_JourneyStorageWarning" />
@@ -76,7 +77,7 @@
     {
         <div class="ob-map-canvas-wrap">
             <div class="ob-map-canvas" dir="ltr" data-ob-map-stage>
-                <img src="@Url.Action("Media", "Cases", new { slug = m.Case.Slug, mediaId = mapMediaId })" alt="@mapAlt" draggable="false" />
+                <img src="@links.MediaUrl(mapMediaId)" alt="@mapAlt" draggable="false" />
                 <div class="ob-map-pins" data-ob-map-pins></div>
             </div>
         </div>

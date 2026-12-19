@@ -5,6 +5,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var e = Model.Explorer;
+    var links = new Obscura.Web.ViewModels.Cases.CaseWorkspaceLinks(Url, ViewData, e.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(e.Case.TitleEn, e.Case.TitleAr);
@@ -19,8 +20,8 @@
         slug = e.Case.Slug,
         revision = e.Case.Revision,
         requestedLocationKey = e.RequestedLocationKey,
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = e.Case.Slug, mediaId = Guid.Empty })![..^36],
-        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = e.Case.Slug }) + "/",
+        mediaUrlPrefix = links.MediaPrefix(),
+        evidenceUrlPrefix = links.Action("Evidence") + "/",
         locations = e.Locations.Select(l => new
         {
             id = l.Id,
@@ -88,8 +89,8 @@
         </div>
         <div class="ob-actions">
             <span class="ob-badge ob-tone--info" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</span>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Map" asp-route-slug="@e.Case.Slug">@Text["EngineNavMap"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Evidence" asp-route-slug="@e.Case.Slug">@Text["EngineNavEvidence"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Map")">@Text["EngineNavMap"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
         </div>
     </div>
 

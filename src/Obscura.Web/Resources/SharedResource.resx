@@ -729,4 +729,57 @@
   <data name="AdvObjectivesRequiredStat" xml:space="preserve"><value>Required objectives</value></data>
   <data name="AdvObjectivesOptionalStat" xml:space="preserve"><value>Optional objectives</value></data>
   <data name="AdvObjectivesTotalStat" xml:space="preserve"><value>Total completed</value></data>
+  <data name="ResNavDeduction" xml:space="preserve"><value>Submit Deduction</value></data>
+  <data name="ResDeductionShortDesc" xml:space="preserve"><value>Submit your final culprit, motive, and supporting proof.</value></data>
+  <data name="ResDeductionSubtitle" xml:space="preserve"><value>Select the culprit, motive, and only the discovered evidence that directly proves your conclusion.</value></data>
+  <data name="ResWeightsHeading" xml:space="preserve"><value>Evaluation weights</value></data>
+  <data name="ResDeductionFormHeading" xml:space="preserve"><value>Final accusation</value></data>
+  <data name="ResDeductionPenaltyNote" xml:space="preserve"><value>Selecting unrelated evidence reduces your evidence score and prevents an exact pass.</value></data>
+  <data name="ResDeductionEvidenceLegend" xml:space="preserve"><value>Discovered supporting evidence</value></data>
+  <data name="ResDeductionNoEvidence" xml:space="preserve"><value>Discover evidence during your investigation before submitting a deduction.</value></data>
+  <data name="ResSubmitDeductionAction" xml:space="preserve"><value>Evaluate deduction</value></data>
+  <data name="ResLoadTheoryAction" xml:space="preserve"><value>Load selected theory</value></data>
+  <data name="ResDeductionTheoryLoaded" xml:space="preserve"><value>Loaded your prepared working theory. Review and submit when ready.</value></data>
+  <data name="ResDeductionValidationError" xml:space="preserve"><value>Select a suspect, a motive, and at least one discovered evidence item.</value></data>
+  <data name="ResDeductionMissingSolution" xml:space="preserve"><value>This draft case does not have a complete solution configured yet.</value></data>
+  <data name="ResResultCorrectHeading" xml:space="preserve"><value>Deduction verified — Case solved</value></data>
+  <data name="ResResultIncorrectHeading" xml:space="preserve"><value>Deduction incomplete — Review and retry</value></data>
+  <data name="ResScoreSuspect" xml:space="preserve"><value>Culprit</value></data>
+  <data name="ResScoreMotive" xml:space="preserve"><value>Motive</value></data>
+  <data name="ResScoreEvidence" xml:space="preserve"><value>Proof</value></data>
+  <data name="ResScoreHints" xml:space="preserve"><value>Hint independence</value></data>
+  <data name="ResScoreTotal" xml:space="preserve"><value>Total score</value></data>
+  <data name="ResGuideSuspectOk" xml:space="preserve"><value>Suspect identification matches the case evidence.</value></data>
+  <data name="ResGuideSuspectBad" xml:space="preserve"><value>The chosen suspect is not supported by the full record. Re-examine statements and clues.</value></data>
+  <data name="ResGuideMotiveOk" xml:space="preserve"><value>Motive matches the documented sequence of events.</value></data>
+  <data name="ResGuideMotiveBad" xml:space="preserve"><value>The chosen motive does not account for the confirmed findings.</value></data>
+  <data name="ResGuideEvidenceOk" xml:space="preserve"><value>Supporting evidence selection is exact and complete.</value></data>
+  <data name="ResGuideEvidenceMissing" xml:space="preserve"><value>One or more required pieces of proof are missing from your selection.</value></data>
+  <data name="ResGuideEvidenceIrrelevant" xml:space="preserve"><value>Unrelated evidence was included. Keep only evidence that proves the case.</value></data>
+  <data name="ResRetryGuidance" xml:space="preserve"><value>The official solution remains locked until an exact deduction is verified. Adjust your selections and try again.</value></data>
+  <data name="ResOpenReconstruction" xml:space="preserve"><value>View case reconstruction</value></data>
+  <data name="ResOpenDebrief" xml:space="preserve"><value>View case debrief</value></data>
+  <data name="ResReconstructionTitle" xml:space="preserve"><value>Case Reconstruction</value></data>
+  <data name="ResReconstructionEyebrow" xml:space="preserve"><value>Verified ending</value></data>
+  <data name="ResProceedDebrief" xml:space="preserve"><value>Continue to case debrief</value></data>
+  <data name="ResRereadReconstruction" xml:space="preserve"><value>Re-read reconstruction</value></data>
+  <data name="ResDebriefTitle" xml:space="preserve"><value>Case Debrief</value></data>
+  <data name="ResDebriefSubtitle" xml:space="preserve"><value>Official verified resolution and your local investigation summary.</value></data>
+  <data name="ResVerifiedSolvedBanner" xml:space="preserve"><value>Your deduction was verified by the server. The official explanation and ending are unlocked for this session.</value></data>
+  <data name="ResVerifiedScoreHeading" xml:space="preserve"><value>Evaluation breakdown</value></data>
+  <data name="ResOfficialSolutionHeading" xml:space="preserve"><value>Official explanation</value></data>
+  <data name="ResOfficialProofHeading" xml:space="preserve"><value>Key proof</value></data>
+  <data name="ResLocalMetricsHeading" xml:space="preserve"><value>Local investigation metrics</value></data>
+  <data name="ResLocalMetricsNote" xml:space="preserve"><value>These activity metrics are tracked locally in your browser and are never saved to the case database.</value></data>
+  <data name="ResMetricTime" xml:space="preserve"><value>Elapsed time</value></data>
+  <data name="ResMetricAttempts" xml:space="preserve"><value>Deduction attempts</value></data>
+  <data name="ResMetricDetails" xml:space="preserve"><value>Details inspected</value></data>
+  <data name="ResRestartCaseAction" xml:space="preserve"><value>Restart case</value></data>
+  <data name="ResSolutionLockedTitle" xml:space="preserve"><value>Official solution locked</value></data>
+  <data name="ResSolutionLockedBody" xml:space="preserve"><value>The case reconstruction, debrief, and ending media require a valid verified deduction ticket for your account and the current case revision.</value></data>
+  <data name="AdminPlaytestActiveBanner" xml:space="preserve"><value>Admin Playtest mode — progress is stored in a separate playtest browser namespace and never modifies database rows.</value></data>
+  <data name="AdminBackToValidation" xml:space="preserve"><value>Back to validation</value></data>
+  <data name="Issue_Location_Coordinates" xml:space="preserve"><value>Location map coordinates and scene hotspot positions must stay within the normalized 0..1 range.</value></data>
+  <data name="Issue_Evidence_DetailCoordinates" xml:space="preserve"><value>Evidence detail markers and optional crop boxes must stay within the normalized 0..1 bounds.</value></data>
+  <data name="Issue_Case_SpoilerExposure" xml:space="preserve"><value>Public summary, briefing, story, or non-solution media exposes private solution or ending content.</value></data>
 </root>

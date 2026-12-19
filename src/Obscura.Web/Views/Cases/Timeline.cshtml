@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -20,9 +21,9 @@
         slug = w.Case.Slug,
         revision = w.Case.Revision,
         isAr,
-        evidenceUrlPrefix = Url.Action("Evidence", "Cases", new { slug = w.Case.Slug }) + "/",
-        interrogationUrlPrefix = Url.Action("Interrogation", "Cases", new { slug = w.Case.Slug }) + "/",
-        contradictionsUrl = Url.Action("Contradictions", "Cases", new { slug = w.Case.Slug }),
+        evidenceUrlPrefix = links.Action("Evidence") + "/",
+        interrogationUrlPrefix = links.Action("Interrogation") + "/",
+        contradictionsUrl = links.Action("Contradictions"),
         events = w.Events.Select(ev => new
         {
             id = ev.Id,
@@ -86,8 +87,8 @@
             <p class="ob-muted">@Text["AdvTimelineSubtitle"]</p>
         </div>
         <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@w.Case.Slug">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@w.Case.Slug">@Text["AdvNavContradictions"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
         </div>
     </div>
 

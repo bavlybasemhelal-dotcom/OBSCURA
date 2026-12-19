@@ -729,4 +729,57 @@
   <data name="AdvObjectivesRequiredStat" xml:space="preserve"><value>الأهداف المطلوبة</value></data>
   <data name="AdvObjectivesOptionalStat" xml:space="preserve"><value>الأهداف الاختيارية</value></data>
   <data name="AdvObjectivesTotalStat" xml:space="preserve"><value>إجمالي المكتمل</value></data>
+  <data name="ResNavDeduction" xml:space="preserve"><value>تقديم الاستنتاج</value></data>
+  <data name="ResDeductionShortDesc" xml:space="preserve"><value>قدّم الجاني والدافع والأدلة الداعمة للاستنتاج النهائي.</value></data>
+  <data name="ResDeductionSubtitle" xml:space="preserve"><value>اختر المشتبه به والدافع والأدلة المكتشفة التي تثبت استنتاجك مباشرة فقط.</value></data>
+  <data name="ResWeightsHeading" xml:space="preserve"><value>أوزان التقييم</value></data>
+  <data name="ResDeductionFormHeading" xml:space="preserve"><value>الاستنتاج النهائي</value></data>
+  <data name="ResDeductionPenaltyNote" xml:space="preserve"><value>اختيار أدلة غير مرتبطة بالحل يخصم من درجة الأدلة ويمنع اجتياز الاستنتاج.</value></data>
+  <data name="ResDeductionEvidenceLegend" xml:space="preserve"><value>الأدلة المكتشفة الداعمة</value></data>
+  <data name="ResDeductionNoEvidence" xml:space="preserve"><value>اكتشف أدلة أثناء التحقيق أولًا قبل تقديم الاستنتاج.</value></data>
+  <data name="ResSubmitDeductionAction" xml:space="preserve"><value>تقييم الاستنتاج</value></data>
+  <data name="ResLoadTheoryAction" xml:space="preserve"><value>تحميل الفرضية المختارة</value></data>
+  <data name="ResDeductionTheoryLoaded" xml:space="preserve"><value>تم تحميل فرضيتك المجهّزة. راجع الاختيارات ثم قدّم الاستنتاج.</value></data>
+  <data name="ResDeductionValidationError" xml:space="preserve"><value>اختر مشتبهًا به ودافعًا ودليلًا مكتشفًا واحدًا على الأقل.</value></data>
+  <data name="ResDeductionMissingSolution" xml:space="preserve"><value>لم يُضبط الحل الكامل لهذه المسودة بعد.</value></data>
+  <data name="ResResultCorrectHeading" xml:space="preserve"><value>استنتاج صحيح — تم حل القضية</value></data>
+  <data name="ResResultIncorrectHeading" xml:space="preserve"><value>الاستنتاج غير مكتمل — راجع وحاول مجددًا</value></data>
+  <data name="ResScoreSuspect" xml:space="preserve"><value>الجاني</value></data>
+  <data name="ResScoreMotive" xml:space="preserve"><value>الدافع</value></data>
+  <data name="ResScoreEvidence" xml:space="preserve"><value>الأدلة</value></data>
+  <data name="ResScoreHints" xml:space="preserve"><value>الاستقلال عن التلميحات</value></data>
+  <data name="ResScoreTotal" xml:space="preserve"><value>الدرجة الإجمالية</value></data>
+  <data name="ResGuideSuspectOk" xml:space="preserve"><value>تحديد المشتبه به يطابق معطيات القضية.</value></data>
+  <data name="ResGuideSuspectBad" xml:space="preserve"><value>المشتبه به المختار لا تدعمه كامل الأدلة. أعد مراجعة الإفادات والسجلات.</value></data>
+  <data name="ResGuideMotiveOk" xml:space="preserve"><value>الدافع المختار ينسجم مع تسلسل الأحداث.</value></data>
+  <data name="ResGuideMotiveBad" xml:space="preserve"><value>الدافع المختار لا يفسر النتائج المؤكدة في القضية.</value></data>
+  <data name="ResGuideEvidenceOk" xml:space="preserve"><value>اختيار الأدلة الداعمة دقيق ومكتمل.</value></data>
+  <data name="ResGuideEvidenceMissing" xml:space="preserve"><value>ينقص اختيارك دليل مطلوب أو أكثر لإثبات القضية.</value></data>
+  <data name="ResGuideEvidenceIrrelevant" xml:space="preserve"><value>تم تضمين أدلة غير مرتبطة بالحل. أبقِ الأدلة المثبتة للقضية فقط.</value></data>
+  <data name="ResRetryGuidance" xml:space="preserve"><value>يظل الحل الرسمي مقفولًا حتى التحقق من استنتاج دقيق. عدّل اختياراتك وحاول مجددًا.</value></data>
+  <data name="ResOpenReconstruction" xml:space="preserve"><value>عرض إعادة بناء القضية</value></data>
+  <data name="ResOpenDebrief" xml:space="preserve"><value>عرض التقرير الختامي</value></data>
+  <data name="ResReconstructionTitle" xml:space="preserve"><value>إعادة بناء القضية</value></data>
+  <data name="ResReconstructionEyebrow" xml:space="preserve"><value>النهاية الموثّقة</value></data>
+  <data name="ResProceedDebrief" xml:space="preserve"><value>الانتقال إلى التقرير الختامي</value></data>
+  <data name="ResRereadReconstruction" xml:space="preserve"><value>إعادة قراءة النهاية</value></data>
+  <data name="ResDebriefTitle" xml:space="preserve"><value>التقرير الختامي للقضية</value></data>
+  <data name="ResDebriefSubtitle" xml:space="preserve"><value>التفسير الرسمي الموثّق وملخص مؤشرات تحقيقك المحلي.</value></data>
+  <data name="ResVerifiedSolvedBanner" xml:space="preserve"><value>تم التحقق من صحة استنتاجك على الخادم، وفُتح التفسير الرسمي والنهاية لهذه الجلسة.</value></data>
+  <data name="ResVerifiedScoreHeading" xml:space="preserve"><value>تفاصيل التقييم</value></data>
+  <data name="ResOfficialSolutionHeading" xml:space="preserve"><value>التفسير الرسمي</value></data>
+  <data name="ResOfficialProofHeading" xml:space="preserve"><value>الأدلة الحاسمة</value></data>
+  <data name="ResLocalMetricsHeading" xml:space="preserve"><value>مؤشرات التحقيق المحلية</value></data>
+  <data name="ResLocalMetricsNote" xml:space="preserve"><value>تُحسب هذه المؤشرات محليًا في متصفحك فقط ولا تُكتب في قاعدة البيانات.</value></data>
+  <data name="ResMetricTime" xml:space="preserve"><value>الوقت المستغرق</value></data>
+  <data name="ResMetricAttempts" xml:space="preserve"><value>محاولات الاستنتاج</value></data>
+  <data name="ResMetricDetails" xml:space="preserve"><value>التفاصيل المفحوصة</value></data>
+  <data name="ResRestartCaseAction" xml:space="preserve"><value>إعادة القضية من البداية</value></data>
+  <data name="ResSolutionLockedTitle" xml:space="preserve"><value>الحل الرسمي مقفول</value></data>
+  <data name="ResSolutionLockedBody" xml:space="preserve"><value>عرض إعادة البناء والتقرير الختامي ووسائط النهاية يتطلب تذكرة تحقق صالحة من استنتاج صحيح لحسابك والإصدار الحالي للقضية.</value></data>
+  <data name="AdminPlaytestActiveBanner" xml:space="preserve"><value>وضع تجربة المشرف (Playtest) — يُحفظ التقدم في مساحة تجريبية منفصلة بالمتصفح دون أي تعديل في قاعدة البيانات.</value></data>
+  <data name="AdminBackToValidation" xml:space="preserve"><value>العودة للتحقق والنشر</value></data>
+  <data name="Issue_Location_Coordinates" xml:space="preserve"><value>يجب أن تكون إحداثيات الخريطة وعلامات مسرح الجريمة ضمن النطاق المعياري 0..1.</value></data>
+  <data name="Issue_Evidence_DetailCoordinates" xml:space="preserve"><value>يجب أن تكون علامات تفاصيل الأدلة ومربعات الاقتصاص ضمن النطاق المعياري 0..1.</value></data>
+  <data name="Issue_Case_SpoilerExposure" xml:space="preserve"><value>يحتوي الملخص أو الإحاطة أو القصة أو الوسائط العامة على كشف مباشر لمحتوى الحل أو النهاية.</value></data>
 </root>

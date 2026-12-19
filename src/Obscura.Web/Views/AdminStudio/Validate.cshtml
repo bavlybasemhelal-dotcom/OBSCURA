@@ -37,7 +37,7 @@
 
     <div class="ob-actions">
         <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@Model.Case.Id">@Text["AdminPreviewCase"]</a>
-        <a class="ob-button ob-button--secondary" asp-controller="AdminCases" asp-action="Playtest" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
+        <a class="ob-button ob-button--secondary" asp-controller="AdminPlaytest" asp-action="Room" asp-route-caseId="@Model.Case.Id">@Text["AdminPlaytestCase"]</a>
 
         @if (Model.Case.Status == CaseStatus.Draft)
         {

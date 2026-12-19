@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -21,9 +22,9 @@
         revision = w.Case.Revision,
         isAr,
         requestedCharacterKey = w.RequestedCharacterKey,
-        askUrl = Url.Action("AskQuestion", "Cases", new { slug = w.Case.Slug }),
-        contradictionsUrl = Url.Action("Contradictions", "Cases", new { slug = w.Case.Slug }),
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = w.Case.Slug, mediaId = Guid.Empty })![..^36],
+        askUrl = links.Action("AskQuestion"),
+        contradictionsUrl = links.Action("Contradictions"),
+        mediaUrlPrefix = links.MediaPrefix(),
         characters = w.Characters.Select(c => new
         {
             id = c.Id,
@@ -81,8 +82,8 @@
         </div>
         <div class="ob-actions">
             <span class="ob-badge ob-tone--info" data-ob-asked-count-badge>0 / @w.Questions.Count</span>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Suspects" asp-route-slug="@w.Case.Slug">@Text["AdvNavSuspects"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@w.Case.Slug">@Text["AdvNavContradictions"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Suspects")">@Text["AdvNavSuspects"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
         </div>
     </div>
 

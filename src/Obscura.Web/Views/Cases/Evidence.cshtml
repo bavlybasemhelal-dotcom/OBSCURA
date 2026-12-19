@@ -5,6 +5,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var v = Model.Viewer;
+    var links = new Obscura.Web.ViewModels.Cases.CaseWorkspaceLinks(Url, ViewData, v.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(v.Case.TitleEn, v.Case.TitleAr);
@@ -19,8 +20,8 @@
         slug = v.Case.Slug,
         revision = v.Case.Revision,
         requestedEvidenceKey = v.RequestedEvidenceKey,
-        compareUrl = Url.Action("Compare", "Cases", new { slug = v.Case.Slug }),
-        mediaUrlPrefix = Url.Action("Media", "Cases", new { slug = v.Case.Slug, mediaId = Guid.Empty })![..^36],
+        compareUrl = links.Action("Compare"),
+        mediaUrlPrefix = links.MediaPrefix(),
         evidence = v.Evidence.Select(ev => new
         {
             id = ev.Id,
@@ -101,8 +102,8 @@
         </div>
         <div class="ob-actions">
             <span class="ob-badge ob-tone--info" data-ob-ev-count-badge>0 / @v.Evidence.Count</span>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@v.Case.Slug">@Text["EngineNavScenes"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Board" asp-route-slug="@v.Case.Slug">@Text["EngineNavBoard"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Board")">@Text["EngineNavBoard"]</a>
         </div>
     </div>
 
@@ -113,7 +114,7 @@
     <div class="ob-state" data-ob-ev-empty hidden>
         <span class="ob-state__icon" aria-hidden="true">◇</span>
         <p>@Text["EngineInventoryEmpty"]</p>
-        <a class="ob-button" asp-controller="Cases" asp-action="Scenes" asp-route-slug="@v.Case.Slug">@Text["EngineNavScenes"]</a>
+        <a class="ob-button" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
     </div>
 
     <div class="ob-evidence-layout" data-ob-ev-main hidden>
@@ -143,7 +144,7 @@
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="2" aria-pressed="false">@Text["EngineToolFlashlight"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="4" aria-pressed="false">@Text["EngineToolUltraviolet"]</button>
                 <button type="button" class="ob-button ob-button--secondary" data-ob-tool="8" aria-pressed="false">@Text["EngineToolScanner"]</button>
-                <a class="ob-button ob-button--secondary" data-ob-compare-link asp-controller="Cases" asp-action="Compare" asp-route-slug="@v.Case.Slug">@Text["EngineToolCompare"]</a>
+                <a class="ob-button ob-button--secondary" data-ob-compare-link href="@links.Action("Compare")">@Text["EngineToolCompare"]</a>
             </div>
             <p class="ob-alert ob-tone--info" data-ob-uv-hint hidden role="status">@Text["EngineUvActiveHint"]</p>
 

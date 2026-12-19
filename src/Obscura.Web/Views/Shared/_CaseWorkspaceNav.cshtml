@@ -1,30 +1,48 @@
+@using Obscura.Web.ViewModels.Cases
 @inject IStringLocalizer<SharedResource> Text
 @{
     var slug = ViewData["CaseSlug"] as string ?? "";
     var current = ViewData["CaseNav"] as string ?? "";
     var storyCount = ViewData["CaseStoryCount"] is int count ? count : 0;
+    var links = new CaseWorkspaceLinks(Url, ViewData, slug);
+}
+@if (links.PlaytestCaseId is Guid playtestCaseId)
+{
+    <div class="ob-playtest-nav-banner" role="note">
+        <strong>@Text["AdminPlaytestCase"]</strong>
+        <a asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@playtestCaseId" asp-route-step="validate">@Text["StepValidate"]</a>
+        <a asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@playtestCaseId">@Text["AdminPreviewCase"]</a>
+    </div>
 }
 <nav class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
-    <a asp-controller="Cases" asp-action="Room" asp-route-slug="@slug" aria-current="@(current == "room" ? "page" : null)">@Text["JourneyRoomTitle"]</a>
-    <a asp-controller="Cases" asp-action="Scenes" asp-route-slug="@slug" aria-current="@(current == "scenes" ? "page" : null)">@Text["EngineNavScenes"]</a>
-    <a asp-controller="Cases" asp-action="Map" asp-route-slug="@slug" aria-current="@(current == "map" ? "page" : null)">@Text["EngineNavMap"]</a>
-    <a asp-controller="Cases" asp-action="Evidence" asp-route-slug="@slug" aria-current="@(current == "evidence" ? "page" : null)">@Text["EngineNavEvidence"]</a>
-    <a asp-controller="Cases" asp-action="Board" asp-route-slug="@slug" aria-current="@(current == "board" ? "page" : null)">@Text["EngineNavBoard"]</a>
-    <a asp-controller="Cases" asp-action="Suspects" asp-route-slug="@slug" aria-current="@(current == "suspects" ? "page" : null)">@Text["AdvNavSuspects"]</a>
-    <a asp-controller="Cases" asp-action="Interrogation" asp-route-slug="@slug" aria-current="@(current == "interrogation" ? "page" : null)">@Text["AdvNavInterrogation"]</a>
-    <a asp-controller="Cases" asp-action="Timeline" asp-route-slug="@slug" aria-current="@(current == "timeline" ? "page" : null)">@Text["AdvNavTimeline"]</a>
-    <a asp-controller="Cases" asp-action="Compare" asp-route-slug="@slug" aria-current="@(current == "compare" ? "page" : null)">@Text["AdvNavCompare"]</a>
-    <a asp-controller="Cases" asp-action="Contradictions" asp-route-slug="@slug" aria-current="@(current == "contradictions" ? "page" : null)">@Text["AdvNavContradictions"]</a>
-    <a asp-controller="Cases" asp-action="Puzzles" asp-route-slug="@slug" aria-current="@(current == "puzzles" ? "page" : null)">@Text["AdvNavPuzzles"]</a>
-    <a asp-controller="Cases" asp-action="Notebook" asp-route-slug="@slug" aria-current="@(current == "notebook" ? "page" : null)">@Text["AdvNavNotebook"]</a>
-    <a asp-controller="Cases" asp-action="Hints" asp-route-slug="@slug" aria-current="@(current == "hints" ? "page" : null)">@Text["AdvNavHints"]</a>
-    <a asp-controller="Cases" asp-action="Theories" asp-route-slug="@slug" aria-current="@(current == "theories" ? "page" : null)">@Text["AdvNavTheories"]</a>
-    <a asp-controller="Cases" asp-action="Objectives" asp-route-slug="@slug" aria-current="@(current == "objectives" ? "page" : null)">@Text["AdvNavObjectives"]</a>
-    <a asp-controller="Cases" asp-action="Briefing" asp-route-slug="@slug" aria-current="@(current == "briefing" ? "page" : null)">@Text["JourneyBriefingTitle"]</a>
+    <a href="@links.Action("Room")" aria-current="@(current == "room" ? "page" : null)">@Text["JourneyRoomTitle"]</a>
+    <a href="@links.Action("Scenes")" aria-current="@(current == "scenes" ? "page" : null)">@Text["EngineNavScenes"]</a>
+    <a href="@links.Action("Map")" aria-current="@(current == "map" ? "page" : null)">@Text["EngineNavMap"]</a>
+    <a href="@links.Action("Evidence")" aria-current="@(current == "evidence" ? "page" : null)">@Text["EngineNavEvidence"]</a>
+    <a href="@links.Action("Board")" aria-current="@(current == "board" ? "page" : null)">@Text["EngineNavBoard"]</a>
+    <a href="@links.Action("Suspects")" aria-current="@(current == "suspects" ? "page" : null)">@Text["AdvNavSuspects"]</a>
+    <a href="@links.Action("Interrogation")" aria-current="@(current == "interrogation" ? "page" : null)">@Text["AdvNavInterrogation"]</a>
+    <a href="@links.Action("Timeline")" aria-current="@(current == "timeline" ? "page" : null)">@Text["AdvNavTimeline"]</a>
+    <a href="@links.Action("Compare")" aria-current="@(current == "compare" ? "page" : null)">@Text["AdvNavCompare"]</a>
+    <a href="@links.Action("Contradictions")" aria-current="@(current == "contradictions" ? "page" : null)">@Text["AdvNavContradictions"]</a>
+    <a href="@links.Action("Puzzles")" aria-current="@(current == "puzzles" ? "page" : null)">@Text["AdvNavPuzzles"]</a>
+    <a href="@links.Action("Notebook")" aria-current="@(current == "notebook" ? "page" : null)">@Text["AdvNavNotebook"]</a>
+    <a href="@links.Action("Hints")" aria-current="@(current == "hints" ? "page" : null)">@Text["AdvNavHints"]</a>
+    <a href="@links.Action("Theories")" aria-current="@(current == "theories" ? "page" : null)">@Text["AdvNavTheories"]</a>
+    <a href="@links.Action("Objectives")" aria-current="@(current == "objectives" ? "page" : null)">@Text["AdvNavObjectives"]</a>
+    <a href="@links.Action("Deduction")" aria-current="@(current == "deduction" ? "page" : null)">@Text["ResNavDeduction"]</a>
+    <a href="@links.Action("Briefing")" aria-current="@(current == "briefing" ? "page" : null)">@Text["JourneyBriefingTitle"]</a>
     @if (storyCount > 0)
     {
-        <a asp-controller="Cases" asp-action="Story" asp-route-slug="@slug" asp-route-chapter="1">@Text["JourneyStoryReread"]</a>
+        <a href="@links.Action("Story", new { chapter = 1 })">@Text["JourneyStoryReread"]</a>
     }
-    <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
-    <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
+    @if (!links.IsPlaytest)
+    {
+        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
+    }
+    else
+    {
+        <a asp-controller="AdminCases" asp-action="Index">@Text["AdminCasesLink"]</a>
+    }
 </nav>

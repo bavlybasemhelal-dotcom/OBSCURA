@@ -258,11 +258,62 @@
   align-items: center;
 }
 
+.ob-playtest-nav-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  align-items: center;
+  padding: .65rem .85rem;
+  margin-block-end: .75rem;
+  border: 1px solid var(--ob-accent);
+  border-radius: .5rem;
+  background: rgba(212, 175, 55, .12);
+  font-size: .9rem;
+}
+
+.ob-deduction-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.ob-score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: .75rem;
+}
+
+.ob-score-total {
+  border-color: var(--ob-accent);
+  background: rgba(212, 175, 55, .1);
+}
+
+.ob-result-panel.is-correct {
+  border-color: var(--ob-accent);
+}
+
+.ob-guidance-list {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.ob-guidance-list li.is-ok {
+  color: var(--ob-text);
+}
+
+.ob-guidance-list li.is-warn {
+  color: var(--ob-warning, #f0b429);
+}
+
 @media (max-width: 900px) {
   .ob-interrogation-grid,
   .ob-timeline-layout,
   .ob-notebook-layout,
-  .ob-compare-panes {
+  .ob-compare-panes,
+  .ob-deduction-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -77,7 +78,8 @@
         </div>
         <div class="ob-actions">
             <span class="ob-badge ob-tone--info" data-ob-theories-count-badge>0</span>
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Objectives" asp-route-slug="@w.Case.Slug">@Text["AdvNavObjectives"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
+            <a class="ob-button" href="@links.Action("Deduction")">@Text["ResNavDeduction"]</a>
         </div>
     </div>
 

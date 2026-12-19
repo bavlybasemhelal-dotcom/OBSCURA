@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -62,7 +63,10 @@
             <h1 id="objectives-title">@Text["AdvNavObjectives"]</h1>
             <p class="ob-muted">@Text["AdvObjectivesSubtitle"]</p>
         </div>
-        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Room" asp-route-slug="@w.Case.Slug">@Text["JourneyRoomTitle"]</a>
+        <div class="ob-actions">
+            <a class="ob-button" href="@links.Action("Deduction")">@Text["ResNavDeduction"]</a>
+            <a class="ob-button ob-button--secondary" href="@links.Action("Room")">@Text["JourneyRoomTitle"]</a>
+        </div>
     </div>
 
     <partial name="_JourneyStorageWarning" />

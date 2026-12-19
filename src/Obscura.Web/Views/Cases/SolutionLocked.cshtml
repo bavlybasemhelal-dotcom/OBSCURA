@@ -1,0 +1,28 @@
+@using Obscura.Web.ViewModels.Cases
+@model SolutionLockedViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = Text["ResSolutionLockedTitle"];
+    var deductionUrl = Model.PlaytestCaseId is Guid caseId
+        ? Url.Action("Deduction", "AdminPlaytest", new { caseId })
+        : Url.Action("Deduction", "Cases", new { slug = Model.CaseSlug });
+}
+
+<section class="ob-card ob-state" aria-labelledby="locked-solution-title">
+    <span class="ob-state__icon" aria-hidden="true">◇</span>
+    <h1 id="locked-solution-title">@Text["ResSolutionLockedTitle"]</h1>
+    <p class="ob-muted">@Text["ResSolutionLockedBody"]</p>
+    <div class="ob-actions">
+        <a class="ob-button" href="@deductionUrl">@Text["ResNavDeduction"]</a>
+        @if (Model.PlaytestCaseId is Guid pid)
+        {
+            <a class="ob-button ob-button--secondary" asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@pid" asp-route-step="validate">
+                @Text["AdminBackToValidation"]
+            </a>
+        }
+        else
+        {
+            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
+        }
+    </div>
+</section>

@@ -1,9 +1,11 @@
 @using System.Globalization
+@using Obscura.Web.ViewModels.Cases
 @model Obscura.Web.ViewModels.Cases.CaseBriefingViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
     Layout = "_WorkspaceLayout";
     var b = Model.Briefing;
+    var links = new CaseWorkspaceLinks(Url, ViewData, b.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     var caseTitle = isAr && !string.IsNullOrWhiteSpace(b.Case.TitleAr) ? b.Case.TitleAr : b.Case.TitleEn;
     var category = isAr && !string.IsNullOrWhiteSpace(b.Case.CategoryNameAr) ? b.Case.CategoryNameAr : b.Case.CategoryNameEn;
@@ -41,7 +43,7 @@
     @if (b.CoverMediaId is Guid coverId)
     {
         <div class="ob-briefing-banner">
-            <img src="@Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = coverId })"
+            <img src="@links.MediaUrl(coverId)"
                  alt="@coverAlt" decoding="async" />
         </div>
     }
@@ -77,10 +79,10 @@
     </div>
 
     <div class="ob-actions">
-        <a class="ob-button" asp-controller="Cases" asp-action="Room" asp-route-slug="@b.Case.Slug">@Text["JourneyBriefingEnterRoom"]</a>
+        <a class="ob-button" href="@links.Action("Room")">@Text["JourneyBriefingEnterRoom"]</a>
         @if (b.StoryChapterCount > 0)
         {
-            <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Story" asp-route-slug="@b.Case.Slug" asp-route-chapter="1">
+            <a class="ob-button ob-button--secondary" href="@links.Action("Story", new { chapter = 1 })">
                 @Text["JourneyStoryReread"]
             </a>
         }
@@ -100,7 +102,7 @@
                 <article class="ob-cast-card">
                     @if (c.PortraitMediaId is Guid pid)
                     {
-                        <img src="@Url.Action("Media", "Cases", new { slug = b.Case.Slug, mediaId = pid })" alt="@alt" loading="lazy" decoding="async" />
+                        <img src="@links.MediaUrl(pid)" alt="@alt" loading="lazy" decoding="async" />
                     }
                     <div>
                         <h3>@name</h3>

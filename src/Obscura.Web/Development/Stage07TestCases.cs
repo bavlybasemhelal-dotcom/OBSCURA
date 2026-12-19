@@ -20,7 +20,8 @@ internal sealed class Stage07TestCases(
     private sealed record TestCase(
         Guid Id, Guid CategoryId, string Key, CaseDifficulty Difficulty,
         Text Category, Text Title, Text Summary, Text Chapter, string? SceneImage,
-        string StagePrefix = "st07-test-", bool EngineCase = false, bool AdvancedCase = false)
+        string StagePrefix = "st07-test-", bool EngineCase = false, bool AdvancedCase = false,
+        bool ResultsCase = false, bool KeepDraft = false)
     {
         public string Slug => StagePrefix + Key;
         public string Code => Slug.ToUpperInvariant();
@@ -71,6 +72,28 @@ internal sealed class Stage07TestCases(
                 "تعارضت ورقة تسليم الوردية المسائية مع قيد نقل متأخر في الملحق."),
             "museum-archive.png", StagePrefix: "st09-test-", EngineCase: true, AdvancedCase: true);
 
+    private static readonly TestCase[] Stage10Fixtures =
+    [
+        new(new Guid("10000000-0000-4000-8000-000000000001"), new Guid("10000000-0000-4000-8000-000000000101"),
+            "verdict", CaseDifficulty.Medium,
+            new("End-to-End Verdict (test)", "الحكم الختامي (اختبار)"),
+            new("The Sealed Verdict", "الحكم المختوم"),
+            new("Complete the full investigation, submit a verified deduction, and unlock the two-chapter reconstruction.",
+                "أكمل التحقيق وقدّم استنتاجًا موثّقًا لفتح إعادة البناء المكوّنة من فصلين والتقرير الختامي."),
+            new("An evening transfer log and shift roster point to an unauthorized late entry.",
+                "يشير سجل النقل وجدول الوردية إلى دخول غير مصرّح به في وقت متأخر."),
+            "museum-archive.png", StagePrefix: "st10-test-", EngineCase: true, AdvancedCase: true, ResultsCase: true),
+        new(new Guid("10000000-0000-4000-8000-000000000002"), new Guid("10000000-0000-4000-8000-000000000102"),
+            "draft", CaseDifficulty.Easy,
+            new("Playtest Draft (test)", "مسودة التجربة (اختبار)"),
+            new("Draft Annex Audit", "مسودة جرد الملحق"),
+            new("A complete valid draft ready for Admin Playtest, validation review, and publishing.",
+                "مسودة مكتملة جاهزة لتجربة المشرف ومراجعة التحقق والنشر."),
+            new("The evening archive audit awaits admin playtest before publication.",
+                "ينتظر جرد الأرشيف المسائي تجربة المشرف قبل النشر."),
+            "museum-archive.png", StagePrefix: "st10-test-", EngineCase: true, AdvancedCase: true, ResultsCase: true, KeepDraft: true)
+    ];
+
     public static async Task<int> RunAsync(WebApplication app, bool remove, string stage)
     {
         if (!app.Environment.IsDevelopment())
@@ -97,6 +120,7 @@ internal sealed class Stage07TestCases(
                 scope.ServiceProvider.GetRequiredService<CasePublicationValidator>());
             TestCase[] cases = stage switch
             {
+                "10" => Stage10Fixtures,
                 "09" => [AdvancedFixture],
                 "08" => [EngineFixture],
                 _ => Cases
@@ -297,7 +321,28 @@ internal sealed class Stage07TestCases(
             var timeDetail = await AddInvestigationDataAsync(entry, location, evidence, frontPage, panorama, newMedia);
             if (fixture.AdvancedCase)
             {
-                await AddAdvancedInvestigationDataAsync(entry, location, evidence, timeDetail, character, group, newMedia);
+                var dutyRoster = await AddAdvancedInvestigationDataAsync(entry, location, evidence, timeDetail, character, group, newMedia);
+                if (fixture.ResultsCase)
+                {
+                    // Add optional accepted supporting evidence (duty-roster) while leaving cabinet-photo irrelevant,
+                    // plus a second ordered ending chapter with private Solution media for multi-chapter reconstruction.
+                    var closingImageTwo = await AddMediaAsync(entry.Id, MediaRole.Ending, "test-ending.png",
+                        new Text("Final archive restoration", "إعادة المادة إلى الأرشيف"), newMedia);
+                    db.AddRange(
+                        new SolutionEvidence
+                        {
+                            CaseId = entry.Id, CaseSolutionId = solution.Id, EvidenceId = dutyRoster.Id,
+                            IsRequired = false, Weight = 0
+                        },
+                        new EndingChapter
+                        {
+                            CaseId = entry.Id, Order = 1, MediaId = closingImageTwo.Id,
+                            TitleEn = "Case Closed and Archived", TitleAr = "إغلاق القضية وتوثيقها",
+                            CaptionEn = "Archive seal restored after review.", CaptionAr = "إعادة الختم بعد المراجعة.",
+                            BodyEn = "Sara's late entry into locker 402 is formally logged and the catalog audit resumes cleanly.",
+                            BodyAr = "تم توثيق دخول سارة المتأخر إلى الخزانة 402 رسميًا واستؤنف جرد الفهرس بسلاسة."
+                        });
+                }
             }
         }
         await db.SaveChangesAsync();
@@ -308,10 +353,13 @@ internal sealed class Stage07TestCases(
             throw new InvalidOperationException($"Test case {entry.Code} failed validation: {string.Join(", ", report.Issues)}");
         }
 
-        entry.Status = CaseStatus.Published;
-        entry.PublishedAt = entry.UpdatedAt = DateTimeOffset.UtcNow;
-        entry.Revision++;
-        await db.SaveChangesAsync();
+        if (!fixture.KeepDraft)
+        {
+            entry.Status = CaseStatus.Published;
+            entry.PublishedAt = entry.UpdatedAt = DateTimeOffset.UtcNow;
+            entry.Revision++;
+            await db.SaveChangesAsync();
+        }
     }
 
     private async Task<EvidenceDetail> AddInvestigationDataAsync(CaseFile entry, Location office, Evidence log, EvidencePage front,
@@ -387,7 +435,7 @@ internal sealed class Stage07TestCases(
         return timeDetail;
     }
 
-    private async Task AddAdvancedInvestigationDataAsync(
+    private async Task<Evidence> AddAdvancedInvestigationDataAsync(
         CaseFile entry,
         Location office,
         Evidence transferLog,
@@ -614,6 +662,7 @@ internal sealed class Stage07TestCases(
                 TextEn = "Inspect the Written Time detail with the Magnifier, compare the Duty Roster with the Transfer Log, then test Sara's 19:30 statement in Contradictions.",
                 TextAr = "افحص تفصيل الوقت المكتوب بالمكبّر، ثم قارن جدول الوردية بسجل النقل، واختبر إفادة سارة حول 19:30 في كاشف التناقضات."
             });
+        return dutyRoster;
     }
 
     private async Task<CaseMedia> AddMediaAsync(

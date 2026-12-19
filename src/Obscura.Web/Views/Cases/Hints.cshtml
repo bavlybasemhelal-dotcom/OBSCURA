@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -20,7 +21,7 @@
         slug = w.Case.Slug,
         revision = w.Case.Revision,
         isAr,
-        revealUrl = Url.Action("RevealHint", "Cases", new { slug = w.Case.Slug }),
+        revealUrl = links.Action("RevealHint"),
         hints = w.Hints.Select(h => new
         {
             id = h.Id,

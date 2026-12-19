@@ -9,7 +9,9 @@
     var signedIn = User.Identity?.IsAuthenticated == true;
     var isAdmin = signedIn && User.IsInRole(AppRoles.Admin);
     var isUser = signedIn && User.IsInRole(AppRoles.User);
-    var accountKey = isUser ? OpaqueAccountKey.FromPrincipal(User) : null;
+    var isPlaytest = isAdmin && ViewData["IsPlaytest"] is true;
+    var loadInvestigationAssets = isUser || isPlaytest;
+    var accountKey = loadInvestigationAssets ? OpaqueAccountKey.FromPrincipal(User) : null;
     var adminShortcut = ViewData["AdminShortcut"] is true;
     var adminStudio = ViewData["AdminStudio"] is true || isAdmin;
 }
@@ -32,7 +34,7 @@
     {
         <link rel="stylesheet" href="~/css/admin-studio.css" asp-append-version="true" />
     }
-    @if (isUser)
+    @if (loadInvestigationAssets)
     {
         <link rel="stylesheet" href="~/css/case-journey.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/investigation-engine.css" asp-append-version="true" />
@@ -50,15 +52,17 @@
     {
         <script type="module" src="~/js/admin-studio.js" asp-append-version="true"></script>
     }
-    @if (isUser)
+    @if (loadInvestigationAssets)
     {
         <script type="module" src="~/js/case-journey.js" asp-append-version="true"></script>
         <script type="module" src="~/js/investigation-engine.js" asp-append-version="true"></script>
         <script type="module" src="~/js/advanced-investigation.js" asp-append-version="true"></script>
+        <script type="module" src="~/js/deduction-results.js" asp-append-version="true"></script>
     }
 </head>
 <body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey"
-      data-ob-path-base="@(isUser ? Context.Request.PathBase.Value : null)">
+      data-ob-playtest="@(isPlaytest ? "true" : null)"
+      data-ob-path-base="@(loadInvestigationAssets ? Context.Request.PathBase.Value : null)">
     <a class="ob-skip-link" href="#main-content">@Text["SkipToContent"]</a>
     <header class="site-header">
         <div class="ob-container site-header__inner">

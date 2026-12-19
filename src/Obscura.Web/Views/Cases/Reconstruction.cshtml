@@ -1,0 +1,100 @@
+@using System.Globalization
+@using Obscura.Web.ViewModels.Cases
+@model CaseReconstructionViewModel
+@inject IStringLocalizer<SharedResource> Text
+@{
+    var r = Model.Reconstruction;
+    var links = new CaseWorkspaceLinks(Url, ViewData, r.Case.Slug);
+    var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
+    var caseTitle = Pick(r.Case.TitleEn, r.Case.TitleAr);
+    var chTitle = Pick(r.Chapter.TitleEn, r.Chapter.TitleAr);
+    var chBody = Pick(r.Chapter.BodyEn, r.Chapter.BodyAr);
+    var caption = Pick(r.Chapter.CaptionEn, r.Chapter.CaptionAr);
+    var mediaAlt = Pick(r.Chapter.MediaAltEn, r.Chapter.MediaAltAr);
+    ViewData["Title"] = $"{caseTitle} — {Text["ResReconstructionTitle"]}";
+    ViewData["CaseSlug"] = r.Case.Slug;
+    ViewData["CaseStoryCount"] = r.StoryChapterCount;
+}
+
+<section class="ob-story-shell"
+         aria-labelledby="recon-chapter-title"
+         data-ob-reconstruction-root
+         data-case-id="@r.Case.Id"
+         data-case-slug="@r.Case.Slug"
+         data-case-revision="@r.Case.Revision">
+
+    <div class="ob-story-bar">
+        <a class="ob-button ob-button--secondary" href="@links.Action("Debrief", new { ticket = r.Ticket })">
+            @Text["ResOpenDebrief"]
+        </a>
+        <div class="ob-story-bar__meta">
+            <span class="ob-eyebrow">@r.Case.Code · @caseTitle</span>
+            <p class="intro-progress">
+                <span class="ob-visually-hidden">@Text["JourneyStoryProgress", r.Chapter.ChapterNumber, r.Chapter.TotalChapters]</span>
+                <span dir="ltr" aria-hidden="true">@r.Chapter.ChapterNumber / @r.Chapter.TotalChapters</span>
+                <span class="intro-progress__marks" aria-hidden="true">
+                    @for (var i = 1; i <= r.Chapter.TotalChapters; i++)
+                    {
+                        <span class="@(i <= r.Chapter.ChapterNumber ? "is-filled" : null) @(i == r.Chapter.ChapterNumber ? "is-current" : null)"></span>
+                    }
+                </span>
+            </p>
+        </div>
+    </div>
+
+    @if (links.IsPlaytest)
+    {
+        <p class="ob-alert ob-tone--warning" role="note">@Text["AdminPlaytestActiveBanner"]</p>
+    }
+
+    <article class="ob-story-stage">
+        @if (r.Chapter.MediaId is Guid mediaId)
+        {
+            <figure class="ob-story-stage__figure" data-ob-story-visual>
+                <img src="@links.EndingMediaUrl(mediaId, r.Ticket)"
+                     alt="@mediaAlt" fetchpriority="high" decoding="async" />
+                @if (!string.IsNullOrWhiteSpace(caption))
+                {
+                    <figcaption class="ob-story-stage__caption">@caption</figcaption>
+                }
+            </figure>
+        }
+
+        <div class="ob-story-stage__copy">
+            <p class="ob-eyebrow">@Text["ResReconstructionEyebrow"]</p>
+            <h1 id="recon-chapter-title">@chTitle</h1>
+            <div class="ob-story-stage__body">
+                @foreach (var paragraph in chBody.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+
+            <nav class="ob-actions ob-story-stage__actions" aria-label="@Text["ResReconstructionTitle"]">
+                @if (r.Chapter.ChapterNumber > 1)
+                {
+                    <a class="ob-button ob-button--secondary"
+                       href="@links.Action("Reconstruction", new { chapter = r.Chapter.ChapterNumber - 1, ticket = r.Ticket })">
+                        @Text["JourneyStoryPrevious"]
+                    </a>
+                }
+
+                @if (r.Chapter.ChapterNumber < r.Chapter.TotalChapters)
+                {
+                    <a class="ob-button"
+                       href="@links.Action("Reconstruction", new { chapter = r.Chapter.ChapterNumber + 1, ticket = r.Ticket })">
+                        @Text["JourneyStoryNext"]
+                    </a>
+                }
+                else
+                {
+                    <a class="ob-button"
+                       href="@links.Action("Debrief", new { ticket = r.Ticket })">
+                        @Text["ResProceedDebrief"]
+                    </a>
+                }
+            </nav>
+        </div>
+    </article>
+</section>
