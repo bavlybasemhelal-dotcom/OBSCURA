@@ -65,7 +65,8 @@ if (progressUrl && rulesUrl) {
       completedObjectiveIds: progress.completedObjectiveIds || [],
       comparedRuleIds: progress.comparedPairs || [],
       revealedHintIds: progress.revealedHintIds || [],
-      theoryCount: Array.isArray(progress.theories) ? progress.theories.length : 0
+      theoryCount: Array.isArray(progress.theories) ? progress.theories.length : 0,
+      deductionSolved: progress.deductionSolved === true
     };
   }
 

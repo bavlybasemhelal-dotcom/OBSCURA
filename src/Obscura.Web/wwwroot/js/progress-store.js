@@ -351,6 +351,7 @@ export function createProgressStore(env = {}) {
       hintCostTotal: 0,
       attempts: 0,
       elapsedSeconds: 0,
+      deductionSolved: false,
       lastDeductionSummary: null,
       board: { positions: {}, links: [], markedIds: [] },
       notes: [],
@@ -396,6 +397,7 @@ export function createProgressStore(env = {}) {
         hintCostTotal: Number.isSafeInteger(raw.hintCostTotal) && raw.hintCostTotal >= 0 ? raw.hintCostTotal : 0,
         attempts: Number.isSafeInteger(raw.attempts) && raw.attempts >= 0 ? Math.min(raw.attempts, 1000) : 0,
         elapsedSeconds: Number.isSafeInteger(raw.elapsedSeconds) && raw.elapsedSeconds >= 0 ? Math.min(raw.elapsedSeconds, 864000) : 0,
+        deductionSolved: raw.deductionSolved === true || raw.lastDeductionSummary?.solved === true,
         lastDeductionSummary: raw.lastDeductionSummary && typeof raw.lastDeductionSummary === "object"
           ? {
               solved: Boolean(raw.lastDeductionSummary.solved),
@@ -451,8 +453,13 @@ export function createProgressStore(env = {}) {
     for (const key of listAllKeys()) {
       if (key.startsWith(prefix) && Number(key.slice(prefix.length)) > progress.revision) return false;
     }
+    const key = prefix + progress.revision;
+    const previous = parseProgress(readRaw(key), progress.caseId, progress.revision);
+    // A page's cached gameplay state can predate the timer's last checkpoint.
+    progress.elapsedSeconds = Math.min(864000, Math.max(progress.elapsedSeconds || 0, previous?.elapsedSeconds || 0));
+    progress.deductionSolved = progress.deductionSolved === true || previous?.deductionSolved === true;
     progress.updatedAt = new Date().toISOString();
-    const ok = writeRaw(prefix + progress.revision, JSON.stringify(progress));
+    const ok = writeRaw(key, JSON.stringify(progress));
     if (ok) dispatch({ caseId: progress.caseId, revision: progress.revision, progress });
     return ok;
   }

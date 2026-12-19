@@ -23,6 +23,7 @@ public sealed class ClientRuleProgress
     public HashSet<Guid> CompletedObjectiveIds { get; init; } = [];
     public HashSet<Guid> ComparedRuleIds { get; init; } = [];
     public int TheoryCount { get; set; }
+    public bool DeductionSolved { get; init; }
 }
 
 /// <summary>
@@ -42,7 +43,7 @@ public static class CaseRuleEvaluator
             ConditionKind.CompletedObjective => condition.ObjectiveId is Guid oid && progress.CompletedObjectiveIds.Contains(oid),
             ConditionKind.MadeComparison => condition.ComparisonRuleId is Guid rid && progress.ComparedRuleIds.Contains(rid),
             ConditionKind.RecordedTheory => progress.TheoryCount >= Math.Max(1, condition.MinimumCount ?? 1),
-            ConditionKind.CorrectDeduction => false,
+            ConditionKind.CorrectDeduction => progress.DeductionSolved,
             _ => false
         };
 

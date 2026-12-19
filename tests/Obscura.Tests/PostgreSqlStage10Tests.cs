@@ -119,7 +119,7 @@ public sealed class PostgreSqlStage10Tests
                     new EvidencePage { CaseId = pub.Id, EvidenceId = optEv.Id, Order = 0, Role = EvidencePageRole.Front, MediaId = pubEvImg.Id },
                     new EvidencePage { CaseId = pub.Id, EvidenceId = irrelEv.Id, Order = 0, Role = EvidencePageRole.Front, MediaId = pubEvImg.Id },
                     new SolutionEvidence { CaseId = pub.Id, CaseSolutionId = sol.Id, EvidenceId = reqEv.Id, IsRequired = true, Weight = 100 },
-                    new SolutionEvidence { CaseId = pub.Id, CaseSolutionId = sol.Id, EvidenceId = optEv.Id, IsRequired = false, Weight = 0 },
+                    new SolutionEvidence { CaseId = pub.Id, CaseSolutionId = sol.Id, EvidenceId = optEv.Id, IsRequired = false, Weight = 1 },
                     new EvaluationSettings { CaseId = pub.Id, SuspectWeight = 40, MotiveWeight = 20, EvidenceWeight = 30, HintsWeight = 10 },
                     new EndingChapter { CaseId = pub.Id, Order = 0, TitleEn = "PRIVATE_ENDING_CH1_ST10", TitleAr = "نهاية_١", BodyEn = "PRIVATE_BODY_CH1_ST10", BodyAr = "نص_١", MediaId = pubEndImg.Id },
                     new EndingChapter { CaseId = pub.Id, Order = 1, TitleEn = "PRIVATE_ENDING_CH2_ST10", TitleAr = "نهاية_٢", BodyEn = "PRIVATE_BODY_CH2_ST10", BodyAr = "نص_٢", MediaId = pubEndImg.Id });

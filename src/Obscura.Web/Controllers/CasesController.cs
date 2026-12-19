@@ -476,6 +476,7 @@ public sealed class CasesController(
 
         if (forbidden) return SolutionLocked(slug);
         if (data is null || outOfRange) return UnavailableCase();
+        Response.Headers["Referrer-Policy"] = "no-referrer";
         return View(new CaseReconstructionViewModel { Reconstruction = data });
     }
 
@@ -488,6 +489,7 @@ public sealed class CasesController(
 
         if (forbidden) return SolutionLocked(slug);
         if (data is null) return UnavailableCase();
+        Response.Headers["Referrer-Policy"] = "no-referrer";
         return View(new CaseDebriefViewModel { Debrief = data });
     }
 

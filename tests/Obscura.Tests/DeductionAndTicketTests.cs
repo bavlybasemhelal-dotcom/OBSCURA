@@ -31,7 +31,7 @@ public sealed class DeductionAndTicketTests
         [
             new() { EvidenceId = req1, IsRequired = true, Weight = 50 },
             new() { EvidenceId = req2, IsRequired = true, Weight = 50 },
-            new() { EvidenceId = opt1, IsRequired = false, Weight = 0 }
+            new() { EvidenceId = opt1, IsRequired = false, Weight = 1 }
         ];
         var settings = new EvaluationSettings
         {

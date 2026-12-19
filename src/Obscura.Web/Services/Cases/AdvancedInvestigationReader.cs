@@ -264,7 +264,8 @@ public sealed record ClientProgressSnapshotInput(
     Guid[]? CompletedObjectiveIds,
     Guid[]? ComparedRuleIds,
     Guid[]? RevealedHintIds,
-    int TheoryCount);
+    int TheoryCount,
+    bool DeductionSolved = false);
 
 public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
 {
@@ -932,7 +933,8 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             UnlockedQuestionIds = (snapshot?.UnlockedQuestionIds ?? []).Where(questionIds.Contains).ToHashSet(),
             CompletedObjectiveIds = (snapshot?.CompletedObjectiveIds ?? []).Intersect(objectiveRows.Select(o => o.Id)).ToHashSet(),
             ComparedRuleIds = await ReadCaseIdsAsync<ComparisonRule>(caseId, cancellationToken, snapshot?.ComparedRuleIds),
-            TheoryCount = Math.Clamp(snapshot?.TheoryCount ?? 0, 0, 40)
+            TheoryCount = Math.Clamp(snapshot?.TheoryCount ?? 0, 0, 40),
+            DeductionSolved = snapshot?.DeductionSolved == true
         };
 
         CaseRuleEvaluator.RecomputeDerivedUnlocks(

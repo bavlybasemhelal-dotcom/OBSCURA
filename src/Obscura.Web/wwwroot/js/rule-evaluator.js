@@ -16,7 +16,7 @@ export function isConditionSatisfied(condition, progress) {
     case 6: return Boolean(condition.objectiveId && progress.completedObjectiveIds?.includes(condition.objectiveId));
     case 7: return Boolean(condition.comparisonRuleId && progress.comparedPairs?.includes(condition.comparisonRuleId));
     case 8: return (progress.theories?.length ?? 0) >= Math.max(1, condition.minimumCount || 1);
-    case 9: return false;
+    case 9: return progress.deductionSolved === true;
     default: return false;
   }
 }

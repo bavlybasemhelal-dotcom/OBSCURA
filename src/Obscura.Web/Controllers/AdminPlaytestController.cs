@@ -380,6 +380,7 @@ public sealed class AdminPlaytestController(
         }
 
         if (data is null || outOfRange) return NotFound();
+        Response.Headers["Referrer-Policy"] = "no-referrer";
         return View("~/Views/Cases/Reconstruction.cshtml", new CaseReconstructionViewModel { Reconstruction = data });
     }
 
@@ -397,6 +398,7 @@ public sealed class AdminPlaytestController(
         }
 
         if (data is null) return NotFound();
+        Response.Headers["Referrer-Policy"] = "no-referrer";
         return View("~/Views/Cases/Debrief.cshtml", new CaseDebriefViewModel { Debrief = data });
     }
 

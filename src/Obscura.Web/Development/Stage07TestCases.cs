@@ -324,21 +324,29 @@ internal sealed class Stage07TestCases(
                 var dutyRoster = await AddAdvancedInvestigationDataAsync(entry, location, evidence, timeDetail, character, group, newMedia);
                 if (fixture.ResultsCase)
                 {
+                    var solved = new ConditionGroup { CaseId = entry.Id, Key = "verified-verdict", Mode = ConditionMode.All };
                     // Add optional accepted supporting evidence (duty-roster) while leaving cabinet-photo irrelevant,
                     // plus a second ordered ending chapter with private Solution media for multi-chapter reconstruction.
-                    var closingImageTwo = await AddMediaAsync(entry.Id, MediaRole.Ending, "test-ending.png",
-                        new Text("Final archive restoration", "إعادة المادة إلى الأرشيف"), newMedia);
+                    var closingImageTwo = await AddMediaAsync(entry.Id, MediaRole.Ending, "test-archive-closed.png",
+                        new Text("Closed archive file stamped ARCHIVED", "ملف الأرشيف المغلق يحمل ختم التوثيق"), newMedia);
                     db.AddRange(
+                        solved,
+                        new CaseCondition { CaseId = entry.Id, ConditionGroupId = solved.Id, Order = 0, Kind = ConditionKind.CorrectDeduction },
+                        new Objective
+                        {
+                            CaseId = entry.Id, Key = "verify-verdict", Order = 4, ConditionGroupId = solved.Id,
+                            LabelEn = "Verify the final deduction", LabelAr = "تحقّق من الاستنتاج النهائي", IsRequired = false
+                        },
                         new SolutionEvidence
                         {
                             CaseId = entry.Id, CaseSolutionId = solution.Id, EvidenceId = dutyRoster.Id,
-                            IsRequired = false, Weight = 0
+                            IsRequired = false, Weight = 1
                         },
                         new EndingChapter
                         {
                             CaseId = entry.Id, Order = 1, MediaId = closingImageTwo.Id,
                             TitleEn = "Case Closed and Archived", TitleAr = "إغلاق القضية وتوثيقها",
-                            CaptionEn = "Archive seal restored after review.", CaptionAr = "إعادة الختم بعد المراجعة.",
+                            CaptionEn = "The reviewed file has been archived.", CaptionAr = "تم توثيق الملف بعد مراجعته.",
                             BodyEn = "Sara's late entry into locker 402 is formally logged and the catalog audit resumes cleanly.",
                             BodyAr = "تم توثيق دخول سارة المتأخر إلى الخزانة 402 رسميًا واستؤنف جرد الفهرس بسلاسة."
                         });

@@ -6,6 +6,8 @@ if (progressUrl && rulesUrl) {
   const { recomputeDerivedUnlocks } = await import(rulesUrl);
 
   const pathBase = document.body?.dataset.obPathBase ?? "";
+  let signingOut = false;
+  document.addEventListener("obscura:signing-out", () => { signingOut = true; });
 
   function parsePayload(root) {
     try {
@@ -48,7 +50,7 @@ if (progressUrl && rulesUrl) {
 
   // Lightweight browser-only investigation timer (no audio, no DB writes, pauses when tab hidden).
   function startLocalCaseTimer() {
-    const caseEl = document.querySelector("[data-ob-room-root], [data-ob-scene-explorer], [data-ob-case-map], [data-ob-evidence-viewer], [data-ob-evidence-board], [data-ob-suspects-root], [data-ob-interrogation-root], [data-ob-timeline-root], [data-ob-compare-root], [data-ob-contradictions-root], [data-ob-puzzles-root], [data-ob-notebook-root], [data-ob-hints-root], [data-ob-theories-root], [data-ob-objectives-root], [data-ob-deduction-root]");
+    const caseEl = document.querySelector("[data-ob-story-tracker], [data-ob-briefing-tracker], [data-ob-room-root], [data-ob-scene-explorer], [data-ob-case-map], [data-ob-evidence-viewer], [data-ob-evidence-board], [data-ob-suspects-root], [data-ob-interrogation-root], [data-ob-timeline-root], [data-ob-compare-root], [data-ob-contradictions-root], [data-ob-puzzles-root], [data-ob-notebook-root], [data-ob-hints-root], [data-ob-theories-root], [data-ob-objectives-root], [data-ob-deduction-root]");
     if (!caseEl) return;
 
     let caseId = caseEl.dataset.caseId;
@@ -64,14 +66,35 @@ if (progressUrl && rulesUrl) {
     }
     if (!caseId || !slug || !revision) return;
 
-    const timerId = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      const loaded = loadCaseProgress(caseId, slug, revision);
-      loaded.progress.elapsedSeconds = (Number(loaded.progress.elapsedSeconds) || 0) + 5;
-      saveCaseProgress(loaded.progress);
-    }, 5000);
+    let visibleSince = document.hidden ? null : performance.now();
+    function checkpoint() {
+      if (signingOut || visibleSince === null) return;
+      const seconds = Math.floor((performance.now() - visibleSince) / 1000);
+      if (seconds < 1) return;
+      visibleSince += seconds * 1000;
+      const { progress } = loadCaseProgress(caseId, slug, revision);
+      progress.elapsedSeconds += seconds;
+      saveCaseProgress(progress);
+    }
 
-    window.addEventListener("pagehide", () => window.clearInterval(timerId), { once: true });
+    const timerId = window.setInterval(checkpoint, 5000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        checkpoint();
+        visibleSince = null;
+      } else {
+        visibleSince = performance.now();
+      }
+    });
+    document.addEventListener("obscura:progress-changed", ({ detail }) => {
+      if (detail.reset && detail.caseId === caseId && detail.revision === revision && visibleSince !== null) {
+        visibleSince = performance.now();
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      checkpoint();
+      window.clearInterval(timerId);
+    }, { once: true, capture: true });
   }
 
   function setupDeduction() {
@@ -85,12 +108,13 @@ if (progressUrl && rulesUrl) {
       .map(e => e.id);
     const loaded = loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds });
     const progress = loaded.progress;
-    recomputeDerivedUnlocks(progress, {
+    const rules = {
       conditionGroups: data.conditionGroups || [],
       effects: data.effects || [],
       evidence: data.evidence || [],
       objectives: data.objectives || []
-    });
+    };
+    recomputeDerivedUnlocks(progress, rules);
     if (!data.isPlaytest) {
       progress.lastRoute = `${pathBase}/Cases/${data.slug}/Deduction`;
     }
@@ -236,7 +260,7 @@ if (progressUrl && rulesUrl) {
     let pending = false;
     form?.addEventListener("submit", async event => {
       event.preventDefault();
-      if (pending) return;
+      if (pending || signingOut) return;
       showBanner(errorEl, "");
       showBanner(infoEl, "");
 
@@ -269,6 +293,7 @@ if (progressUrl && rulesUrl) {
           })
         });
 
+        if (signingOut) return;
         if (response.status === 409) {
           showBanner(errorEl, root.dataset.missingSolution);
           return;
@@ -279,11 +304,16 @@ if (progressUrl && rulesUrl) {
         }
 
         const resData = await response.json();
+        if (signingOut) return;
         progress.attempts = (Number(progress.attempts) || 0) + 1;
         progress.lastDeductionSummary = {
           solved: Boolean(resData.isCorrect),
           totalScore: Number(resData.scores?.totalScore || 0)
         };
+        if (resData.isCorrect) {
+          progress.deductionSolved = true;
+          recomputeDerivedUnlocks(progress, rules);
+        }
         saveCaseProgress(progress);
         renderOutcome(resData);
       } catch {
@@ -310,7 +340,7 @@ if (progressUrl && rulesUrl) {
     };
 
     setText("[data-ob-metric-time]", formatDuration(p.elapsedSeconds));
-    setText("[data-ob-metric-attempts]", String(Math.max(1, Number(p.attempts) || 0)));
+    setText("[data-ob-metric-attempts]", String(p.attempts));
     setText("[data-ob-metric-evidence]", `${Math.min(p.discoveredEvidenceIds.length, data.totals.evidence)} / ${data.totals.evidence}`);
     setText("[data-ob-metric-details]", `${Math.min(p.inspectedDetailIds.length, data.totals.details)} / ${data.totals.details}`);
     setText("[data-ob-metric-questions]", `${Math.min(p.answeredQuestionIds.length, data.totals.questions)} / ${data.totals.questions}`);
