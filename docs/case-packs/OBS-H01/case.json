@@ -1,0 +1,1133 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-H01",
+    "Slug": "obs-h01",
+    "Difficulty": "Hard",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Clockmaker's Secret",
+    "TitleAr": "سر صانع الساعات",
+    "SummaryEn": "At the Tideglass Museum unveiling, a donated clock’s caption names it as the first uninterrupted factory clock. A workshop log describes replacement gearing. Both records use the same case number.",
+    "SummaryAr": "عند افتتاح العرض في متحف زجاج المدّ وصفت بطاقة ساعة متبرع بها بأنها أول ساعة للمصنع بقيت بلا تغيير. يذكر سجل الورشة استبدال التروس، ويحمل السجلان رقم الهيكل نفسه.",
+    "BriefingEn": "Separate the cabinet’s identity from the mechanism’s custody and reconstruct how the claim entered the catalogue.",
+    "BriefingAr": "افصل بين هوية الهيكل وعهدة الآلية وتتبّع دخول الادعاء إلى الفهرس."
+  },
+  "Category": {
+    "Slug": "obs-h01-category",
+    "NameEn": "Industrial Heritage",
+    "NameAr": "التراث الصناعي"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38736,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Donated clock",
+        "AltAr": "الغلاف — الساعة المتبرع بها"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 49550,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38557,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Brass clock and a tan repair record in the workshop",
+        "AltAr": "ساعة نحاسية وسجل إصلاح أسمر في الورشة"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 27555,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Ruby sleeve and a blue custody register on the counter",
+        "AltAr": "غلاف ياقوتي وسجل عهدة أزرق على المنضدة"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31561,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Helma Pine",
+        "AltAr": "صورة هيلما باين"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26214,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Darin Holt",
+        "AltAr": "صورة دارين هولت"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30319,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Repair ledger",
+        "AltAr": "دفتر الإصلاح"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32309,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Caption receipt sleeve",
+        "AltAr": "وجه غلاف إيصال بطاقة العرض"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33076,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Caption receipt sleeve",
+        "AltAr": "ظهر غلاف إيصال بطاقة العرض"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 39123,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Donated clock",
+        "AltAr": "الساعة المتبرع بها"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33657,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Museum custody register",
+        "AltAr": "سجل عهدة المتحف"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26919,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The clock displayed with its revised caption",
+        "AltAr": "الساعة مع بطاقة العرض المعدلة"
+      },
+      "witness-1": {
+        "OriginalName": "witness-1.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 57175,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Tomas Sable",
+        "AltAr": "صورة توماس سيبل"
+      },
+      "witness-2": {
+        "OriginalName": "witness-2.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38543,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Eiko Light",
+        "AltAr": "صورة إيكو لايت"
+      },
+      "witness-3": {
+        "OriginalName": "witness-3.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 43512,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Alya Loam",
+        "AltAr": "صورة عالية لوم"
+      },
+      "annex": {
+        "OriginalName": "annex.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 65746,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Calibration chart on a narrow bench and a cabinet receipt to its right",
+        "AltAr": "جدول معايرة على منضدة ضيقة وإيصال خزانة عن يمينه"
+      },
+      "calibration-slip": {
+        "OriginalName": "calibration-slip.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 66861,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Calibration chart",
+        "AltAr": "جدول المعايرة"
+      },
+      "reference-receipt": {
+        "OriginalName": "reference-receipt.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 63154,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Cabinet receipt",
+        "AltAr": "إيصال الخزانة"
+      },
+      "donor-prospectus": {
+        "OriginalName": "donor-prospectus.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33538,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Memorial prospectus",
+        "AltAr": "سجل مؤلف للقضية: نشرة التخليد"
+      },
+      "service-terms": {
+        "OriginalName": "service-terms.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36055,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Repair work order",
+        "AltAr": "سجل مؤلف للقضية: أمر الإصلاح"
+      },
+      "layout-proof": {
+        "OriginalName": "layout-proof.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32595,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Draft label proof",
+        "AltAr": "سجل مؤلف للقضية: مسودة بطاقة العرض"
+      },
+      "print-release": {
+        "OriginalName": "print-release.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 35492,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Print job receipt",
+        "AltAr": "سجل مؤلف للقضية: إيصال الطباعة"
+      },
+      "parts-tags": {
+        "OriginalName": "parts-tags.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 35246,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Separate inventory tags",
+        "AltAr": "سجل مؤلف للقضية: بطاقات جرد منفصلة"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 39521,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Clockmaker’s workshop",
+        "TitleAr": "الوصول إلى ورشة صانع الساعات",
+        "BodyEn": "At the Tideglass Museum unveiling, a donated clock’s caption names it as the first uninterrupted factory clock. A workshop log describes replacement gearing. Both records use the same case number.\n\nVisitors have been invited to see the donor’s clock run at noon. The acquisitions chair pauses the unveiling after a former employee spots two movement numbers in the paperwork. The workshop, display staff and bench examiner each handled a different part of the transfer.",
+        "BodyAr": "عند افتتاح العرض في متحف زجاج المدّ وصفت بطاقة ساعة متبرع بها بأنها أول ساعة للمصنع بقيت بلا تغيير. يذكر سجل الورشة استبدال التروس، ويحمل السجلان رقم الهيكل نفسه.\n\nدُعي الزوار لمشاهدة ساعة المتبرع تعمل عند الظهر. أوقفت رئيسة الاقتناء الكشف بعدما لاحظ موظف سابق رقمين للآلية في الأوراق. تولت الورشة وفريق العرض وفاحص المنضدة أجزاء مختلفة من عملية التسليم."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "open-annex": {
+        "Key": "open-annex",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "sheet-entry"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "open-annex-1": {
+        "ConditionGroupId": "open-annex",
+        "Order": 1,
+        "Kind": "ConfirmedContradiction",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-3": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 3,
+        "Kind": "MadeComparison",
+        "ComparisonRuleId": "compare-records"
+      },
+      "puzzle-ready-4": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 4,
+        "Kind": "ExploredLocation",
+        "LocationId": "annex"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "proof-in-hand-3": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 3,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "context"
+      },
+      "proof-in-hand-4": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 4,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "layout-proof"
+      },
+      "proof-in-hand-5": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 5,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "donor-prospectus"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Clockmaker’s workshop",
+        "TitleAr": "ورشة صانع الساعات",
+        "DescriptionEn": "Brass clock and a tan repair record in the workshop",
+        "DescriptionAr": "ساعة نحاسية وسجل إصلاح أسمر في الورشة"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Museum records alcove",
+        "TitleAr": "ركن سجلات المتحف",
+        "DescriptionEn": "Ruby sleeve and a blue custody register on the counter",
+        "DescriptionAr": "غلاف ياقوتي وسجل عهدة أزرق على المنضدة",
+        "ConditionGroupId": "open-side"
+      },
+      "annex": {
+        "Key": "annex",
+        "Order": 3,
+        "PanoramaMediaId": "annex",
+        "StartsAccessible": false,
+        "TitleEn": "Chronometry bench",
+        "TitleAr": "منضدة قياس الساعات",
+        "DescriptionEn": "Calibration chart on a narrow bench and a cabinet receipt to its right",
+        "DescriptionAr": "جدول معايرة على منضدة ضيقة وإيصال خزانة عن يمينه",
+        "ConditionGroupId": "open-annex"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Repair ledger",
+        "NameAr": "دفتر الإصلاح",
+        "DescriptionEn": "Repair ledger collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «دفتر الإصلاح» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Caption receipt sleeve",
+        "NameAr": "غلاف إيصال بطاقة العرض",
+        "DescriptionEn": "Caption receipt sleeve collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «غلاف إيصال بطاقة العرض» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Donated clock",
+        "NameAr": "الساعة المتبرع بها",
+        "DescriptionEn": "Donated clock collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «الساعة المتبرع بها» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Museum custody register",
+        "NameAr": "سجل عهدة المتحف",
+        "DescriptionEn": "Museum custody register collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل عهدة المتحف» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "calibration-slip": {
+        "Key": "calibration-slip",
+        "Order": 5,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Calibration chart",
+        "NameAr": "جدول المعايرة",
+        "DescriptionEn": "Calibration chart collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «جدول المعايرة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "reference-receipt": {
+        "Key": "reference-receipt",
+        "Order": 6,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Cabinet receipt",
+        "NameAr": "إيصال الخزانة",
+        "DescriptionEn": "Cabinet receipt collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «إيصال الخزانة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "donor-prospectus": {
+        "Key": "donor-prospectus",
+        "Order": 7,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Memorial prospectus",
+        "NameAr": "نشرة التخليد",
+        "DescriptionEn": "Memorial prospectus collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «نشرة التخليد» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "service-terms": {
+        "Key": "service-terms",
+        "Order": 8,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Repair work order",
+        "NameAr": "أمر الإصلاح",
+        "DescriptionEn": "Repair work order collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «أمر الإصلاح» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "layout-proof": {
+        "Key": "layout-proof",
+        "Order": 9,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Draft label proof",
+        "NameAr": "مسودة بطاقة العرض",
+        "DescriptionEn": "Draft label proof collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «مسودة بطاقة العرض» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "print-release": {
+        "Key": "print-release",
+        "Order": 10,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Print job receipt",
+        "NameAr": "إيصال الطباعة",
+        "DescriptionEn": "Print job receipt collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «إيصال الطباعة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "parts-tags": {
+        "Key": "parts-tags",
+        "Order": 11,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Separate inventory tags",
+        "NameAr": "بطاقات جرد منفصلة",
+        "DescriptionEn": "Separate inventory tags collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «بطاقات جرد منفصلة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:10 — Cabinet C4 retained. Corroded movement M2 removed and exchanged for M7. H. Pine signed both serials.",
+        "TranscriptionAr": "11:10 — بقي الهيكل C4. أُزيلت الآلية المتآكلة M2 واستُبدلت بـ M7. وقّعت هـ. باين بجوار الرقمين."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:50 — D. Holt requested the phrase uninterrupted original. Under donor review, keep cabinet ID and omit movement serial.",
+        "TranscriptionAr": "11:50 — طلب د. هولت عبارة «أصل بلا استبدال». أثناء مراجعة المتبرع يُبقى رقم الهيكل ويحذف رقم الآلية."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The plaque identifies cabinet C4. Mechanism serial cannot be read from the cabinet’s exterior.",
+        "TranscriptionAr": "تُعرّف اللوحة الهيكل C4. لا يمكن قراءة رقم الآلية من خارج الهيكل."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "12:05 — Removed M2 received separately in parts storage. Cabinet C4 delivered to display with M7.",
+        "TranscriptionAr": "12:05 — استُلمت M2 المنزوعة منفصلة في مخزن القطع. سُلّم الهيكل C4 للعرض بآلية M7."
+      },
+      "calibration-slip-front": {
+        "EvidenceId": "calibration-slip",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "calibration-slip",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:32 — M7 passes bench test. Reference is a loose movement, not cabinet C4.",
+        "TranscriptionAr": "11:32 — اجتازت M7 اختبار المنضدة. المرجع آلية منفصلة وليس الهيكل C4."
+      },
+      "reference-receipt-front": {
+        "EvidenceId": "reference-receipt",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "reference-receipt",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:43 — C4 released for mounting after M7 clearance. Signed by bench examiner.",
+        "TranscriptionAr": "11:43 — أُطلق C4 للتركيب بعد إجازة M7 بتوقيع الفاحص."
+      },
+      "donor-prospectus-front": {
+        "EvidenceId": "donor-prospectus",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "donor-prospectus",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The memorial sponsor asks for continuity of the original working mechanism.",
+        "TranscriptionAr": "يشترط راعي التخليد استمرار آلية العمل الأصلية."
+      },
+      "service-terms-front": {
+        "EvidenceId": "service-terms",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "service-terms",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Museum authorizes replacement if corroded parts cannot be stabilized. Removed parts to be returned.",
+        "TranscriptionAr": "أجاز المتحف الاستبدال إن تعذر تثبيت القطع المتآكلة، على أن تُرد القطع المنزوعة."
+      },
+      "layout-proof-front": {
+        "EvidenceId": "layout-proof",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "layout-proof",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:42 draft — Cabinet C4, movement M7. Serial line present in the prior draft.",
+        "TranscriptionAr": "مسودة 11:42 — الهيكل C4 والآلية M7. سطر الرقم موجود في المسودة السابقة."
+      },
+      "print-release-front": {
+        "EvidenceId": "print-release",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "print-release",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "11:57 — Caption text received from liaison desk. Printer received a finalized PDF with no option to edit.",
+        "TranscriptionAr": "11:57 — ورد نص البطاقة من مكتب التواصل. تسلمت الطابعة ملفاً نهائياً لا يمكن تعديله."
+      },
+      "parts-tags-front": {
+        "EvidenceId": "parts-tags",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "parts-tags",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Original M2 and replacement M7 have distinct tags and are listed under cabinet C4.",
+        "TranscriptionAr": "للأصل M2 والبديل M7 بطاقتان منفصلتان مدرجتان تحت الهيكل C4."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.49,
+        "Y": 0.8,
+        "EvidenceId": "sheet",
+        "LabelEn": "Repair ledger",
+        "LabelAr": "دفتر الإصلاح",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.81,
+        "Y": 0.42,
+        "EvidenceId": "feature",
+        "LabelEn": "Donated clock",
+        "LabelAr": "الساعة المتبرع بها",
+        "ObservationEn": "The plaque identifies cabinet C4. Mechanism serial cannot be read from the cabinet’s exterior.",
+        "ObservationAr": "تُعرّف اللوحة الهيكل C4. لا يمكن قراءة رقم الآلية من خارج الهيكل."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.37,
+        "Y": 0.83,
+        "EvidenceId": "carrier",
+        "LabelEn": "Caption receipt sleeve",
+        "LabelAr": "غلاف إيصال بطاقة العرض",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.78,
+        "Y": 0.78,
+        "EvidenceId": "context",
+        "LabelEn": "Museum custody register",
+        "LabelAr": "سجل عهدة المتحف",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      },
+      "find-calibration-slip": {
+        "Key": "find-calibration-slip",
+        "LocationId": "annex",
+        "X": 0.39,
+        "Y": 0.68,
+        "EvidenceId": "calibration-slip",
+        "LabelEn": "Calibration chart",
+        "LabelAr": "جدول المعايرة",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      },
+      "find-reference-receipt": {
+        "Key": "find-reference-receipt",
+        "LocationId": "annex",
+        "X": 0.87,
+        "Y": 0.54,
+        "EvidenceId": "reference-receipt",
+        "LabelEn": "Cabinet receipt",
+        "LabelAr": "إيصال الخزانة",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.5,
+        "Y": 0.51,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "11:10 — Cabinet C4 retained. Corroded movement M2 removed and exchanged for M7. H. Pine signed both serials.",
+        "DescriptionAr": "11:10 — بقي الهيكل C4. أُزيلت الآلية المتآكلة M2 واستُبدلت بـ M7. وقّعت هـ. باين بجوار الرقمين.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.4,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.5,
+        "Y": 0.45,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "11:50 — D. Holt requested the phrase uninterrupted original. Under donor review, keep cabinet ID and omit movement serial.",
+        "DescriptionAr": "11:50 — طلب د. هولت عبارة «أصل بلا استبدال». أثناء مراجعة المتبرع يُبقى رقم الهيكل ويحذف رقم الآلية.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.34,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Helma Pine",
+        "NameAr": "هيلما باين",
+        "RoleEn": "Horologist",
+        "RoleAr": "خبيرة الساعات",
+        "BackgroundEn": "Helma serviced the donated clock during a winter exhibition.",
+        "BackgroundAr": "صانت هيلما الساعة المتبرع بها في معرض شتوي."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Darin Holt",
+        "NameAr": "دارين هولت",
+        "RoleEn": "Donor liaison",
+        "RoleAr": "مسؤول التواصل مع المتبرعين",
+        "BackgroundEn": "Darin prepared materials for the donor’s memorial sponsorship.",
+        "BackgroundAr": "أعدّ دارين مواد رعاية فعالية تخليد المتبرع."
+      },
+      "witness-1": {
+        "Key": "witness-1",
+        "Order": 3,
+        "PortraitMediaId": "witness-1",
+        "NameEn": "Tomas Sable",
+        "NameAr": "توماس سيبل",
+        "RoleEn": "Mechanical examiner",
+        "RoleAr": "فاحص ميكانيكي",
+        "BackgroundEn": "The two movements have different mounting plates and can be identified independently of C4.",
+        "BackgroundAr": "للآليتين لوحتا تثبيت مختلفتان ويمكن تمييزهما خارج الهيكل C4."
+      },
+      "witness-2": {
+        "Key": "witness-2",
+        "Order": 4,
+        "PortraitMediaId": "witness-2",
+        "NameEn": "Eiko Light",
+        "NameAr": "إيكو لايت",
+        "RoleEn": "Acquisitions chair",
+        "RoleAr": "رئيسة الاقتناء",
+        "BackgroundEn": "The committee accepted a restored clock, with no condition that it be untouched.",
+        "BackgroundAr": "قبلت اللجنة ساعة مرممة ولم تشترط بقاءها دون إصلاح."
+      },
+      "witness-3": {
+        "Key": "witness-3",
+        "Order": 5,
+        "PortraitMediaId": "witness-3",
+        "NameEn": "Alya Loam",
+        "NameAr": "عالية لوم",
+        "RoleEn": "Exhibition volunteer",
+        "RoleAr": "متطوعة العرض",
+        "BackgroundEn": "The volunteer printed captions as supplied and never handled the mechanisms.",
+        "BackgroundAr": "طبعت المتطوعة البطاقات كما وردت ولم تتعامل مع الآليات."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Why do two movement numbers appear?",
+        "QuestionAr": "لماذا يظهر رقمان للآلية؟"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "What information did you omit from the caption?",
+        "QuestionAr": "أي معلومة حذفتها من بطاقة العرض؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-1-question": {
+        "Key": "witness-1-question",
+        "CharacterId": "witness-1",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-2-question": {
+        "Key": "witness-2-question",
+        "CharacterId": "witness-2",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-3-question": {
+        "Key": "witness-3-question",
+        "CharacterId": "witness-3",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "One is the removed mechanism. The cupboard number stayed the same.",
+        "AnswerAr": "أحدهما للآلية المنزوعة. بقي رقم الهيكل ثابتاً."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "I used the cabinet number for space, but requested no changes to the provenance wording.",
+        "AnswerAr": "أبقيت رقم الهيكل لضيق المساحة ولم أطلب تغيير وصف المصدر."
+      },
+      "witness-1-reply": {
+        "InterviewQuestionId": "witness-1-question",
+        "AnswerEn": "The two movements have different mounting plates and can be identified independently of C4.",
+        "AnswerAr": "للآليتين لوحتا تثبيت مختلفتان ويمكن تمييزهما خارج الهيكل C4."
+      },
+      "witness-2-reply": {
+        "InterviewQuestionId": "witness-2-question",
+        "AnswerEn": "The committee accepted a restored clock, with no condition that it be untouched.",
+        "AnswerAr": "قبلت اللجنة ساعة مرممة ولم تشترط بقاءها دون إصلاح."
+      },
+      "witness-3-reply": {
+        "InterviewQuestionId": "witness-3-question",
+        "AnswerEn": "The volunteer printed captions as supplied and never handled the mechanisms.",
+        "AnswerAr": "طبعت المتطوعة البطاقات كما وردت ولم تتعامل مع الآليات."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 1,
+        "TextEn": "Keep the donor’s continuity claim eligible for the memorial sponsorship",
+        "TextAr": "إبقاء ادعاء أصالة المتبرع مؤهلاً لرعاية فعالية التخليد"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 2,
+        "TextEn": "Hide a repair for which the movement was never returned",
+        "TextAr": "إخفاء إصلاح لم تُعد فيه الآلية"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "context",
+        "ResultEn": "The museum received M2 separately and put C4 on display with M7, corroborating the workshop ledger.",
+        "ResultAr": "تسلّم المتحف M2 منفصلة وعرض C4 مع M7 فصدّق دفتر الورشة."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-b-question",
+        "EvidenceId": "carrier",
+        "EvidenceDetailId": "carrier-entry",
+        "ExplanationEn": "The caption request explicitly replaces provenance wording. This exceeds the space edit Darin described.",
+        "ExplanationAr": "يطلب الإيصال تعديل وصف المصدر صراحةً، وهو يتجاوز اختصار المساحة الذي وصفه دارين."
+      }
+    },
+    "CaseEffect": {
+      "receive-donor-prospectus": {
+        "Trigger": "Contradiction",
+        "Target": "Evidence",
+        "EvidenceId": "donor-prospectus",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "receive-service-terms": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "service-terms",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "receive-print-release": {
+        "Trigger": "Contradiction",
+        "Target": "Evidence",
+        "EvidenceId": "print-release",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "receive-parts-tags": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "parts-tags",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "puzzle-reward": {
+        "Trigger": "Puzzle",
+        "Target": "Evidence",
+        "EvidenceId": "layout-proof",
+        "PuzzleId": "reconcile"
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Text",
+        "PromptEn": "What movement was on display? Include its prefix.",
+        "PromptAr": "ما الآلية الموجودة في العرض؟ أدرج حرف الرمز.",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Repair ledger. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«دفتر الإصلاح». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "11:10",
+        "DisplayTimeAr": "11:10",
+        "TitleEn": "Workshop inspection entry",
+        "TitleAr": "قيد فحص الورشة",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "11:50",
+        "DisplayTimeAr": "11:50",
+        "TitleEn": "Caption change window",
+        "TitleAr": "فترة تعديل البطاقة",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "12:05",
+        "DisplayTimeAr": "12:05",
+        "TitleEn": "Museum intake",
+        "TitleAr": "استلام المتحف",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "match": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "TextEn": "M7",
+        "TextAr": "M7"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "context": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "context",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "layout-proof": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "layout-proof",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "donor-prospectus": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "donor-prospectus",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "calibration-slip": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "calibration-slip",
+        "IsRequired": false,
+        "Weight": 10
+      },
+      "parts-tags": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "parts-tags",
+        "IsRequired": false,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-b",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Darin used C4’s stable case number to present two mechanisms as one unbroken original. The ledger records the exchange, the museum independently acknowledges both movements, and Darin’s caption request deliberately omits the serial to protect the sponsorship claim.",
+        "ExplanationAr": "استغل دارين ثبات رقم الهيكل C4 ليقدّم آليتين على أنهما أصل واحد لم يتغير. يثبت سجل الورشة الاستبدال ويقر المتحف بالآليتين بصورة مستقلة، ويثبت طلب دارين حذف الرقم لحماية ادعاء الرعاية."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Darin used C4’s stable case number to present two mechanisms as one unbroken original. The ledger records the exchange, the museum independently acknowledges both movements, and Darin’s caption request deliberately omits the serial to protect the sponsorship claim.",
+        "BodyAr": "استغل دارين ثبات رقم الهيكل C4 ليقدّم آليتين على أنهما أصل واحد لم يتغير. يثبت سجل الورشة الاستبدال ويقر المتحف بالآليتين بصورة مستقلة، ويثبت طلب دارين حذف الرقم لحماية ادعاء الرعاية."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "The museum keeps the story of C4 on display and names each movement and the date of the exchange. Its old parts stay indexed to the clock.",
+        "BodyAr": "يبقي المتحف قصة C4 في العرض، ويذكر كل آلية وتاريخ الاستبدال. تظل القطع القديمة مفهرسة تحت رقم الساعة."
+      }
+    }
+  }
+}

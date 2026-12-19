@@ -1,0 +1,211 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Empty wall hook",
+    "AltAr": "الغلاف — الخطاف الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 1",
+    "Sha256": "097161db2dc3aba7cd0e0e1f9901860914b819cd141fac48976bb1f2dc707f02",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 2",
+    "Sha256": "c809f1d0e1df122839d0ee8713a139252168cad8eaddc6b3d974401381cd877d",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "A clipboard and brass wall hook in the archive",
+    "AltAr": "لوح كتابة وخطاف نحاسي في الأرشيف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 3",
+    "Sha256": "5c3a338342ba062e713e74bffb521ce01a6eae40274f44e89b768c6174c6ce1c",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.47,
+        "Y": 0.75
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.94,
+        "Y": 0.16
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Lavender envelope and wooden tray on the bindery bench",
+    "AltAr": "ظرف بنفسجي وصينية خشبية على منضدة التجليد",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 4",
+    "Sha256": "7009fc610080ee3a079b204a84e9d02439a7fe2392f532b2b273655f40168770",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.47,
+        "Y": 0.73
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.91,
+        "Y": 0.65
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Mara Fen",
+    "AltAr": "صورة مارا فين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 5",
+    "Sha256": "bcd758458986b07787649efe2ccfba02cfbdca6029835758781f5d866d5108a5",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Oren Vale",
+    "AltAr": "صورة أورين فيل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 6",
+    "Sha256": "ebee87d54da113a2f68661edb06086bb7b75ae54a04645cc963428fc96b639bb",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Key checkout sheet",
+    "AltAr": "سجل استعارة المفتاح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 7",
+    "Sha256": "73db71cb2927b1496e7f50d5d2e7f92bd41e6693a5d08049dde9ae0c63c08de3",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.48,
+        "Y": 0.42
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Lavender quarantine envelope",
+    "AltAr": "وجه ظرف العزل البنفسجي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 8",
+    "Sha256": "1763ddb14083f21a1269e93b16721d32d8dc7411fda05edc83f6e7664c091561",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Lavender quarantine envelope",
+    "AltAr": "ظهر ظرف العزل البنفسجي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 9",
+    "Sha256": "053a49e43b4a42938a0bb914ba111c7be975743de2d60ab68128b0a8cf3442fb",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.54
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Empty wall hook",
+    "AltAr": "الخطاف الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 10",
+    "Sha256": "4e6322855e70e618f04dabdf675878eaf530f10592b08ab13a8fab0b10c4aa85",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Linen ribbon in tray",
+    "AltAr": "شريط كتاني في الصينية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 11",
+    "Sha256": "359197d78a062fe9690c57814eed8f0e919c7191d493b748454e2ae00f30a748",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "A brass key returned to its archive hook",
+    "AltAr": "مفتاح نحاسي عاد إلى خطاف الأرشيف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E01 contact sheet / tile 12",
+    "Sha256": "84cc5645bc25cd3df8291e5608703f64865bba7943edfa99829994a17c7fca1f",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "b200cd59bdcfb7ca15977185d2a3d56374b543086397e1dfb9097c0326a3ed75",
+    "Pins": []
+  }
+]

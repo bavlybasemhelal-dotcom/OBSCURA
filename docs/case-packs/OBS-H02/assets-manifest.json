@@ -1,0 +1,367 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Vacant work desk",
+    "AltAr": "الغلاف — مكتب العمل الخالي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 1",
+    "Sha256": "faf8af8f97984eee790d0fd6d32ef9f8adfa80ceac6eb1033948e722702255f6",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 2",
+    "Sha256": "aaeb03f058b57ae9517194ae48e3b43c21bd9ffea9511974ef4b18e2d86297be",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Pale appointment sheet with an empty office desk in the background",
+    "AltAr": "استمارة مواعيد فاتحة وخلفها مكتب خالٍ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 3",
+    "Sha256": "13b5b8ccc9d2f29c6f067c42e74cd0c3771d5de6daf7224697a789ee962fca54",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.44,
+        "Y": 0.83
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.73,
+        "Y": 0.42
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Navy packet and orange register in the dry study room",
+    "AltAr": "حافظة كحلية وسجل برتقالي في غرفة المراجعة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 4",
+    "Sha256": "3c5144090f1c216110ecd3b533bfe9e91c3420ba5843ff0bce97912abc1e7c04",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.38,
+        "Y": 0.82
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.76,
+        "Y": 0.8
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Neve Sol",
+    "AltAr": "صورة نيف سول",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 5",
+    "Sha256": "c4fa07452fe46dd59bb0256fa29a0c4790013f7917c7ace101304c4d87e44dab",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Mina Kest",
+    "AltAr": "صورة مينا كيست",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 6",
+    "Sha256": "73f6cc59b3b67cb236b93d6e6bda111cc0731a98a8005c61b7ecf349fd32b4ca",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Appointment sheet",
+    "AltAr": "استمارة المواعيد",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 7",
+    "Sha256": "ce1dd333a5fd034bc6cb82b6d6aea02a106f2feb8801f04714663aa9c14e16d5",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.49,
+        "Y": 0.55
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Catalogue packet",
+    "AltAr": "وجه حافظة الفهرس",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 8",
+    "Sha256": "99cfc70d70cdd565f0638736877319ae00ae97caa478481bf03b7e7400bef70c",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Catalogue packet",
+    "AltAr": "ظهر حافظة الفهرس",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 9",
+    "Sha256": "c8a036a2eb2ec850aeeb275d47a84c1e04523fe45b40567739926fac94297127",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.55
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Vacant work desk",
+    "AltAr": "مكتب العمل الخالي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 10",
+    "Sha256": "8ceb1cd8e9e18f1c0191b7ae993d0b3f315a56bb28bb475c4f960ae775a89528",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reception register",
+    "AltAr": "سجل الاستقبال",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 11",
+    "Sha256": "ea935aeedd4d4cf40674c86a9b67e6c91acf456858b1a85fc687203dc379344d",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The curator reading in a quiet study",
+    "AltAr": "القيّمة تقرأ في غرفة مراجعة هادئة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 contact sheet / tile 12",
+    "Sha256": "5e66e653aa60b8bdb91bbbf11612553b7d6e000da78dadc810d3196cf7d3c6c6",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Portrait of Ovan Cliff",
+    "AltAr": "صورة أوفان كليف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 2",
+    "Sha256": "808ca59eefa0e44ee3c82c24871bfad56e2c96faf5a8b0ad1a5751b83331ccf7",
+    "Pins": []
+  },
+  {
+    "Key": "witness-2",
+    "File": "witness-2.jpg",
+    "Role": "Portrait",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Portrait of Ravi Plover",
+    "AltAr": "صورة رافي بلوفر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 3",
+    "Sha256": "a5edac8ced1d93b23956c2bb3b25dde7ae01a975bfd0758bb5b65531aa1f1341",
+    "Pins": []
+  },
+  {
+    "Key": "witness-3",
+    "File": "witness-3.jpg",
+    "Role": "Portrait",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Portrait of Iva Glade",
+    "AltAr": "صورة إيفا غليد",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 4",
+    "Sha256": "d99b325103069cb089c2007414508ca24698e9fecb4478cb4024db79d43c64bf",
+    "Pins": []
+  },
+  {
+    "Key": "annex",
+    "File": "annex.jpg",
+    "Role": "Panorama",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Open reception ledger and internal mail tray",
+    "AltAr": "سجل استقبال مفتوح وصينية بريد داخلي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 1",
+    "Sha256": "c2ae59847ec8cc434609665e7a2ae30b5275534dfd4d3168d872fc811816b5bb",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-backup-register",
+        "X": 0.59,
+        "Y": 0.53
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-interoffice-tray",
+        "X": 0.89,
+        "Y": 0.5
+      }
+    ]
+  },
+  {
+    "Key": "backup-register",
+    "File": "backup-register.jpg",
+    "Role": "Evidence",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Reception duplicate",
+    "AltAr": "نسخة سجل الاستقبال",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 5",
+    "Sha256": "d0b4ffa16027c20d0e88640140511eccf7a6aa2d62492198fcf0996e71483754",
+    "Pins": []
+  },
+  {
+    "Key": "interoffice-tray",
+    "File": "interoffice-tray.jpg",
+    "Role": "Evidence",
+    "Width": 602,
+    "Height": 425,
+    "AltEn": "Internal mail tray",
+    "AltAr": "صينية البريد الداخلي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H02 annex sheet / tile 6",
+    "Sha256": "56db09ca2ac4b8102b7eab1490b20fa8b3eb87930727d2b4c40f95c5aecd73c5",
+    "Pins": []
+  },
+  {
+    "Key": "room-policy",
+    "File": "room-policy.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Quiet room policy",
+    "AltAr": "سجل مؤلف للقضية: سياسة الغرفة الهادئة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "d4d0c604c35c07e673561f14ab5134ad539b2ccd0c2cc56e36569ed1b61675cd",
+    "Pins": []
+  },
+  {
+    "Key": "switchboard-register",
+    "File": "switchboard-register.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Switchboard routing record",
+    "AltAr": "سجل مؤلف للقضية: سجل تحويل المقسم",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "a9a63858534587e0d8bdede903d2e6bb6a322120bfbf0cacad57bbc1d5394b2f",
+    "Pins": []
+  },
+  {
+    "Key": "runner-receipt",
+    "File": "runner-receipt.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Runner’s receipt",
+    "AltAr": "سجل مؤلف للقضية: إيصال المساعد",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "5085fe1c9188fb0dc7e4664d887086cef702839796516ce275ae1082f5455162",
+    "Pins": []
+  },
+  {
+    "Key": "access-list",
+    "File": "access-list.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Daily room access list",
+    "AltAr": "سجل مؤلف للقضية: قائمة دخول الغرف اليومية",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "45fd42470151bdfce2519db8b4681a1464def99129bead71f324eeebf1d8d46c",
+    "Pins": []
+  },
+  {
+    "Key": "catalogue-dispute",
+    "File": "catalogue-dispute.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Catalogue review note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة مراجعة الفهرس",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "843ff5adcc0e72d9c2f4b4566b4848b21d5fd96c325ca6a233afb0344f00ec58",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "94943ad9e4c81cb6123694c2e3eba3784619e3aaf1b7768ed08eea783d67ec2d",
+    "Pins": []
+  }
+]

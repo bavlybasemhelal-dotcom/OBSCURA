@@ -1,0 +1,263 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Open atlas",
+    "AltAr": "الغلاف — الأطلس المفتوح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 1",
+    "Sha256": "addf9b9622f7236246b6e320e06cad18818d13787068f69a7d0a08832f618ba5",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 2",
+    "Sha256": "aa67a0fb38370b94c9de2da71069a6cee6ae43f2705493619358d0d1cbcb287f",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Blue stitching record near an open atlas",
+    "AltAr": "سجل غرز أزرق قرب أطلس مفتوح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 3",
+    "Sha256": "b848748928566f3d52f74667b35c4ff0c0b13dfc5331163a7136168a65579526",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.48,
+        "Y": 0.76
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.81,
+        "Y": 0.39
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Tan sleeve and cream page register on the lab table",
+    "AltAr": "غلاف أسمر وسجل صفحات كريمي على طاولة المختبر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 4",
+    "Sha256": "2ab36d89a20ee386cda3c277d2b7f81e021157f7748dd0af38c644928092a7ed",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.32,
+        "Y": 0.8
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.78,
+        "Y": 0.75
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Pia Harth",
+    "AltAr": "صورة بيا هارث",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 5",
+    "Sha256": "1556c243460d16b63d2a77003b444ad9a826af4afc9ddb8a4296076e6244d7a6",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Yun Calder",
+    "AltAr": "صورة يون كالدر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 6",
+    "Sha256": "a6d89548d11130c599e1608c5dd0374eda534dcbb83bb2a3c9f6a34218daaa32",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Stitching record",
+    "AltAr": "سجل الغرز",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 7",
+    "Sha256": "4cb8eb7e98ed98c9b8b35029a81e42578453c9e58728d7d45a05a8d1445d63f3",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.22,
+        "Y": 0.58
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Mounting sleeve",
+    "AltAr": "وجه غلاف التركيب",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 8",
+    "Sha256": "f6809947eab4c46fe1d5140a3a3b3b35704e60bc1e7a91641c235dfc99f3b4f6",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Mounting sleeve",
+    "AltAr": "ظهر غلاف التركيب",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 9",
+    "Sha256": "f949639e677f399dcbe386fa0293bb124e9a9f46dc4496dfa45a5f59bd09b7b5",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.53,
+        "Y": 0.5
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Open atlas",
+    "AltAr": "الأطلس المفتوح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 10",
+    "Sha256": "714f364a96f211384dd96cc3852718a20ea627cb004208821b366fbcef8be0d9",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Page register",
+    "AltAr": "سجل الصفحات",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 11",
+    "Sha256": "ac3308d59dfedc5efb5ce4d3cbebd060ffb02e87141b85ceb4170325f3a34530",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The restored atlas open at its foldout",
+    "AltAr": "الأطلس المرمم مفتوح عند طيته",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M05 contact sheet / tile 12",
+    "Sha256": "08e6618e93aeb987add7214b12de1700c948b0ca15e82055b821acbcf9367826",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Rafi Dusk",
+    "AltAr": "صورة رافي دَسك",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / Medium case witness sheet / tile 5",
+    "Sha256": "38c726b30db90fa0d7e94819eb796ebcdbe32d70f14cec9f32a2bb9412358c64",
+    "Pins": []
+  },
+  {
+    "Key": "teaching-index",
+    "File": "teaching-index.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Teaching print index",
+    "AltAr": "سجل مؤلف للقضية: فهرس المطبوعات التعليمية",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "5addf624b280dbd77fbbae5b391c41aa82e4e409a86d100ea60359f1cbb21ac5",
+    "Pins": []
+  },
+  {
+    "Key": "press-ticket",
+    "File": "press-ticket.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Flat storage ticket",
+    "AltAr": "سجل مؤلف للقضية: بطاقة الحفظ المسطح",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "ae2e8908f4ecf8a73ef801fb026628f06ecc7c044798d3b04a448492db6512e1",
+    "Pins": []
+  },
+  {
+    "Key": "damage-assessment",
+    "File": "damage-assessment.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Fold assessment",
+    "AltAr": "سجل مؤلف للقضية: تقييم الطية",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "108f8a975417c5cf196e80284d53c0308eef83aec3c9d82aa66d6e634690495d",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "a72ea7fd6a43e83f50ec9d1cdf60c2e1edeea969ae42ef04b8be6e83249b03f9",
+    "Pins": []
+  }
+]

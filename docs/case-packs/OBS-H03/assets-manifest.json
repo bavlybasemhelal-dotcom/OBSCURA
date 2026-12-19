@@ -1,0 +1,367 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Mirrored photo display",
+    "AltAr": "الغلاف — عرض الصور أمام المرايا",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 1",
+    "Sha256": "cea45ef13de7b266a7b71961f0685ce0382746c554dc31680f37060864630c9b",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 2",
+    "Sha256": "d3f9e34a8af439abddfe5f3ac3dca0df6c2fcbcfe5b15a827512f949ee5939e4",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Loan record and mirrored family display in a parlour",
+    "AltAr": "سجل إعارة وعرض عائلي أمام المرايا",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 3",
+    "Sha256": "57af635c04014eb1e13b9fcea6a68e27450c4f374e13f1185ae1de37d8dd4823",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.52,
+        "Y": 0.89
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.83,
+        "Y": 0.29
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Blue wallet and inventory in the family archive",
+    "AltAr": "حافظة زرقاء وجرد في أرشيف العائلة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 4",
+    "Sha256": "a19f156d07bb9db27670544eddfc0a690d239aab45bb2ce30d09dd1e357b82b6",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.36,
+        "Y": 0.82
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.76,
+        "Y": 0.81
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Irene Nook",
+    "AltAr": "صورة آيرين نوك",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 5",
+    "Sha256": "26cc0526aa6fdb7f15d641aaa85984c728217339a83961b79136939b293b3d6a",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Jonah Elm",
+    "AltAr": "صورة جونا إلم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 6",
+    "Sha256": "83f0e6cd07cd195ab669e41e931fed2a3fd59275fb97298f439688e3eaabae88",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Display loan record",
+    "AltAr": "سجل إعارة العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 7",
+    "Sha256": "1fbc4c5b3a5a4ae929db6cca15832fa7aefdd0c57ef59e58ae23a1469fa5acfa",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.52,
+        "Y": 0.48
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Photo wallet",
+    "AltAr": "وجه حافظة الصور",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 8",
+    "Sha256": "a8bb8aad64ec4d12271ebdb27367b801f4e87f7b9e7a0bc4a0bdba20fa153358",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Photo wallet",
+    "AltAr": "ظهر حافظة الصور",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 9",
+    "Sha256": "a8352747d361765322b9837028db21249e3b5c30a6d95529b3425764b6ecb505",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.52
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Mirrored photo display",
+    "AltAr": "عرض الصور أمام المرايا",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 10",
+    "Sha256": "9f5be4cb525a33a59e9a1e54cbea2e0449c786369eb3c704ad1895efed8300c4",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Shared inventory page",
+    "AltAr": "صفحة الجرد المشترك",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 11",
+    "Sha256": "b48af1e302ce3b4e25a543e40fd18476d8fe5886685fa6137f4b9f9c23eaa04c",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Family photograph returned to shared custody",
+    "AltAr": "الصورة العائلية وقد عادت إلى العهدة المشتركة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 contact sheet / tile 12",
+    "Sha256": "8a8c97f4e8858504949dd6fd7d4bd7ab4dde148aa4a65f6297e8c9851743ec9a",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 593,
+    "Height": 431,
+    "AltEn": "Portrait of Bao Rush",
+    "AltAr": "صورة باو رَش",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 2",
+    "Sha256": "f6954cf09ab6e9797ba69fe1db6b96fb1f5dc87d4ec4a99fb9c0024ecd1f7ee2",
+    "Pins": []
+  },
+  {
+    "Key": "witness-2",
+    "File": "witness-2.jpg",
+    "Role": "Portrait",
+    "Width": 594,
+    "Height": 432,
+    "AltEn": "Portrait of Adela Drift",
+    "AltAr": "صورة أديلا دريفت",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 3",
+    "Sha256": "8d697d30d63f263decfd4c3e980ff91132f117a8ecec374c7757d684a8700eba",
+    "Pins": []
+  },
+  {
+    "Key": "witness-3",
+    "File": "witness-3.jpg",
+    "Role": "Portrait",
+    "Width": 593,
+    "Height": 432,
+    "AltEn": "Portrait of Imani Rill",
+    "AltAr": "صورة إيماني ريل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 4",
+    "Sha256": "e612515f3fa09f71875229394fcf921934ae92514583eb2eafdef2b33ba05bf9",
+    "Pins": []
+  },
+  {
+    "Key": "annex",
+    "File": "annex.jpg",
+    "Role": "Panorama",
+    "Width": 594,
+    "Height": 431,
+    "AltEn": "Mounted family photograph and a paper receipt",
+    "AltAr": "صورة عائلية مركّبة وإيصال ورقي",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 1",
+    "Sha256": "8f5872e1566bdabb955e898647ec54115f24d4b1e4158a18004cbc5099dc4a7a",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-mounted-print",
+        "X": 0.65,
+        "Y": 0.41
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-trust-receipt",
+        "X": 0.88,
+        "Y": 0.43
+      }
+    ]
+  },
+  {
+    "Key": "mounted-print",
+    "File": "mounted-print.jpg",
+    "Role": "Evidence",
+    "Width": 594,
+    "Height": 431,
+    "AltEn": "Mounted photograph",
+    "AltAr": "الصورة المركّبة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 5",
+    "Sha256": "b99bc30bb7619bb66afae4ce183b6c16a446040e82011dda7495598cd8ca80db",
+    "Pins": []
+  },
+  {
+    "Key": "trust-receipt",
+    "File": "trust-receipt.jpg",
+    "Role": "Evidence",
+    "Width": 593,
+    "Height": 431,
+    "AltEn": "Trust expense receipt",
+    "AltAr": "إيصال نفقة الصندوق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H03 annex sheet / tile 6",
+    "Sha256": "33f088c7913c788fe011d4a763ab1ac5a691b91334cc79fd075d5f230d779593",
+    "Pins": []
+  },
+  {
+    "Key": "escrow-note",
+    "File": "escrow-note.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Escrow note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة الضمان",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "fac345c9799492774a1e45e9eb210912980bf40d58c214ef702da628646f05ca",
+    "Pins": []
+  },
+  {
+    "Key": "branch-budget",
+    "File": "branch-budget.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Branch budget sheet",
+    "AltAr": "سجل مؤلف للقضية: كشف ميزانية الفرع",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "941694761a9b38df0972b305d725cdf9570bd9ac4ff264e499e4ee6ae70951fe",
+    "Pins": []
+  },
+  {
+    "Key": "parlour-plan",
+    "File": "parlour-plan.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Parlour floor plan",
+    "AltAr": "سجل مؤلف للقضية: مخطط الصالة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "4f9c997ae9dfab3e21cbf8f621bc7297bdffd4b9573c5279e4177a68ba9a5ca1",
+    "Pins": []
+  },
+  {
+    "Key": "one-print-inventory",
+    "File": "one-print-inventory.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Print accession line",
+    "AltAr": "سجل مؤلف للقضية: قيد تسجيل المطبوعة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "e3d6cc1b6e0ea44bd6b47c08616c1d65c89d578a46b1d146d5264a4f41180bcf",
+    "Pins": []
+  },
+  {
+    "Key": "return-witness",
+    "File": "return-witness.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Return witness note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة شاهد الرد",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "21a86c033cda70a4134080ceddca4e0a3b7fa233aa278c068965e9b893280f02",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "efd6289db137e5e24d1ad9e7b5fa4c8d9881e214757f5bec9480d83b797d4838",
+    "Pins": []
+  }
+]

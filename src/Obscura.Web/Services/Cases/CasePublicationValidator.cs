@@ -36,6 +36,20 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
             return new CaseValidationReport(false, ["Case.NotFound"], emptyReach, new Dictionary<string, bool>());
         }
 
+        var category = draft.CategoryId is Guid categoryId
+            ? await db.Categories.AsNoTracking().SingleOrDefaultAsync(row => row.Id == categoryId, cancellationToken)
+            : null;
+        return await InspectAsync(draft, category, includeReachabilityAndAssets, null, cancellationToken);
+    }
+
+    internal Task<CaseValidationReport> ValidatePackAsync(CaseFile draft, Category category,
+        IReadOnlyCollection<ICaseEntity> source) =>
+        InspectAsync(draft, category, true, source, CancellationToken.None);
+
+    private async Task<CaseValidationReport> InspectAsync(CaseFile draft, Category? category,
+        bool includeReachabilityAndAssets, IReadOnlyCollection<ICaseEntity>? source, CancellationToken cancellationToken)
+    {
+        var caseId = draft.Id;
         var issues = new List<string>();
         var mediaList = await Rows<CaseMedia>();
         var media = mediaList.ToDictionary(row => row.Id);
@@ -67,10 +81,6 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
         var conditions = conditionsList.ToLookup(row => row.ConditionGroupId);
         var effects = await Rows<CaseEffect>();
         var objectives = await Rows<Objective>();
-        var category = draft.CategoryId is Guid categoryId
-            ? await db.Categories.AsNoTracking().SingleOrDefaultAsync(row => row.Id == categoryId, cancellationToken)
-            : null;
-
         Check(category is not null && HasBothLanguages(category.NameEn, category.NameAr)
             && HasBothLanguages(draft.TitleEn, draft.TitleAr)
             && HasBothLanguages(draft.SummaryEn, draft.SummaryAr) && HasBothLanguages(draft.BriefingEn, draft.BriefingAr),
@@ -178,7 +188,7 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
 
         if (includeReachabilityAndAssets)
         {
-            if (mediaStorage is not null)
+            if (mediaStorage is not null && source is null)
             {
                 var allMediaValid = mediaList.All(m => HasBothLanguages(m.AltEn, m.AltAr)
                     && mediaStorage.FileExists(caseId, m.StorageName));
@@ -210,8 +220,9 @@ public sealed class CasePublicationValidator(ApplicationDbContext db, CaseMediaS
 
         return new CaseValidationReport(issues.Count == 0, issues, reachability, stepReady);
 
-        Task<List<T>> Rows<T>() where T : class, ICaseEntity => db.Set<T>().AsNoTracking()
-            .Where(row => row.CaseId == caseId).ToListAsync(cancellationToken);
+        Task<List<T>> Rows<T>() where T : class, ICaseEntity => source is null
+            ? db.Set<T>().AsNoTracking().Where(row => row.CaseId == caseId).ToListAsync(cancellationToken)
+            : Task.FromResult(source.OfType<T>().ToList());
 
         bool HasMedia(Guid? id, MediaRole role, MediaAccess access) =>
             id is Guid mediaId && media.TryGetValue(mediaId, out var row)

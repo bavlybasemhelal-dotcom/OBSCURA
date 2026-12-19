@@ -1,0 +1,686 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-E02",
+    "Slug": "obs-e02",
+    "Difficulty": "Easy",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Vanishing Portrait",
+    "TitleAr": "اللوحة المختفية",
+    "SummaryEn": "At opening time at Juniper Steps Gallery, the frame reserved for The Fig Reader is empty. The exhibition card remains on its stand. The gallery owes the lender an explanation before the doors open.",
+    "SummaryAr": "عند افتتاح معرض درجات العرعر كان الإطار المخصص للوحة قارئ التين فارغاً. بقيت بطاقة العرض في موضعها، وعلى المعرض أن يفسر الأمر للمعير قبل فتح الأبواب.",
+    "BriefingEn": "Establish who ordered the panel removed and where it went.",
+    "BriefingAr": "أثبت من أمر برفع اللوحة وإلى أين نُقلت."
+  },
+  "Category": {
+    "Slug": "obs-e02-category",
+    "NameEn": "Gallery Incidents",
+    "NameAr": "حوادث المعارض"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33764,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Empty gilded frame",
+        "AltAr": "الغلاف — الإطار المذهب الفارغ"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 42774,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26372,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Yellow card beside the empty gilt frame",
+        "AltAr": "بطاقة صفراء قرب إطار مذهب فارغ"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30535,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Padded red carrier with a card on a side table",
+        "AltAr": "حافظة حمراء مبطنة وبطاقة على طاولة جانبية"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26044,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Leda Moss",
+        "AltAr": "صورة ليدا موس"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 23233,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Ivo Reed",
+        "AltAr": "صورة إيفو ريد"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31257,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Condition card",
+        "AltAr": "بطاقة حالة اللوحة"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 28902,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Padded transit carrier",
+        "AltAr": "وجه الحافظة المبطنة"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29042,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Padded transit carrier",
+        "AltAr": "ظهر الحافظة المبطنة"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31737,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Empty gilded frame",
+        "AltAr": "الإطار المذهب الفارغ"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 23631,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Trolley hire card",
+        "AltAr": "بطاقة استعارة العربة"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 27308,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The painted portrait rehung in the gallery",
+        "AltAr": "اللوحة وقد أعيد تعليقها في قاعة العرض"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 34875,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Celadon gallery",
+        "TitleAr": "الوصول إلى قاعة المعرض الخضراء",
+        "BodyEn": "At opening time at Juniper Steps Gallery, the frame reserved for The Fig Reader is empty. The exhibition card remains on its stand. The gallery owes the lender an explanation before the doors open.\n\nThe crew placed the exhibition cards before taking down the ropes. A visitor can still see the empty frame straight through the entrance. The registrar has the paperwork and the installer has not yet signed out. The lender wants a record of what moved before calling off the viewing.",
+        "BodyAr": "عند افتتاح معرض درجات العرعر كان الإطار المخصص للوحة قارئ التين فارغاً. بقيت بطاقة العرض في موضعها، وعلى المعرض أن يفسر الأمر للمعير قبل فتح الأبواب.\n\nوضع الفريق بطاقات المعرض قبل إزالة الحبال. يمكن للزائر الآن أن يرى الإطار الفارغ من المدخل. استبقت المسجلة الأوراق ولم يوقع فني التركيب على خروجه بعد. يطلب المعير بياناً بما نُقل قبل أن يلغي المشاهدة."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Celadon gallery",
+        "TitleAr": "قاعة المعرض الخضراء",
+        "DescriptionEn": "Yellow card beside the empty gilt frame",
+        "DescriptionAr": "بطاقة صفراء قرب إطار مذهب فارغ"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Packing bay",
+        "TitleAr": "حجرة التغليف",
+        "DescriptionEn": "Padded red carrier with a card on a side table",
+        "DescriptionAr": "حافظة حمراء مبطنة وبطاقة على طاولة جانبية",
+        "ConditionGroupId": "open-side"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Condition card",
+        "NameAr": "بطاقة حالة اللوحة",
+        "DescriptionEn": "Condition card collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «بطاقة حالة اللوحة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Padded transit carrier",
+        "NameAr": "الحافظة المبطنة",
+        "DescriptionEn": "Padded transit carrier collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «الحافظة المبطنة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Empty gilded frame",
+        "NameAr": "الإطار المذهب الفارغ",
+        "DescriptionEn": "Empty gilded frame collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «الإطار المذهب الفارغ» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Trolley hire card",
+        "NameAr": "بطاقة استعارة العربة",
+        "DescriptionEn": "Trolley hire card collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «بطاقة استعارة العربة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "07:10 — Hanging brass bracket loose. L. Moss assigned panel FR to padded transit, bay R4.",
+        "TranscriptionAr": "07:10 — حامل التعليق النحاسي مرتخٍ. خصصت ل. موس عربة مبطنة للوحة FR إلى حجرة R4."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Receipt flap 07:16 — FR received in bay R4. Relocation instruction approved by L. Moss.",
+        "TranscriptionAr": "إيصال الطية 07:16 — استُلِمت FR في الحجرة R4. اعتمدت ل. موس أمر النقل."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The frame is still attached. Only the removable painted panel was lifted out.",
+        "TranscriptionAr": "الإطار ما زال مثبتاً. رُفعت اللوحة القابلة للفصل وحدها."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Ivo hired a trolley for pedestal bases. Its route ends at the sculpture store.",
+        "TranscriptionAr": "استعار إيفو عربة لقواعد المنحوتات. ينتهي مسارها في مخزن المنحوتات."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.56,
+        "Y": 0.89,
+        "EvidenceId": "sheet",
+        "LabelEn": "Condition card",
+        "LabelAr": "بطاقة حالة اللوحة",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.87,
+        "Y": 0.3,
+        "EvidenceId": "feature",
+        "LabelEn": "Empty gilded frame",
+        "LabelAr": "الإطار المذهب الفارغ",
+        "ObservationEn": "The frame is still attached. Only the removable painted panel was lifted out.",
+        "ObservationAr": "الإطار ما زال مثبتاً. رُفعت اللوحة القابلة للفصل وحدها."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.38,
+        "Y": 0.64,
+        "EvidenceId": "carrier",
+        "LabelEn": "Padded transit carrier",
+        "LabelAr": "الحافظة المبطنة",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.82,
+        "Y": 0.84,
+        "EvidenceId": "context",
+        "LabelEn": "Trolley hire card",
+        "LabelAr": "بطاقة استعارة العربة",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.5,
+        "Y": 0.49,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "07:10 — Hanging brass bracket loose. L. Moss assigned panel FR to padded transit, bay R4.",
+        "DescriptionAr": "07:10 — حامل التعليق النحاسي مرتخٍ. خصصت ل. موس عربة مبطنة للوحة FR إلى حجرة R4.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.38,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.46,
+        "Y": 0.49,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "Receipt flap 07:16 — FR received in bay R4. Relocation instruction approved by L. Moss.",
+        "DescriptionAr": "إيصال الطية 07:16 — استُلِمت FR في الحجرة R4. اعتمدت ل. موس أمر النقل.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.28,
+        "CropY": 0.38,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Leda Moss",
+        "NameAr": "ليدا موس",
+        "RoleEn": "Gallery registrar",
+        "RoleAr": "مسجلة المعرض",
+        "BackgroundEn": "Leda signed the opening checklist before inspecting the hanging hardware.",
+        "BackgroundAr": "وقّعت ليدا قائمة الافتتاح قبل تفقد حوامل التعليق."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Ivo Reed",
+        "NameAr": "إيفو ريد",
+        "RoleEn": "Mount installer",
+        "RoleAr": "فنّي التركيب",
+        "BackgroundEn": "Ivo had been warned about a noisy wheel on his equipment trolley.",
+        "BackgroundAr": "تلقى إيفو تنبيهاً بشأن عجلة عربة معداته المزعجة."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Did you issue a relocation instruction?",
+        "QuestionAr": "هل أصدرتِ أمر نقل؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "What was on your trolley?",
+        "QuestionAr": "ماذا حملت عربتك؟"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "No. My signature appears only on the opening checklist.",
+        "AnswerAr": "لا. توقيعي موجود على قائمة الافتتاح فقط."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "Two stone pedestal bases for the sculpture store.",
+        "AnswerAr": "قاعدتان حجريتان لمخزن المنحوتات."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 2,
+        "TextEn": "Prevent damage from faulty hanging hardware",
+        "TextAr": "حماية اللوحة من حامل تثبيت معيب"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 1,
+        "TextEn": "Clear the wall for a competing work",
+        "TextAr": "إخلاء الجدار لعمل منافس"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "carrier",
+        "ResultEn": "The same panel and bay codes appear on the instruction and the receiving flap.",
+        "ResultAr": "يتكرر رمز اللوحة ورمز الحجرة في أمر النقل وإيصال الاستلام."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-a-question",
+        "EvidenceId": "sheet",
+        "EvidenceDetailId": "sheet-entry",
+        "ExplanationEn": "The condition card contains a signed relocation order, not just an opening check.",
+        "ExplanationAr": "تحمل بطاقة الحالة أمر نقل موقّعاً مستقلاً عن قائمة الافتتاح."
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Choice",
+        "PromptEn": "Which bay received panel FR?",
+        "PromptAr": "أي حجرة استلمت اللوحة FR؟",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "PuzzleOption": {
+      "alternate": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "Key": "alternate",
+        "TextEn": "R7",
+        "TextAr": "R7"
+      },
+      "record-match": {
+        "PuzzleId": "reconcile",
+        "Order": 2,
+        "Key": "record-match",
+        "TextEn": "R4",
+        "TextAr": "R4"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Condition card. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«بطاقة حالة اللوحة». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "07:10",
+        "DisplayTimeAr": "07:10",
+        "TitleEn": "Condition check",
+        "TitleAr": "فحص الحالة",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "07:16",
+        "DisplayTimeAr": "07:16",
+        "TitleEn": "Packing receipt",
+        "TitleAr": "إيصال التغليف",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "08:00",
+        "DisplayTimeAr": "08:00",
+        "TitleEn": "Gallery opening",
+        "TitleAr": "افتتاح المعرض",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "match": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "PuzzleOptionId": "record-match"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "feature": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "feature",
+        "IsRequired": false,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-a",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Leda had the painted panel taken to R4 after finding the bracket was loose. The condition card records her instruction and the transit receipt independently confirms it. Ivo’s trolley was working a separate sculpture route.",
+        "ExplanationAr": "أمرت ليدا بنقل اللوحة إلى R4 بعدما اكتشفت ارتخاء الحامل. تثبت بطاقة الحالة أمرها ويؤكده إيصال النقل المستقل. كانت عربة إيفو تعمل في مسار المنحوتات."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Leda had the painted panel taken to R4 after finding the bracket was loose. The condition card records her instruction and the transit receipt independently confirms it. Ivo’s trolley was working a separate sculpture route.",
+        "BodyAr": "أمرت ليدا بنقل اللوحة إلى R4 بعدما اكتشفت ارتخاء الحامل. تثبت بطاقة الحالة أمرها ويؤكده إيصال النقل المستقل. كانت عربة إيفو تعمل في مسار المنحوتات."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "The bracket is replaced, a second registrar checks it and The Fig Reader is rehung before the afternoon viewing.",
+        "BodyAr": "يُستبدل الحامل وتراجعه مسجلة أخرى ثم تعاد لوحة قارئ التين قبل العرض المسائي."
+      }
+    }
+  }
+}

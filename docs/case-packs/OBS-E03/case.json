@@ -1,0 +1,680 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-E03",
+    "Slug": "obs-e03",
+    "Difficulty": "Easy",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Last Letter",
+    "TitleAr": "الرسالة الأخيرة",
+    "SummaryEn": "A final letter from the late fictional writer Sal Dune should open tonight’s reading at Silt & Spine. The lectern stands empty as rain drives guests into the shop.",
+    "SummaryAr": "كان من المقرر أن تُفتتح أمسية مكتبة الطمي والكتاب برسالة أخيرة لكاتبها الراحل الخيالي سال ديون. المنصة فارغة فيما يدفع المطر الضيوف إلى الداخل.",
+    "BriefingEn": "Trace the envelope without opening another person’s correspondence.",
+    "BriefingAr": "تتبع الظرف مع احترام سرية مراسلات الآخرين."
+  },
+  "Category": {
+    "Slug": "obs-e03-category",
+    "NameEn": "Books and Papers",
+    "NameAr": "الكتب والأوراق"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 27488,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Empty lectern",
+        "AltAr": "الغلاف — المنصة الفارغة"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 47218,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 42468,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Blue slip on the table with the lectern beyond",
+        "AltAr": "قسيمة زرقاء على طاولة وخلفها منصة"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 39204,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Brown sleeve and tally on a wrapping table",
+        "AltAr": "غلاف بني وورقة حصر على طاولة التغليف"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 27062,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Nella Brook",
+        "AltAr": "صورة نيلا بروك"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30723,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Edan Linn",
+        "AltAr": "صورة إيدان لين"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 35739,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Deposit receipt",
+        "AltAr": "إيصال الإيداع"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29377,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Dispatch sleeve",
+        "AltAr": "وجه غلاف الإرسال"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 28479,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Dispatch sleeve",
+        "AltAr": "ظهر غلاف الإرسال"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30583,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Empty lectern",
+        "AltAr": "المنصة الفارغة"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 37432,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Programme tally",
+        "AltAr": "ورقة ترتيب الفقرات"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30472,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The letter lies open on the reading lectern",
+        "AltAr": "الرسالة مفتوحة على منصة القراءة"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 34519,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Reading floor",
+        "TitleAr": "الوصول إلى قاعة القراءات",
+        "BodyEn": "A final letter from the late fictional writer Sal Dune should open tonight’s reading at Silt & Spine. The lectern stands empty as rain drives guests into the shop.\n\nThe shop reserved a chair for the writer’s family and told guests to leave the envelope sealed. Before the host could begin, the envelope was gone and a substitute reading was proposed. The deposit papers remain on the reading floor, and the wrapping room is still open.",
+        "BodyAr": "كان من المقرر أن تُفتتح أمسية مكتبة الطمي والكتاب برسالة أخيرة لكاتبها الراحل الخيالي سال ديون. المنصة فارغة فيما يدفع المطر الضيوف إلى الداخل.\n\nحجزت المكتبة مقعداً لعائلة الكاتب وطلبت من الحضور إبقاء الظرف مختوماً. قبل أن يبدأ المقدم، اختفى الظرف وطُرحت قراءة بديلة. بقيت أوراق الإيداع في قاعة القراءة ولا يزال ركن التغليف مفتوحاً."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Reading floor",
+        "TitleAr": "قاعة القراءات",
+        "DescriptionEn": "Blue slip on the table with the lectern beyond",
+        "DescriptionAr": "قسيمة زرقاء على طاولة وخلفها منصة"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Wrapping nook",
+        "TitleAr": "ركن التغليف",
+        "DescriptionEn": "Brown sleeve and tally on a wrapping table",
+        "DescriptionAr": "غلاف بني وورقة حصر على طاولة التغليف",
+        "ConditionGroupId": "open-side"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Deposit receipt",
+        "NameAr": "إيصال الإيداع",
+        "DescriptionEn": "Deposit receipt collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «إيصال الإيداع» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Dispatch sleeve",
+        "NameAr": "غلاف الإرسال",
+        "DescriptionEn": "Dispatch sleeve collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «غلاف الإرسال» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Empty lectern",
+        "NameAr": "المنصة الفارغة",
+        "DescriptionEn": "Empty lectern collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «المنصة الفارغة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Programme tally",
+        "NameAr": "ورقة ترتيب الفقرات",
+        "DescriptionEn": "Programme tally collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «ورقة ترتيب الفقرات» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "17:20 — Envelope L6 withdrawable by N. Brook until publication permission is received.",
+        "TranscriptionAr": "17:20 — يجوز لن. بروك سحب الظرف L6 حتى وصول إذن النشر."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Rear counterfoil 18:05 — N. Brook placed L6 in hold shelf D. Family permission still pending.",
+        "TranscriptionAr": "قسيمة الظهر 18:05 — وضعت ن. بروك الظرف L6 على رف الحجز D. لا يزال إذن العائلة معلقاً."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The ribbon on the stand marks where the envelope was meant to be displayed.",
+        "TranscriptionAr": "تحدد علامة الشريط موضع العرض المقترح للظرف."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Edan’s substitute text was a printed poem. His envelope request concerned book vouchers.",
+        "TranscriptionAr": "نص إيدان البديل قصيدة مطبوعة. وطلبه للأظرف يخص قسائم كتب."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.55,
+        "Y": 0.83,
+        "EvidenceId": "sheet",
+        "LabelEn": "Deposit receipt",
+        "LabelAr": "إيصال الإيداع",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.85,
+        "Y": 0.35,
+        "EvidenceId": "feature",
+        "LabelEn": "Empty lectern",
+        "LabelAr": "المنصة الفارغة",
+        "ObservationEn": "The ribbon on the stand marks where the envelope was meant to be displayed.",
+        "ObservationAr": "تحدد علامة الشريط موضع العرض المقترح للظرف."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.39,
+        "Y": 0.83,
+        "EvidenceId": "carrier",
+        "LabelEn": "Dispatch sleeve",
+        "LabelAr": "غلاف الإرسال",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.74,
+        "Y": 0.82,
+        "EvidenceId": "context",
+        "LabelEn": "Programme tally",
+        "LabelAr": "ورقة ترتيب الفقرات",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.51,
+        "Y": 0.48,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "17:20 — Envelope L6 withdrawable by N. Brook until publication permission is received.",
+        "DescriptionAr": "17:20 — يجوز لن. بروك سحب الظرف L6 حتى وصول إذن النشر.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.33,
+        "CropY": 0.37,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.5,
+        "Y": 0.46,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "Rear counterfoil 18:05 — N. Brook placed L6 in hold shelf D. Family permission still pending.",
+        "DescriptionAr": "قسيمة الظهر 18:05 — وضعت ن. بروك الظرف L6 على رف الحجز D. لا يزال إذن العائلة معلقاً.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.35,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Nella Brook",
+        "NameAr": "نيلا بروك",
+        "RoleEn": "Bookseller",
+        "RoleAr": "بائعة الكتب",
+        "BackgroundEn": "Nella manages the writer’s deposit agreement.",
+        "BackgroundAr": "تدير نيلا اتفاق إيداع أوراق الكاتب."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Edan Linn",
+        "NameAr": "إيدان لين",
+        "RoleEn": "Reading host",
+        "RoleAr": "مقدم الأمسية",
+        "BackgroundEn": "Edan had planned a substitute reading if the event ran late.",
+        "BackgroundAr": "أعدّ إيدان قراءة بديلة إن تأخرت الأمسية."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Was the envelope moved into holding?",
+        "QuestionAr": "هل نُقل الظرف إلى الحجز؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "What was your backup plan?",
+        "QuestionAr": "ما خطتك البديلة؟"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "I checked the permission file and made no change to the display.",
+        "AnswerAr": "راجعت ملف الإذن وتركت العرض كما هو."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "I would read a printed poem, then distribute the book vouchers.",
+        "AnswerAr": "كنت سأقرأ قصيدة مطبوعة ثم أوزع قسائم الكتب."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 1,
+        "TextEn": "Respect the family’s publication consent",
+        "TextAr": "احترام إذن العائلة بالنشر"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 2,
+        "TextEn": "Replace the letter to claim stage time",
+        "TextAr": "استبدال الرسالة للاستحواذ على وقت الأمسية"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "carrier",
+        "ResultEn": "The deposit receipt and the sleeve refer to the same sealed correspondence, L6.",
+        "ResultAr": "يشير الإيصال والغلاف إلى المراسلة المختومة نفسها L6."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-a-question",
+        "EvidenceId": "carrier",
+        "EvidenceDetailId": "carrier-entry",
+        "ExplanationEn": "The receiving counterfoil records Nella’s move to the hold shelf after her claimed check.",
+        "ExplanationAr": "تثبت قسيمة الاستلام أن نيلا نقلت الظرف بعد مراجعتها التي تحدثت عنها."
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Choice",
+        "PromptEn": "Which shelf held L6?",
+        "PromptAr": "أي رف استُخدم لحجز L6؟",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "PuzzleOption": {
+      "alternate": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "Key": "alternate",
+        "TextEn": "B",
+        "TextAr": "B"
+      },
+      "record-match": {
+        "PuzzleId": "reconcile",
+        "Order": 2,
+        "Key": "record-match",
+        "TextEn": "D",
+        "TextAr": "D"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Deposit receipt. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«إيصال الإيداع». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "17:20",
+        "DisplayTimeAr": "17:20",
+        "TitleEn": "Deposit entry",
+        "TitleAr": "قيد الإيداع",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "18:05",
+        "DisplayTimeAr": "18:05",
+        "TitleEn": "Wrapping room entry",
+        "TitleAr": "قيد ركن التغليف",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "18:30",
+        "DisplayTimeAr": "18:30",
+        "TitleEn": "Reading scheduled",
+        "TitleAr": "موعد القراءة",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "match": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "PuzzleOptionId": "record-match"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-a",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Nella used her withdrawal authority when the family’s permission had not arrived. The receipt defines who can withdraw L6 and the sleeve records where she put it. Edan’s programme explains his separate request for envelopes.",
+        "ExplanationAr": "استخدمت نيلا حق السحب حين لم يصل إذن العائلة. يحدد الإيصال من يحق له سحب L6 ويسجل الغلاف مكان إيداعها. يوضح برنامج إيدان سبب طلبه المنفصل للأظرف."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Nella used her withdrawal authority when the family’s permission had not arrived. The receipt defines who can withdraw L6 and the sleeve records where she put it. Edan’s programme explains his separate request for envelopes.",
+        "BodyAr": "استخدمت نيلا حق السحب حين لم يصل إذن العائلة. يحدد الإيصال من يحق له سحب L6 ويسجل الغلاف مكان إيداعها. يوضح برنامج إيدان سبب طلبه المنفصل للأظرف."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "The family signs permission on the following day. The letter is opened on the lectern at a small second reading.",
+        "BodyAr": "توقع العائلة الإذن في اليوم التالي. تُفتح الرسالة على المنصة في قراءة ثانية مصغّرة."
+      }
+    }
+  }
+}

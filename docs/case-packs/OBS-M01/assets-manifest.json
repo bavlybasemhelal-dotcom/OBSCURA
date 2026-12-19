@@ -1,0 +1,263 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Transfer ledger",
+    "AltAr": "الغلاف — دفتر النقل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 1",
+    "Sha256": "f0077dc0fc883eac6da0811f24f0ccf38aa3c858b06cdc595214694c6bccae94",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 2",
+    "Sha256": "fbb136f4971cc82bff07285c57f2a1e5f295312f6829a389bd1c3d858a312953",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cream docket and large open transfer ledger",
+    "AltAr": "مذكرة كريمية ودفتر نقل كبير مفتوح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 3",
+    "Sha256": "58e020174501823cf7b953a8359ce6723d5c4161e4249b4e630eb2539f821894",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.5,
+        "Y": 0.8
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.79,
+        "Y": 0.6
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Blue dispatch pouch and a red reference card",
+    "AltAr": "حافظة شحن زرقاء وبطاقة مرجعية حمراء",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 4",
+    "Sha256": "9476b49af47137670b052877c0bb13da110aea730735ef2424cbe1197b8da22d",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.42,
+        "Y": 0.83
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.81,
+        "Y": 0.84
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Amal Sedge",
+    "AltAr": "صورة أمل سيدج",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 5",
+    "Sha256": "b3412f320ab98770fc8a63de4652caef754a7d05ec2fe04fbcf2ec818a0267f9",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Kian Birch",
+    "AltAr": "صورة كيان بيرش",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 6",
+    "Sha256": "0de0a8e9bd3689c61f7508ee1581206165dba8cb09213c4b58c05ad7c5a29488",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Authorization docket",
+    "AltAr": "مذكرة الإذن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 7",
+    "Sha256": "0c19ebce9ddbbce17851a885d2406d9c3ec08a823e0b007ff99cff0dbdf2566c",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.52,
+        "Y": 0.56
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Dispatch carrier",
+    "AltAr": "وجه حافظة الشحن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 8",
+    "Sha256": "ec0da3a2d0c1237c2844782c783f8a2b341dd81a30337bec6f97dd4f2d4ea361",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Dispatch carrier",
+    "AltAr": "ظهر حافظة الشحن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 9",
+    "Sha256": "f777531174174083d0a9b08888da7ff04ea554712b10aaf99e9e48bd0d41e72f",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.52,
+        "Y": 0.48
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Transfer ledger",
+    "AltAr": "دفتر النقل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 10",
+    "Sha256": "d945d34dfd78d6daead0e8abfb6a36e1e25ba6a192b97faa7f083ee74d41b5c4",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Authority reference card",
+    "AltAr": "بطاقة مرجع الصلاحيات",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 11",
+    "Sha256": "f717d6099e52abf88850f3c75210ade99573cd96097f4349736d9436c68362b9",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The ceramic object safe in its walnut cabinet",
+    "AltAr": "القطعة الخزفية آمنة في خزانة الجوز",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M01 contact sheet / tile 12",
+    "Sha256": "36ab2640d4cf3cfd0543578ec1b4bb586e71a573c4ceaee0b5a63466be75f43d",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Dima Ash",
+    "AltAr": "صورة ديما آش",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / Medium case witness sheet / tile 1",
+    "Sha256": "5aaec07570178a2f13da6a315abdf5944fd20a99b2153d6074919d7e150506fc",
+    "Pins": []
+  },
+  {
+    "Key": "value-notice",
+    "File": "value-notice.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Insurance notice",
+    "AltAr": "سجل مؤلف للقضية: إشعار التأمين",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "61d6404f63bacd4730b5a8dbb741e9fd5b05a235d65bc0ff90509e447594d6d1",
+    "Pins": []
+  },
+  {
+    "Key": "loading-list",
+    "File": "loading-list.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Vehicle list",
+    "AltAr": "سجل مؤلف للقضية: قائمة المركبات",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "1dfac741906bf4aa96c538bdce8da1a6f93a954b43e58984564d8c3f7ea2ac2f",
+    "Pins": []
+  },
+  {
+    "Key": "photocopy-log",
+    "File": "photocopy-log.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Copy counter entry",
+    "AltAr": "سجل مؤلف للقضية: قيد النسخ",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "9b4e1c3b3b3e636680c7403f8adafdf36331193092b76360bf4ee64c6fea4eb0",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "a82e7713ea737cbeffcb204d9ca964352d163794428508d114c7c69d168a90e6",
+    "Pins": []
+  }
+]

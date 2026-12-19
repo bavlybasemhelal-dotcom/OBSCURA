@@ -11,9 +11,10 @@ var testCases = args is ["--prepare-stage07-tests"] or ["--remove-stage07-tests"
     or ["--prepare-stage08-tests"] or ["--remove-stage08-tests"]
     or ["--prepare-stage09-tests"] or ["--remove-stage09-tests"]
     or ["--prepare-stage10-tests"] or ["--remove-stage10-tests"];
-var builder = WebApplication.CreateBuilder(setupIdentity || testCases ? [] : args);
+var casePacks = args.Length > 0 && args[0] is "--seed-official-cases" or "--validate-case-packs";
+var builder = WebApplication.CreateBuilder(setupIdentity || testCases || casePacks ? [] : args);
 
-if (testCases)
+if (testCases || casePacks)
 {
     builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
 }
@@ -56,6 +57,12 @@ builder.Services.AddHealthChecks()
     .AddCheck<PostgreSqlHealthCheck>("postgresql");
 
 var app = builder.Build();
+
+if (casePacks)
+{
+    Environment.ExitCode = await OfficialCaseSetup.RunAsync(app, args);
+    return;
+}
 
 if (testCases)
 {

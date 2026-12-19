@@ -1,0 +1,1120 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-H02",
+    "Slug": "obs-h02",
+    "Difficulty": "Hard",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Disappearing Curator",
+    "TitleAr": "اختفاء القيّم",
+    "SummaryEn": "During a catalogue dispute at Lantern Quay Museum, curator Neve Sol does not appear for the trustees’ appointment. Her desk is empty and the calls are going to reception.",
+    "SummaryAr": "خلال خلاف على الفهرس في متحف رصيف الفانوس، غابت القيّمة نيف سول عن موعد الأمناء. مكتبها فارغ والمكالمات تحول إلى الاستقبال.",
+    "BriefingEn": "Check the schedule and access record before attributing the silence to anyone’s interference.",
+    "BriefingAr": "تحقق من الجدول وسجل الدخول قبل أن تنسب الانقطاع إلى تدخل أي شخص."
+  },
+  "Category": {
+    "Slug": "obs-h02-category",
+    "NameEn": "Museum Administration",
+    "NameAr": "إدارة المتاحف"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32596,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Vacant work desk",
+        "AltAr": "الغلاف — مكتب العمل الخالي"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 45290,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36602,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Pale appointment sheet with an empty office desk in the background",
+        "AltAr": "استمارة مواعيد فاتحة وخلفها مكتب خالٍ"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36335,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Navy packet and orange register in the dry study room",
+        "AltAr": "حافظة كحلية وسجل برتقالي في غرفة المراجعة"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 25941,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Neve Sol",
+        "AltAr": "صورة نيف سول"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 25491,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Mina Kest",
+        "AltAr": "صورة مينا كيست"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26695,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Appointment sheet",
+        "AltAr": "استمارة المواعيد"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29217,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Catalogue packet",
+        "AltAr": "وجه حافظة الفهرس"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29432,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Catalogue packet",
+        "AltAr": "ظهر حافظة الفهرس"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36144,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Vacant work desk",
+        "AltAr": "مكتب العمل الخالي"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33260,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Reception register",
+        "AltAr": "سجل الاستقبال"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33937,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The curator reading in a quiet study",
+        "AltAr": "القيّمة تقرأ في غرفة مراجعة هادئة"
+      },
+      "witness-1": {
+        "OriginalName": "witness-1.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 41862,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Ovan Cliff",
+        "AltAr": "صورة أوفان كليف"
+      },
+      "witness-2": {
+        "OriginalName": "witness-2.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33302,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Ravi Plover",
+        "AltAr": "صورة رافي بلوفر"
+      },
+      "witness-3": {
+        "OriginalName": "witness-3.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 35338,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Iva Glade",
+        "AltAr": "صورة إيفا غليد"
+      },
+      "annex": {
+        "OriginalName": "annex.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 40433,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Open reception ledger and internal mail tray",
+        "AltAr": "سجل استقبال مفتوح وصينية بريد داخلي"
+      },
+      "backup-register": {
+        "OriginalName": "backup-register.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 41582,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reception duplicate",
+        "AltAr": "نسخة سجل الاستقبال"
+      },
+      "interoffice-tray": {
+        "OriginalName": "interoffice-tray.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 37430,
+        "Width": 602,
+        "Height": 425,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Internal mail tray",
+        "AltAr": "صينية البريد الداخلي"
+      },
+      "room-policy": {
+        "OriginalName": "room-policy.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36538,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Quiet room policy",
+        "AltAr": "سجل مؤلف للقضية: سياسة الغرفة الهادئة"
+      },
+      "switchboard-register": {
+        "OriginalName": "switchboard-register.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 39073,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Switchboard routing record",
+        "AltAr": "سجل مؤلف للقضية: سجل تحويل المقسم"
+      },
+      "runner-receipt": {
+        "OriginalName": "runner-receipt.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 34764,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Runner’s receipt",
+        "AltAr": "سجل مؤلف للقضية: إيصال المساعد"
+      },
+      "access-list": {
+        "OriginalName": "access-list.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36177,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Daily room access list",
+        "AltAr": "سجل مؤلف للقضية: قائمة دخول الغرف اليومية"
+      },
+      "catalogue-dispute": {
+        "OriginalName": "catalogue-dispute.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38200,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Catalogue review note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة مراجعة الفهرس"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 37878,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Curatorial office",
+        "TitleAr": "الوصول إلى مكتب القيّمة",
+        "BodyEn": "During a catalogue dispute at Lantern Quay Museum, curator Neve Sol does not appear for the trustees’ appointment. Her desk is empty and the calls are going to reception.\n\nOne trustee says the curator walked out before the review. Others only know that her extension is being forwarded. The originals are not on her desk, but the museum has no report of an emergency. Reception and collection staff were on duty throughout the morning.",
+        "BodyAr": "خلال خلاف على الفهرس في متحف رصيف الفانوس، غابت القيّمة نيف سول عن موعد الأمناء. مكتبها فارغ والمكالمات تحول إلى الاستقبال.\n\nيقول أحد الأمناء إن القيّمة غادرت قبل المراجعة. لا يعرف آخرون سوى أن تحويلتها صارت تحول المكالمات. الأصول ليست على مكتبها، ولم يتلق المتحف بلاغاً عن طارئ. بقي موظفو الاستقبال والمجموعات في مناوبتهم طوال الصباح."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "open-annex": {
+        "Key": "open-annex",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "open-annex-1": {
+        "ConditionGroupId": "open-annex",
+        "Order": 1,
+        "Kind": "ConfirmedContradiction",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-3": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 3,
+        "Kind": "MadeComparison",
+        "ComparisonRuleId": "compare-records"
+      },
+      "puzzle-ready-4": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 4,
+        "Kind": "ExploredLocation",
+        "LocationId": "annex"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "proof-in-hand-3": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 3,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "context"
+      },
+      "proof-in-hand-4": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 4,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "backup-register"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Curatorial office",
+        "TitleAr": "مكتب القيّمة",
+        "DescriptionEn": "Pale appointment sheet with an empty office desk in the background",
+        "DescriptionAr": "استمارة مواعيد فاتحة وخلفها مكتب خالٍ"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Dry study room",
+        "TitleAr": "غرفة المراجعة الجافة",
+        "DescriptionEn": "Navy packet and orange register in the dry study room",
+        "DescriptionAr": "حافظة كحلية وسجل برتقالي في غرفة المراجعة",
+        "ConditionGroupId": "open-side"
+      },
+      "annex": {
+        "Key": "annex",
+        "Order": 3,
+        "PanoramaMediaId": "annex",
+        "StartsAccessible": false,
+        "TitleEn": "Visitor reception",
+        "TitleAr": "استقبال الزوار",
+        "DescriptionEn": "Open reception ledger and internal mail tray",
+        "DescriptionAr": "سجل استقبال مفتوح وصينية بريد داخلي",
+        "ConditionGroupId": "open-annex"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Appointment sheet",
+        "NameAr": "استمارة المواعيد",
+        "DescriptionEn": "Appointment sheet collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «استمارة المواعيد» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Catalogue packet",
+        "NameAr": "حافظة الفهرس",
+        "DescriptionEn": "Catalogue packet collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «حافظة الفهرس» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Vacant work desk",
+        "NameAr": "مكتب العمل الخالي",
+        "DescriptionEn": "Vacant work desk collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «مكتب العمل الخالي» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Reception register",
+        "NameAr": "سجل الاستقبال",
+        "DescriptionEn": "Reception register collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل الاستقبال» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "backup-register": {
+        "Key": "backup-register",
+        "Order": 5,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Reception duplicate",
+        "NameAr": "نسخة سجل الاستقبال",
+        "DescriptionEn": "Reception duplicate collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «نسخة سجل الاستقبال» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "interoffice-tray": {
+        "Key": "interoffice-tray",
+        "Order": 6,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Internal mail tray",
+        "NameAr": "صينية البريد الداخلي",
+        "DescriptionEn": "Internal mail tray collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «صينية البريد الداخلي» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "room-policy": {
+        "Key": "room-policy",
+        "Order": 7,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Quiet room policy",
+        "NameAr": "سياسة الغرفة الهادئة",
+        "DescriptionEn": "Quiet room policy collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سياسة الغرفة الهادئة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "switchboard-register": {
+        "Key": "switchboard-register",
+        "Order": 8,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Switchboard routing record",
+        "NameAr": "سجل تحويل المقسم",
+        "DescriptionEn": "Switchboard routing record collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل تحويل المقسم» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "runner-receipt": {
+        "Key": "runner-receipt",
+        "Order": 9,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Runner’s receipt",
+        "NameAr": "إيصال المساعد",
+        "DescriptionEn": "Runner’s receipt collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «إيصال المساعد» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "access-list": {
+        "Key": "access-list",
+        "Order": 10,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Daily room access list",
+        "NameAr": "قائمة دخول الغرف اليومية",
+        "DescriptionEn": "Daily room access list collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «قائمة دخول الغرف اليومية» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "catalogue-dispute": {
+        "Key": "catalogue-dispute",
+        "Order": 11,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Catalogue review note",
+        "NameAr": "مذكرة مراجعة الفهرس",
+        "DescriptionEn": "Catalogue review note collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «مذكرة مراجعة الفهرس» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:40 — Unlisted conservation review approved for N. Sol in room D5 from 10:00 until 11:15.",
+        "TranscriptionAr": "09:40 — أجيزت مراجعة ترميم غير معلنة لن. سول في الغرفة D5 من 10:00 إلى 11:15."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:55 — N. Sol dispatched the originals to D5 and requested quiet review. No interruption until 11:15 unless an emergency is reported.",
+        "TranscriptionAr": "09:55 — أرسلت ن. سول الأصول إلى D5 وطلبت مراجعة هادئة دون مقاطعة إلى 11:15 إلا في الطوارئ."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The display copies and appointment folder stayed on the desk. There is no sign of a hurried evacuation.",
+        "TranscriptionAr": "ظلت نسخ العرض وحافظة الموعد على المكتب. لا أثر لإخلاء عاجل."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:57 — M. Kest issued the D5 key to N. Sol and countersigned at reception. 10:00 — diversion began on the curator’s line.",
+        "TranscriptionAr": "09:57 — سلمت م. كيست مفتاح D5 إلى ن. سول ووقّعت في الاستقبال. 10:00 — بدأ تحويل خط القيّمة."
+      },
+      "backup-register-front": {
+        "EvidenceId": "backup-register",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "backup-register",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:57 — Neve signed out D5 key beside a visitor record. Her name appears in full on the paper duplicate.",
+        "TranscriptionAr": "09:57 — وقّعت نيف لاستلام مفتاح D5 بجوار قيد زائر. يرد اسمها كاملاً في النسخة الورقية."
+      },
+      "interoffice-tray-front": {
+        "EvidenceId": "interoffice-tray",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "interoffice-tray",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The yellow routing strip identifies D5 as a room inside the collection wing. No outside courier was used.",
+        "TranscriptionAr": "يشير شريط التوجيه الأصفر إلى أن D5 غرفة داخل جناح المجموعات. لم تُستخدم خدمة بريد خارجي."
+      },
+      "room-policy-front": {
+        "EvidenceId": "room-policy",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "room-policy",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Booked reviews keep the occupant available at the end of the session or for emergency interruption.",
+        "TranscriptionAr": "يُتاح التواصل مع شاغل الغرفة عند انتهاء جلسة المراجعة أو عند طارئ."
+      },
+      "switchboard-register-front": {
+        "EvidenceId": "switchboard-register",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "switchboard-register",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:45 — Trustee office diverts its own extension. 10:00 — Curator’s extension diverted by separate request.",
+        "TranscriptionAr": "09:45 — حوّل مكتب الأمناء تحويلته. 10:00 — حُولت تحويلة القيّمة بموجب طلب منفصل."
+      },
+      "runner-receipt-front": {
+        "EvidenceId": "runner-receipt",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "runner-receipt",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:55 — Two original folders delivered to reservation D5 with matching office inventory.",
+        "TranscriptionAr": "09:55 — سُلّمت حافظتان أصليتان للحجز D5 وطابقتا جرد المكتب."
+      },
+      "access-list-front": {
+        "EvidenceId": "access-list",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "access-list",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Museum staff grant D5 to Neve from 10:00 until 11:15. No board assignment to that room.",
+        "TranscriptionAr": "منح موظفو المتحف نيف حق استخدام D5 من 10:00 حتى 11:15. لم يُخصص الغرفة للأمناء."
+      },
+      "catalogue-dispute-front": {
+        "EvidenceId": "catalogue-dispute",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "catalogue-dispute",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Two originals disagree on an acquisition date. Annotation requested before trustees receive the catalogue.",
+        "TranscriptionAr": "يختلف أصلان حول تاريخ الاقتناء. طُلب التحقق قبل تسليم الفهرس للأمناء."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.44,
+        "Y": 0.83,
+        "EvidenceId": "sheet",
+        "LabelEn": "Appointment sheet",
+        "LabelAr": "استمارة المواعيد",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.73,
+        "Y": 0.42,
+        "EvidenceId": "feature",
+        "LabelEn": "Vacant work desk",
+        "LabelAr": "مكتب العمل الخالي",
+        "ObservationEn": "The display copies and appointment folder stayed on the desk. There is no sign of a hurried evacuation.",
+        "ObservationAr": "ظلت نسخ العرض وحافظة الموعد على المكتب. لا أثر لإخلاء عاجل."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.38,
+        "Y": 0.82,
+        "EvidenceId": "carrier",
+        "LabelEn": "Catalogue packet",
+        "LabelAr": "حافظة الفهرس",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.76,
+        "Y": 0.8,
+        "EvidenceId": "context",
+        "LabelEn": "Reception register",
+        "LabelAr": "سجل الاستقبال",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      },
+      "find-backup-register": {
+        "Key": "find-backup-register",
+        "LocationId": "annex",
+        "X": 0.59,
+        "Y": 0.53,
+        "EvidenceId": "backup-register",
+        "LabelEn": "Reception duplicate",
+        "LabelAr": "نسخة سجل الاستقبال",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      },
+      "find-interoffice-tray": {
+        "Key": "find-interoffice-tray",
+        "LocationId": "annex",
+        "X": 0.89,
+        "Y": 0.5,
+        "EvidenceId": "interoffice-tray",
+        "LabelEn": "Internal mail tray",
+        "LabelAr": "صينية البريد الداخلي",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.49,
+        "Y": 0.55,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "09:40 — Unlisted conservation review approved for N. Sol in room D5 from 10:00 until 11:15.",
+        "DescriptionAr": "09:40 — أجيزت مراجعة ترميم غير معلنة لن. سول في الغرفة D5 من 10:00 إلى 11:15.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.31,
+        "CropY": 0.44,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.5,
+        "Y": 0.55,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "09:55 — N. Sol dispatched the originals to D5 and requested quiet review. No interruption until 11:15 unless an emergency is reported.",
+        "DescriptionAr": "09:55 — أرسلت ن. سول الأصول إلى D5 وطلبت مراجعة هادئة دون مقاطعة إلى 11:15 إلا في الطوارئ.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.44,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Neve Sol",
+        "NameAr": "نيف سول",
+        "RoleEn": "Museum curator",
+        "RoleAr": "قيّمة المتحف",
+        "BackgroundEn": "Neve had requested an uninterrupted review of two catalogue originals.",
+        "BackgroundAr": "طلبت نيف فترة مراجعة متصلة لأصلين من الفهرس."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Mina Kest",
+        "NameAr": "مينا كيست",
+        "RoleEn": "Reception lead",
+        "RoleAr": "مسؤولة الاستقبال",
+        "BackgroundEn": "Mina regularly diverts calls during inventory work.",
+        "BackgroundAr": "تحول مينا المكالمات عادةً أثناء الجرد."
+      },
+      "witness-1": {
+        "Key": "witness-1",
+        "Order": 3,
+        "PortraitMediaId": "witness-1",
+        "NameEn": "Ovan Cliff",
+        "NameAr": "أوفان كليف",
+        "RoleEn": "Trustee",
+        "RoleAr": "عضو مجلس الأمناء",
+        "BackgroundEn": "The board needed availability by noon and had a separate switchboard extension.",
+        "BackgroundAr": "احتاج المجلس إلى التواصل قبل الظهر وله تحويلة مستقلة."
+      },
+      "witness-2": {
+        "Key": "witness-2",
+        "Order": 4,
+        "PortraitMediaId": "witness-2",
+        "NameEn": "Ravi Plover",
+        "NameAr": "رافي بلوفر",
+        "RoleEn": "Collections runner",
+        "RoleAr": "مساعد المجموعات",
+        "BackgroundEn": "The runner transported the two folders and did not remove them from the museum.",
+        "BackgroundAr": "نقل المساعد الحافظتين داخل المتحف دون إخراجهما."
+      },
+      "witness-3": {
+        "Key": "witness-3",
+        "Order": 5,
+        "PortraitMediaId": "witness-3",
+        "NameEn": "Iva Glade",
+        "NameAr": "إيفا غليد",
+        "RoleEn": "Inventory examiner",
+        "RoleAr": "فاحصة الجرد",
+        "BackgroundEn": "There is an unlisted quiet reserve room used for fragile originals.",
+        "BackgroundAr": "توجد غرفة احتياطية هادئة غير مدرجة مخصصة للأصول الهشة."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Why did you schedule a quiet session?",
+        "QuestionAr": "لماذا حجزتِ جلسة هادئة؟"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "Did you see the curator collect a key?",
+        "QuestionAr": "هل رأيتِ القيّمة تستلم مفتاحاً؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-1-question": {
+        "Key": "witness-1-question",
+        "CharacterId": "witness-1",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-2-question": {
+        "Key": "witness-2-question",
+        "CharacterId": "witness-2",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-3-question": {
+        "Key": "witness-3-question",
+        "CharacterId": "witness-3",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "I needed to check two original entries. I asked for uninterrupted time and gave reception a callback time.",
+        "AnswerAr": "احتجت إلى مراجعة قيدين أصليين. طلبت وقتاً دون مقاطعة وحددت للاستقبال موعد الرد."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "I stayed at the counter that morning. I did not give the curator a key.",
+        "AnswerAr": "بقيت عند المكتب ذلك الصباح. لم أسلّم القيّمة أي مفتاح."
+      },
+      "witness-1-reply": {
+        "InterviewQuestionId": "witness-1-question",
+        "AnswerEn": "The board needed availability by noon and had a separate switchboard extension.",
+        "AnswerAr": "احتاج المجلس إلى التواصل قبل الظهر وله تحويلة مستقلة."
+      },
+      "witness-2-reply": {
+        "InterviewQuestionId": "witness-2-question",
+        "AnswerEn": "The runner transported the two folders and did not remove them from the museum.",
+        "AnswerAr": "نقل المساعد الحافظتين داخل المتحف دون إخراجهما."
+      },
+      "witness-3-reply": {
+        "InterviewQuestionId": "witness-3-question",
+        "AnswerEn": "There is an unlisted quiet reserve room used for fragile originals.",
+        "AnswerAr": "توجد غرفة احتياطية هادئة غير مدرجة مخصصة للأصول الهشة."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 2,
+        "TextEn": "Review disputed originals in a reserved quiet room",
+        "TextAr": "مراجعة الأصول المختلف عليها في غرفة هادئة محجوزة"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 1,
+        "TextEn": "Avoid meeting trustees by taking the originals out of the museum",
+        "TextAr": "تفادي اجتماع الأمناء بإخراج الأصول من المتحف"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "context",
+        "ResultEn": "The appointment and reception records independently place the curator at the museum and associate her with D5.",
+        "ResultAr": "يربط سجل المواعيد وسجل الاستقبال القيّمة بالغرفة D5 ويثبتان بقاءها في المتحف."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-b-question",
+        "EvidenceId": "context",
+        "ExplanationEn": "The signed collection at reception contradicts the receptionist’s recollection of a morning with no sighting.",
+        "ExplanationAr": "يناقض توقيع استلام المفتاح في الاستقبال ذاكرة الموظفة عن غياب أي مشاهدة."
+      }
+    },
+    "CaseEffect": {
+      "receive-switchboard-register": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "switchboard-register",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "receive-runner-receipt": {
+        "Trigger": "Comparison",
+        "Target": "Evidence",
+        "EvidenceId": "runner-receipt",
+        "ComparisonRuleId": "compare-records"
+      },
+      "receive-access-list": {
+        "Trigger": "Contradiction",
+        "Target": "Evidence",
+        "EvidenceId": "access-list",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "receive-catalogue-dispute": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "catalogue-dispute",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "puzzle-reward": {
+        "Trigger": "Puzzle",
+        "Target": "Evidence",
+        "EvidenceId": "room-policy",
+        "PuzzleId": "reconcile"
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Text",
+        "PromptEn": "Which room did the curator reserve? Include the room prefix.",
+        "PromptAr": "أي غرفة حجزت القيّمة؟ أدرج حرف رمز الغرفة.",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Appointment sheet. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«استمارة المواعيد». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "09:40",
+        "DisplayTimeAr": "09:40",
+        "TitleEn": "Room-booking entry",
+        "TitleAr": "قيد حجز الغرفة",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "09:55",
+        "DisplayTimeAr": "09:55",
+        "TitleEn": "Folder dispatch",
+        "TitleAr": "إرسال الحافظة",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "09:57",
+        "DisplayTimeAr": "09:57",
+        "TitleEn": "Key counter entry",
+        "TitleAr": "قيد مكتب المفاتيح",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "match": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "TextEn": "D5",
+        "TextAr": "D5"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "context": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "context",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "backup-register": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "backup-register",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "runner-receipt": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "runner-receipt",
+        "IsRequired": false,
+        "Weight": 10
+      },
+      "interoffice-tray": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "interoffice-tray",
+        "IsRequired": false,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-a",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Neve voluntarily reserved D5, sent the originals there and collected the key herself. Her quiet review instruction pre-dates the reception diversion. Mina handled her calls, while the separate trustee request concerned another line.",
+        "ExplanationAr": "حجزت نيف الغرفة D5 طوعاً، وأرسلت الأصول إليها واستلمت مفتاحها بنفسها. سبق طلب الهدوء تحويل الاستقبال. تعاملت مينا مع مكالماتها، أما طلب الأمناء فكان يخص خطاً آخر."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Neve voluntarily reserved D5, sent the originals there and collected the key herself. Her quiet review instruction pre-dates the reception diversion. Mina handled her calls, while the separate trustee request concerned another line.",
+        "BodyAr": "حجزت نيف الغرفة D5 طوعاً، وأرسلت الأصول إليها واستلمت مفتاحها بنفسها. سبق طلب الهدوء تحويل الاستقبال. تعاملت مينا مع مكالماتها، أما طلب الأمناء فكان يخص خطاً آخر."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "At 11:15, Neve returns with a checked catalogue. Reception adds a public callback window to future quiet-room bookings.",
+        "BodyAr": "عند 11:15 تعود نيف بالفهرس المراجع. يضيف الاستقبال موعداً معلناً للرد على المكالمات في حجوزات غرفة المراجعة المقبلة."
+      }
+    }
+  }
+}

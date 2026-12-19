@@ -1,4 +1,4 @@
-﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests, [switch]$Stage10Tests)
+﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests, [switch]$Stage10Tests, [switch]$Stage11Cases)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -85,7 +85,7 @@ CREATE DATABASE "$database" OWNER "$database";
 try {
     Set-Location -LiteralPath $repoRoot
     $compiledApp = Join-Path $repoRoot 'src/Obscura.Web/bin/Release/net11.0/Obscura.Web.dll'
-    if ($testStage -or -not (Test-Path -LiteralPath $compiledApp)) {
+    if ($testStage -or $Stage11Cases -or -not (Test-Path -LiteralPath $compiledApp)) {
         & dotnet build $project --configuration Release
         if ($LASTEXITCODE -ne 0) {
             throw 'The OBSCURA build failed.'
@@ -102,6 +102,9 @@ try {
         if (-not $configuredConnection) {
             if ($testStage) {
                 throw "Use the migrated local OBSCURA database from Stage 04 to prepare the Stage $testStage cases."
+            }
+            if ($Stage11Cases) {
+                throw 'Use the migrated local OBSCURA database from Stage 04 to prepare the official cases.'
             }
             New-LocalPostgreSqlDatabase
         }
@@ -125,6 +128,22 @@ try {
             Write-Host 'End-to-end test case (User): http://localhost:5080/Cases/st10-test-verdict/Room'
             Write-Host 'Draft playtest case (Admin): http://localhost:5080/Admin/Cases'
         }
+    }
+
+    if ($Stage11Cases) {
+        $packs = (Resolve-Path -LiteralPath (Join-Path $repoRoot 'docs/case-packs')).Path
+        Write-Host 'Validating the 13 case packages.'
+        & dotnet run --project $project --configuration Release --launch-profile http --no-build -- --validate-case-packs $packs
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Case-package validation failed. See the case code and reason above.'
+        }
+
+        Write-Host 'Preparing the six official cases in the configured local development database.'
+        & dotnet run --project $project --configuration Release --launch-profile http --no-build -- --seed-official-cases $packs
+        if ($LASTEXITCODE -ne 0) {
+            throw 'The official cases could not be prepared. See the case code and reason above.'
+        }
+        Write-Host 'Official cases ready. After signing in as Investigator, open http://localhost:5080/Cases'
     }
 
     Write-Host 'When you see Now listening, open http://localhost:5080/'

@@ -1,0 +1,849 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-M05",
+    "Slug": "obs-m05",
+    "Difficulty": "Medium",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Unfinished Map",
+    "TitleAr": "الخريطة الناقصة",
+    "SummaryEn": "A foldout disappears from the Drift Basin atlas a day before the library exhibition. Its substitute follows the coastline but omits a small tributary on the authenticated proof.",
+    "SummaryAr": "اختفت طيّة من أطلس حوض دريفت قبل معرض المكتبة بيوم. تحاكي النسخة البديلة الساحل لكنها تحذف رافداً صغيراً موجوداً في النسخة الموثقة.",
+    "BriefingEn": "Follow the page registration and establish why a substitute was fitted.",
+    "BriefingAr": "تتبع تسجيل الصفحة وحدد سبب تركيب بديل لها."
+  },
+  "Category": {
+    "Slug": "obs-m05-category",
+    "NameEn": "Conservation Records",
+    "NameAr": "سجلات الترميم"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31689,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Open atlas",
+        "AltAr": "الغلاف — الأطلس المفتوح"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 51407,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 42480,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Blue stitching record near an open atlas",
+        "AltAr": "سجل غرز أزرق قرب أطلس مفتوح"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30972,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Tan sleeve and cream page register on the lab table",
+        "AltAr": "غلاف أسمر وسجل صفحات كريمي على طاولة المختبر"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30470,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Pia Harth",
+        "AltAr": "صورة بيا هارث"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31123,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Yun Calder",
+        "AltAr": "صورة يون كالدر"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36701,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Stitching record",
+        "AltAr": "سجل الغرز"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32300,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Mounting sleeve",
+        "AltAr": "وجه غلاف التركيب"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 31628,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Mounting sleeve",
+        "AltAr": "ظهر غلاف التركيب"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 28991,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Open atlas",
+        "AltAr": "الأطلس المفتوح"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 25249,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Page register",
+        "AltAr": "سجل الصفحات"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33559,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The restored atlas open at its foldout",
+        "AltAr": "الأطلس المرمم مفتوح عند طيته"
+      },
+      "witness-1": {
+        "OriginalName": "witness-1.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 62887,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Rafi Dusk",
+        "AltAr": "صورة رافي دَسك"
+      },
+      "teaching-index": {
+        "OriginalName": "teaching-index.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 37805,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Teaching print index",
+        "AltAr": "سجل مؤلف للقضية: فهرس المطبوعات التعليمية"
+      },
+      "press-ticket": {
+        "OriginalName": "press-ticket.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32560,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Flat storage ticket",
+        "AltAr": "سجل مؤلف للقضية: بطاقة الحفظ المسطح"
+      },
+      "damage-assessment": {
+        "OriginalName": "damage-assessment.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 37697,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Fold assessment",
+        "AltAr": "سجل مؤلف للقضية: تقييم الطية"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 40622,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Cartography studio",
+        "TitleAr": "الوصول إلى مرسم الخرائط",
+        "BodyEn": "A foldout disappears from the Drift Basin atlas a day before the library exhibition. Its substitute follows the coastline but omits a small tributary on the authenticated proof.\n\nThe exhibition labels are printed and the atlas is open on its mount. An early visitor notices that the tributary shown in the reference proof is absent from the bound sheet. The paper team and the map studio both kept notes on what passed through their hands.",
+        "BodyAr": "اختفت طيّة من أطلس حوض دريفت قبل معرض المكتبة بيوم. تحاكي النسخة البديلة الساحل لكنها تحذف رافداً صغيراً موجوداً في النسخة الموثقة.\n\nطُبعت بطاقات العرض وفُتح الأطلس على حامله. لاحظ زائر مبكر غياب الرافد الموجود في النسخة المرجعية عن الورقة المجلدة. احتفظ فريق الورق ومرسم الخرائط بتدوينات عما مر بعهدتهما."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "sheet-entry"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-3": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 3,
+        "Kind": "MadeComparison",
+        "ComparisonRuleId": "compare-records"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "proof-in-hand-3": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 3,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "press-ticket"
+      },
+      "proof-in-hand-4": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 4,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "feature"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Cartography studio",
+        "TitleAr": "مرسم الخرائط",
+        "DescriptionEn": "Blue stitching record near an open atlas",
+        "DescriptionAr": "سجل غرز أزرق قرب أطلس مفتوح"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Paper conservation room",
+        "TitleAr": "غرفة ترميم الورق",
+        "DescriptionEn": "Tan sleeve and cream page register on the lab table",
+        "DescriptionAr": "غلاف أسمر وسجل صفحات كريمي على طاولة المختبر",
+        "ConditionGroupId": "open-side"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Stitching record",
+        "NameAr": "سجل الغرز",
+        "DescriptionEn": "Stitching record collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل الغرز» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Mounting sleeve",
+        "NameAr": "غلاف التركيب",
+        "DescriptionEn": "Mounting sleeve collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «غلاف التركيب» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Open atlas",
+        "NameAr": "الأطلس المفتوح",
+        "DescriptionEn": "Open atlas collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «الأطلس المفتوح» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Page register",
+        "NameAr": "سجل الصفحات",
+        "DescriptionEn": "Page register collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل الصفحات» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "teaching-index": {
+        "Key": "teaching-index",
+        "Order": 5,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Teaching print index",
+        "NameAr": "فهرس المطبوعات التعليمية",
+        "DescriptionEn": "Teaching print index collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «فهرس المطبوعات التعليمية» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "press-ticket": {
+        "Key": "press-ticket",
+        "Order": 6,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Flat storage ticket",
+        "NameAr": "بطاقة الحفظ المسطح",
+        "DescriptionEn": "Flat storage ticket collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «بطاقة الحفظ المسطح» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "damage-assessment": {
+        "Key": "damage-assessment",
+        "Order": 7,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Fold assessment",
+        "NameAr": "تقييم الطية",
+        "DescriptionEn": "Fold assessment collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «تقييم الطية» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "15:42 — Original F8 has six sewing stations and a split upper fold. Conservation recommended flat storage.",
+        "TranscriptionAr": "15:42 — F8 الأصلية لها ست نقاط خياطة وفي طيتها العليا شق. أوصى الترميم بحفظها مبسوطة."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "16:04 — Y. Calder fitted a four-station teaching facsimile. Original F8 set flat in press T3 until the fold is repaired.",
+        "TranscriptionAr": "16:04 — ركّب ي. كالدر نسخة تعليمية بأربع نقاط خياطة. حُفظت F8 الأصلية مبسوطة في المكبس T3 حتى ترميم الطية."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The handling note counts four sewing stations on the installed sheet. Its omitted tributary matches the older teaching print.",
+        "TranscriptionAr": "تحصي مذكرة المناولة أربع نقاط خياطة في الورقة المركبة. يطابق الرافد المحذوف المطبوعة التعليمية القديمة."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Pia’s disputed redrawing is entered as F9 and adds a tributary upstream. It was never bound into the exhibit atlas.",
+        "TranscriptionAr": "سُجل رسم بيا المختلف عليه تحت F9 ويضيف رافداً أعلى المجرى. لم يُدرج في أطلس المعرض."
+      },
+      "teaching-index-front": {
+        "EvidenceId": "teaching-index",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "teaching-index",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Four sewing stations and omitted spur. Teaching issue TD2 never part of the historical edition.",
+        "TranscriptionAr": "أربع نقاط خياطة ورافد محذوف. لم تكن الطبعة التعليمية TD2 جزءاً من الإصدار التاريخي."
+      },
+      "press-ticket-front": {
+        "EvidenceId": "press-ticket",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "press-ticket",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "16:04 — T3 received a single six-station folio, tagged F8.",
+        "TranscriptionAr": "16:04 — استلم T3 صفحة واحدة بست نقاط خياطة تحمل بطاقة F8."
+      },
+      "damage-assessment-front": {
+        "EvidenceId": "damage-assessment",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "damage-assessment",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The upper split will extend if opened on an unsupported mount. Exhibit only a copy until stabilized.",
+        "TranscriptionAr": "سيمتد الشق العلوي إن فُتحت على حامل لا يسندها. تُعرض نسخة فقط حتى تثبيت الأصل."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.48,
+        "Y": 0.76,
+        "EvidenceId": "sheet",
+        "LabelEn": "Stitching record",
+        "LabelAr": "سجل الغرز",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.81,
+        "Y": 0.39,
+        "EvidenceId": "feature",
+        "LabelEn": "Open atlas",
+        "LabelAr": "الأطلس المفتوح",
+        "ObservationEn": "The handling note counts four sewing stations on the installed sheet. Its omitted tributary matches the older teaching print.",
+        "ObservationAr": "تحصي مذكرة المناولة أربع نقاط خياطة في الورقة المركبة. يطابق الرافد المحذوف المطبوعة التعليمية القديمة."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.32,
+        "Y": 0.8,
+        "EvidenceId": "carrier",
+        "LabelEn": "Mounting sleeve",
+        "LabelAr": "غلاف التركيب",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.78,
+        "Y": 0.75,
+        "EvidenceId": "context",
+        "LabelEn": "Page register",
+        "LabelAr": "سجل الصفحات",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.22,
+        "Y": 0.58,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "15:42 — Original F8 has six sewing stations and a split upper fold. Conservation recommended flat storage.",
+        "DescriptionAr": "15:42 — F8 الأصلية لها ست نقاط خياطة وفي طيتها العليا شق. أوصى الترميم بحفظها مبسوطة.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.04,
+        "CropY": 0.47,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.53,
+        "Y": 0.5,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "16:04 — Y. Calder fitted a four-station teaching facsimile. Original F8 set flat in press T3 until the fold is repaired.",
+        "DescriptionAr": "16:04 — ركّب ي. كالدر نسخة تعليمية بأربع نقاط خياطة. حُفظت F8 الأصلية مبسوطة في المكبس T3 حتى ترميم الطية.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.35,
+        "CropY": 0.39,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Pia Harth",
+        "NameAr": "بيا هارث",
+        "RoleEn": "Cartographer",
+        "RoleAr": "رسّامة الخرائط",
+        "BackgroundEn": "Pia had discussed redrawing a disputed waterway for a new edition.",
+        "BackgroundAr": "ناقشت بيا إعادة رسم مجرى مختلف عليه في طبعة جديدة."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Yun Calder",
+        "NameAr": "يون كالدر",
+        "RoleEn": "Paper conservator",
+        "RoleAr": "مرمم الورق",
+        "BackgroundEn": "Yun examined a weak fold before the exhibition.",
+        "BackgroundAr": "فحص يون طيّة ضعيفة قبل المعرض."
+      },
+      "witness-1": {
+        "Key": "witness-1",
+        "Order": 3,
+        "PortraitMediaId": "witness-1",
+        "NameEn": "Rafi Dusk",
+        "NameAr": "رافي دَسك",
+        "RoleEn": "Print librarian",
+        "RoleAr": "أمين المطبوعات",
+        "BackgroundEn": "The print collection keeps a labelled impression of the earlier teaching sheet.",
+        "BackgroundAr": "تحفظ مجموعة المطبوعات طبعة معنونة من الورقة التعليمية القديمة."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Did your revision leave the studio?",
+        "QuestionAr": "هل خرجت مراجعتك من المرسم؟"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "What did you do at the press?",
+        "QuestionAr": "ماذا فعلت عند المكبس؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-1-question": {
+        "Key": "witness-1-question",
+        "CharacterId": "witness-1",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "F9 stays in the proofs drawer. It is a different sheet.",
+        "AnswerAr": "تظل F9 في درج التجارب. إنها ورقة مختلفة."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "I measured the fold. The next person must have installed the substitute.",
+        "AnswerAr": "قست الطية. لا بد أن الشخص التالي هو من ركّب البديل."
+      },
+      "witness-1-reply": {
+        "InterviewQuestionId": "witness-1-question",
+        "AnswerEn": "The print collection keeps a labelled impression of the earlier teaching sheet.",
+        "AnswerAr": "تحفظ مجموعة المطبوعات طبعة معنونة من الورقة التعليمية القديمة."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 2,
+        "TextEn": "Protect a torn original fold during the exhibition",
+        "TextAr": "حماية طية أصلية ممزقة أثناء المعرض"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 1,
+        "TextEn": "Misrepresent a boundary using a new map",
+        "TextAr": "تحريف حدود باستخدام خريطة جديدة"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "feature",
+        "ResultEn": "The installed sheet has four sewing stations versus six on the documented F8 original.",
+        "ResultAr": "للورقة المركبة أربع نقاط خياطة مقابل ست موثقة في F8 الأصلية."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-b-question",
+        "EvidenceId": "carrier",
+        "EvidenceDetailId": "carrier-entry",
+        "ExplanationEn": "The sleeve records both the fitting and the press deposit under Yun’s name.",
+        "ExplanationAr": "يثبت الغلاف التركيب والإيداع في المكبس باسم يون."
+      }
+    },
+    "CaseEffect": {
+      "receive-teaching-index": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "teaching-index",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "receive-damage-assessment": {
+        "Trigger": "Comparison",
+        "Target": "Evidence",
+        "EvidenceId": "damage-assessment",
+        "ComparisonRuleId": "compare-records"
+      },
+      "puzzle-reward": {
+        "Trigger": "Puzzle",
+        "Target": "Evidence",
+        "EvidenceId": "press-ticket",
+        "PuzzleId": "reconcile"
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Text",
+        "PromptEn": "In which press was the original laid flat?",
+        "PromptAr": "في أي مكبس حُفظ الأصل مبسوطاً؟",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Stitching record. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«سجل الغرز». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "15:42",
+        "DisplayTimeAr": "15:42",
+        "TitleEn": "Condition review",
+        "TitleAr": "مراجعة الحالة",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "16:04",
+        "DisplayTimeAr": "16:04",
+        "TitleEn": "Conservation entry",
+        "TitleAr": "قيد الترميم",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "16:10",
+        "DisplayTimeAr": "16:10",
+        "TitleEn": "Display prepared",
+        "TitleAr": "تجهيز العرض",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "match": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "TextEn": "T3",
+        "TextAr": "T3"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "press-ticket": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "press-ticket",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "feature": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "feature",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "teaching-index": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "teaching-index",
+        "IsRequired": false,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-b",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Yun fitted a teaching facsimile so the exhibition could open while the fragile original stayed flat. The stitch counts distinguish the sheets, and the signed sleeve names Yun and locates F8. Pia’s F9 cannot account for the older four-hole page.",
+        "ExplanationAr": "ركب يون نسخة تعليمية ليقام المعرض فيما تبقى الطية الهشة مبسوطة. يميز عدد نقاط الخياطة الورقتين ويسمي الغلاف الموقع يون ويحدد مكان F8. لا تفسر ورقة بيا F9 وجود الصفحة القديمة ذات النقاط الأربع."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Yun fitted a teaching facsimile so the exhibition could open while the fragile original stayed flat. The stitch counts distinguish the sheets, and the signed sleeve names Yun and locates F8. Pia’s F9 cannot account for the older four-hole page.",
+        "BodyAr": "ركب يون نسخة تعليمية ليقام المعرض فيما تبقى الطية الهشة مبسوطة. يميز عدد نقاط الخياطة الورقتين ويسمي الغلاف الموقع يون ويحدد مكان F8. لا تفسر ورقة بيا F9 وجود الصفحة القديمة ذات النقاط الأربع."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "The exhibit is labelled as a facsimile until the original is stabilised. The atlas and its teaching copy receive separate register numbers.",
+        "BodyAr": "يُذكر في العرض أنها نسخة بديلة حتى تثبيت الأصل. يُخصص رقم تسجيل للأطلس وآخر للنسخة التعليمية."
+      }
+    }
+  }
+}

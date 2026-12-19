@@ -1,0 +1,263 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Notebook stand",
+    "AltAr": "الغلاف — حامل الدفتر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 1",
+    "Sha256": "95778080391a7641861bbe1d5632295e3eb91a65e9e2c539a4255a4f3c114b6b",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 2",
+    "Sha256": "0d126e2df03641f4810ca8aa3ccc0d95cad5719b7402d81b062a9f58b5627a30",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Circular observation chart and a vacant stand in the dome",
+    "AltAr": "مخطط رصد دائري وحامل خالٍ في القبة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 3",
+    "Sha256": "3e82b96a5f73c3f7baae35a3fcd8f60393c6fa7b2c6fa2e35d7f124f98e3e07c",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.43,
+        "Y": 0.76
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.77,
+        "Y": 0.32
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Gray sleeve beside a pale green bench receipt",
+    "AltAr": "غلاف رمادي إلى جانب إيصال ورشة أخضر فاتح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 4",
+    "Sha256": "203f7e5788d27adaadc9b8cf6065d5f32591cfc90ec452af3df05ea94fb295cb",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.53,
+        "Y": 0.81
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.83,
+        "Y": 0.79
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Zara Flint",
+    "AltAr": "صورة زارا فلين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 5",
+    "Sha256": "caad6df074238c678dd78673f053a3900eb0cf7f907f11e428317de158d98620",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Basil Quill",
+    "AltAr": "صورة باسل كويل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 6",
+    "Sha256": "02f7b745ed503617d3770b8ad72e5a72563d35440b55c39a7255ea36eb58012c",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Dome time chart",
+    "AltAr": "جدول توقيت القبة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 7",
+    "Sha256": "139bb84eb5fdc6a1fc3673098284867db4014fa91818f59fad217edefb19258a",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.49,
+        "Y": 0.48
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Repair sleeve",
+    "AltAr": "وجه غلاف الصيانة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 8",
+    "Sha256": "a6a1024f700fcfa57c9bc3b912b2e323c545cfb73b11b8691150e5363878aab4",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Repair sleeve",
+    "AltAr": "ظهر غلاف الصيانة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 9",
+    "Sha256": "ad8f6932cebede8a472ae5ea81dd9bd47666a34bd0b6e02731cd97b158763e79",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.55
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Notebook stand",
+    "AltAr": "حامل الدفتر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 10",
+    "Sha256": "cea7aa27f8b72f9d6f681527532108145430260f37ed15f1279b80adcdfdcab7",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Bench receipt",
+    "AltAr": "إيصال الورشة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 11",
+    "Sha256": "4fdf7c5207b38f2154007eda1ddf875ba2a134f75b3778a756e66e4639cacf00",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The notebook resting beside the telescope",
+    "AltAr": "دفتر الرصد بجوار التلسكوب",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M02 contact sheet / tile 12",
+    "Sha256": "8fc95b2f78a56cff6df3d5964c3335e760c7467dbea7dc6fe5982eda877a43c8",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Meri Rain",
+    "AltAr": "صورة ميري رين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / Medium case witness sheet / tile 2",
+    "Sha256": "f0a5da581330bde0ecba7ae6ef2e5c6d600f3636034b38629238047494dcb95c",
+    "Pins": []
+  },
+  {
+    "Key": "guest-log",
+    "File": "guest-log.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Visitor log",
+    "AltAr": "سجل مؤلف للقضية: سجل الزوار",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "f2e11ccc1be0745537a825a628af8611cc6ec0530ce0365d64ae1da892dabf79",
+    "Pins": []
+  },
+  {
+    "Key": "humidity-slip",
+    "File": "humidity-slip.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Humidity alert",
+    "AltAr": "سجل مؤلف للقضية: إنذار الرطوبة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "2d427741a0cf6bd1014849fd01aecd8e019a1dc6fdcbdc6a611e7d2ffa53b22c",
+    "Pins": []
+  },
+  {
+    "Key": "clock-service",
+    "File": "clock-service.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Clock service tag",
+    "AltAr": "سجل مؤلف للقضية: بطاقة صيانة الساعة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "de6206b00f677e8e93a3b153380197748d3958d5340a5889d4131e708b5d0cd4",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "60b626bf7ebadc332e0fdb5a17d83c57dae264a08070cdbb98493102ad7197ec",
+    "Pins": []
+  }
+]

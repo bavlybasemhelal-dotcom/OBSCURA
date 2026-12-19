@@ -1,0 +1,263 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Empty locker",
+    "AltAr": "الغلاف — الخزانة الخالية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 1",
+    "Sha256": "a149b2bff13009688fd9983ed58f674be2b94362c4b71b2c025f32034c27e8c9",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 2",
+    "Sha256": "f40778550667cd56efb3debacf6e38e2e8387f5a0ab89b3f5f4358fcecda9113",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Orange intake card in a corridor of lockers",
+    "AltAr": "بطاقة استلام برتقالية في ممر الخزائن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 3",
+    "Sha256": "908d9a69b109319c522c02cfb14a4a6f718fc11df100b676453bb6027bfdd96b",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.55,
+        "Y": 0.84
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.88,
+        "Y": 0.34
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Blue model box and cream receipt on a workbench",
+    "AltAr": "صندوق نموذج أزرق وإيصال كريمي على منضدة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 4",
+    "Sha256": "8b4408377adfe3abfb741909707c3c3ec2853b0f23cee593f122e318977e2ad0",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.44,
+        "Y": 0.83
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.82,
+        "Y": 0.89
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Tessa Wren",
+    "AltAr": "صورة تيسا رين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 5",
+    "Sha256": "9709503cf93134719fdbd9628ef14f109f52f3e3e41026cd1b990a904b03259c",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Sami Fern",
+    "AltAr": "صورة سامي فيرن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 6",
+    "Sha256": "368c15ca290c3ca4eefb330211ccd869f67727767a7f4885e4d8c47847582856",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Intake card",
+    "AltAr": "بطاقة الاستلام",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 7",
+    "Sha256": "bdd3adcd09db0c69cc9c07ddc33790cfa3f1997e83dbe74cfa25fd06d2a1fa61",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.52,
+        "Y": 0.53
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Transit box",
+    "AltAr": "وجه صندوق النقل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 8",
+    "Sha256": "abfee091dad28d5815dba06c3532870f0f806b2f1e76e2261d1e726e277c0158",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Transit box",
+    "AltAr": "ظهر صندوق النقل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 9",
+    "Sha256": "134c628bf2be8f59ec04621fe721fd3614829332f32d5f602c22b5f1d76bc6de",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.52,
+        "Y": 0.48
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Empty locker",
+    "AltAr": "الخزانة الخالية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 10",
+    "Sha256": "e2da25127588ddbd2584dbad0ceb461e659cd2d117e99cbdde66968b26198517",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Judging receipt",
+    "AltAr": "إيصال التحكيم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 11",
+    "Sha256": "e688413913d0e30f0d831537f224d66eeddeb24cf2c70282a24032bea642c258",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Competition model on a stable display plinth",
+    "AltAr": "نموذج المسابقة على قاعدة عرض ثابتة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M03 contact sheet / tile 12",
+    "Sha256": "317f9d2737fe1bf77dd0294657689b2b54d11283b3d53fb4f503371512ba1a3e",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Asha Bell",
+    "AltAr": "صورة آشا بيل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / Medium case witness sheet / tile 3",
+    "Sha256": "8ba25f7428d706dd36f0c6b514905f82c23827d126dd0cebcdae56e8b23c1c83",
+    "Pins": []
+  },
+  {
+    "Key": "demonstration-list",
+    "File": "demonstration-list.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Demonstration list",
+    "AltAr": "سجل مؤلف للقضية: قائمة الشرح",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "cec9edb45ad0a60a0c71a4956eae081c116edbe6d461f8ae3848d81603763eb3",
+    "Pins": []
+  },
+  {
+    "Key": "floor-notice",
+    "File": "floor-notice.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Floor safety slip",
+    "AltAr": "سجل مؤلف للقضية: إشعار سلامة القاعة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "f2dcad754bcb83c100b5d4ebf12044542ce8297024ed4be1e339a762d866a2da",
+    "Pins": []
+  },
+  {
+    "Key": "team-pass",
+    "File": "team-pass.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Team pass",
+    "AltAr": "سجل مؤلف للقضية: بطاقة الفريق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "d1610dc2b9ccd865073c78021ae64966ce55d03bda4ddb8ab487b931c7ce7019",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "7533417f0ebfce02cf15f1eb350125d6573b31ac2dd5c648dda234b90656022f",
+    "Pins": []
+  }
+]

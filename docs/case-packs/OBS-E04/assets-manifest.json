@@ -1,0 +1,198 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Broken seal on crate",
+    "AltAr": "الغلاف — الختم المكسور على الصندوق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 1",
+    "Sha256": "6661b28173b2638ea2d3732b3484c7c76de41b3ae5a0d77b4f2ce3f8d7de8d9e",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 2",
+    "Sha256": "b1db8603f65498e1d268fff06e9fce6ab57dadb158b2df4e03ffe659b23bac40",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Signed sheet and blue crate with a split yellow seal",
+    "AltAr": "ورقة موقعة وصندوق أزرق بختم أصفر مشقوق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 3",
+    "Sha256": "e1b9e16fd58016f4f2eb4ab7ab41ecda55ee2bd9854de251c3c392203ec6fde9",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.4,
+        "Y": 0.8
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.76,
+        "Y": 0.45
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Red seal fragment next to a green inventory sheet",
+    "AltAr": "شظية ختم حمراء إلى جانب ورقة جرد خضراء",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 4",
+    "Sha256": "0a3215cac6363b7dc5629e458aafac8d735208fdb44a9b2f852c50c07e31937c",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.41,
+        "Y": 0.86
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.71,
+        "Y": 0.85
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Rima Rowan",
+    "AltAr": "صورة ريما روان",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 5",
+    "Sha256": "ceea3433708fbe9d09d3c22fb582969ae83d19692852b62b7149b4c05dbec4db",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Nabil Aspen",
+    "AltAr": "صورة نبيل أسبن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 6",
+    "Sha256": "6a75c150f5f8e5437250acb93ed125c6fcda9cf705af2df459f8152f1174732e",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Signed inspection sheet",
+    "AltAr": "استمارة الفحص الموقعة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 7",
+    "Sha256": "557934ba53d53affd9b61ee2c60eff30cf5fca7ea200d98eea4999f4f9cdc27e",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.45,
+        "Y": 0.82
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Seal fragment",
+    "AltAr": "وجه شظية الختم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 8",
+    "Sha256": "e7db19ad44bdd1698e10a04bb62c3dfac9d13a90dcb82d781d63fd9633add164",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Seal fragment",
+    "AltAr": "ظهر شظية الختم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 9",
+    "Sha256": "02389fb1c198ba35c4d6a25f830cbcf372f5c5d09f888d6345d5c8c76fcb35cc",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.48,
+        "Y": 0.52
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Broken seal on crate",
+    "AltAr": "الختم المكسور على الصندوق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 10",
+    "Sha256": "2db8827e7ef7ef6173457af92960e79c58168fcde15b82a540e22383f47bcec2",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Morning inventory",
+    "AltAr": "جرد الصباح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 11",
+    "Sha256": "af370fbe9e1259005784a8d853c67a072e8d3f9f588daf3dcc3dd7009c2d1ce0",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The crate with a replacement blue seal",
+    "AltAr": "الصندوق بختم بديل أزرق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E04 contact sheet / tile 12",
+    "Sha256": "41a6912c1ff0944c79305d2761338c2c7b60469f2dcc5b2c7fad06bfd0b8dcfa",
+    "Pins": []
+  }
+]

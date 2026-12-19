@@ -1,0 +1,1262 @@
+{
+  "Version": 1,
+  "Case": {
+    "Code": "OBS-H04",
+    "Slug": "obs-h04",
+    "Difficulty": "Hard",
+    "CoverMediaId": "cover",
+    "TitleEn": "The Thirteenth File",
+    "TitleAr": "الملف الثالث عشر",
+    "SummaryEn": "The Thirteenth File is missing from the back of a council shelf. A metadata card declares it withdrawn, yet its intake jacket has no listed withdrawal authority.",
+    "SummaryAr": "اختفى الملف الثالث عشر من آخر رف المجلس. تذكر بطاقة الوصف أنه مسحوب، لكن غلاف الاستلام لا يذكر صلاحية للسحب.",
+    "BriefingEn": "Reconstruct how a postponed hearing became a false file withdrawal across the archive and registry.",
+    "BriefingAr": "أعد بناء التسلسل الذي حوّل تأجيل جلسة إلى قيد سحب مزيف في الأرشيف والسجل."
+  },
+  "Category": {
+    "Slug": "obs-h04-category",
+    "NameEn": "Municipal Records",
+    "NameAr": "سجلات البلدية"
+  },
+  "Investigation": {
+    "CaseMedia": {
+      "cover": {
+        "OriginalName": "cover.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 28956,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Cover",
+        "Access": "PublicCase",
+        "AltEn": "Cover — Empty file slot",
+        "AltAr": "الغلاف — موضع الملف الفارغ"
+      },
+      "opening": {
+        "OriginalName": "opening.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 44644,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Story",
+        "Access": "PublicCase",
+        "AltEn": "Exterior of the institution at the opening of the case",
+        "AltAr": "واجهة المؤسسة عند بداية القضية"
+      },
+      "main": {
+        "OriginalName": "main.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 35925,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Circulation slip and a partly empty municipal file cabinet",
+        "AltAr": "قسيمة تداول وخزانة ملفات بلدية فيها فراغ"
+      },
+      "side": {
+        "OriginalName": "side.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30582,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Dossier sleeve and annex intake register",
+        "AltAr": "غلاف الملف وسجل استلام الملحق"
+      },
+      "staff-a": {
+        "OriginalName": "staff-a.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 25936,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Arlo Bracken",
+        "AltAr": "صورة آرلو براكن"
+      },
+      "staff-b": {
+        "OriginalName": "staff-b.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29843,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Sana Alder",
+        "AltAr": "صورة سانا ألدر"
+      },
+      "sheet": {
+        "OriginalName": "sheet.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32121,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Circulation slip",
+        "AltAr": "قسيمة التداول"
+      },
+      "carrier-front": {
+        "OriginalName": "carrier-front.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 29234,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Front of Dossier sleeve",
+        "AltAr": "وجه غلاف الملف"
+      },
+      "carrier-back": {
+        "OriginalName": "carrier-back.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 30474,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Reverse of Dossier sleeve",
+        "AltAr": "ظهر غلاف الملف"
+      },
+      "feature": {
+        "OriginalName": "feature.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 26490,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Empty file slot",
+        "AltAr": "موضع الملف الفارغ"
+      },
+      "context": {
+        "OriginalName": "context.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 24013,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Evidence",
+        "Access": "PublicCase",
+        "AltEn": "Annex intake register",
+        "AltAr": "سجل استلام الملحق"
+      },
+      "ending": {
+        "OriginalName": "ending.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 32302,
+        "Width": 356,
+        "Height": 356,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "The red dossier in its proper file location",
+        "AltAr": "الملف الأحمر في موضعه الصحيح"
+      },
+      "witness-1": {
+        "OriginalName": "witness-1.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 44463,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Rhea Brine",
+        "AltAr": "صورة ريا براين"
+      },
+      "witness-2": {
+        "OriginalName": "witness-2.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 45718,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Jin Mere",
+        "AltAr": "صورة جين مير"
+      },
+      "witness-3": {
+        "OriginalName": "witness-3.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 41299,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Portrait",
+        "Access": "PublicCase",
+        "AltEn": "Portrait of Lina Tor",
+        "AltAr": "صورة لينا تور"
+      },
+      "annex": {
+        "OriginalName": "annex.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 44219,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Returns tray and yellow intake counterfoil",
+        "AltAr": "صينية رد وقسيمة استلام صفراء"
+      },
+      "sealed-tray": {
+        "OriginalName": "sealed-tray.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38881,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Sealed returns tray",
+        "AltAr": "صينية الرد المختوم"
+      },
+      "yellow-intake": {
+        "OriginalName": "yellow-intake.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 53805,
+        "Width": 506,
+        "Height": 506,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Intake duplicate",
+        "AltAr": "نسخة قيد الاستلام"
+      },
+      "report-feed": {
+        "OriginalName": "report-feed.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 33774,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Due-items filter printout",
+        "AltAr": "سجل مؤلف للقضية: مطبوعة مرشح المتأخرات"
+      },
+      "authority-index": {
+        "OriginalName": "authority-index.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 36105,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Withdrawal authority index",
+        "AltAr": "سجل مؤلف للقضية: فهرس صيَغ السحب"
+      },
+      "hearing-slip": {
+        "OriginalName": "hearing-slip.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 75225,
+        "Width": 881,
+        "Height": 437,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Hearing reschedule slip",
+        "AltAr": "قسيمة إعادة الجدولة"
+      },
+      "audit-cutoff": {
+        "OriginalName": "audit-cutoff.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 34367,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Authored case record: Council reporting cutoff",
+        "AltAr": "سجل مؤلف للقضية: موعد تقرير المجلس"
+      },
+      "card-print": {
+        "OriginalName": "card-print.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 56873,
+        "Width": 881,
+        "Height": 437,
+        "Role": "Evidence",
+        "Access": "LockedDetail",
+        "AltEn": "Status-card tray log",
+        "AltAr": "سجل طباعة بطاقات الحالة"
+      },
+      "hearing-room": {
+        "OriginalName": "hearing-room.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 92813,
+        "Width": 881,
+        "Height": 438,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Hearing form on the side table",
+        "AltAr": "استمارة جلسة على الطاولة الجانبية"
+      },
+      "audit-room": {
+        "OriginalName": "audit-room.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 78052,
+        "Width": 881,
+        "Height": 438,
+        "Role": "Panorama",
+        "Access": "PublicCase",
+        "AltEn": "Printer feed with a status card",
+        "AltAr": "بطاقة حالة على مغذي الطابعة"
+      },
+      "closure-note": {
+        "OriginalName": "closure-note.jpg",
+        "ContentType": "image/jpeg",
+        "SizeBytes": 38899,
+        "Width": 760,
+        "Height": 520,
+        "Role": "Ending",
+        "Access": "Solution",
+        "AltEn": "Authored case record: Closure note",
+        "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق"
+      }
+    },
+    "StoryChapter": {
+      "arrival": {
+        "Order": 1,
+        "MediaId": "opening",
+        "TitleEn": "Arrival at Municipal archive",
+        "TitleAr": "الوصول إلى الأرشيف البلدي",
+        "BodyEn": "The Thirteenth File is missing from the back of a council shelf. A metadata card declares it withdrawn, yet its intake jacket has no listed withdrawal authority.\n\nThe council clerk is about to circulate the due-items report when an auditor asks where the source dossier went. The central clerk shows an empty slot, the registry reports a withdrawal, and the hearing staff still expect the file. The council has paused distribution until those accounts can be reconciled.",
+        "BodyAr": "اختفى الملف الثالث عشر من آخر رف المجلس. تذكر بطاقة الوصف أنه مسحوب، لكن غلاف الاستلام لا يذكر صلاحية للسحب.\n\nيوشك كاتب المجلس أن يوزع تقرير المتأخرات عندما تسأل المدققة عن مكان الملف الأصلي. يشير كاتب الأرشيف إلى رف فارغ، ويبلغ السجل عن سحب، بينما لا يزال موظفو الجلسة يتوقعون وصول الملف. أوقف المجلس التوزيع لحين التوفيق بين الروايات."
+      }
+    },
+    "ConditionGroup": {
+      "open-side": {
+        "Key": "open-side",
+        "Mode": "All"
+      },
+      "ask-record": {
+        "Key": "ask-record",
+        "Mode": "All"
+      },
+      "open-annex": {
+        "Key": "open-annex",
+        "Mode": "All"
+      },
+      "open-hearing": {
+        "Key": "open-hearing",
+        "Mode": "All"
+      },
+      "open-audit": {
+        "Key": "open-audit",
+        "Mode": "All"
+      },
+      "puzzle-ready": {
+        "Key": "puzzle-ready",
+        "Mode": "All"
+      },
+      "proof-in-hand": {
+        "Key": "proof-in-hand",
+        "Mode": "All"
+      },
+      "resolved": {
+        "Key": "resolved",
+        "Mode": "All"
+      }
+    },
+    "CaseCondition": {
+      "open-side-1": {
+        "ConditionGroupId": "open-side",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "sheet-entry"
+      },
+      "ask-record-1": {
+        "ConditionGroupId": "ask-record",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "open-annex-1": {
+        "ConditionGroupId": "open-annex",
+        "Order": 1,
+        "Kind": "ConfirmedContradiction",
+        "ContradictionRuleId": "conflicting-statement"
+      },
+      "open-hearing-1": {
+        "ConditionGroupId": "open-hearing",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "yellow-intake"
+      },
+      "open-audit-1": {
+        "ConditionGroupId": "open-audit",
+        "Order": 1,
+        "Kind": "SolvedPuzzle",
+        "PuzzleId": "reconcile"
+      },
+      "puzzle-ready-1": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
+      },
+      "puzzle-ready-2": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "puzzle-ready-3": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 3,
+        "Kind": "MadeComparison",
+        "ComparisonRuleId": "compare-records"
+      },
+      "puzzle-ready-4": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 4,
+        "Kind": "ExploredLocation",
+        "LocationId": "annex"
+      },
+      "puzzle-ready-5": {
+        "ConditionGroupId": "puzzle-ready",
+        "Order": 5,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "hearing-slip"
+      },
+      "proof-in-hand-1": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 1,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "sheet"
+      },
+      "proof-in-hand-2": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 2,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "carrier"
+      },
+      "proof-in-hand-3": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 3,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "context"
+      },
+      "proof-in-hand-4": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 4,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "hearing-slip"
+      },
+      "proof-in-hand-5": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 5,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "card-print"
+      },
+      "proof-in-hand-6": {
+        "ConditionGroupId": "proof-in-hand",
+        "Order": 6,
+        "Kind": "DiscoveredEvidence",
+        "EvidenceId": "report-feed"
+      },
+      "resolved-1": {
+        "ConditionGroupId": "resolved",
+        "Order": 1,
+        "Kind": "CorrectDeduction"
+      }
+    },
+    "Location": {
+      "main": {
+        "Key": "main",
+        "Order": 1,
+        "PanoramaMediaId": "main",
+        "StartsAccessible": true,
+        "TitleEn": "Municipal archive",
+        "TitleAr": "الأرشيف البلدي",
+        "DescriptionEn": "Circulation slip and a partly empty municipal file cabinet",
+        "DescriptionAr": "قسيمة تداول وخزانة ملفات بلدية فيها فراغ"
+      },
+      "side": {
+        "Key": "side",
+        "Order": 2,
+        "PanoramaMediaId": "side",
+        "StartsAccessible": false,
+        "TitleEn": "Registry annex",
+        "TitleAr": "ملحق السجل",
+        "DescriptionEn": "Dossier sleeve and annex intake register",
+        "DescriptionAr": "غلاف الملف وسجل استلام الملحق",
+        "ConditionGroupId": "open-side"
+      },
+      "annex": {
+        "Key": "annex",
+        "Order": 3,
+        "PanoramaMediaId": "annex",
+        "StartsAccessible": false,
+        "TitleEn": "Accession workstation",
+        "TitleAr": "محطة تسجيل العهدة",
+        "DescriptionEn": "Returns tray and yellow intake counterfoil",
+        "DescriptionAr": "صينية رد وقسيمة استلام صفراء",
+        "ConditionGroupId": "open-annex"
+      },
+      "hearing-room": {
+        "Key": "hearing-room",
+        "Order": 4,
+        "PanoramaMediaId": "hearing-room",
+        "StartsAccessible": false,
+        "TitleEn": "Council anteroom",
+        "TitleAr": "ردهة المجلس",
+        "DescriptionEn": "Hearing form on the side table",
+        "DescriptionAr": "استمارة جلسة على الطاولة الجانبية",
+        "ConditionGroupId": "open-hearing"
+      },
+      "audit-room": {
+        "Key": "audit-room",
+        "Order": 5,
+        "PanoramaMediaId": "audit-room",
+        "StartsAccessible": false,
+        "TitleEn": "Audit office",
+        "TitleAr": "مكتب التدقيق",
+        "DescriptionEn": "Printer feed with a status card",
+        "DescriptionAr": "بطاقة حالة على مغذي الطابعة",
+        "ConditionGroupId": "open-audit"
+      }
+    },
+    "Evidence": {
+      "sheet": {
+        "Key": "sheet",
+        "Order": 1,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Circulation slip",
+        "NameAr": "قسيمة التداول",
+        "DescriptionEn": "Circulation slip collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «قسيمة التداول» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "carrier": {
+        "Key": "carrier",
+        "Order": 2,
+        "Kind": "Document",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Dossier sleeve",
+        "NameAr": "غلاف الملف",
+        "DescriptionEn": "Dossier sleeve collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «غلاف الملف» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "feature": {
+        "Key": "feature",
+        "Order": 3,
+        "Kind": "Photograph",
+        "StartsAvailable": false,
+        "LocationId": "main",
+        "NameEn": "Empty file slot",
+        "NameAr": "موضع الملف الفارغ",
+        "DescriptionEn": "Empty file slot collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «موضع الملف الفارغ» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "context": {
+        "Key": "context",
+        "Order": 4,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "side",
+        "NameEn": "Annex intake register",
+        "NameAr": "سجل استلام الملحق",
+        "DescriptionEn": "Annex intake register collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل استلام الملحق» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "sealed-tray": {
+        "Key": "sealed-tray",
+        "Order": 5,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Sealed returns tray",
+        "NameAr": "صينية الرد المختوم",
+        "DescriptionEn": "Sealed returns tray collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «صينية الرد المختوم» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "yellow-intake": {
+        "Key": "yellow-intake",
+        "Order": 6,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Intake duplicate",
+        "NameAr": "نسخة قيد الاستلام",
+        "DescriptionEn": "Intake duplicate collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «نسخة قيد الاستلام» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "report-feed": {
+        "Key": "report-feed",
+        "Order": 7,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Due-items filter printout",
+        "NameAr": "مطبوعة مرشح المتأخرات",
+        "DescriptionEn": "Due-items filter printout collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «مطبوعة مرشح المتأخرات» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "authority-index": {
+        "Key": "authority-index",
+        "Order": 8,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "annex",
+        "NameEn": "Withdrawal authority index",
+        "NameAr": "فهرس صيَغ السحب",
+        "DescriptionEn": "Withdrawal authority index collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «فهرس صيَغ السحب» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "hearing-slip": {
+        "Key": "hearing-slip",
+        "Order": 9,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "hearing-room",
+        "NameEn": "Hearing reschedule slip",
+        "NameAr": "قسيمة إعادة الجدولة",
+        "DescriptionEn": "Hearing reschedule slip collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «قسيمة إعادة الجدولة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "audit-cutoff": {
+        "Key": "audit-cutoff",
+        "Order": 10,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "audit-room",
+        "NameEn": "Council reporting cutoff",
+        "NameAr": "موعد تقرير المجلس",
+        "DescriptionEn": "Council reporting cutoff collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «موعد تقرير المجلس» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      },
+      "card-print": {
+        "Key": "card-print",
+        "Order": 11,
+        "Kind": "Record",
+        "StartsAvailable": false,
+        "LocationId": "audit-room",
+        "NameEn": "Status-card tray log",
+        "NameAr": "سجل طباعة بطاقات الحالة",
+        "DescriptionEn": "Status-card tray log collected during the inquiry. Inspect the page for the record.",
+        "DescriptionAr": "جُمع «سجل طباعة بطاقات الحالة» أثناء التحقيق. افحص الصفحة لقراءة قيده."
+      }
+    },
+    "EvidencePage": {
+      "sheet-front": {
+        "EvidenceId": "sheet",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sheet",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "08:45 — D13 transferred from central shelf to annex for postponed hearing. Custody only, no closure or withdrawal.",
+        "TranscriptionAr": "08:45 — نُقل D13 من الرف المركزي إلى الملحق لتأجيل الجلسة. نقل عهدة فقط دون إغلاق أو سحب."
+      },
+      "carrier-front": {
+        "EvidenceId": "carrier",
+        "Order": 1,
+        "Role": "Front",
+        "MediaId": "carrier-front",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Custody sleeve. Turn it over to inspect the recorded entry.",
+        "TranscriptionAr": "حافظة عهدة. اقلبها لقراءة التدوين."
+      },
+      "carrier-back": {
+        "EvidenceId": "carrier",
+        "Order": 2,
+        "Role": "Back",
+        "MediaId": "carrier-back",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:06 — S. Alder attached the removed withdrawal card to D13. Report due 09:10. Actual file marked retained for hearing.",
+        "TranscriptionAr": "09:06 — أرفقت س. ألدر بطاقة السحب المنزوعة بالملف D13. موعد التقرير 09:10. يحمل الملف الفعلي علامة الاحتفاظ للجلسة."
+      },
+      "feature-front": {
+        "EvidenceId": "feature",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "feature",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The empty space is beside the rest of its series. Adjacent files are still in their assigned locations.",
+        "TranscriptionAr": "الفراغ بجوار بقية السلسلة. ما زالت الملفات المجاورة في مواضعها."
+      },
+      "context-front": {
+        "EvidenceId": "context",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "context",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "08:53 — D13 received sealed from A. Bracken. No withdrawal order entered. 09:08 — due-items feed excluded D13 as withdrawn.",
+        "TranscriptionAr": "08:53 — استُلم D13 مختوماً من أ. براكن. لم يقيد أمر سحب. 09:08 — استبعد مستخرج المتأخرات D13 باعتباره مسحوباً."
+      },
+      "sealed-tray-front": {
+        "EvidenceId": "sealed-tray",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "sealed-tray",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "The tray accepts retained dossiers pending hearing. It is separate from disposal intake.",
+        "TranscriptionAr": "تستقبل الصينية الملفات المحفوظة بانتظار الجلسات وهي منفصلة عن مدخل الإتلاف."
+      },
+      "yellow-intake-front": {
+        "EvidenceId": "yellow-intake",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "yellow-intake",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "08:53 — D13 receipt counterfoil for postponed hearing. Annex signature and courier copy agree.",
+        "TranscriptionAr": "08:53 — قسيمة استلام D13 للجلسة المؤجلة. يطابق توقيع الملحق نسخة الناقل."
+      },
+      "report-feed-front": {
+        "EvidenceId": "report-feed",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "report-feed",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Withdrawn files excluded from the overdue list regardless of hearing date.",
+        "TranscriptionAr": "تُستبعد الملفات المسحوبة من المتأخرات بصرف النظر عن موعد الجلسة."
+      },
+      "authority-index-front": {
+        "EvidenceId": "authority-index",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "authority-index",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Withdrawal requires a council order number and two clerk signatures. D13 has neither.",
+        "TranscriptionAr": "يتطلب السحب رقم أمر للمجلس وتوقيع موظفين اثنين. لا يحمل D13 أيّاً منهما."
+      },
+      "hearing-slip-front": {
+        "EvidenceId": "hearing-slip",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "hearing-slip",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "08:31 — Hearing moved forward one week. File to remain active during the reschedule.",
+        "TranscriptionAr": "08:31 — أُجّلت الجلسة أسبوعاً. يبقى الملف نشطاً طوال إعادة الجدولة."
+      },
+      "audit-cutoff-front": {
+        "EvidenceId": "audit-cutoff",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "audit-cutoff",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "Report freezes at 09:10. Unexplained overdue rows require a remediation entry.",
+        "TranscriptionAr": "يتوقف التقرير عند 09:10. تستلزم بنود التأخير غير المفسرة إدخال إجراء تصحيحي."
+      },
+      "card-print-front": {
+        "EvidenceId": "card-print",
+        "Order": 1,
+        "Role": "Page",
+        "MediaId": "card-print",
+        "SupportedTools": "Magnifier, Scanner, Compare",
+        "TranscriptionEn": "09:04 — Registry desk printed a blank withdrawal card. No order number on the print request.",
+        "TranscriptionAr": "09:04 — طبع مكتب السجل بطاقة سحب فارغة. لا رقم أمر في طلب الطباعة."
+      }
+    },
+    "SceneHotspot": {
+      "find-sheet": {
+        "Key": "find-sheet",
+        "LocationId": "main",
+        "X": 0.46,
+        "Y": 0.86,
+        "EvidenceId": "sheet",
+        "LabelEn": "Circulation slip",
+        "LabelAr": "قسيمة التداول",
+        "ObservationEn": "The record is within reach. Collect it to read the entry.",
+        "ObservationAr": "السجل في المتناول. اجمعه لقراءة القيد."
+      },
+      "find-feature": {
+        "Key": "find-feature",
+        "LocationId": "main",
+        "X": 0.9,
+        "Y": 0.31,
+        "EvidenceId": "feature",
+        "LabelEn": "Empty file slot",
+        "LabelAr": "موضع الملف الفارغ",
+        "ObservationEn": "The empty space is beside the rest of its series. Adjacent files are still in their assigned locations.",
+        "ObservationAr": "الفراغ بجوار بقية السلسلة. ما زالت الملفات المجاورة في مواضعها."
+      },
+      "find-carrier": {
+        "Key": "find-carrier",
+        "LocationId": "side",
+        "X": 0.33,
+        "Y": 0.82,
+        "EvidenceId": "carrier",
+        "LabelEn": "Dossier sleeve",
+        "LabelAr": "غلاف الملف",
+        "ObservationEn": "The front is visible here. The custody note is filed on the reverse.",
+        "ObservationAr": "يظهر الوجه هنا. تدوين العهدة محفوظ على الظهر."
+      },
+      "find-context": {
+        "Key": "find-context",
+        "LocationId": "side",
+        "X": 0.77,
+        "Y": 0.82,
+        "EvidenceId": "context",
+        "LabelEn": "Annex intake register",
+        "LabelAr": "سجل استلام الملحق",
+        "ObservationEn": "This independent record belongs with the case timeline.",
+        "ObservationAr": "ينتمي هذا السجل المستقل إلى التسلسل الزمني للقضية."
+      },
+      "find-sealed-tray": {
+        "Key": "find-sealed-tray",
+        "LocationId": "annex",
+        "X": 0.43,
+        "Y": 0.69,
+        "EvidenceId": "sealed-tray",
+        "LabelEn": "Sealed returns tray",
+        "LabelAr": "صينية الرد المختوم",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      },
+      "find-yellow-intake": {
+        "Key": "find-yellow-intake",
+        "LocationId": "annex",
+        "X": 0.86,
+        "Y": 0.73,
+        "EvidenceId": "yellow-intake",
+        "LabelEn": "Intake duplicate",
+        "LabelAr": "نسخة قيد الاستلام",
+        "ObservationEn": "Collect the independent record.",
+        "ObservationAr": "اجمع السجل المستقل."
+      },
+      "find-hearing-slip": {
+        "Key": "find-hearing-slip",
+        "LocationId": "hearing-room",
+        "X": 0.74,
+        "Y": 0.84,
+        "EvidenceId": "hearing-slip",
+        "LabelEn": "Hearing reschedule slip",
+        "LabelAr": "قسيمة إعادة الجدولة",
+        "ObservationEn": "Collect the rescheduling slip.",
+        "ObservationAr": "اجمع قسيمة إعادة الجدولة."
+      },
+      "find-card-print": {
+        "Key": "find-card-print",
+        "LocationId": "audit-room",
+        "X": 0.31,
+        "Y": 0.57,
+        "EvidenceId": "card-print",
+        "LabelEn": "Status-card tray log",
+        "LabelAr": "سجل طباعة بطاقات الحالة",
+        "ObservationEn": "Collect the card from the printer.",
+        "ObservationAr": "اجمع البطاقة من الطابعة."
+      },
+      "find-audit-cutoff": {
+        "Key": "find-audit-cutoff",
+        "LocationId": "audit-room",
+        "X": 0.77,
+        "Y": 0.8,
+        "EvidenceId": "audit-cutoff",
+        "LabelEn": "Council reporting cutoff",
+        "LabelAr": "موعد تقرير المجلس",
+        "ObservationEn": "The cutoff memo is on the desk.",
+        "ObservationAr": "مذكرة الموعد النهائي على المكتب."
+      }
+    },
+    "EvidenceDetail": {
+      "sheet-entry": {
+        "Key": "sheet-entry",
+        "EvidenceId": "sheet",
+        "EvidencePageId": "sheet-front",
+        "X": 0.5,
+        "Y": 0.52,
+        "LabelEn": "Recorded entry",
+        "LabelAr": "القيد المدوّن",
+        "DescriptionEn": "08:45 — D13 transferred from central shelf to annex for postponed hearing. Custody only, no closure or withdrawal.",
+        "DescriptionAr": "08:45 — نُقل D13 من الرف المركزي إلى الملحق لتأجيل الجلسة. نقل عهدة فقط دون إغلاق أو سحب.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.41,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      },
+      "carrier-entry": {
+        "Key": "carrier-entry",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.5,
+        "Y": 0.48,
+        "LabelEn": "Reverse entry",
+        "LabelAr": "قيد الظهر",
+        "DescriptionEn": "09:06 — S. Alder attached the removed withdrawal card to D13. Report due 09:10. Actual file marked retained for hearing.",
+        "DescriptionAr": "09:06 — أرفقت س. ألدر بطاقة السحب المنزوعة بالملف D13. موعد التقرير 09:10. يحمل الملف الفعلي علامة الاحتفاظ للجلسة.",
+        "RequiredTool": "Magnifier",
+        "CropX": 0.32,
+        "CropY": 0.37,
+        "CropWidth": 0.31,
+        "CropHeight": 0.2
+      }
+    },
+    "Character": {
+      "staff-a": {
+        "Key": "staff-a",
+        "Order": 1,
+        "PortraitMediaId": "staff-a",
+        "NameEn": "Arlo Bracken",
+        "NameAr": "آرلو براكن",
+        "RoleEn": "Archive officer",
+        "RoleAr": "موظف الأرشيف",
+        "BackgroundEn": "Arlo signed the physical transfer to the registry annex.",
+        "BackgroundAr": "وقّع آرلو على النقل المادي إلى ملحق السجل."
+      },
+      "staff-b": {
+        "Key": "staff-b",
+        "Order": 2,
+        "PortraitMediaId": "staff-b",
+        "NameEn": "Sana Alder",
+        "NameAr": "سانا ألدر",
+        "RoleEn": "Registry manager",
+        "RoleAr": "مديرة السجل",
+        "BackgroundEn": "Sana had prepared the overdue docket report for the council.",
+        "BackgroundAr": "أعدّت سانا تقرير المعاملات المتأخرة للمجلس."
+      },
+      "witness-1": {
+        "Key": "witness-1",
+        "Order": 3,
+        "PortraitMediaId": "witness-1",
+        "NameEn": "Rhea Brine",
+        "NameAr": "ريا براين",
+        "RoleEn": "Cataloguer",
+        "RoleAr": "مفهرسة",
+        "BackgroundEn": "The search card records a status but cannot authorize a withdrawal.",
+        "BackgroundAr": "تصف بطاقة البحث الحالة لكنها لا تجيز السحب."
+      },
+      "witness-2": {
+        "Key": "witness-2",
+        "Order": 4,
+        "PortraitMediaId": "witness-2",
+        "NameEn": "Jin Mere",
+        "NameAr": "جين مير",
+        "RoleEn": "Records courier",
+        "RoleAr": "ناقل السجلات",
+        "BackgroundEn": "The courier logged the sealed folder as received by the annex.",
+        "BackgroundAr": "وثّق الناقل وصول الملف مختوماً إلى الملحق."
+      },
+      "witness-3": {
+        "Key": "witness-3",
+        "Order": 5,
+        "PortraitMediaId": "witness-3",
+        "NameEn": "Lina Tor",
+        "NameAr": "لينا تور",
+        "RoleEn": "Municipal auditor",
+        "RoleAr": "مدققة البلدية",
+        "BackgroundEn": "The report feed excludes withdrawn rows before it checks the hearing date.",
+        "BackgroundAr": "يستبعد مستخرج التقرير القيود المسحوبة قبل فحص تاريخ الجلسة."
+      }
+    },
+    "InterviewQuestion": {
+      "staff-a-question": {
+        "Key": "staff-a-question",
+        "CharacterId": "staff-a",
+        "Order": 1,
+        "QuestionEn": "Why was the slot empty?",
+        "QuestionAr": "لماذا كان الموضع فارغاً؟"
+      },
+      "staff-b-question": {
+        "Key": "staff-b-question",
+        "CharacterId": "staff-b",
+        "Order": 1,
+        "QuestionEn": "Why did D13 vanish from the overdue report?",
+        "QuestionAr": "لماذا اختفى D13 من تقرير التأخير؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-1-question": {
+        "Key": "witness-1-question",
+        "CharacterId": "witness-1",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-2-question": {
+        "Key": "witness-2-question",
+        "CharacterId": "witness-2",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      },
+      "witness-3-question": {
+        "Key": "witness-3-question",
+        "CharacterId": "witness-3",
+        "Order": 1,
+        "QuestionEn": "What can your own record confirm?",
+        "QuestionAr": "ماذا يؤكد سجلك؟",
+        "ConditionGroupId": "ask-record"
+      }
+    },
+    "InterviewAnswer": {
+      "staff-a-reply": {
+        "InterviewQuestionId": "staff-a-question",
+        "AnswerEn": "I transferred D13 for the postponed hearing and signed it over to the annex.",
+        "AnswerAr": "نقلت D13 للجلسة المؤجلة ووقعت تسليمه للملحق."
+      },
+      "staff-b-reply": {
+        "InterviewQuestionId": "staff-b-question",
+        "AnswerEn": "A withdrawal order must have come down before the transfer. My report followed the feed.",
+        "AnswerAr": "لا بد أن أمر السحب صدر قبل النقل. اتبع تقريري المستخرج."
+      },
+      "witness-1-reply": {
+        "InterviewQuestionId": "witness-1-question",
+        "AnswerEn": "The search card records a status but cannot authorize a withdrawal.",
+        "AnswerAr": "تصف بطاقة البحث الحالة لكنها لا تجيز السحب."
+      },
+      "witness-2-reply": {
+        "InterviewQuestionId": "witness-2-question",
+        "AnswerEn": "The courier logged the sealed folder as received by the annex.",
+        "AnswerAr": "وثّق الناقل وصول الملف مختوماً إلى الملحق."
+      },
+      "witness-3-reply": {
+        "InterviewQuestionId": "witness-3-question",
+        "AnswerEn": "The report feed excludes withdrawn rows before it checks the hearing date.",
+        "AnswerAr": "يستبعد مستخرج التقرير القيود المسحوبة قبل فحص تاريخ الجلسة."
+      }
+    },
+    "CharacterRelationship": {
+      "shift": {
+        "FromCharacterId": "staff-a",
+        "ToCharacterId": "staff-b",
+        "LabelEn": "Worked on the same handover",
+        "LabelAr": "عملا على التسليم نفسه"
+      }
+    },
+    "MotiveOption": {
+      "motive-x": {
+        "Key": "motive-x",
+        "Order": 1,
+        "TextEn": "Omit an overdue hearing from the council report",
+        "TextAr": "حذف جلسة متأخرة من تقرير المجلس"
+      },
+      "motive-y": {
+        "Key": "motive-y",
+        "Order": 2,
+        "TextEn": "Destroy the record by removing it for disposal",
+        "TextAr": "إتلاف السجل بنقله للتخلص منه"
+      }
+    },
+    "ComparisonRule": {
+      "compare-records": {
+        "FirstEvidenceId": "sheet",
+        "SecondEvidenceId": "context",
+        "ResultEn": "The transfer was for a live hearing. Only a later feed entry calls the dossier withdrawn.",
+        "ResultAr": "كان النقل لجلسة قائمة. لم يصف الملف بالمسحوب سوى قيد آلي لاحق."
+      }
+    },
+    "ContradictionRule": {
+      "conflicting-statement": {
+        "InterviewQuestionId": "staff-b-question",
+        "EvidenceId": "carrier",
+        "EvidenceDetailId": "carrier-entry",
+        "ExplanationEn": "The withdrawal card was attached at 09:06, after the signed transfer and the annex receipt.",
+        "ExplanationAr": "أُرفقت بطاقة السحب عند 09:06 بعد النقل الموقّع واستلام الملحق."
+      }
+    },
+    "CaseEffect": {
+      "receive-authority-index": {
+        "Trigger": "InterviewQuestion",
+        "Target": "Evidence",
+        "EvidenceId": "authority-index",
+        "SourceQuestionId": "witness-1-question"
+      },
+      "puzzle-reward": {
+        "Trigger": "Puzzle",
+        "Target": "Evidence",
+        "EvidenceId": "report-feed",
+        "PuzzleId": "reconcile"
+      }
+    },
+    "Puzzle": {
+      "reconcile": {
+        "Key": "reconcile",
+        "Order": 1,
+        "Kind": "Order",
+        "PromptEn": "Order the three custody and status steps, earliest first.",
+        "PromptAr": "رتّب خطوات العهدة وتغيير الحالة الثلاث من الأسبق.",
+        "SuccessEn": "The answer agrees with the available records.",
+        "SuccessAr": "تتفق الإجابة مع السجلات المتاحة.",
+        "ConditionGroupId": "puzzle-ready"
+      }
+    },
+    "PuzzleOption": {
+      "withdrawal": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "Key": "withdrawal",
+        "TextEn": "False withdrawal card",
+        "TextAr": "بطاقة السحب الكاذبة"
+      },
+      "transfer": {
+        "PuzzleId": "reconcile",
+        "Order": 2,
+        "Key": "transfer",
+        "TextEn": "Central transfer",
+        "TextAr": "نقل الأرشيف المركزي"
+      },
+      "intake": {
+        "PuzzleId": "reconcile",
+        "Order": 3,
+        "Key": "intake",
+        "TextEn": "Annex intake",
+        "TextAr": "استلام الملحق"
+      }
+    },
+    "Objective": {
+      "collect-proof": {
+        "Key": "collect-proof",
+        "Order": 1,
+        "ConditionGroupId": "proof-in-hand",
+        "IsRequired": true,
+        "LabelEn": "Assemble the records needed to support your account",
+        "LabelAr": "اجمع السجلات التي تدعم روايتك"
+      },
+      "close-case": {
+        "Key": "close-case",
+        "Order": 2,
+        "ConditionGroupId": "resolved",
+        "IsRequired": false,
+        "LabelEn": "Reach a verified conclusion",
+        "LabelAr": "توصل إلى استنتاج متحقق منه"
+      }
+    },
+    "Hint": {
+      "first": {
+        "Order": 1,
+        "Cost": 3,
+        "TextEn": "Start with Circulation slip. Examine the mark on the record.",
+        "TextAr": "ابدأ بـ«قسيمة التداول». افحص العلامة على السجل."
+      },
+      "second": {
+        "Order": 2,
+        "Cost": 5,
+        "ConditionGroupId": "proof-in-hand",
+        "TextEn": "Separate the person who made the entry from whoever handled the unrelated item.",
+        "TextAr": "ميّز بين صاحب القيد وبين من تعامل مع القطعة غير ذات الصلة."
+      }
+    },
+    "TimelineEvent": {
+      "initial": {
+        "Key": "initial",
+        "Order": 1,
+        "DisplayTimeEn": "08:45",
+        "DisplayTimeAr": "08:45",
+        "TitleEn": "Central circulation request",
+        "TitleAr": "طلب تداول الأرشيف",
+        "DetailsEn": "Check the case records for the source and stated time.",
+        "DetailsAr": "راجع سجلات القضية للتحقق من المصدر والوقت المدوّن."
+      },
+      "later": {
+        "Key": "later",
+        "Order": 2,
+        "DisplayTimeEn": "08:53",
+        "DisplayTimeAr": "08:53",
+        "TitleEn": "Annex intake",
+        "TitleAr": "استلام الملحق",
+        "DetailsEn": "Look for an independent record. Compare the two events before deciding who acted.",
+        "DetailsAr": "ابحث عن سجل مستقل وقارن الحدثين قبل الحكم على الفاعل."
+      },
+      "closing": {
+        "Key": "closing",
+        "Order": 3,
+        "DisplayTimeEn": "09:06",
+        "DisplayTimeAr": "09:06",
+        "TitleEn": "Registry update",
+        "TitleAr": "تحديث السجل",
+        "DetailsEn": "Check which clock, register or shift the recorded time comes from.",
+        "DetailsAr": "تحقق من الساعة أو السجل أو الوردية التي ورد منها التوقيت."
+      }
+    }
+  },
+  "Private": {
+    "PuzzleAnswer": {
+      "transfer": {
+        "PuzzleId": "reconcile",
+        "Order": 1,
+        "PuzzleOptionId": "transfer"
+      },
+      "intake": {
+        "PuzzleId": "reconcile",
+        "Order": 2,
+        "PuzzleOptionId": "intake"
+      },
+      "withdrawal": {
+        "PuzzleId": "reconcile",
+        "Order": 3,
+        "PuzzleOptionId": "withdrawal"
+      }
+    },
+    "SolutionEvidence": {
+      "sheet": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "sheet",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "carrier": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "carrier",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "context": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "context",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "hearing-slip": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "hearing-slip",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "card-print": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "card-print",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "report-feed": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "report-feed",
+        "IsRequired": true,
+        "Weight": 10
+      },
+      "yellow-intake": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "yellow-intake",
+        "IsRequired": false,
+        "Weight": 10
+      },
+      "audit-cutoff": {
+        "CaseSolutionId": "official",
+        "EvidenceId": "audit-cutoff",
+        "IsRequired": false,
+        "Weight": 10
+      }
+    },
+    "CaseSolution": {
+      "official": {
+        "CorrectCharacterId": "staff-b",
+        "CorrectMotiveOptionId": "motive-x",
+        "ExplanationEn": "Sana assigned a withdrawal card after the annex accepted D13 so the overdue report would omit the hearing. The circulation slip and intake establish legitimate custody, whereas the sleeve records the later false status. The physical file was retained throughout.",
+        "ExplanationAr": "ألحقت سانا بطاقة سحب بعد استلام الملحق D13 حتى يسقط موعد الجلسة من تقرير التأخير. تثبت القسيمة وسجل الاستلام عهدة مشروعة بينما يوثق الغلاف الصفة الكاذبة اللاحقة. ظل الملف الفعلي محفوظاً طوال الوقت."
+      }
+    },
+    "EvaluationSettings": {
+      "standard": {
+        "SuspectWeight": 40,
+        "MotiveWeight": 20,
+        "EvidenceWeight": 30,
+        "HintsWeight": 10
+      }
+    },
+    "EndingChapter": {
+      "reconstruction": {
+        "Order": 1,
+        "MediaId": "ending",
+        "TitleEn": "Reconstruction",
+        "TitleAr": "إعادة بناء القضية",
+        "BodyEn": "Sana assigned a withdrawal card after the annex accepted D13 so the overdue report would omit the hearing. The circulation slip and intake establish legitimate custody, whereas the sleeve records the later false status. The physical file was retained throughout.",
+        "BodyAr": "ألحقت سانا بطاقة سحب بعد استلام الملحق D13 حتى يسقط موعد الجلسة من تقرير التأخير. تثبت القسيمة وسجل الاستلام عهدة مشروعة بينما يوثق الغلاف الصفة الكاذبة اللاحقة. ظل الملف الفعلي محفوظاً طوال الوقت."
+      },
+      "closure": {
+        "Order": 2,
+        "MediaId": "closure-note",
+        "TitleEn": "Afterwards",
+        "TitleAr": "ما بعد التحقيق",
+        "BodyEn": "The clerk restores D13 to the calendar with its original dates. The council receives a corrected report and the reason for each status change.",
+        "BodyAr": "يعيد الموظف D13 إلى الجدول بتواريخه الأصلية. يتسلم المجلس تقريراً مصححاً وسبب كل تغيير في حالته."
+      }
+    }
+  }
+}

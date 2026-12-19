@@ -1,0 +1,413 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Empty file slot",
+    "AltAr": "الغلاف — موضع الملف الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 1",
+    "Sha256": "4108edd7e2c1250002231bf61e53687d70c7971578a6b8f4236ba5852a02acd7",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 2",
+    "Sha256": "e104bba35163a5652dd9da70b0f4f611151fa628a9f27c33bf4f426dc7d19180",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Circulation slip and a partly empty municipal file cabinet",
+    "AltAr": "قسيمة تداول وخزانة ملفات بلدية فيها فراغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 3",
+    "Sha256": "b1b06b2e32ba33c43080d76b042e42c518a5dd6c4b8c34d512f54fbfb9dbe567",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.46,
+        "Y": 0.86
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.9,
+        "Y": 0.31
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Dossier sleeve and annex intake register",
+    "AltAr": "غلاف الملف وسجل استلام الملحق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 4",
+    "Sha256": "b1fa0d6bbaad7d31ce2d58cd7c99f8bd12e2a31ef7f2f23dc944006774a17b99",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.33,
+        "Y": 0.82
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.77,
+        "Y": 0.82
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Arlo Bracken",
+    "AltAr": "صورة آرلو براكن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 5",
+    "Sha256": "6a077e6d86ca56bdc148a1b778e0bdfdf21b04aabdf728ab14065ae8b54f25a0",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Sana Alder",
+    "AltAr": "صورة سانا ألدر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 6",
+    "Sha256": "8d57a320975a9cbd32300b59e168be735dbe6e0f409a3e291576ce26be746dd0",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Circulation slip",
+    "AltAr": "قسيمة التداول",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 7",
+    "Sha256": "d1a1c29752fc77665d97cf611c15391f63443c5085c4341d46f3ee48e6b5e526",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.5,
+        "Y": 0.52
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Dossier sleeve",
+    "AltAr": "وجه غلاف الملف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 8",
+    "Sha256": "edfb758d8675d26a2545aa1f7e067717ae4051f41e17739673e6780294d1524c",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Dossier sleeve",
+    "AltAr": "ظهر غلاف الملف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 9",
+    "Sha256": "a6fa5dde91a1ed816568d6e77c09ecd71806dafb9a97112a6496ebbba6611c40",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.48
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Empty file slot",
+    "AltAr": "موضع الملف الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 10",
+    "Sha256": "830a13779e8c6b462d33b00b48ff2c2db0f9f44818150a066ff9349d0a4784da",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Annex intake register",
+    "AltAr": "سجل استلام الملحق",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 11",
+    "Sha256": "bb498d81c5a68c450879f7bed51626126bba8180d8afbeb8e5211cbdbe2d6f5a",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The red dossier in its proper file location",
+    "AltAr": "الملف الأحمر في موضعه الصحيح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 contact sheet / tile 12",
+    "Sha256": "4e8eb784c287284d84214a6ce30b3032df16992e0c302a65afcba99c7c6f4acc",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Rhea Brine",
+    "AltAr": "صورة ريا براين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 2",
+    "Sha256": "204cce5e08df6a7ee60eb6400eee1d931035d1f5a00d0ac76e24bf79ba35b777",
+    "Pins": []
+  },
+  {
+    "Key": "witness-2",
+    "File": "witness-2.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Jin Mere",
+    "AltAr": "صورة جين مير",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 3",
+    "Sha256": "5625e6b29b04f8e6266353c85e05348775f3f27f0e1f2eb06c92c56697084ff3",
+    "Pins": []
+  },
+  {
+    "Key": "witness-3",
+    "File": "witness-3.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Lina Tor",
+    "AltAr": "صورة لينا تور",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 4",
+    "Sha256": "329d58d4c72d55c7fd8fde35880b2b532fffde53abcc11c9d6ecb7dec3bad795",
+    "Pins": []
+  },
+  {
+    "Key": "annex",
+    "File": "annex.jpg",
+    "Role": "Panorama",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Returns tray and yellow intake counterfoil",
+    "AltAr": "صينية رد وقسيمة استلام صفراء",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 1",
+    "Sha256": "fe4c34f4b7e72e157864da197d4e03dc4dad38b3d3077e7d612d1f1c03f6ad99",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sealed-tray",
+        "X": 0.43,
+        "Y": 0.69
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-yellow-intake",
+        "X": 0.86,
+        "Y": 0.73
+      }
+    ]
+  },
+  {
+    "Key": "sealed-tray",
+    "File": "sealed-tray.jpg",
+    "Role": "Evidence",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Sealed returns tray",
+    "AltAr": "صينية الرد المختوم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 5",
+    "Sha256": "b9ef1ae2600152202cf21556cc526f9953536bf22b79a2d5b046173922d3bce4",
+    "Pins": []
+  },
+  {
+    "Key": "yellow-intake",
+    "File": "yellow-intake.jpg",
+    "Role": "Evidence",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Intake duplicate",
+    "AltAr": "نسخة قيد الاستلام",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 annex sheet / tile 6",
+    "Sha256": "861384285de07355f6c5839f9025128c7552b06ad7d7aabba8c83e6f6da76213",
+    "Pins": []
+  },
+  {
+    "Key": "report-feed",
+    "File": "report-feed.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Due-items filter printout",
+    "AltAr": "سجل مؤلف للقضية: مطبوعة مرشح المتأخرات",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "036398179255122d769cbfd3829b6e62efa1f48866608a06a03ab10d97913ed2",
+    "Pins": []
+  },
+  {
+    "Key": "authority-index",
+    "File": "authority-index.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Withdrawal authority index",
+    "AltAr": "سجل مؤلف للقضية: فهرس صيَغ السحب",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "b06839312f066ec40e6b1194ebadbbf9375a4c7923fd63b45fc993c799299f26",
+    "Pins": []
+  },
+  {
+    "Key": "hearing-slip",
+    "File": "hearing-slip.jpg",
+    "Role": "Evidence",
+    "Width": 881,
+    "Height": 437,
+    "AltEn": "Hearing reschedule slip",
+    "AltAr": "قسيمة إعادة الجدولة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 council sheet / tile 3",
+    "Sha256": "8ce28a1224dfd0c7d636efd4480a6888a3e47efd70800eadaf4f565853c8c4a7",
+    "Pins": []
+  },
+  {
+    "Key": "audit-cutoff",
+    "File": "audit-cutoff.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Council reporting cutoff",
+    "AltAr": "سجل مؤلف للقضية: موعد تقرير المجلس",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "49329ee46d8228c508865bc3fa19fd25cf4fda3621a105decf1d22f1ca004f27",
+    "Pins": []
+  },
+  {
+    "Key": "card-print",
+    "File": "card-print.jpg",
+    "Role": "Evidence",
+    "Width": 881,
+    "Height": 437,
+    "AltEn": "Status-card tray log",
+    "AltAr": "سجل طباعة بطاقات الحالة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 council sheet / tile 4",
+    "Sha256": "5a4190dac6552f2ec89161ba08484a0e6d7a311d899b259e326626c5693f5f89",
+    "Pins": []
+  },
+  {
+    "Key": "hearing-room",
+    "File": "hearing-room.jpg",
+    "Role": "Panorama",
+    "Width": 881,
+    "Height": 438,
+    "AltEn": "Hearing form on the side table",
+    "AltAr": "استمارة جلسة على الطاولة الجانبية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 council sheet / tile 1",
+    "Sha256": "429d5759993ceb902fdec8e96ef019d84218f5c2377e68bdcc3b8f88211f91c4",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-hearing-slip",
+        "X": 0.74,
+        "Y": 0.84
+      }
+    ]
+  },
+  {
+    "Key": "audit-room",
+    "File": "audit-room.jpg",
+    "Role": "Panorama",
+    "Width": 881,
+    "Height": 438,
+    "AltEn": "Printer feed with a status card",
+    "AltAr": "بطاقة حالة على مغذي الطابعة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H04 council sheet / tile 2",
+    "Sha256": "8ac789c1c52291bacca179082b82d048b7bd502cc19328e8fe701366b58763ae",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-card-print",
+        "X": 0.31,
+        "Y": 0.57
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-audit-cutoff",
+        "X": 0.77,
+        "Y": 0.8
+      }
+    ]
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "00ca1c72e733b3728c71bfd0009c95e55a999f56b7c8f1081899d27d5c9d4e95",
+    "Pins": []
+  }
+]

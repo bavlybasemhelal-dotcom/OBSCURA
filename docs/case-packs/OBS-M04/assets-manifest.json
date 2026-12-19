@@ -1,0 +1,263 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Display vessel",
+    "AltAr": "الغلاف — إناء العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 1",
+    "Sha256": "a9151690176f4da3c5ebbadb9bdfda9d2625966e4c2a15c1b5ba70c91c243cfe",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 2",
+    "Sha256": "71cb54c4bea3eb10c4f033aa17b131b35a8b7a27e9b8e3547b2c2900b843c697",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "A cream card at the edge of the auction floor, vessel in a spotlight",
+    "AltAr": "بطاقة كريمية على طرف الصالة وإناء تحت بقعة ضوئية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 3",
+    "Sha256": "64bf69ba953e02ce4ad5983a74649864a4d69b1f9fc9f2b4722cf2656ccbcd8f",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.51,
+        "Y": 0.88
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.82,
+        "Y": 0.31
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "A red packet and green slip in the records office",
+    "AltAr": "حافظة حمراء وقسيمة خضراء في مكتب السجلات",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 4",
+    "Sha256": "a107ada0499f87fea2860f4ba6173c52c93a91d9324b5f3221b01c947048a6bf",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.39,
+        "Y": 0.8
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.79,
+        "Y": 0.86
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Miro Alder",
+    "AltAr": "صورة ميرو ألدر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 5",
+    "Sha256": "17c3635c7a427bf991d3712f16fd660ac97f3b24f14bd5100140de0ee84733da",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Etta Bram",
+    "AltAr": "صورة إيتا برام",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 6",
+    "Sha256": "afccf645b9f5bd960be929644bbb8b527a16fd58fe2bed2eb4b845d1518a134b",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Provenance card",
+    "AltAr": "بطاقة المصدر",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 7",
+    "Sha256": "4d0b8c036b0c834313188b50d52b1a9bdef71454fcccd56abd780cf340ab85c1",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.53,
+        "Y": 0.54
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Catalogue change packet",
+    "AltAr": "وجه حافظة تعديل الكتالوج",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 8",
+    "Sha256": "013fe97887752c95654e86f9e59d5791266ef47716b5953036783a25298192c5",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Catalogue change packet",
+    "AltAr": "ظهر حافظة تعديل الكتالوج",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 9",
+    "Sha256": "5b824b8f4b373f7b88e3d21a8701beb24e0e2b0c2231763a8c80e01128cf18c1",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.5
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Display vessel",
+    "AltAr": "إناء العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 10",
+    "Sha256": "a6b41b9bc01fe5d2a0e73d225d08d8ca6a3ee2f916fc50ab038ccba49b53a5b0",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Consignment slip",
+    "AltAr": "قسيمة الإيداع",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 11",
+    "Sha256": "3ffea05d9d07b09708001545ac3adc4fda68c899cd12ac9e17efb87c787bc1cb",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The porcelain vessel returned to its store",
+    "AltAr": "الإناء الخزفي وقد أُعيد إلى المخزن",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-M04 contact sheet / tile 12",
+    "Sha256": "68e4373a65c379cea2449255db9a342a873271a0e22ef110720fc6772a857eaa",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Marek Cove",
+    "AltAr": "صورة ماريك كوف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / Medium case witness sheet / tile 4",
+    "Sha256": "be11919a1b3c83d1a878d789260752c41c2495527be304d14692a43679c828a4",
+    "Pins": []
+  },
+  {
+    "Key": "minimum-notice",
+    "File": "minimum-notice.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Minimum lot policy",
+    "AltAr": "سجل مؤلف للقضية: سياسة الحد الأدنى",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "37f5628e29631fce781c77d33f50ea95d8d66e2297566ab3716cfef4429ca1a7",
+    "Pins": []
+  },
+  {
+    "Key": "changes-index",
+    "File": "changes-index.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Catalogue amendment index",
+    "AltAr": "سجل مؤلف للقضية: فهرس تعديلات الكتالوج",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "9bd050fe6c3f79be22dbc07b99923b99aba556c751eaf6186255c680ce4de9de",
+    "Pins": []
+  },
+  {
+    "Key": "bid-time",
+    "File": "bid-time.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Bid closing notice",
+    "AltAr": "سجل مؤلف للقضية: موعد إغلاق العروض",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "b81289c58657093d488c8a349a77953f3812bd85e1da120b7941246b56a7a659",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "ac869add2379654c15262bf85381a406100ef2c997d6138d7a567b0017139d5b",
+    "Pins": []
+  }
+]

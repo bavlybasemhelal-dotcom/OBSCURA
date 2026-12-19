@@ -1,0 +1,211 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Empty gilded frame",
+    "AltAr": "الغلاف — الإطار المذهب الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 1",
+    "Sha256": "981dfd99561bbd70b1b13fe2762121665d33b3d44fbaffd2b94ef379f2875ac6",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 2",
+    "Sha256": "f3369240432673ec6a9a40443c5bb05a9f12aacc26fe04dc1c2d1e1789ec8470",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Yellow card beside the empty gilt frame",
+    "AltAr": "بطاقة صفراء قرب إطار مذهب فارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 3",
+    "Sha256": "f74b70b82ca4a573c3133285472cacd97e873191632642aedb8bc5e5e5c51b84",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.56,
+        "Y": 0.89
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.87,
+        "Y": 0.3
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Padded red carrier with a card on a side table",
+    "AltAr": "حافظة حمراء مبطنة وبطاقة على طاولة جانبية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 4",
+    "Sha256": "cc0823948aa61d65a1552aef29d9d3f857786287319bca74c143214f96bbdc66",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.38,
+        "Y": 0.64
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.82,
+        "Y": 0.84
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Leda Moss",
+    "AltAr": "صورة ليدا موس",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 5",
+    "Sha256": "da56066dd976be16a3b5698b1214cbecbd8fe2ae547ee6e8a8afdfc57cc973bf",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Ivo Reed",
+    "AltAr": "صورة إيفو ريد",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 6",
+    "Sha256": "c281c9353dcb69feb9a1ae92990515cb8820c894184b316958767acfe6bd482a",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Condition card",
+    "AltAr": "بطاقة حالة اللوحة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 7",
+    "Sha256": "ead333b3872aa1c3e9710b461fdb1acf4789c1c2bb7be030dade7b009fd42730",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.5,
+        "Y": 0.49
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Padded transit carrier",
+    "AltAr": "وجه الحافظة المبطنة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 8",
+    "Sha256": "89622be911006ce8ec253739c9cf9780aa480e23db47b1a74b93e78b6bd153a7",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Padded transit carrier",
+    "AltAr": "ظهر الحافظة المبطنة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 9",
+    "Sha256": "0be71bcc3f965a67302857647ad377eb34609d338c7fc663c86ad6e5918d8d14",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.46,
+        "Y": 0.49
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Empty gilded frame",
+    "AltAr": "الإطار المذهب الفارغ",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 10",
+    "Sha256": "4b2689f83986476e3468bbd3273b0252047c7b7bc3a7031c1e4c19b8e4e30afd",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Trolley hire card",
+    "AltAr": "بطاقة استعارة العربة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 11",
+    "Sha256": "deb0bfb1e72d999245378be2f8254bae316ab310d0bdfe20bf538689d1491be8",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The painted portrait rehung in the gallery",
+    "AltAr": "اللوحة وقد أعيد تعليقها في قاعة العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-E02 contact sheet / tile 12",
+    "Sha256": "1c9c0391d4044899a06855d65ba6acf2b78da4fb182ec55054f889f175576c17",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "9677abd355892608ec87b365b864eead7039836947baece322ee65c65632093c",
+    "Pins": []
+  }
+]

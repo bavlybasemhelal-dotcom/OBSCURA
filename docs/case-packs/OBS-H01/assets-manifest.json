@@ -1,0 +1,367 @@
+[
+  {
+    "Key": "cover",
+    "File": "cover.jpg",
+    "Role": "Cover",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Cover — Donated clock",
+    "AltAr": "الغلاف — الساعة المتبرع بها",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 1",
+    "Sha256": "7f5998e6a0acea728d005ecefca394d22ee47b0fb45f5763d6126f5160a63370",
+    "Pins": []
+  },
+  {
+    "Key": "opening",
+    "File": "opening.jpg",
+    "Role": "Story",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Exterior of the institution at the opening of the case",
+    "AltAr": "واجهة المؤسسة عند بداية القضية",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 2",
+    "Sha256": "de61d7b420c98c1729e5a742f397456a8a4ec5e3142c759034cd22c8e82be91f",
+    "Pins": []
+  },
+  {
+    "Key": "main",
+    "File": "main.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Brass clock and a tan repair record in the workshop",
+    "AltAr": "ساعة نحاسية وسجل إصلاح أسمر في الورشة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 3",
+    "Sha256": "1ac762054ff93e5a7539ce504cad9cf31ae11ed88ff42adb4bfdc00fa612a24f",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-sheet",
+        "X": 0.49,
+        "Y": 0.8
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-feature",
+        "X": 0.81,
+        "Y": 0.42
+      }
+    ]
+  },
+  {
+    "Key": "side",
+    "File": "side.jpg",
+    "Role": "Panorama",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Ruby sleeve and a blue custody register on the counter",
+    "AltAr": "غلاف ياقوتي وسجل عهدة أزرق على المنضدة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 4",
+    "Sha256": "48558c866602fb8003687b6898f339016d6a00c5fde584a9462f2fa4f3c3fb6c",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-carrier",
+        "X": 0.37,
+        "Y": 0.83
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-context",
+        "X": 0.78,
+        "Y": 0.78
+      }
+    ]
+  },
+  {
+    "Key": "staff-a",
+    "File": "staff-a.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Helma Pine",
+    "AltAr": "صورة هيلما باين",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 5",
+    "Sha256": "b33d1b61b5ebdfb83465489466e65bfe4be481615b76f13d077506abbe8e7af2",
+    "Pins": []
+  },
+  {
+    "Key": "staff-b",
+    "File": "staff-b.jpg",
+    "Role": "Portrait",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Portrait of Darin Holt",
+    "AltAr": "صورة دارين هولت",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 6",
+    "Sha256": "b0974ac7c51ae87c90726ac7cf29afa95108624fe1cbad2a9ffe0d9b59035472",
+    "Pins": []
+  },
+  {
+    "Key": "sheet",
+    "File": "sheet.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Repair ledger",
+    "AltAr": "دفتر الإصلاح",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 7",
+    "Sha256": "fe01d4a064424fcfffb091ffa4eff0b71379d09f72bce46cdd982cc035de1601",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "sheet-entry",
+        "X": 0.5,
+        "Y": 0.51
+      }
+    ]
+  },
+  {
+    "Key": "carrier-front",
+    "File": "carrier-front.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Front of Caption receipt sleeve",
+    "AltAr": "وجه غلاف إيصال بطاقة العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 8",
+    "Sha256": "0264f0430c80eb8eaef3a4e30c472bba5b1f02947a6ce34df88cbf1f41876b93",
+    "Pins": []
+  },
+  {
+    "Key": "carrier-back",
+    "File": "carrier-back.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Reverse of Caption receipt sleeve",
+    "AltAr": "ظهر غلاف إيصال بطاقة العرض",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 9",
+    "Sha256": "2f686ecd6c14062d407c0d6d99140a06ec78526792589420adbfa1a5e10bf835",
+    "Pins": [
+      {
+        "Kind": "Detail",
+        "Key": "carrier-entry",
+        "X": 0.5,
+        "Y": 0.45
+      }
+    ]
+  },
+  {
+    "Key": "feature",
+    "File": "feature.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Donated clock",
+    "AltAr": "الساعة المتبرع بها",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 10",
+    "Sha256": "a4ae5b59a914ac4868f810dd2ddc34736ac75948928be6335a3f6802e72dc9cb",
+    "Pins": []
+  },
+  {
+    "Key": "context",
+    "File": "context.jpg",
+    "Role": "Evidence",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "Museum custody register",
+    "AltAr": "سجل عهدة المتحف",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 11",
+    "Sha256": "0cbb1c09cfb75675846cc0b065ef8f120107ff07edab5f5b15ce1b4dd1aee93a",
+    "Pins": []
+  },
+  {
+    "Key": "ending",
+    "File": "ending.jpg",
+    "Role": "Ending",
+    "Width": 356,
+    "Height": 356,
+    "AltEn": "The clock displayed with its revised caption",
+    "AltAr": "الساعة مع بطاقة العرض المعدلة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 contact sheet / tile 12",
+    "Sha256": "920d96e82ab66ae0d28ff6a91150427b19aa1a558af76b13946ca6e3ff292d23",
+    "Pins": []
+  },
+  {
+    "Key": "witness-1",
+    "File": "witness-1.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Tomas Sable",
+    "AltAr": "صورة توماس سيبل",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 2",
+    "Sha256": "1c8c7a76600f70fd4469a323193aa90666501bb1e387d50622096d540cb6c84f",
+    "Pins": []
+  },
+  {
+    "Key": "witness-2",
+    "File": "witness-2.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Eiko Light",
+    "AltAr": "صورة إيكو لايت",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 3",
+    "Sha256": "9e2d1040cf0777d5675cc074e2bc007fcd88b16c2079dcd241d380cf88817d13",
+    "Pins": []
+  },
+  {
+    "Key": "witness-3",
+    "File": "witness-3.jpg",
+    "Role": "Portrait",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Portrait of Alya Loam",
+    "AltAr": "صورة عالية لوم",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 4",
+    "Sha256": "675319e157cf4fa72a9d3ca35cd4ecfc7f76927686a9ce2ad9d86baaec328eb3",
+    "Pins": []
+  },
+  {
+    "Key": "annex",
+    "File": "annex.jpg",
+    "Role": "Panorama",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Calibration chart on a narrow bench and a cabinet receipt to its right",
+    "AltAr": "جدول معايرة على منضدة ضيقة وإيصال خزانة عن يمينه",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 1",
+    "Sha256": "2b9c4717a208ef8b7e13a27516ffb5bad628da6893419af9085c0421d6d17bb8",
+    "Pins": [
+      {
+        "Kind": "Scene",
+        "Key": "find-calibration-slip",
+        "X": 0.39,
+        "Y": 0.68
+      },
+      {
+        "Kind": "Scene",
+        "Key": "find-reference-receipt",
+        "X": 0.87,
+        "Y": 0.54
+      }
+    ]
+  },
+  {
+    "Key": "calibration-slip",
+    "File": "calibration-slip.jpg",
+    "Role": "Evidence",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Calibration chart",
+    "AltAr": "جدول المعايرة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 5",
+    "Sha256": "3acb9b0d58318738a022472a4428fc787881af2139e58f712894f802c690e265",
+    "Pins": []
+  },
+  {
+    "Key": "reference-receipt",
+    "File": "reference-receipt.jpg",
+    "Role": "Evidence",
+    "Width": 506,
+    "Height": 506,
+    "AltEn": "Cabinet receipt",
+    "AltAr": "إيصال الخزانة",
+    "Status": "generated",
+    "Source": "Built-in ImageGen / OBS-H01 annex sheet / tile 6",
+    "Sha256": "aeaadc07cc56c85f7c28581168417323d93cf61fcf7edbe0866ecec30b041fa0",
+    "Pins": []
+  },
+  {
+    "Key": "donor-prospectus",
+    "File": "donor-prospectus.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Memorial prospectus",
+    "AltAr": "سجل مؤلف للقضية: نشرة التخليد",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "67e88cc5b8a2a630cf51e49ff501d4c25a61c4f34cbe3e7660be636bf24b8f4f",
+    "Pins": []
+  },
+  {
+    "Key": "service-terms",
+    "File": "service-terms.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Repair work order",
+    "AltAr": "سجل مؤلف للقضية: أمر الإصلاح",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "e7b1ad6c5f77f459ae0c0814194591ceb50ea5b5b15e2d816d418d52ecbcdc7e",
+    "Pins": []
+  },
+  {
+    "Key": "layout-proof",
+    "File": "layout-proof.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Draft label proof",
+    "AltAr": "سجل مؤلف للقضية: مسودة بطاقة العرض",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "a8e6cec752537050860ce2b32c48390029dea5894e08620ebfb1ad0e000aa03f",
+    "Pins": []
+  },
+  {
+    "Key": "print-release",
+    "File": "print-release.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Print job receipt",
+    "AltAr": "سجل مؤلف للقضية: إيصال الطباعة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "c7d8c4bed1b909db3f1ddfcb0f085f7c99f788a9135e4d92dfca18fab4928c6d",
+    "Pins": []
+  },
+  {
+    "Key": "parts-tags",
+    "File": "parts-tags.jpg",
+    "Role": "Evidence",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Separate inventory tags",
+    "AltAr": "سجل مؤلف للقضية: بطاقات جرد منفصلة",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "61c11381a3458c961941017d68eec95f87acfe61769e72b87075f9e78e315ff4",
+    "Pins": []
+  },
+  {
+    "Key": "closure-note",
+    "File": "closure-note.jpg",
+    "Role": "Ending",
+    "Width": 760,
+    "Height": 520,
+    "AltEn": "Authored case record: Closure note",
+    "AltAr": "سجل مؤلف للقضية: مذكرة إغلاق",
+    "Status": "authored",
+    "Source": "Original authored case document / typography and record text",
+    "Sha256": "6678ca0f85c6639cc2d55232a34c2c45033cf4bb47b26507b6b37eb4a78bb354",
+    "Pins": []
+  }
+]
