@@ -121,6 +121,7 @@ public sealed class AdvancedInvestigationRulesTests
         Assert.True(CaseRuleEvaluator.CheckPuzzleAnswer(PuzzleKind.Number, numberAnswers, null, null, "٤٠٢", null));
         Assert.False(CaseRuleEvaluator.CheckPuzzleAnswer(PuzzleKind.Number, numberAnswers, null, null, "403", null));
         Assert.False(CaseRuleEvaluator.CheckPuzzleAnswer(PuzzleKind.Number, numberAnswers, null, null, "abc", null));
+        Assert.False(CaseRuleEvaluator.CheckPuzzleAnswer(PuzzleKind.Number, numberAnswers, null, null, "4 02", null));
 
         // Order (exact option ID sequence)
         PuzzleAnswer[] orderAnswers =

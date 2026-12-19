@@ -594,6 +594,8 @@
   <data name="AdvRoomStage10Notice" xml:space="preserve"><value>تُفعَّل في المرحلة 10 (الاستنتاج النهائي ونتائج القضية).</value></data>
   <data name="AdvSelectOption" xml:space="preserve"><value>اختر…</value></data>
   <data name="AdvServerCheckError" xml:space="preserve"><value>تعذّر إتمام التحقق. حدّث الصفحة وحاول مرة أخرى.</value></data>
+  <data name="AdvContradictionLockedError" xml:space="preserve"><value>اطرح السؤال المختار واكتشف الدليل وافحص التفصيل المختار أولًا.</value></data>
+  <data name="AdvProgressSaveError" xml:space="preserve"><value>تعذّر حفظ التغيير. إذا كان لديك إدخالات كثيرة، احذف إدخالًا لم تعد تحتاجه ثم حاول مرة أخرى.</value></data>
   <data name="AdvQuestionsCountLabel" xml:space="preserve"><value>الأسئلة</value></data>
   <data name="AdvTimelineEventsCountLabel" xml:space="preserve"><value>الأحداث</value></data>
   <data name="AdvHintsCountLabel" xml:space="preserve"><value>التلميحات</value></data>

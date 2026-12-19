@@ -253,11 +253,6 @@ public static class CaseRuleEvaluator
         var builder = new StringBuilder(raw.Length);
         foreach (var ch in raw.Trim())
         {
-            if (char.IsWhiteSpace(ch))
-            {
-                continue;
-            }
-
             var mapped = ch switch
             {
                 >= '\u0660' and <= '\u0669' => (char)('0' + (ch - '\u0660')),

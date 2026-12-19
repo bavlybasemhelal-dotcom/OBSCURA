@@ -223,21 +223,34 @@ public sealed class PostgreSqlAdvancedInvestigationTests
             using (var foreignCmp = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Compare/Check", new { firstEvidenceId = evAId, secondEvidenceId = foreignEvId, revision = 1 }))
                 Assert.Equal(HttpStatusCode.BadRequest, foreignCmp.StatusCode);
 
-            // Valid comparison matches.
-            using (var okCmp = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Compare/Check", new { firstEvidenceId = evBId, secondEvidenceId = evAId, revision = 1 }))
+            using (var lockedCmp = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Compare/Check", new { firstEvidenceId = evAId, secondEvidenceId = evBId, revision = 1 }))
+                Assert.Equal(HttpStatusCode.Conflict, lockedCmp.StatusCode);
+
+            // The roster starts available, while the log must be discovered.
+            var discoveries = new { discoveredEvidenceIds = new[] { evBId } };
+            using (var okCmp = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Compare/Check", new { firstEvidenceId = evBId, secondEvidenceId = evAId, revision = 1, progress = discoveries }))
             {
                 Assert.Equal(HttpStatusCode.OK, okCmp.StatusCode);
                 var doc = JsonDocument.Parse(await okCmp.Content.ReadAsStringAsync());
                 Assert.True(doc.RootElement.GetProperty("matched").GetBoolean());
             }
 
-            // Contradiction: missing detail fails match, exact detail matches.
-            using (var missContra = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Contradictions/Check", new { interviewQuestionId = qOpenId, evidenceId = evBId, revision = 1 }))
+            var contradictionUrl = $"/Cases/{pubSlug}/Contradictions/Check";
+            using (var unanswered = await PostJsonAsync(player, csrf, contradictionUrl, new { interviewQuestionId = qOpenId, evidenceId = evBId, revision = 1, progress = discoveries }))
+                Assert.Equal(HttpStatusCode.Conflict, unanswered.StatusCode);
+
+            var testimony = new { discoveries.discoveredEvidenceIds, answeredQuestionIds = new[] { qOpenId } };
+            using (var uninspected = await PostJsonAsync(player, csrf, contradictionUrl, new { interviewQuestionId = qOpenId, evidenceId = evBId, evidenceDetailId = detailId, revision = 1, progress = testimony }))
+                Assert.Equal(HttpStatusCode.Conflict, uninspected.StatusCode);
+
+            // The rule requires the inspected detail to be selected.
+            using (var missContra = await PostJsonAsync(player, csrf, contradictionUrl, new { interviewQuestionId = qOpenId, evidenceId = evBId, revision = 1, progress = testimony }))
             {
                 Assert.Equal(HttpStatusCode.OK, missContra.StatusCode);
                 Assert.False(JsonDocument.Parse(await missContra.Content.ReadAsStringAsync()).RootElement.GetProperty("matched").GetBoolean());
             }
-            using (var hitContra = await PostJsonAsync(player, csrf, $"/Cases/{pubSlug}/Contradictions/Check", new { interviewQuestionId = qOpenId, evidenceId = evBId, evidenceDetailId = detailId, revision = 1 }))
+            var inspected = new { testimony.discoveredEvidenceIds, testimony.answeredQuestionIds, inspectedDetailIds = new[] { detailId } };
+            using (var hitContra = await PostJsonAsync(player, csrf, contradictionUrl, new { interviewQuestionId = qOpenId, evidenceId = evBId, evidenceDetailId = detailId, revision = 1, progress = inspected }))
             {
                 Assert.Equal(HttpStatusCode.OK, hitContra.StatusCode);
                 Assert.True(JsonDocument.Parse(await hitContra.Content.ReadAsStringAsync()).RootElement.GetProperty("matched").GetBoolean());

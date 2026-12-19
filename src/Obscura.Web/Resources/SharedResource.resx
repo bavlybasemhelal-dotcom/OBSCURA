@@ -594,6 +594,8 @@
   <data name="AdvRoomStage10Notice" xml:space="preserve"><value>Available in Stage 10 (Final Deduction &amp; Case Results).</value></data>
   <data name="AdvSelectOption" xml:space="preserve"><value>Select…</value></data>
   <data name="AdvServerCheckError" xml:space="preserve"><value>Could not complete the check. Refresh the page and try again.</value></data>
+  <data name="AdvContradictionLockedError" xml:space="preserve"><value>Ask the selected question, discover the evidence, and inspect any selected detail first.</value></data>
+  <data name="AdvProgressSaveError" xml:space="preserve"><value>Could not save this change. If you have many entries, remove an unused one and try again.</value></data>
   <data name="AdvQuestionsCountLabel" xml:space="preserve"><value>Questions</value></data>
   <data name="AdvTimelineEventsCountLabel" xml:space="preserve"><value>Events</value></data>
   <data name="AdvHintsCountLabel" xml:space="preserve"><value>Hints</value></data>

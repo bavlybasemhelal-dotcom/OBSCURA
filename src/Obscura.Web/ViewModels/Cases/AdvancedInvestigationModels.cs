@@ -67,7 +67,8 @@ public sealed record CheckContradictionInput(
     Guid InterviewQuestionId,
     Guid EvidenceId,
     Guid? EvidenceDetailId,
-    int Revision);
+    int Revision,
+    ClientProgressSnapshotInput? Progress);
 
 public sealed record CheckPuzzleInput(
     Guid PuzzleId,

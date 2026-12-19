@@ -606,6 +606,15 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             return new CheckComparisonResult(CheckActionStatus.InvalidInput, false, null, "", "", []);
         }
 
+        var groups = await LoadConditionGroupsAsync(published.Id, cancellationToken);
+        var effects = await LoadEffectsAsync(published.Id, cancellationToken);
+        var groupsById = groups.ToDictionary(g => g.Id);
+        var progress = await BuildEvaluatedProgressAsync(published.Id, snapshot, groupsById, effects, cancellationToken);
+        if (!progress.DiscoveredEvidenceIds.Contains(firstEvidenceId) || !progress.DiscoveredEvidenceIds.Contains(secondEvidenceId))
+        {
+            return new CheckComparisonResult(CheckActionStatus.Locked, false, null, "", "", []);
+        }
+
         var (canonicalFirst, canonicalSecond) = CaseAuthoringRules.CanonicalEvidencePair(firstEvidenceId, secondEvidenceId);
         var rule = await db.ComparisonRules.AsNoTracking()
             .SingleOrDefaultAsync(r =>
@@ -618,11 +627,6 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
         {
             return new CheckComparisonResult(CheckActionStatus.Ok, false, null, "", "", []);
         }
-
-        var groups = await LoadConditionGroupsAsync(published.Id, cancellationToken);
-        var effects = await LoadEffectsAsync(published.Id, cancellationToken);
-        var groupsById = groups.ToDictionary(g => g.Id);
-        var progress = await BuildEvaluatedProgressAsync(published.Id, snapshot, groupsById, effects, cancellationToken);
 
         if (!CaseRuleEvaluator.IsConditionGroupSatisfied(rule.ConditionGroupId, groupsById, progress))
         {
@@ -648,6 +652,7 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
         Guid evidenceId,
         Guid? evidenceDetailId,
         int revision,
+        ClientProgressSnapshotInput? snapshot,
         CancellationToken cancellationToken = default)
     {
         var published = await FindPublishedCaseAsync(slug, cancellationToken);
@@ -661,12 +666,12 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             return new CheckContradictionResult(CheckActionStatus.InvalidInput, false, null, "", "", []);
         }
 
-        var questionExists = await db.InterviewQuestions.AsNoTracking()
-            .AnyAsync(q => q.CaseId == published.Id && q.Id == interviewQuestionId, cancellationToken);
+        var question = await db.InterviewQuestions.AsNoTracking()
+            .SingleOrDefaultAsync(q => q.CaseId == published.Id && q.Id == interviewQuestionId, cancellationToken);
         var evidenceExists = await db.Evidence.AsNoTracking()
             .AnyAsync(e => e.CaseId == published.Id && e.Id == evidenceId, cancellationToken);
 
-        if (!questionExists || !evidenceExists)
+        if (question is null || !evidenceExists)
         {
             return new CheckContradictionResult(CheckActionStatus.InvalidInput, false, null, "", "", []);
         }
@@ -679,6 +684,18 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             {
                 return new CheckContradictionResult(CheckActionStatus.InvalidInput, false, null, "", "", []);
             }
+        }
+
+        var groups = await LoadConditionGroupsAsync(published.Id, cancellationToken);
+        var effects = await LoadEffectsAsync(published.Id, cancellationToken);
+        var groupsById = groups.ToDictionary(g => g.Id);
+        var progress = await BuildEvaluatedProgressAsync(published.Id, snapshot, groupsById, effects, cancellationToken);
+        if (!progress.AnsweredQuestionIds.Contains(interviewQuestionId)
+            || !CaseRuleEvaluator.IsQuestionUnlocked(question.Id, question.ConditionGroupId, groupsById, progress)
+            || !progress.DiscoveredEvidenceIds.Contains(evidenceId)
+            || (evidenceDetailId is Guid selectedDetail && !progress.InspectedDetailIds.Contains(selectedDetail)))
+        {
+            return new CheckContradictionResult(CheckActionStatus.Locked, false, null, "", "", []);
         }
 
         var rules = await db.ContradictionRules.AsNoTracking()
@@ -696,7 +713,6 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             return new CheckContradictionResult(CheckActionStatus.Ok, false, null, "", "", []);
         }
 
-        var effects = await LoadEffectsAsync(published.Id, cancellationToken);
         var triggered = effects
             .Where(ef => ef.Trigger == EffectTrigger.Contradiction && ef.ContradictionRuleId == matched.Id)
             .ToList();
@@ -896,20 +912,23 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             .Select(x => new { x.Id, x.ConditionGroupId })
             .ToListAsync(cancellationToken);
 
+        var detailIds = await ReadCaseIdsAsync<EvidenceDetail>(caseId, cancellationToken, snapshot?.InspectedDetailIds, snapshot?.UnlockedDetailIds);
+        var questionIds = await ReadCaseIdsAsync<InterviewQuestion>(caseId, cancellationToken, snapshot?.AnsweredQuestionIds, snapshot?.UnlockedQuestionIds);
+        var locationIds = await ReadCaseIdsAsync<Location>(caseId, cancellationToken, snapshot?.VisitedLocationIds, snapshot?.UnlockedLocationIds);
         var progress = new ClientRuleProgress
         {
-            DiscoveredEvidenceIds = [..(snapshot?.DiscoveredEvidenceIds ?? [])],
-            InspectedDetailIds = [..(snapshot?.InspectedDetailIds ?? [])],
-            AnsweredQuestionIds = [..(snapshot?.AnsweredQuestionIds ?? [])],
-            SolvedPuzzleIds = [..(snapshot?.SolvedPuzzleIds ?? [])],
-            ConfirmedContradictionIds = [..(snapshot?.ConfirmedContradictionIds ?? [])],
-            VisitedLocationIds = [..(snapshot?.VisitedLocationIds ?? [])],
-            UnlockedLocationIds = [..(snapshot?.UnlockedLocationIds ?? [])],
-            UnlockedDetailIds = [..(snapshot?.UnlockedDetailIds ?? [])],
-            UnlockedQuestionIds = [..(snapshot?.UnlockedQuestionIds ?? [])],
-            CompletedObjectiveIds = [..(snapshot?.CompletedObjectiveIds ?? [])],
-            ComparedRuleIds = [..(snapshot?.ComparedRuleIds ?? [])],
-            TheoryCount = Math.Max(0, snapshot?.TheoryCount ?? 0)
+            DiscoveredEvidenceIds = (snapshot?.DiscoveredEvidenceIds ?? []).Intersect(evidenceRows.Select(e => e.Id)).ToHashSet(),
+            InspectedDetailIds = (snapshot?.InspectedDetailIds ?? []).Where(detailIds.Contains).ToHashSet(),
+            AnsweredQuestionIds = (snapshot?.AnsweredQuestionIds ?? []).Where(questionIds.Contains).ToHashSet(),
+            SolvedPuzzleIds = await ReadCaseIdsAsync<Puzzle>(caseId, cancellationToken, snapshot?.SolvedPuzzleIds),
+            ConfirmedContradictionIds = await ReadCaseIdsAsync<ContradictionRule>(caseId, cancellationToken, snapshot?.ConfirmedContradictionIds),
+            VisitedLocationIds = (snapshot?.VisitedLocationIds ?? []).Where(locationIds.Contains).ToHashSet(),
+            UnlockedLocationIds = (snapshot?.UnlockedLocationIds ?? []).Where(locationIds.Contains).ToHashSet(),
+            UnlockedDetailIds = (snapshot?.UnlockedDetailIds ?? []).Where(detailIds.Contains).ToHashSet(),
+            UnlockedQuestionIds = (snapshot?.UnlockedQuestionIds ?? []).Where(questionIds.Contains).ToHashSet(),
+            CompletedObjectiveIds = (snapshot?.CompletedObjectiveIds ?? []).Intersect(objectiveRows.Select(o => o.Id)).ToHashSet(),
+            ComparedRuleIds = await ReadCaseIdsAsync<ComparisonRule>(caseId, cancellationToken, snapshot?.ComparedRuleIds),
+            TheoryCount = Math.Clamp(snapshot?.TheoryCount ?? 0, 0, 40)
         };
 
         CaseRuleEvaluator.RecomputeDerivedUnlocks(
@@ -920,6 +939,19 @@ public sealed class AdvancedInvestigationReader(ApplicationDbContext db)
             objectiveRows.Select(o => (o.Id, o.ConditionGroupId)).ToList());
 
         return progress;
+    }
+
+    private async Task<HashSet<Guid>> ReadCaseIdsAsync<TEntity>(
+        Guid caseId, CancellationToken cancellationToken, params Guid[]?[] submittedLists)
+        where TEntity : class, ICaseEntity
+    {
+        var ids = submittedLists.SelectMany(list => list ?? []).Distinct().ToArray();
+        if (ids.Length == 0) return [];
+
+        return await db.Set<TEntity>().AsNoTracking()
+            .Where(row => row.CaseId == caseId && ids.Contains(row.Id))
+            .Select(row => row.Id)
+            .ToHashSetAsync(cancellationToken);
     }
 
     private async Task<List<PublicSuspectProfileDto>> LoadSuspectsAsync(Guid caseId, CancellationToken cancellationToken)

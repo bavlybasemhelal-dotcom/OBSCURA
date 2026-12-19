@@ -119,6 +119,12 @@ internal sealed class Stage07TestCases(
             Console.Error.WriteLine($"The local database could not prepare the Stage {stage} test cases (PostgreSQL {exception.SqlState}).");
             return 1;
         }
+        catch (DbUpdateException exception) when (exception.InnerException is PostgresException databaseError)
+        {
+            var constraint = databaseError.ConstraintName ?? "unspecified";
+            Console.Error.WriteLine($"The local database rejected the Stage {stage} test data (PostgreSQL {databaseError.SqlState}, constraint {constraint}).");
+            return 1;
+        }
         catch (Exception exception) when (exception is ArgumentException or IOException or InvalidOperationException
             or NpgsqlException or DbUpdateException or UnauthorizedAccessException)
         {
@@ -291,7 +297,7 @@ internal sealed class Stage07TestCases(
             var timeDetail = await AddInvestigationDataAsync(entry, location, evidence, frontPage, panorama, newMedia);
             if (fixture.AdvancedCase)
             {
-                await AddAdvancedInvestigationDataAsync(entry, location, evidence, timeDetail, character, group, portrait, newMedia);
+                await AddAdvancedInvestigationDataAsync(entry, location, evidence, timeDetail, character, group, newMedia);
             }
         }
         await db.SaveChangesAsync();
@@ -388,12 +394,13 @@ internal sealed class Stage07TestCases(
         EvidenceDetail timeDetail,
         Character archivist,
         ConditionGroup hasTransferLogGroup,
-        CaseMedia portrait,
         List<CaseMedia> newMedia)
     {
         var id = entry.Id;
-        var rosterImg = await AddMediaAsync(id, MediaRole.Evidence, "harbor-office.png",
+        var rosterImg = await AddMediaAsync(id, MediaRole.Evidence, "evening-duty-roster.png",
             new Text("Evening duty roster showing 19:30 sign-off.", "جدول الوردية المسائية يوضح الانصراف الساعة 19:30."), newMedia);
+        var guardPortrait = await AddMediaAsync(id, MediaRole.Portrait, "night-guard-id.png",
+            new Text("Night guard identification card for Karim Mansour.", "بطاقة تعريف الحارس الليلي كريم منصور."), newMedia);
 
         var dutyRoster = new Evidence
         {
@@ -405,7 +412,9 @@ internal sealed class Stage07TestCases(
         var rosterPage = new EvidencePage
         {
             CaseId = id, EvidenceId = dutyRoster.Id, Order = 0, Role = EvidencePageRole.Front,
-            MediaId = rosterImg.Id, SupportedTools = EvidenceTools.Magnifier | EvidenceTools.Compare
+            MediaId = rosterImg.Id, SupportedTools = EvidenceTools.Magnifier | EvidenceTools.Compare,
+            TranscriptionEn = "Records Office. Evening Duty Roster. Staff member: Sara Nader. Sign-off: 19:30.",
+            TranscriptionAr = "مكتب السجلات. جدول الوردية المسائية. الموظفة: سارة نادر. الانصراف: 19:30."
         };
 
         archivist.PotentialMotiveEn = "Wanted to avoid an audit delay on the catalog.";
@@ -420,7 +429,7 @@ internal sealed class Stage07TestCases(
             BackgroundAr = "يمرّ في الممر بين مكتب السجلات والملحق.",
             PotentialMotiveEn = "Hoped to cover a missed patrol check.",
             PotentialMotiveAr = "أراد تغطية جولة حراسة فائتة.",
-            PortraitMediaId = portrait.Id
+            PortraitMediaId = guardPortrait.Id
         };
         var secondMotive = new MotiveOption
         {
@@ -452,8 +461,8 @@ internal sealed class Stage07TestCases(
         var comparison = new ComparisonRule
         {
             CaseId = id, FirstEvidenceId = firstCmp, SecondEvidenceId = secondCmp,
-            ResultEn = "The duty roster shows a 19:30 sign-off, yet the transfer log is signed 45 minutes later at 20:15.",
-            ResultAr = "يُظهر جدول الوردية الانصراف الساعة 19:30، بينما وُقّع سجل النقل بعد 45 دقيقة في الساعة 20:15."
+            ResultEn = "The duty roster shows a 19:30 sign-off, yet the transfer is recorded 45 minutes later at 20:15.",
+            ResultAr = "يُظهر جدول الوردية الانصراف الساعة 19:30، بينما سُجّل النقل بعد 45 دقيقة في الساعة 20:15."
         };
 
         var contradiction = new ContradictionRule
@@ -552,7 +561,7 @@ internal sealed class Stage07TestCases(
             },
             new CharacterRelationship
             {
-                CaseId = id, FromCharacterId = archivist.Id, ToCharacterId = guard.Id,
+                CaseId = id, FromCharacterId = guard.Id, ToCharacterId = archivist.Id,
                 LabelEn = "Disputed 20:15 annex access", LabelAr = "خلاف حول دخول الملحق الساعة 20:15",
                 ConditionGroupId = cgContra.Id
             },

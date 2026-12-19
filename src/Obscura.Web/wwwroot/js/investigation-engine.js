@@ -649,8 +649,15 @@ if (progressMod && transformMod && rulesMod) {
         }
       }
 
-      if (activeTool === 1 && stage.getState().scale < 2) {
-        stage.setScale(2.25);
+      if (activeTool === 1) {
+        const detail = page?.details.find(item => item.requiredTool === 1
+          && isDetailVisible(item, data.conditionGroups, progress));
+        // Center a usable pin so enabling the magnifier doesn't move it outside the clipped image.
+        if (detail) {
+          stage.focusPoint(Number(detail.x), Number(detail.y), 2.25);
+        } else if (stage.getState().scale < 2) {
+          stage.setScale(2.25);
+        }
       }
 
       if (activeDetail?.requiredTool && activeDetail.requiredTool !== activeTool) {

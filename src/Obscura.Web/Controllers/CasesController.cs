@@ -272,7 +272,7 @@ public sealed class CasesController(
 
     [HttpPost("{slug}/Contradictions/Check")]
     [ValidateAntiForgeryToken]
-    [RequestSizeLimit(8192)]
+    [RequestSizeLimit(16384)]
     public async Task<IActionResult> CheckContradiction([FromRoute] string slug, [FromBody] CheckContradictionInput? input,
         CancellationToken cancellationToken)
     {
@@ -283,12 +283,13 @@ public sealed class CasesController(
         }
 
         var result = await advancedReader.CheckContradictionAsync(
-            slug, input.InterviewQuestionId, input.EvidenceId, input.EvidenceDetailId, input.Revision, cancellationToken);
+            slug, input.InterviewQuestionId, input.EvidenceId, input.EvidenceDetailId, input.Revision, input.Progress, cancellationToken);
 
         return result.Status switch
         {
             CheckActionStatus.NotFound => NotFound(),
             CheckActionStatus.InvalidInput => BadRequest(),
+            CheckActionStatus.Locked => Conflict(new { locked = true }),
             _ => Ok(new
             {
                 matched = result.Matched,

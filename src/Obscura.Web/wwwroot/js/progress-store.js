@@ -2,6 +2,8 @@
 const PROGRESS_PREFIX = "obscura.progress.v1:";
 const PLAYTEST_PREFIX = "obscura.playtest.v1:";
 const MAX_PAYLOAD_CHARS = 65536;
+export const MAX_NOTES = 100;
+export const MAX_THEORIES = 40;
 const CASE_ID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const ACCOUNT_KEY_PATTERN = /^[0-9a-f]{24}$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -145,7 +147,7 @@ function sanitizeRevealedHints(rawList) {
 function sanitizeNotes(rawNotes) {
   if (!Array.isArray(rawNotes)) return [];
   const out = [];
-  for (const note of rawNotes.slice(0, 100)) {
+  for (const note of rawNotes.slice(0, MAX_NOTES)) {
     if (!note || typeof note !== "object") continue;
     const id = safeText(note.id, 64);
     const category = NOTE_CATEGORIES.has(note.category) ? note.category : "observation";
@@ -160,7 +162,7 @@ function sanitizeNotes(rawNotes) {
 function sanitizeTheories(rawTheories) {
   if (!Array.isArray(rawTheories)) return [];
   const out = [];
-  for (const t of rawTheories.slice(0, 40)) {
+  for (const t of rawTheories.slice(0, MAX_THEORIES)) {
     if (!t || typeof t !== "object") continue;
     const id = safeText(t.id, 64);
     const title = safeText(t.title, 120).trim();

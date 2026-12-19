@@ -2,7 +2,7 @@ const progressUrl = document.querySelector("[data-ob-progress-module]")?.href;
 const rulesUrl = document.querySelector("[data-ob-rules-module]")?.href;
 
 if (progressUrl && rulesUrl) {
-  const { loadCaseProgress, saveCaseProgress } = await import(progressUrl);
+  const { getProgressStorageMode, loadCaseProgress, saveCaseProgress, MAX_NOTES, MAX_THEORIES } = await import(progressUrl);
   const {
     applyEffect,
     evaluateObjectiveStatus,
@@ -14,6 +14,9 @@ if (progressUrl && rulesUrl) {
   } = await import(rulesUrl);
 
   const pathBase = document.body?.dataset.obPathBase ?? "";
+  let requestPending = false;
+  let signingOut = false;
+  document.addEventListener("obscura:signing-out", () => { signingOut = true; });
 
   function parsePayload(root) {
     try {
@@ -67,22 +70,25 @@ if (progressUrl && rulesUrl) {
   }
 
   async function postJson(url, body) {
-    const response = await fetch(url, {
-      method: "POST",
-      credentials: "same-origin",
-      headers: {
-        "Content-Type": "application/json",
-        "RequestVerificationToken": getCsrfToken()
-      },
-      body: JSON.stringify(body)
-    });
-    let payload = null;
+    if (requestPending || signingOut) return null;
+    requestPending = true;
     try {
-      payload = await response.json();
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "RequestVerificationToken": getCsrfToken()
+        },
+        body: JSON.stringify(body)
+      });
+      const data = await response.json().catch(() => null);
+      return signingOut ? null : { status: response.status, ok: response.ok, data };
     } catch {
-      payload = null;
+      return signingOut ? null : { status: 0, ok: false, data: null };
+    } finally {
+      requestPending = false;
     }
-    return { status: response.status, ok: response.ok, data: payload };
   }
 
   function initCaseState(root, data, routeTail) {
@@ -236,6 +242,7 @@ if (progressUrl && rulesUrl) {
     const progress = initCaseState(root, data, `Interrogation/${initialChar.key}`);
     const tabsEl = root.querySelector("[data-ob-char-tabs]");
     const activeNameEl = root.querySelector("[data-ob-active-char-name]");
+    const panelEl = activeNameEl?.closest("section");
     const activeRoleEl = root.querySelector("[data-ob-active-char-role]");
     const questionListEl = root.querySelector("[data-ob-question-list]");
     const transcriptListEl = root.querySelector("[data-ob-transcript-list]");
@@ -248,21 +255,50 @@ if (progressUrl && rulesUrl) {
     const charsById = new Map(data.characters.map(c => [c.id, c]));
     const questionsById = new Map((data.questions || []).map(q => [q.id, q]));
 
+    if (panelEl) {
+      panelEl.id = "interrogation-questions";
+      panelEl.setAttribute("role", "tabpanel");
+      panelEl.tabIndex = 0;
+    }
+
+    function selectCharacter(index, moveFocus = false) {
+      activeChar = data.characters[index];
+      progress.lastRoute = `${pathBase}/Cases/${data.slug}/Interrogation/${activeChar.key}`;
+      saveCaseProgress(progress);
+      renderAll();
+      if (moveFocus) tabs[index].focus();
+    }
+
+    const tabs = data.characters.map((character, index) => {
+      const tab = createEl("button", "ob-button ob-button--secondary", character.name);
+      tab.type = "button";
+      tab.id = `interrogation-tab-${character.id}`;
+      tab.role = "tab";
+      if (panelEl) tab.setAttribute("aria-controls", panelEl.id);
+      tab.addEventListener("click", () => selectCharacter(index));
+      tab.addEventListener("keydown", event => {
+        const right = getComputedStyle(tab).direction === "rtl" ? -1 : 1;
+        let next;
+        switch (event.key) {
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          case "ArrowRight": next = index + right; break;
+          case "ArrowLeft": next = index - right; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectCharacter((next + tabs.length) % tabs.length, true);
+      });
+      return tab;
+    });
+    tabsEl?.append(...tabs);
+
     function renderTabs() {
-      if (!tabsEl) return;
-      tabsEl.replaceChildren();
-      for (const ch of data.characters) {
-        const btn = createEl("button", "ob-button ob-button--secondary", ch.name);
-        btn.type = "button";
-        btn.role = "tab";
-        btn.setAttribute("aria-selected", String(ch.id === activeChar.id));
-        btn.addEventListener("click", () => {
-          activeChar = ch;
-          progress.lastRoute = `${pathBase}/Cases/${data.slug}/Interrogation/${ch.key}`;
-          saveCaseProgress(progress);
-          renderAll();
-        });
-        tabsEl.appendChild(btn);
+      for (const [index, tab] of tabs.entries()) {
+        const selected = data.characters[index].id === activeChar.id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected) panelEl?.setAttribute("aria-labelledby", tab.id);
       }
     }
 
@@ -275,6 +311,7 @@ if (progressUrl && rulesUrl) {
         progress: buildProgressSnapshot(progress)
       });
 
+      if (!res) return;
       if (res.status === 409) {
         showBanner(errorEl, root.dataset.lockedError);
         return;
@@ -633,13 +670,16 @@ if (progressUrl && rulesUrl) {
         return;
       }
 
+      const firstEvidenceId = firstSelect.value;
+      const secondEvidenceId = secondSelect.value;
       const res = await postJson(data.checkUrl, {
-        firstEvidenceId: firstSelect.value,
-        secondEvidenceId: secondSelect.value,
+        firstEvidenceId,
+        secondEvidenceId,
         revision: data.revision,
         progress: buildProgressSnapshot(progress)
       });
 
+      if (!res) return;
       if (res.status === 409) {
         showBanner(errorEl, root.dataset.lockedError);
         return;
@@ -661,8 +701,8 @@ if (progressUrl && rulesUrl) {
       if (ruleId && !progress.comparisonResults.some(r => r.ruleId === ruleId)) {
         progress.comparisonResults.push({
           ruleId,
-          firstEvidenceId: firstSelect.value,
-          secondEvidenceId: secondSelect.value,
+          firstEvidenceId,
+          secondEvidenceId,
           resultEn: res.data.resultEn || "",
           resultAr: res.data.resultAr || ""
         });
@@ -794,14 +834,22 @@ if (progressUrl && rulesUrl) {
         return;
       }
 
+      const questionId = qSelect.value;
+      const evidenceId = evSelect.value;
       const detailId = detailSelect.value || null;
       const res = await postJson(data.checkUrl, {
-        interviewQuestionId: qSelect.value,
-        evidenceId: evSelect.value,
+        interviewQuestionId: questionId,
+        evidenceId,
         evidenceDetailId: detailId,
-        revision: data.revision
+        revision: data.revision,
+        progress: buildProgressSnapshot(progress)
       });
 
+      if (!res) return;
+      if (res.status === 409) {
+        showBanner(errorEl, root.dataset.lockedError);
+        return;
+      }
       if (!res.ok || !res.data) {
         showBanner(errorEl, root.dataset.requestError);
         return;
@@ -819,8 +867,8 @@ if (progressUrl && rulesUrl) {
       if (ruleId && !progress.contradictionResults.some(r => r.ruleId === ruleId)) {
         progress.contradictionResults.push({
           ruleId,
-          questionId: qSelect.value,
-          evidenceId: evSelect.value,
+          questionId,
+          evidenceId,
           detailId,
           explanationEn: res.data.explanationEn || "",
           explanationAr: res.data.explanationAr || ""
@@ -1003,6 +1051,7 @@ if (progressUrl && rulesUrl) {
             progress: buildProgressSnapshot(progress)
           });
 
+          if (!res) return;
           if (res.status === 409) {
             feedbackEl.className = "ob-alert ob-tone--danger";
             feedbackEl.textContent = root.dataset.lockedError;
@@ -1011,7 +1060,7 @@ if (progressUrl && rulesUrl) {
           }
           if (!res.ok || !res.data) {
             feedbackEl.className = "ob-alert ob-tone--danger";
-            feedbackEl.textContent = p.kind === 2 ? root.dataset.numberRequired : root.dataset.requestError;
+            feedbackEl.textContent = res.status === 400 && p.kind === 2 ? root.dataset.numberRequired : root.dataset.requestError;
             feedbackEl.hidden = false;
             return;
           }
@@ -1090,12 +1139,32 @@ if (progressUrl && rulesUrl) {
     let activeFilter = "all";
     let autosaveTimer = null;
 
+    function cancelAutosave() {
+      clearTimeout(autosaveTimer);
+      autosaveTimer = null;
+    }
+
     function clearForm() {
+      cancelAutosave();
       idInput.value = "";
       titleInput.value = "";
       bodyInput.value = "";
       catSelect.value = "observation";
       if (cancelBtn) cancelBtn.hidden = true;
+    }
+
+    function saveNotes(notes) {
+      const next = { ...progress, notes };
+      if (signingOut || !saveCaseProgress(next)) {
+        showBanner(statusBadge, "");
+        showBanner(errorEl, root.dataset.saveError);
+        return false;
+      }
+      Object.assign(progress, next);
+      showBanner(errorEl, "");
+      showBanner(statusBadge, getProgressStorageMode() === "local" ? root.dataset.savedLabel : "");
+      renderNotes();
+      return true;
     }
 
     function persistCurrentEdit(isSubmit) {
@@ -1105,46 +1174,33 @@ if (progressUrl && rulesUrl) {
         if (isSubmit) showBanner(errorEl, root.dataset.validationError);
         return false;
       }
-      showBanner(errorEl, "");
-
-      const now = new Date().toISOString();
       const editId = idInput.value;
-      if (editId) {
-        const existing = progress.notes.find(n => n.id === editId);
-        if (existing) {
-          existing.category = catSelect.value;
-          existing.title = title;
-          existing.body = body;
-          existing.updatedAt = now;
-        }
-      } else {
-        const newId = makeLocalId("note");
-        progress.notes.unshift({
-          id: newId,
-          category: catSelect.value,
-          title,
-          body,
-          updatedAt: now
-        });
-        if (!isSubmit) {
-          idInput.value = newId;
-          if (cancelBtn) cancelBtn.hidden = false;
-        }
+      if (!editId && progress.notes.length >= MAX_NOTES) {
+        showBanner(errorEl, root.dataset.saveError);
+        return false;
       }
 
-      saveCaseProgress(progress);
-      if (statusBadge) statusBadge.textContent = root.dataset.savedLabel;
-      renderNotes();
+      const note = { id: editId || makeLocalId("note"), category: catSelect.value, title, body, updatedAt: new Date().toISOString() };
+      const notes = editId ? progress.notes.map(item => item.id === editId ? note : item) : [note, ...progress.notes];
+      if (!saveNotes(notes)) return false;
+      if (!isSubmit) {
+        idInput.value = note.id;
+        if (cancelBtn) cancelBtn.hidden = false;
+      }
       return true;
     }
 
+    function flushAutosave() {
+      if (autosaveTimer === null) return true;
+      cancelAutosave();
+      if (signingOut || !titleInput.value.trim() || !bodyInput.value.trim()) return true;
+      return persistCurrentEdit(false);
+    }
+
     function scheduleAutosave() {
-      if (autosaveTimer) clearTimeout(autosaveTimer);
-      autosaveTimer = setTimeout(() => {
-        if (titleInput.value.trim() && bodyInput.value.trim()) {
-          persistCurrentEdit(false);
-        }
-      }, 450);
+      cancelAutosave();
+      showBanner(statusBadge, "");
+      autosaveTimer = setTimeout(flushAutosave, 450);
     }
 
     function renderNotes() {
@@ -1169,10 +1225,13 @@ if (progressUrl && rulesUrl) {
         const editBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.editLabel);
         editBtn.type = "button";
         editBtn.addEventListener("click", () => {
-          idInput.value = note.id;
-          catSelect.value = note.category;
-          titleInput.value = note.title;
-          bodyInput.value = note.body;
+          if (!flushAutosave()) return;
+          const current = progress.notes.find(item => item.id === note.id);
+          if (!current) return;
+          idInput.value = current.id;
+          catSelect.value = current.category;
+          titleInput.value = current.title;
+          bodyInput.value = current.body;
           if (cancelBtn) cancelBtn.hidden = false;
           titleInput.focus();
         });
@@ -1180,10 +1239,9 @@ if (progressUrl && rulesUrl) {
         const delBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.deleteLabel);
         delBtn.type = "button";
         delBtn.addEventListener("click", () => {
-          progress.notes = progress.notes.filter(n => n.id !== note.id);
-          if (idInput.value === note.id) clearForm();
-          saveCaseProgress(progress);
-          renderNotes();
+          const deletingCurrent = idInput.value === note.id;
+          if (!deletingCurrent && !flushAutosave()) return;
+          if (saveNotes(progress.notes.filter(n => n.id !== note.id)) && deletingCurrent) clearForm();
         });
 
         actions.append(editBtn, delBtn);
@@ -1194,7 +1252,7 @@ if (progressUrl && rulesUrl) {
 
     form?.addEventListener("submit", event => {
       event.preventDefault();
-      if (autosaveTimer) clearTimeout(autosaveTimer);
+      cancelAutosave();
       if (persistCurrentEdit(true)) clearForm();
     });
 
@@ -1202,6 +1260,7 @@ if (progressUrl && rulesUrl) {
     bodyInput?.addEventListener("input", scheduleAutosave);
     catSelect?.addEventListener("change", scheduleAutosave);
     cancelBtn?.addEventListener("click", clearForm);
+    window.addEventListener("pagehide", flushAutosave, { capture: true });
 
     for (const btn of filterButtons) {
       btn.addEventListener("click", () => {
@@ -1214,11 +1273,10 @@ if (progressUrl && rulesUrl) {
     }
 
     clearConfirmBtn?.addEventListener("click", () => {
-      progress.notes = [];
-      clearForm();
-      saveCaseProgress(progress);
-      renderNotes();
-      showBanner(noticeEl, root.dataset.clearedLabel);
+      if (saveNotes([])) {
+        clearForm();
+        showBanner(noticeEl, root.dataset.clearedLabel);
+      }
       if (clearDialog?.open) clearDialog.close();
     });
 
@@ -1246,6 +1304,7 @@ if (progressUrl && rulesUrl) {
         progress: buildProgressSnapshot(progress)
       });
 
+      if (!res) return;
       if (res.status === 409) {
         showBanner(errorEl, root.dataset.lockedError);
         return;
@@ -1396,6 +1455,25 @@ if (progressUrl && rulesUrl) {
       if (cancelBtn) cancelBtn.hidden = true;
     }
 
+    function deductionDraftFor(theory) {
+      return {
+        theoryId: theory.id,
+        characterId: theory.characterId,
+        motiveOptionId: theory.motiveOptionId,
+        evidenceIds: [...theory.supportingEvidenceIds]
+      };
+    }
+
+    function saveTheoryProgress(next) {
+      if (!saveCaseProgress(next)) {
+        showBanner(errorEl, root.dataset.saveError);
+        return false;
+      }
+      Object.assign(progress, next);
+      showBanner(errorEl, "");
+      return true;
+    }
+
     function renderTheories() {
       if (countBadge) countBadge.textContent = String((progress.theories || []).length);
       if (!listEl) return;
@@ -1435,14 +1513,7 @@ if (progressUrl && rulesUrl) {
         const selectBtn = createEl("button", isSelected ? "ob-button ob-button--secondary" : "ob-button", root.dataset.sendDeductionLabel);
         selectBtn.type = "button";
         selectBtn.addEventListener("click", () => {
-          progress.selectedTheoryId = t.id;
-          progress.deductionDraft = {
-            theoryId: t.id,
-            characterId: t.characterId,
-            motiveOptionId: t.motiveOptionId,
-            evidenceIds: [...(t.supportingEvidenceIds || [])]
-          };
-          saveCaseProgress(progress);
+          if (!saveTheoryProgress({ ...progress, selectedTheoryId: t.id, deductionDraft: deductionDraftFor(t) })) return;
           showBanner(liveEl, root.dataset.selectedNotice);
           renderTheories();
         });
@@ -1465,13 +1536,13 @@ if (progressUrl && rulesUrl) {
         const delBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.deleteLabel);
         delBtn.type = "button";
         delBtn.addEventListener("click", () => {
-          progress.theories = progress.theories.filter(item => item.id !== t.id);
+          const next = { ...progress, theories: progress.theories.filter(item => item.id !== t.id) };
           if (progress.selectedTheoryId === t.id) {
-            progress.selectedTheoryId = "";
-            progress.deductionDraft = null;
+            next.selectedTheoryId = "";
+            next.deductionDraft = null;
           }
+          if (!saveTheoryProgress(next)) return;
           if (idInput.value === t.id) clearForm();
-          saveCaseProgress(progress);
           renderTheories();
         });
 
@@ -1498,6 +1569,10 @@ if (progressUrl && rulesUrl) {
         showBanner(errorEl, root.dataset.validationError);
         return;
       }
+      if (!idInput.value && progress.theories.length >= MAX_THEORIES) {
+        showBanner(errorEl, root.dataset.saveError);
+        return;
+      }
 
       const record = {
         id: idInput.value || makeLocalId("theory"),
@@ -1511,17 +1586,19 @@ if (progressUrl && rulesUrl) {
         updatedAt: new Date().toISOString()
       };
 
-      const existingIdx = progress.theories.findIndex(t => t.id === record.id);
-      if (existingIdx >= 0) progress.theories[existingIdx] = record;
-      else progress.theories.unshift(record);
+      const next = structuredClone(progress);
+      const existingIdx = next.theories.findIndex(t => t.id === record.id);
+      if (existingIdx >= 0) next.theories[existingIdx] = record;
+      else next.theories.unshift(record);
+      if (next.selectedTheoryId === record.id) next.deductionDraft = deductionDraftFor(record);
 
-      const unlocked = recomputeDerivedUnlocks(progress, {
+      const unlocked = recomputeDerivedUnlocks(next, {
         conditionGroups: data.conditionGroups || [],
         effects: data.effects || [],
         evidence: data.evidence || [],
         objectives: data.objectives || []
       });
-      saveCaseProgress(progress);
+      if (!saveTheoryProgress(next)) return;
       if (unlocked) {
         showBanner(liveEl, root.dataset.unlockNotice);
       }

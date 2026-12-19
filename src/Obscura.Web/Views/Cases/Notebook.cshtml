@@ -48,6 +48,7 @@
          data-edit-label="@Text["AdminEdit"]"
          data-delete-label="@Text["AdminDelete"]"
          data-validation-error="@Text["AdvNotebookValidationError"]"
+         data-save-error="@Text["AdvProgressSaveError"]"
          data-cleared-label="@Text["AdvNotebookCleared"]"
          data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
          data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
@@ -58,7 +59,7 @@
             <p class="ob-muted">@Text["AdvNotebookSubtitle"]</p>
         </div>
         <div class="ob-actions">
-            <span class="ob-badge ob-tone--info" data-ob-notebook-status>@Text["AdvNotebookSaved"]</span>
+            <span class="ob-badge ob-tone--info" data-ob-notebook-status role="status" hidden></span>
             <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-clear-notebook-dialog" hidden>
                 @Text["AdvNotebookClearAction"]
             </button>
