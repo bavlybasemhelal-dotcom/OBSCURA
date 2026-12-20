@@ -455,18 +455,27 @@
   <data name="JourneyNavLibrary" xml:space="preserve"><value>Case Library</value></data>
   <data name="JourneyNavHowToPlay" xml:space="preserve"><value>How to play</value></data>
   <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>Investigator Desk</value></data>
-  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>Select a published case file, review the opening story and briefing, and keep your progress locally in this browser.</value></data>
-  <data name="JourneyPublishedCasesStat" xml:space="preserve"><value>Published cases</value></data>
-  <data name="JourneyCategoriesStat" xml:space="preserve"><value>Case categories</value></data>
-  <data name="JourneyActiveLocalStat" xml:space="preserve"><value>In progress (this browser)</value></data>
+  <data name="DeskTitle" xml:space="preserve"><value>Every detail changes the story.</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>Open the file, question what you see, and follow the evidence wherever it leads.</value></data>
+  <data name="DeskStartAction" xml:space="preserve"><value>Start an investigation</value></data>
+  <data name="DeskInvestigationsTitle" xml:space="preserve"><value>Your investigations</value></data>
+  <data name="DeskEmpty" xml:space="preserve"><value>Choose a case from the library. Once you open its file, you can pick up your investigation here.</value></data>
+  <data name="DeskLibraryDescription" xml:space="preserve"><value>Explore the archive and choose your next case.</value></data>
+  <data name="DeskGuideDescription" xml:space="preserve"><value>Learn the tools, from examining a clue to presenting your conclusion.</value></data>
   <data name="JourneyContinueHeading" xml:space="preserve"><value>Continue your investigation</value></data>
   <data name="JourneyContinueAction" xml:space="preserve"><value>Continue case</value></data>
   <data name="JourneyInProgressBadge" xml:space="preserve"><value>In progress</value></data>
   <data name="JourneyOpenCaseAction" xml:space="preserve"><value>Open case</value></data>
   <data name="JourneyBrowseLibrary" xml:space="preserve"><value>Browse Case Library</value></data>
-  <data name="JourneyFeaturedHeading" xml:space="preserve"><value>Available case files</value></data>
   <data name="JourneyNoPublishedCases" xml:space="preserve"><value>No published cases are available yet. Ask an administrator to publish a case file.</value></data>
   <data name="JourneyLibraryTitle" xml:space="preserve"><value>Case Library</value></data>
+  <data name="LibraryIntro" xml:space="preserve"><value>A vanished object. A witness who remembers too much. Pick the file that makes you want to know what happened.</value></data>
+  <data name="LibraryBrowseAction" xml:space="preserve"><value>Explore the case files</value></data>
+  <data name="LibraryFiltersLabel" xml:space="preserve"><value>Find a case</value></data>
+  <data name="LibraryFilesHeading" xml:space="preserve"><value>Files in the archive</value></data>
+  <data name="LibraryStartAction" xml:space="preserve"><value>Open the file</value></data>
+  <data name="LibraryRevisitAction" xml:space="preserve"><value>Revisit the case</value></data>
+  <data name="LibrarySolvedStatus" xml:space="preserve"><value>Solved</value></data>
   <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>Search cases</value></data>
   <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>Title, summary, or code</value></data>
   <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>Category</value></data>

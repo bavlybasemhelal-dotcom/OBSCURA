@@ -2,9 +2,28 @@
 @inject IStringLocalizer<InvestigatorGuideResource> GuideText
 @{
     var current = ViewData["InvestigatorNav"] as string ?? "";
+    var horizontalNavigation = ViewData["InvestigatorDesk"] is true || ViewData["CaseLibrary"] is true;
 }
-<nav class="ob-workspace__nav" aria-label="@Text["WorkspaceNavigation"]">
-    <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="@(current == "dashboard" ? "page" : null)">@Text["InvestigatorDashboardTitle"]</a>
-    <a asp-controller="Cases" asp-action="Index" aria-current="@(current == "library" ? "page" : null)">@Text["JourneyNavLibrary"]</a>
-    <a asp-controller="InvestigatorDashboard" asp-action="Guide" aria-current="@(current == "guide" ? "page" : null)">@GuideText["Title"]</a>
+<nav class="@(horizontalNavigation ? "ob-investigator-nav" : "ob-workspace__nav")" aria-label="@Text["WorkspaceNavigation"]">
+    <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="@(current == "dashboard" ? "page" : null)">
+        @if (horizontalNavigation)
+        {
+            <span class="ob-investigator-nav__icon ob-investigator-nav__icon--desk" aria-hidden="true"></span>
+        }
+        <span>@Text["InvestigatorDashboardTitle"]</span>
+    </a>
+    <a asp-controller="Cases" asp-action="Index" aria-current="@(current == "library" ? "page" : null)">
+        @if (horizontalNavigation)
+        {
+            <span class="ob-investigator-nav__icon ob-investigator-nav__icon--archive" aria-hidden="true"></span>
+        }
+        <span>@Text["JourneyNavLibrary"]</span>
+    </a>
+    <a asp-controller="InvestigatorDashboard" asp-action="Guide" aria-current="@(current == "guide" ? "page" : null)">
+        @if (horizontalNavigation)
+        {
+            <span class="ob-investigator-nav__icon ob-investigator-nav__icon--guide" aria-hidden="true"></span>
+        }
+        <span>@GuideText["Title"]</span>
+    </a>
 </nav>

@@ -31,6 +31,18 @@
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/accounts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/entry.css" asp-append-version="true" />
+    @if (ViewData["InvestigatorDesk"] is true || ViewData["CaseLibrary"] is true)
+    {
+        <link rel="stylesheet" href="~/css/investigator-nav.css" asp-append-version="true" />
+    }
+    @if (ViewData["InvestigatorDesk"] is true)
+    {
+        <link rel="stylesheet" href="~/css/investigator-desk.css" asp-append-version="true" />
+    }
+    @if (ViewData["CaseLibrary"] is true)
+    {
+        <link rel="stylesheet" href="~/css/case-library.css" asp-append-version="true" />
+    }
     @if (ViewData["InvestigatorGuide"] is true)
     {
         <link rel="stylesheet" href="~/css/investigator-guide.css" asp-append-version="true" />

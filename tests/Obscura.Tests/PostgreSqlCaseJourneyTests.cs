@@ -237,10 +237,15 @@ public sealed class PostgreSqlCaseJourneyTests
             // Capture DB row counts before player browsing to assert Q04 read-only invariant.
             var countsBefore = await SnapshotCountsAsync(factory);
 
-            // Dashboard lists published cases and hides drafts.
+            // Published case templates are inert until matched with local progress.
             var dashHtml = await player.GetStringAsync("/Investigator");
-            Assert.Contains("The Amber Seal", dashHtml);
-            Assert.Contains("Signal at Pier Four", dashHtml);
+            Assert.Contains("data-ob-investigator-desk", dashHtml);
+            Assert.Contains("/images/investigator-desk/investigation-office.webp", dashHtml);
+            Assert.Matches(@"<template\b[^>]*data-ob-desk-case[^>]*>[\s\S]*?The Amber Seal", dashHtml);
+            Assert.Matches(@"<template\b[^>]*data-ob-desk-case[^>]*>[\s\S]*?Signal at Pier Four", dashHtml);
+            var visibleDashboardHtml = Regex.Replace(dashHtml, @"<template\b[^>]*>.*?</template>", "", RegexOptions.Singleline);
+            Assert.DoesNotContain("The Amber Seal", visibleDashboardHtml);
+            Assert.DoesNotContain("Signal at Pier Four", visibleDashboardHtml);
             Assert.DoesNotContain("UNPUBLISHED_DRAFT_SECRET_CASE", dashHtml);
             Assert.DoesNotContain("TOP_SECRET_SOLUTION_EXPLANATION_DO_NOT_LEAK", dashHtml);
 

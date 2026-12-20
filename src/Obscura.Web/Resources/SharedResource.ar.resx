@@ -455,18 +455,27 @@
   <data name="JourneyNavLibrary" xml:space="preserve"><value>مكتبة القضايا</value></data>
   <data name="JourneyNavHowToPlay" xml:space="preserve"><value>طريقة اللعب</value></data>
   <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>مكتب المحقق</value></data>
-  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>اختر ملف قضية منشورة، واقرأ القصة الافتتاحية والإحاطة، ويُحفظ تقدمك محليًا في هذا المتصفح فقط.</value></data>
-  <data name="JourneyPublishedCasesStat" xml:space="preserve"><value>القضايا المنشورة</value></data>
-  <data name="JourneyCategoriesStat" xml:space="preserve"><value>تصنيفات القضايا</value></data>
-  <data name="JourneyActiveLocalStat" xml:space="preserve"><value>قيد التحقيق (هذا المتصفح)</value></data>
+  <data name="DeskTitle" xml:space="preserve"><value>كل تفصيلة ممكن تغيّر الحكاية.</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>افتح الملف، دقّق في اللي قدامك، وامشِ ورا الأدلة لحد ما توصل للحقيقة.</value></data>
+  <data name="DeskStartAction" xml:space="preserve"><value>ابدأ تحقيقك</value></data>
+  <data name="DeskInvestigationsTitle" xml:space="preserve"><value>تحقيقاتك الجارية</value></data>
+  <data name="DeskEmpty" xml:space="preserve"><value>اختار قضية من المكتبة. أول ما تفتح ملفها، تقدر ترجع هنا وتكمّل تحقيقك.</value></data>
+  <data name="DeskLibraryDescription" xml:space="preserve"><value>افتح الأرشيف واختار القضية اللي هتحقّق فيها.</value></data>
+  <data name="DeskGuideDescription" xml:space="preserve"><value>اتعرّف على أدوات التحقيق، من فحص أول دليل لحد تقديم الاستنتاج.</value></data>
   <data name="JourneyContinueHeading" xml:space="preserve"><value>استكمل تحقيقك</value></data>
   <data name="JourneyContinueAction" xml:space="preserve"><value>متابعة القضية</value></data>
   <data name="JourneyInProgressBadge" xml:space="preserve"><value>قيد التقدم</value></data>
   <data name="JourneyOpenCaseAction" xml:space="preserve"><value>فتح القضية</value></data>
   <data name="JourneyBrowseLibrary" xml:space="preserve"><value>تصفّح مكتبة القضايا</value></data>
-  <data name="JourneyFeaturedHeading" xml:space="preserve"><value>ملفات القضايا المتاحة</value></data>
   <data name="JourneyNoPublishedCases" xml:space="preserve"><value>لا توجد قضايا منشورة حاليًا. اطلب من المشرف نشر ملف قضية أولًا.</value></data>
   <data name="JourneyLibraryTitle" xml:space="preserve"><value>مكتبة القضايا</value></data>
+  <data name="LibraryIntro" xml:space="preserve"><value>قطعة اختفت، وشاهد فاكر تفاصيل أكتر من اللازم. افتح الملف اللي خلّاك تسأل: إيه اللي حصل فعلًا؟</value></data>
+  <data name="LibraryBrowseAction" xml:space="preserve"><value>استكشف ملفات القضايا</value></data>
+  <data name="LibraryFiltersLabel" xml:space="preserve"><value>ابحث عن قضية</value></data>
+  <data name="LibraryFilesHeading" xml:space="preserve"><value>ملفات الأرشيف</value></data>
+  <data name="LibraryStartAction" xml:space="preserve"><value>افتح الملف</value></data>
+  <data name="LibraryRevisitAction" xml:space="preserve"><value>ارجع للقضية</value></data>
+  <data name="LibrarySolvedStatus" xml:space="preserve"><value>تم حلّها</value></data>
   <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>البحث في القضايا</value></data>
   <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>العنوان أو الملخص أو الرمز</value></data>
   <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>التصنيف</value></data>

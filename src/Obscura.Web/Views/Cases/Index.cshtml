@@ -3,28 +3,34 @@
 @model Obscura.Web.ViewModels.Cases.CaseLibraryViewModel
 @inject IStringLocalizer<SharedResource> Text
 @{
-    Layout = "_WorkspaceLayout";
     ViewData["Title"] = Text["JourneyLibraryTitle"];
     ViewData["InvestigatorNav"] = "library";
+    ViewData["CaseLibrary"] = true;
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 }
 
-@section WorkspaceNavigation {
-    <partial name="_InvestigatorWorkspaceNav" />
-}
-
-<section class="ob-card" aria-labelledby="library-title">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">OBSCURA</p>
-            <h1 id="library-title">@Text["JourneyLibraryTitle"]</h1>
+<div class="case-library">
+    <div class="case-library__entry">
+        <header class="case-library__hero" aria-labelledby="library-title">
+            <img class="case-library__hero-image" src="~/images/case-library/archive-hall.webp" asp-append-version="true"
+                 width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+            <div class="case-library__hero-copy">
+                <h1 id="library-title">@Text["JourneyLibraryTitle"]</h1>
+                <p>@Text["LibraryIntro"]</p>
+                <a class="ob-button case-library__browse" href="#case-library-filters">
+                    @Text["LibraryBrowseAction"]<span aria-hidden="true"></span>
+                </a>
+            </div>
+        </header>
+        <div class="case-library__navigation">
+            <partial name="_InvestigatorWorkspaceNav" />
         </div>
-        <p class="ob-muted" role="status">@Text["JourneyLibraryResultsCount", Model.Cases.Count]</p>
     </div>
 
     <partial name="_JourneyStorageWarning" />
 
-    <form method="get" asp-controller="Cases" asp-action="Index" class="ob-library-filters">
+    <form id="case-library-filters" method="get" asp-controller="Cases" asp-action="Index" asp-fragment="case-library-results"
+          class="case-library__filters" aria-label="@Text["LibraryFiltersLabel"]" tabindex="-1">
         <div class="ob-field">
             <label for="lib-search">@Text["JourneyLibrarySearchLabel"]</label>
             <input id="lib-search" name="search" type="search" value="@Model.Search"
@@ -51,33 +57,36 @@
                 <option value="@CaseDifficulty.Hard" selected="@(Model.Difficulty == CaseDifficulty.Hard)">@Text["AdminDifficultyHard"]</option>
             </select>
         </div>
-        <div class="ob-actions ob-library-filters__actions">
-            <button type="submit" class="ob-button">@Text["JourneyLibraryFilterAction"]</button>
-            @if (Model.HasActiveFilters)
-            {
-                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyLibraryResetFilters"]</a>
-            }
-        </div>
+        <button type="submit" class="ob-button case-library__gold-action">@Text["JourneyLibraryFilterAction"]</button>
     </form>
 
-    @if (Model.Cases.Count == 0)
-    {
-        <div class="ob-state" role="status">
-            <span class="ob-state__icon" aria-hidden="true">◇</span>
-            <p>@(Model.HasActiveFilters ? Text["JourneyLibraryNoResults"] : Text["JourneyNoPublishedCases"])</p>
+    <section class="case-library__results" id="case-library-results" aria-labelledby="case-library-results-title" tabindex="-1">
+        <div class="case-library__results-heading">
+            <div>
+                <h2 id="case-library-results-title">@Text["LibraryFilesHeading"]</h2>
+                <p class="ob-muted" role="status">@Text["JourneyLibraryResultsCount", Model.Cases.Count]</p>
+            </div>
             @if (Model.HasActiveFilters)
             {
-                <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyLibraryResetFilters"]</a>
+                <a class="ob-button case-library__outline-action" asp-controller="Cases" asp-action="Index"
+                   asp-fragment="case-library-filters">@Text["JourneyLibraryResetFilters"]</a>
             }
         </div>
-    }
-    else
-    {
-        <div class="ob-case-grid">
-            @foreach (var item in Model.Cases)
-            {
-                <partial name="_CaseCard" model="item" />
-            }
-        </div>
-    }
-</section>
+
+        @if (Model.Cases.Count == 0)
+        {
+            <div class="case-library__empty">
+                <p>@(Model.HasActiveFilters ? Text["JourneyLibraryNoResults"] : Text["JourneyNoPublishedCases"])</p>
+            </div>
+        }
+        else
+        {
+            <div class="case-library__files">
+                @foreach (var item in Model.Cases)
+                {
+                    <partial name="_CaseCard" model="item" />
+                }
+            </div>
+        }
+    </section>
+</div>

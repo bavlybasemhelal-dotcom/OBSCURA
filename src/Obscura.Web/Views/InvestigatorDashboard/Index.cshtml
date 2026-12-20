@@ -1,77 +1,101 @@
-@model Obscura.Web.ViewModels.Cases.InvestigatorDashboardViewModel
+@using System.Globalization
+@using Obscura.Web.Services.Cases
+@model IReadOnlyList<PublicCaseCardDto>
 @inject IStringLocalizer<SharedResource> Text
 @inject IStringLocalizer<InvestigatorGuideResource> GuideText
 @{
-    Layout = "_WorkspaceLayout";
     ViewData["Title"] = Text["InvestigatorDashboardTitle"];
     ViewData["InvestigatorNav"] = "dashboard";
+    ViewData["InvestigatorDesk"] = true;
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 }
 
-@section WorkspaceNavigation {
-    <partial name="_InvestigatorWorkspaceNav" />
-}
-
-<section class="ob-card ob-journey-hero" aria-labelledby="investigator-title">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@Text["JourneyDashboardEyebrow"]</p>
-            <h1 id="investigator-title">@ViewData["Title"]</h1>
-            <p class="ob-muted">@Text["JourneyDashboardSubtitle"]</p>
+<div class="investigator-desk" data-ob-investigator-desk>
+    <div class="desk-entry">
+        <header class="desk-hero" aria-labelledby="investigator-title">
+            <img class="desk-hero__image" src="~/images/investigator-desk/investigation-office.webp" asp-append-version="true"
+                 alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+            <div class="desk-hero__copy">
+                <p class="ob-eyebrow desk-hero__label">@Text["JourneyDashboardEyebrow"]</p>
+                <h1 id="investigator-title">@Text["DeskTitle"]</h1>
+                <p class="desk-hero__description">@Text["JourneyDashboardSubtitle"]</p>
+                <a class="ob-button desk-hero__action" asp-controller="Cases" asp-action="Index" data-ob-desk-start>
+                    @Text["DeskStartAction"]<span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+                <a class="ob-button desk-hero__action" href="#desk-investigations" data-ob-desk-resume hidden>
+                    @Text["JourneyContinueHeading"]<span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+            </div>
+        </header>
+        <div class="desk-entry__navigation">
+            <partial name="_InvestigatorWorkspaceNav" />
         </div>
-        <div class="ob-actions">
-            <a class="ob-button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="InvestigatorDashboard" asp-action="Guide">@GuideText["Title"]</a>
-        </div>
-    </div>
-
-    <div class="ob-journey-stats">
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyPublishedCasesStat"]</span>
-            <strong>@Model.PublishedCount</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyCategoriesStat"]</span>
-            <strong>@Model.CategoryCount</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyActiveLocalStat"]</span>
-            <strong data-ob-active-case-count>0</strong>
-        </article>
     </div>
 
     <partial name="_JourneyStorageWarning" />
-</section>
 
-<section class="ob-card" aria-labelledby="continue-title" data-ob-continue-section hidden
-         data-continue-label="@Text["JourneyContinueAction"]"
-         data-open-label="@Text["JourneyOpenCaseAction"]"
-         data-revision-warning="@Text["JourneyPendingRevision"]">
-    <div class="ob-journey-head">
-        <h2 id="continue-title">@Text["JourneyContinueHeading"]</h2>
+    <section class="desk-investigations" id="desk-investigations" aria-labelledby="desk-investigations-title">
+        <h2 id="desk-investigations-title">@Text["DeskInvestigationsTitle"]</h2>
+        <p class="desk-investigations__empty" data-ob-desk-empty>@Text["DeskEmpty"]</p>
+        <div class="desk-investigations__grid" data-ob-desk-cases hidden></div>
+        @foreach (var item in Model)
+        {
+            var title = isArabic && !string.IsNullOrWhiteSpace(item.TitleAr) ? item.TitleAr : item.TitleEn;
+            var titleId = $"desk-case-{item.Id}";
+            <template data-ob-desk-case data-case-id="@item.Id" data-case-slug="@item.Slug" data-case-revision="@item.Revision">
+                <article class="desk-file">
+                    <div class="desk-file__cover">
+                        @if (item.CoverMediaId is Guid coverId)
+                        {
+                            <img alt="" loading="lazy" decoding="async" hidden
+                                 data-ob-desk-cover="@Url.Action("Media", "Cases", new { slug = item.Slug, mediaId = coverId })" />
+                        }
+                    </div>
+                    <div class="desk-file__body">
+                        <bdi class="desk-file__code">@item.Code</bdi>
+                        <h3 id="@titleId">@title</h3>
+                        <p class="desk-file__notice" data-ob-desk-revision-warning hidden>@Text["JourneyPendingRevision"]</p>
+                        <div class="desk-file__actions">
+                            <a class="desk-link" asp-controller="Cases" asp-action="Open" asp-route-slug="@item.Slug"
+                               data-ob-desk-open aria-describedby="@titleId">
+                                @Text["JourneyOpenCaseAction"]<span class="desk-arrow" aria-hidden="true"></span>
+                            </a>
+                            <a class="desk-link" href="#desk-investigations" data-ob-desk-continue aria-describedby="@titleId" hidden>
+                                @Text["JourneyContinueAction"]<span class="desk-arrow" aria-hidden="true"></span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </template>
+        }
+    </section>
+
+    <div class="desk-destinations">
+        <a class="desk-destination" asp-controller="Cases" asp-action="Index">
+            <span class="desk-destination__art">
+                <img src="~/images/investigator-desk/case-archive.webp" asp-append-version="true"
+                     alt="" width="1672" height="941" loading="lazy" decoding="async" />
+            </span>
+            <span class="desk-destination__body">
+                <span class="desk-destination__copy">
+                    <strong class="desk-destination__title">@Text["JourneyNavLibrary"]</strong>
+                    <span>@Text["DeskLibraryDescription"]</span>
+                </span>
+                <span class="desk-destination__arrow" aria-hidden="true"><span class="desk-arrow"></span></span>
+            </span>
+        </a>
+        <a class="desk-destination" asp-controller="InvestigatorDashboard" asp-action="Guide">
+            <span class="desk-destination__art">
+                <img src="~/images/investigator-desk/field-manual.webp" asp-append-version="true"
+                     alt="" width="1672" height="941" loading="lazy" decoding="async" />
+            </span>
+            <span class="desk-destination__body">
+                <span class="desk-destination__copy">
+                    <strong class="desk-destination__title">@GuideText["Title"]</strong>
+                    <span>@Text["DeskGuideDescription"]</span>
+                </span>
+                <span class="desk-destination__arrow" aria-hidden="true"><span class="desk-arrow"></span></span>
+            </span>
+        </a>
     </div>
-    <div class="ob-continue-list" data-ob-continue-list></div>
-</section>
-
-<section class="ob-card" aria-labelledby="featured-cases-title">
-    <div class="ob-journey-head">
-        <h2 id="featured-cases-title">@Text["JourneyFeaturedHeading"]</h2>
-        <a class="ob-button ob-button--secondary" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
-    </div>
-
-    @if (Model.FeaturedCases.Count == 0)
-    {
-        <div class="ob-state">
-            <span class="ob-state__icon" aria-hidden="true">◇</span>
-            <p>@Text["JourneyNoPublishedCases"]</p>
-        </div>
-    }
-    else
-    {
-        <div class="ob-case-grid">
-            @foreach (var item in Model.FeaturedCases)
-            {
-                <partial name="_CaseCard" model="item" />
-            }
-        </div>
-    }
-</section>
+</div>

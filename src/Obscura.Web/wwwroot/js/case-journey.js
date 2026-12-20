@@ -37,79 +37,99 @@ function showRecoveryNotice(root, result) {
   }
 }
 
-function hydrateCaseCardsAndContinueList() {
-  const cards = [...document.querySelectorAll("[data-ob-case-card]")];
-  if (cards.length === 0) return;
-
-  const progressMap = listAccountProgressByCase();
-  const continueSection = document.querySelector("[data-ob-continue-section]");
-  const continueList = document.querySelector("[data-ob-continue-list]");
-  const activeCountEl = document.querySelector("[data-ob-active-case-count]");
-  let activeCount = 0;
-
-  if (continueList) {
-    continueList.replaceChildren();
-  }
-
+function hydrateLibraryCards(cards, progressMap) {
   for (const card of cards) {
+    const cover = card.querySelector("[data-ob-card-cover]");
+    if (cover) {
+      cover.addEventListener("error", () => { cover.hidden = true; }, { once: true });
+      if (cover.complete && cover.naturalWidth === 0) cover.hidden = true;
+    }
+
     const caseId = card.dataset.caseId;
     const slug = card.dataset.caseSlug;
     const revision = Number(card.dataset.caseRevision || 1);
-    const title = card.dataset.caseTitle || slug;
     const saved = progressMap.get(caseId);
-    if (!saved) continue;
+    if (!saved || saved.revision !== revision) continue;
 
-    const isSameRevision = Number(saved.revision) === revision;
-    const safeResume = isSameRevision && isSafeCaseRoute(saved.lastRoute, slug, pathBase);
-    if (isSameRevision) {
-      activeCount++;
-      const badge = card.querySelector("[data-ob-card-progress-badge]");
-      if (badge) badge.hidden = false;
-
-      const primaryLink = card.querySelector("[data-ob-card-primary-link]");
-      if (primaryLink) {
-        const resumeUrl = safeResume
-          ? saved.lastRoute
-          : card.dataset.defaultUrl;
-        primaryLink.setAttribute("href", resumeUrl);
-        if (primaryLink.dataset.continueLabel) {
-          primaryLink.textContent = primaryLink.dataset.continueLabel;
-        }
-      }
+    const badge = card.querySelector("[data-ob-card-progress-badge]");
+    if (badge) {
+      if (saved.deductionSolved) badge.textContent = badge.dataset.solvedLabel;
+      badge.hidden = false;
     }
 
-    if (continueList && continueSection) {
-      const row = document.createElement("article");
-      row.className = "ob-continue-row";
-
-      const info = document.createElement("div");
-      const heading = document.createElement("h3");
-      heading.textContent = title;
-      info.appendChild(heading);
-
-      if (!isSameRevision && continueSection.dataset.revisionWarning) {
-        const warn = document.createElement("p");
-        warn.className = "ob-warning";
-        warn.textContent = continueSection.dataset.revisionWarning;
-        info.appendChild(warn);
-      }
-
-      const link = document.createElement("a");
-      link.className = "ob-button";
-      link.setAttribute("href", safeResume ? saved.lastRoute : card.dataset.defaultUrl);
-      link.textContent = safeResume ? continueSection.dataset.continueLabel : continueSection.dataset.openLabel;
-
-      row.append(info, link);
-      continueList.appendChild(row);
+    const primaryLink = card.querySelector("[data-ob-card-primary-link]");
+    if (primaryLink) {
+      if (isSafeCaseRoute(saved.lastRoute, slug, pathBase)) primaryLink.href = saved.lastRoute;
+      const label = primaryLink.querySelector("[data-ob-card-primary-label]");
+      if (label) label.textContent = saved.deductionSolved ? label.dataset.revisitLabel : label.dataset.continueLabel;
     }
   }
+}
 
-  if (activeCountEl) {
-    activeCountEl.textContent = String(activeCount);
+function setupInvestigatorDesk(desk, progressMap) {
+  const list = desk.querySelector("[data-ob-desk-cases]");
+  const empty = desk.querySelector("[data-ob-desk-empty]");
+  const startAction = desk.querySelector("[data-ob-desk-start]");
+  const resumeAction = desk.querySelector("[data-ob-desk-resume]");
+  const entries = [];
+
+  for (const template of desk.querySelectorAll("[data-ob-desk-case]")) {
+    const { caseId, caseSlug, caseRevision } = template.dataset;
+    const saved = progressMap.get(caseId);
+    if (!saved || saved.deductionSolved) continue;
+
+    const outdated = saved.revision !== Number(caseRevision);
+    const resumeUrl = !outdated && isSafeCaseRoute(saved.lastRoute, caseSlug, pathBase)
+      ? saved.lastRoute
+      : null;
+    entries.push({ template, outdated, resumeUrl, updatedAt: Date.parse(saved.updatedAt) || 0 });
   }
-  if (continueSection && continueList && continueList.childElementCount > 0) {
-    continueSection.hidden = false;
+
+  entries.sort((first, second) => second.updatedAt - first.updatedAt);
+  for (const { template, outdated, resumeUrl } of entries) {
+    const file = template.content.cloneNode(true);
+    if (outdated) file.querySelector("[data-ob-desk-revision-warning]").hidden = false;
+    if (resumeUrl) {
+      const resumeLink = file.querySelector("[data-ob-desk-continue]");
+      resumeLink.href = resumeUrl;
+      resumeLink.hidden = false;
+      file.querySelector("[data-ob-desk-open]").hidden = true;
+    }
+
+    const cover = file.querySelector("[data-ob-desk-cover]");
+    if (cover) {
+      cover.addEventListener("error", () => { cover.hidden = true; }, { once: true });
+      cover.src = cover.dataset.obDeskCover;
+      cover.hidden = false;
+    }
+    list.append(file);
   }
+
+  if (entries.length === 0) return;
+  list.hidden = false;
+  empty.hidden = true;
+  startAction.hidden = true;
+  resumeAction.href = entries.find(entry => entry.resumeUrl)?.resumeUrl ?? "#desk-investigations";
+  resumeAction.hidden = false;
+
+  document.addEventListener("obscura:signing-out", () => {
+    list.replaceChildren();
+    list.hidden = true;
+    empty.hidden = false;
+    startAction.hidden = false;
+    resumeAction.href = "#desk-investigations";
+    resumeAction.hidden = true;
+  }, { once: true });
+}
+
+function hydrateCaseNavigation() {
+  const desk = document.querySelector("[data-ob-investigator-desk]");
+  const cards = document.querySelectorAll("[data-ob-case-card]");
+  if (!desk && cards.length === 0) return;
+
+  const progressMap = listAccountProgressByCase();
+  if (desk) setupInvestigatorDesk(desk, progressMap);
+  hydrateLibraryCards(cards, progressMap);
 }
 
 function trackStoryPage() {
@@ -205,11 +225,6 @@ function setupInvestigationRoom() {
   });
 }
 
-document.addEventListener("obscura:signing-out", () => {
-  const continueSection = document.querySelector("[data-ob-continue-section]");
-  if (continueSection) continueSection.hidden = true;
-});
-
 document.addEventListener("obscura:progress-changed", renderStorageWarning);
 
 // Request authorization again if the browser restores a page from history.
@@ -217,7 +232,7 @@ window.addEventListener("pageshow", event => {
   if (event.persisted) window.location.reload();
 });
 
-hydrateCaseCardsAndContinueList();
+hydrateCaseNavigation();
 trackStoryPage();
 trackBriefingPage();
 setupInvestigationRoom();

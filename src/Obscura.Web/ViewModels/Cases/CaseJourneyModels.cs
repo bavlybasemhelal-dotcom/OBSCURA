@@ -3,13 +3,6 @@ using Obscura.Web.Services.Cases;
 
 namespace Obscura.Web.ViewModels.Cases;
 
-public sealed class InvestigatorDashboardViewModel
-{
-    public int PublishedCount { get; init; }
-    public int CategoryCount { get; init; }
-    public IReadOnlyList<PublicCaseCardDto> FeaturedCases { get; init; } = [];
-}
-
 public sealed class CaseLibraryViewModel
 {
     public string? Search { get; init; }
