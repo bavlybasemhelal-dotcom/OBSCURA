@@ -302,6 +302,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .case-file-hero__copy { animation: entry-copy-reveal 500ms 30ms ease-out both; }
-  .case-file-action { transition: border-color 180ms ease-out, color 180ms ease-out; }
+  .case-file-hero__copy { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
 }

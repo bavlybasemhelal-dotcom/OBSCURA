@@ -89,4 +89,44 @@
             </div>
         }
     </section>
+    @if (Model.Cases.Count > 0)
+    {
+        <dialog id="archive-dossier" class="archive-dossier" data-ob-archive-dossier aria-labelledby="archive-dossier-title">
+            <div class="archive-dossier__shell">
+                <header class="archive-dossier__toolbar">
+                    <bdi class="archive-dossier__code" data-ob-dossier-code></bdi>
+                    <form method="dialog">
+                        <button type="submit" class="ob-button archive-dossier__close">
+                            <span aria-hidden="true">×</span>@Text["LibraryCloseFile"]
+                        </button>
+                    </form>
+                </header>
+
+                <div class="archive-dossier__reading">
+                    <div class="archive-dossier__tray">
+                        <div class="archive-dossier__folio" data-ob-dossier-folio>
+                            <img class="archive-dossier__image" data-ob-dossier-image alt="" decoding="async" hidden />
+                            <div class="archive-dossier__cover" aria-hidden="true">
+                                <bdi class="archive-dossier__cover-code" data-ob-dossier-cover-code></bdi>
+                                <span class="archive-dossier__seal">@Text["LibraryDossierSeal"]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="archive-dossier__paper">
+                        <div class="archive-dossier__meta" data-ob-dossier-meta></div>
+                        <h2 id="archive-dossier-title" dir="auto" data-ob-dossier-title></h2>
+                        <p dir="auto" data-ob-dossier-summary hidden></p>
+                    </div>
+                </div>
+
+                <footer class="archive-dossier__actions">
+                    <a class="ob-button case-library__gold-action" data-ob-dossier-action autofocus>
+                        <span data-ob-dossier-action-label></span><span class="case-file__arrow" aria-hidden="true"></span>
+                    </a>
+                    <a class="ob-button case-library__outline-action" data-ob-dossier-briefing>@Text["JourneyBriefingTitle"]</a>
+                </footer>
+            </div>
+        </dialog>
+    }
 </div>

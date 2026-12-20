@@ -455,12 +455,26 @@
   <data name="JourneyNavLibrary" xml:space="preserve"><value>Case Library</value></data>
   <data name="JourneyNavHowToPlay" xml:space="preserve"><value>How to play</value></data>
   <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>Investigator Desk</value></data>
-  <data name="DeskTitle" xml:space="preserve"><value>Every detail changes the story.</value></data>
-  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>Open the file, question what you see, and follow the evidence wherever it leads.</value></data>
+  <data name="DeskTitle" xml:space="preserve"><value>Investigator’s Desk</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>Pick up where you left off, or choose your first investigation from the archive.</value></data>
+  <data name="DeskToolsLabel" xml:space="preserve"><value>Desk shortcuts</value></data>
+  <data name="DeskLens" xml:space="preserve"><value>Desk lens</value></data>
+  <data name="DeskLensOn" xml:space="preserve"><value>On</value></data>
+  <data name="DeskLensOff" xml:space="preserve"><value>Off</value></data>
+  <data name="DeskClockTitle" xml:space="preserve"><value>Investigation time</value></data>
+  <data name="DeskClockIdle" xml:space="preserve"><value>Starts when you open a case</value></data>
+  <data name="DeskClockReviewTitle" xml:space="preserve"><value>A moment to review</value></data>
+  <data name="DeskClockReviewMessage" xml:space="preserve"><value>Take a moment to review the clues you’ve collected before you follow the next lead.</value></data>
+  <data name="DeskClockDismissReview" xml:space="preserve"><value>Dismiss the review reminder</value></data>
+  <data name="DeskFirstFile" xml:space="preserve"><value>Choose your first case</value></data>
+  <data name="DeskCurrentFile" xml:space="preserve"><value>Resume investigation</value></data>
+  <data name="DeskNewCase" xml:space="preserve"><value>A new case has arrived</value></data>
+  <data name="DeskNewCases" xml:space="preserve"><value>New cases in the archive ({0})</value></data>
+  <data name="DeskDismissDispatch" xml:space="preserve"><value>Dismiss archive notice</value></data>
   <data name="DeskStartAction" xml:space="preserve"><value>Start an investigation</value></data>
   <data name="DeskInvestigationsTitle" xml:space="preserve"><value>Your investigations</value></data>
   <data name="DeskEmpty" xml:space="preserve"><value>Choose a case from the library. Once you open its file, you can pick up your investigation here.</value></data>
-  <data name="DeskLibraryDescription" xml:space="preserve"><value>Explore the archive and choose your next case.</value></data>
+  <data name="DeskLibraryDescription" xml:space="preserve"><value>Browse published cases</value></data>
   <data name="DeskGuideDescription" xml:space="preserve"><value>Learn the tools, from examining a clue to presenting your conclusion.</value></data>
   <data name="JourneyContinueHeading" xml:space="preserve"><value>Continue your investigation</value></data>
   <data name="JourneyContinueAction" xml:space="preserve"><value>Continue case</value></data>
@@ -474,8 +488,13 @@
   <data name="LibraryFiltersLabel" xml:space="preserve"><value>Find a case</value></data>
   <data name="LibraryFilesHeading" xml:space="preserve"><value>Files in the archive</value></data>
   <data name="LibraryStartAction" xml:space="preserve"><value>Open the file</value></data>
-  <data name="LibraryRevisitAction" xml:space="preserve"><value>Revisit the case</value></data>
-  <data name="LibrarySolvedStatus" xml:space="preserve"><value>Solved</value></data>
+  <data name="LibraryStartInvestigation" xml:space="preserve"><value>Start investigation</value></data>
+  <data name="LibraryContinueInvestigation" xml:space="preserve"><value>Continue investigation</value></data>
+  <data name="LibraryRevisitAction" xml:space="preserve"><value>Review case</value></data>
+  <data name="LibraryNotStartedStatus" xml:space="preserve"><value>Not started</value></data>
+  <data name="LibrarySolvedStatus" xml:space="preserve"><value>Completed</value></data>
+  <data name="LibraryCloseFile" xml:space="preserve"><value>Close file</value></data>
+  <data name="LibraryDossierSeal" xml:space="preserve"><value>Confidential</value></data>
   <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>Search cases</value></data>
   <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>Title, summary, or code</value></data>
   <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>Category</value></data>
@@ -569,7 +588,16 @@
   <data name="EngineDiscoveredHeading" xml:space="preserve"><value>Evidence collected</value></data>
   <data name="EngineSceneMarkersHeading" xml:space="preserve"><value>Points to examine</value></data>
   <data name="EngineEvidenceMarkersHeading" xml:space="preserve"><value>Details to examine</value></data>
-  <data name="EngineBoardMoveHint" xml:space="preserve"><value>Drag a card or focus it and use the arrow keys to move it.</value></data>
+  <data name="EngineBoardMoveHint" xml:space="preserve"><value>Drag a card by its brass pin or focus it and use the arrow keys.</value></data>
+  <data name="EngineBoardZoomHeading" xml:space="preserve"><value>Board zoom</value></data>
+  <data name="EngineBoardFitWidth" xml:space="preserve"><value>Fit width</value></data>
+  <data name="EngineBoardShowNew" xml:space="preserve"><value>Show newest clue</value></data>
+  <data name="EngineBoardNewNotice" xml:space="preserve"><value>New clues on the board ({0})</value></data>
+  <data name="EngineBoardSelectionNotice" xml:space="preserve"><value>{0} selected. Choose a second clue to connect.</value></data>
+  <data name="EngineBoardLinkedNotice" xml:space="preserve"><value>Clues connected.</value></data>
+  <data name="EngineBoardLinkTarget" xml:space="preserve"><value>Connect to this clue</value></data>
+  <data name="EngineBoardOpenEvidence" xml:space="preserve"><value>Open evidence</value></data>
+  <data name="EngineBoardNewEvidence" xml:space="preserve"><value>New clue</value></data>
   <data name="EngineZoomIn" xml:space="preserve"><value>Zoom in</value></data>
   <data name="EngineZoomOut" xml:space="preserve"><value>Zoom out</value></data>
   <data name="EngineFit" xml:space="preserve"><value>Fit image</value></data>
@@ -616,7 +644,7 @@
   <data name="EngineBoardMarkImportant" xml:space="preserve"><value>Mark important</value></data>
   <data name="EngineBoardUnmarkImportant" xml:space="preserve"><value>Important</value></data>
   <data name="EngineBoardSelectToLink" xml:space="preserve"><value>Select to link</value></data>
-  <data name="EngineBoardSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="EngineBoardSelected" xml:space="preserve"><value>Cancel selection</value></data>
   <data name="EngineBoardLinkHeading" xml:space="preserve"><value>Connect two clues</value></data>
   <data name="EngineBoardFromLabel" xml:space="preserve"><value>First clue</value></data>
   <data name="EngineBoardToLabel" xml:space="preserve"><value>Second clue</value></data>

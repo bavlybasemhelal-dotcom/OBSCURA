@@ -1,7 +1,7 @@
+import { updateProgressMeter } from "./motion.js";
+
 const {
   getProgressStorageMode,
-  isSafeCaseRoute,
-  listAccountProgressByCase,
   loadCaseProgress,
   resetCaseProgress,
   saveCaseProgress
@@ -35,101 +35,6 @@ function showRecoveryNotice(root, result) {
   } else if (result.recoveredCorrupt) {
     showProgressNotice(root, root.dataset.corruptWarning);
   }
-}
-
-function hydrateLibraryCards(cards, progressMap) {
-  for (const card of cards) {
-    const cover = card.querySelector("[data-ob-card-cover]");
-    if (cover) {
-      cover.addEventListener("error", () => { cover.hidden = true; }, { once: true });
-      if (cover.complete && cover.naturalWidth === 0) cover.hidden = true;
-    }
-
-    const caseId = card.dataset.caseId;
-    const slug = card.dataset.caseSlug;
-    const revision = Number(card.dataset.caseRevision || 1);
-    const saved = progressMap.get(caseId);
-    if (!saved || saved.revision !== revision) continue;
-
-    const badge = card.querySelector("[data-ob-card-progress-badge]");
-    if (badge) {
-      if (saved.deductionSolved) badge.textContent = badge.dataset.solvedLabel;
-      badge.hidden = false;
-    }
-
-    const primaryLink = card.querySelector("[data-ob-card-primary-link]");
-    if (primaryLink) {
-      if (isSafeCaseRoute(saved.lastRoute, slug, pathBase)) primaryLink.href = saved.lastRoute;
-      const label = primaryLink.querySelector("[data-ob-card-primary-label]");
-      if (label) label.textContent = saved.deductionSolved ? label.dataset.revisitLabel : label.dataset.continueLabel;
-    }
-  }
-}
-
-function setupInvestigatorDesk(desk, progressMap) {
-  const list = desk.querySelector("[data-ob-desk-cases]");
-  const empty = desk.querySelector("[data-ob-desk-empty]");
-  const startAction = desk.querySelector("[data-ob-desk-start]");
-  const resumeAction = desk.querySelector("[data-ob-desk-resume]");
-  const entries = [];
-
-  for (const template of desk.querySelectorAll("[data-ob-desk-case]")) {
-    const { caseId, caseSlug, caseRevision } = template.dataset;
-    const saved = progressMap.get(caseId);
-    if (!saved || saved.deductionSolved) continue;
-
-    const outdated = saved.revision !== Number(caseRevision);
-    const resumeUrl = !outdated && isSafeCaseRoute(saved.lastRoute, caseSlug, pathBase)
-      ? saved.lastRoute
-      : null;
-    entries.push({ template, outdated, resumeUrl, updatedAt: Date.parse(saved.updatedAt) || 0 });
-  }
-
-  entries.sort((first, second) => second.updatedAt - first.updatedAt);
-  for (const { template, outdated, resumeUrl } of entries) {
-    const file = template.content.cloneNode(true);
-    if (outdated) file.querySelector("[data-ob-desk-revision-warning]").hidden = false;
-    if (resumeUrl) {
-      const resumeLink = file.querySelector("[data-ob-desk-continue]");
-      resumeLink.href = resumeUrl;
-      resumeLink.hidden = false;
-      file.querySelector("[data-ob-desk-open]").hidden = true;
-    }
-
-    const cover = file.querySelector("[data-ob-desk-cover]");
-    if (cover) {
-      cover.addEventListener("error", () => { cover.hidden = true; }, { once: true });
-      cover.src = cover.dataset.obDeskCover;
-      cover.hidden = false;
-    }
-    list.append(file);
-  }
-
-  if (entries.length === 0) return;
-  list.hidden = false;
-  empty.hidden = true;
-  startAction.hidden = true;
-  resumeAction.href = entries.find(entry => entry.resumeUrl)?.resumeUrl ?? "#desk-investigations";
-  resumeAction.hidden = false;
-
-  document.addEventListener("obscura:signing-out", () => {
-    list.replaceChildren();
-    list.hidden = true;
-    empty.hidden = false;
-    startAction.hidden = false;
-    resumeAction.href = "#desk-investigations";
-    resumeAction.hidden = true;
-  }, { once: true });
-}
-
-function hydrateCaseNavigation() {
-  const desk = document.querySelector("[data-ob-investigator-desk]");
-  const cards = document.querySelectorAll("[data-ob-case-card]");
-  if (!desk && cards.length === 0) return;
-
-  const progressMap = listAccountProgressByCase();
-  if (desk) setupInvestigatorDesk(desk, progressMap);
-  hydrateLibraryCards(cards, progressMap);
 }
 
 function setupStoryImage(root) {
@@ -228,7 +133,7 @@ function setupInvestigationRoom() {
     for (const { field, total, count, meter } of metrics) {
       const value = Math.min(progress[field].length, total);
       count.textContent = `${value} / ${total}`;
-      if (meter) meter.value = value;
+      updateProgressMeter(meter, value);
     }
     for (const { item, status } of objectives) {
       const done = progress.completedObjectiveIds.includes(item.dataset.obObjectiveId);
@@ -266,7 +171,6 @@ window.addEventListener("pageshow", event => {
   if (event.persisted) window.location.reload();
 });
 
-hydrateCaseNavigation();
 trackStoryPage();
 trackBriefingPage();
 setupInvestigationRoom();

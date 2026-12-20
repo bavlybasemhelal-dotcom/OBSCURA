@@ -42,7 +42,11 @@ function sanitizeBoard(rawBoard) {
   return {
     positions,
     links,
-    markedIds: uniqueIds(rawBoard?.markedIds)
+    markedIds: uniqueIds(rawBoard?.markedIds),
+    layoutWidth: Number.isInteger(rawBoard?.layoutWidth) && rawBoard.layoutWidth >= 256 && rawBoard.layoutWidth <= 4096
+      ? rawBoard.layoutWidth
+      : null,
+    seenIds: uniqueIds(Array.isArray(rawBoard?.seenIds) ? rawBoard.seenIds : Object.keys(positions))
   };
 }
 
@@ -353,7 +357,7 @@ export function createProgressStore(env = {}) {
       elapsedSeconds: 0,
       deductionSolved: false,
       lastDeductionSummary: null,
-      board: { positions: {}, links: [], markedIds: [] },
+      board: { positions: {}, links: [], markedIds: [], layoutWidth: null, seenIds: [] },
       notes: [],
       theories: [],
       selectedTheoryId: "",

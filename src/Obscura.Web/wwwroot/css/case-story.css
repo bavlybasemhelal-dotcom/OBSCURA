@@ -245,12 +245,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .case-story__visual img { animation: case-story-frame-in 680ms cubic-bezier(.18, .75, .38, 1) both; }
-  .case-story__title { animation: entry-copy-reveal 460ms 30ms ease-out both; }
-  .case-story__control { transition: border-color 180ms ease-out, color 180ms ease-out; }
-
-  @keyframes case-story-frame-in {
-    from { transform: scale(1.045); opacity: .88; }
-    to { transform: scale(1); opacity: 1; }
-  }
+  .case-story__title { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
 }

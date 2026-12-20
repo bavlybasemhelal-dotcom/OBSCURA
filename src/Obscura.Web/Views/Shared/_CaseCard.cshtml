@@ -18,13 +18,19 @@
     var startUrl = Model.StoryChapterCount > 0
         ? Url.Action("Story", "Cases", new { slug = Model.Slug, chapter = 1 })
         : Url.Action("Briefing", "Cases", new { slug = Model.Slug });
+    var roomUrl = Url.Action("Room", "Cases", new { slug = Model.Slug });
+    var briefingUrl = Url.Action("Briefing", "Cases", new { slug = Model.Slug });
 }
 
 <article class="case-file" aria-labelledby="@titleId"
          data-ob-case-card
          data-case-id="@Model.Id"
          data-case-slug="@Model.Slug"
-         data-case-revision="@Model.Revision">
+         data-case-revision="@Model.Revision"
+         data-case-state="new"
+         data-case-start-url="@startUrl"
+         data-case-room-url="@roomUrl"
+         data-case-briefing-url="@briefingUrl">
     <figure class="case-file__media">
         @if (Model.CoverMediaId is Guid coverId)
         {
@@ -35,12 +41,12 @@
 
     <div class="case-file__body">
         <div class="case-file__meta">
-            <bdi class="case-file__code">@Model.Code</bdi>
+            <bdi class="case-file__code" data-ob-card-code>@Model.Code</bdi>
             @if (!string.IsNullOrWhiteSpace(category))
             {
                 <span class="case-file__category">@category</span>
             }
-            <span class="case-file__difficulty @difficultyTone">
+            <span class="case-file__difficulty @difficultyTone" data-ob-card-difficulty>
                 <span class="case-file__difficulty-scale" aria-hidden="true">
                     @for (var bar = 1; bar <= 3; bar++)
                     {
@@ -50,14 +56,16 @@
                 @Text[$"AdminDifficulty{Model.Difficulty}"]
             </span>
             <span class="case-file__progress" data-ob-card-progress-badge
-                  data-solved-label="@Text["LibrarySolvedStatus"]" hidden>@Text["JourneyInProgressBadge"]</span>
+                  data-new-label="@Text["LibraryNotStartedStatus"]"
+                  data-progress-label="@Text["JourneyInProgressBadge"]"
+                  data-solved-label="@Text["LibrarySolvedStatus"]">@Text["LibraryNotStartedStatus"]</span>
         </div>
 
         <div>
-            <h3 id="@titleId">@title</h3>
+            <h3 id="@titleId" data-ob-card-title>@title</h3>
             @if (!string.IsNullOrWhiteSpace(summary))
             {
-                <p class="case-file__summary">@summary</p>
+                <p class="case-file__summary" data-ob-card-summary>@summary</p>
             }
         </div>
 
@@ -68,14 +76,16 @@
         </dl>
 
         <div class="ob-actions case-file__actions">
-            <a class="ob-button case-library__gold-action" href="@startUrl" data-ob-card-primary-link aria-describedby="@titleId">
-                <span data-ob-card-primary-label data-continue-label="@Text["JourneyContinueAction"]"
-                      data-revisit-label="@Text["LibraryRevisitAction"]">@Text["LibraryStartAction"]</span>
+            <a class="ob-button case-library__gold-action case-file__preview" href="@briefingUrl"
+               data-ob-archive-open aria-describedby="@titleId">
+                @Text["LibraryStartAction"]
                 <span class="case-file__arrow" aria-hidden="true"></span>
             </a>
-            <a class="ob-button case-library__outline-action" asp-controller="Cases" asp-action="Briefing"
-               asp-route-slug="@Model.Slug" aria-describedby="@titleId">
-                @Text["JourneyBriefingTitle"]
+            <a class="ob-button case-library__outline-action case-file__quick-action" href="@startUrl"
+               data-ob-card-primary-link aria-describedby="@titleId">
+                <span data-ob-card-primary-label data-start-label="@Text["LibraryStartInvestigation"]"
+                      data-continue-label="@Text["LibraryContinueInvestigation"]"
+                      data-revisit-label="@Text["LibraryRevisitAction"]">@Text["LibraryStartInvestigation"]</span>
             </a>
         </div>
     </div>

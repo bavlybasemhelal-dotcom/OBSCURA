@@ -245,6 +245,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .case-nav__link { transition: background-color 155ms ease-out, border-color 155ms ease-out, color 155ms ease-out; }
-  .case-nav__toggle::after { transition: transform 155ms ease-out; }
+  .case-nav__toggle::after { transition: transform var(--ob-motion-quick) var(--ob-motion-ease); }
 }

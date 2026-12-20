@@ -1,3 +1,5 @@
+import { updateProgressMeter } from "./motion.js";
+
 const progressUrl = document.querySelector("[data-ob-progress-module]")?.href;
 const rulesUrl = document.querySelector("[data-ob-rules-module]")?.href;
 
@@ -1682,7 +1684,7 @@ if (progressUrl && rulesUrl) {
       }
 
       for (const { category, count, meter } of meters) {
-        meter.value = done[category];
+        updateProgressMeter(meter, done[category]);
         count.textContent = `${meter.value} / ${meter.max}`;
       }
       if (scoreboard) scoreboard.hidden = false;

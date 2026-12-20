@@ -21,6 +21,7 @@
         revision = b.Case.Revision,
         mediaUrlPrefix = links.MediaPrefix(),
         evidenceUrlPrefix = links.Action("Evidence") + "/",
+        contradictionsUrl = links.Action("Contradictions"),
         objectives = b.Objectives.Select(o => new
         {
             id = o.Id,
@@ -55,7 +56,13 @@
          data-unmark-label="@Text["EngineBoardUnmarkImportant"]"
          data-select-label="@Text["EngineBoardSelectToLink"]"
          data-selected-label="@Text["EngineBoardSelected"]"
-         data-open-viewer-label="@Text["EngineInspectInViewer"]"
+         data-link-target-label="@Text["EngineBoardLinkTarget"]"
+         data-open-viewer-label="@Text["EngineBoardOpenEvidence"]"
+         data-new-label="@Text["EngineBoardNewEvidence"]"
+         data-contradiction-label="@Text["AdvContradictionConfirmedBadge"]"
+         data-new-notice="@Text["EngineBoardNewNotice", "{count}"]"
+         data-selected-notice="@Text["EngineBoardSelectionNotice", "{name}"]"
+         data-linked-notice="@Text["EngineBoardLinkedNotice"]"
          data-unlink-label="@Text["EngineBoardUnlink"]"
          data-save-note-label="@Text["EngineBoardUpdateNote"]"
          data-note-placeholder="@Text["EngineBoardNoteLabel"]"
@@ -91,11 +98,28 @@
     <div data-ob-board-main hidden>
         <div class="engine-board-toolbar">
             <p class="ob-muted">@Text["EngineBoardMoveHint"]</p>
-            <button type="button" class="engine-action" data-ob-board-arrange><span aria-hidden="true">▦</span>@Text["EngineBoardResetLayout"]</button>
+            <div class="engine-board-toolbar__actions">
+                <div class="engine-stage-zoom" role="group" aria-label="@Text["EngineBoardZoomHeading"]">
+                    <button type="button" class="engine-action" data-ob-board-zoom-out aria-label="@Text["EngineZoomOut"]">−</button>
+                    <output class="ob-stage-zoom-readout" dir="ltr" data-ob-board-zoom-readout>100%</output>
+                    <button type="button" class="engine-action" data-ob-board-zoom-in aria-label="@Text["EngineZoomIn"]">+</button>
+                </div>
+                <button type="button" class="engine-action" data-ob-board-fit>@Text["EngineBoardFitWidth"]</button>
+                <button type="button" class="engine-action" data-ob-board-arrange><span aria-hidden="true">▦</span>@Text["EngineBoardResetLayout"]</button>
+            </div>
         </div>
-        <div class="ob-board-stage" dir="ltr" data-ob-board-stage>
-            <svg class="ob-board-lines" data-ob-board-lines aria-hidden="true"></svg>
-            <div class="ob-board-cards" data-ob-board-cards></div>
+        <div class="engine-board-discovery" data-ob-board-discovery hidden>
+            <p data-ob-board-discovery-label role="status"></p>
+            <button type="button" class="engine-action" data-ob-board-show-new>@Text["EngineBoardShowNew"]</button>
+        </div>
+        <p class="ob-visually-hidden" data-ob-board-selection-notice role="status"></p>
+        <div class="ob-board-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavBoard"]" data-ob-board-viewport>
+            <div class="ob-board-extent" data-ob-board-extent>
+                <div class="ob-board-stage" data-ob-board-stage>
+                    <svg class="ob-board-lines" data-ob-board-lines aria-hidden="true"></svg>
+                    <div class="ob-board-cards" data-ob-board-cards></div>
+                </div>
+            </div>
         </div>
 
         <div class="ob-board-controls-grid">

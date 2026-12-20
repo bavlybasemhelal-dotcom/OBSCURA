@@ -10,27 +10,105 @@
     var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 }
 
-<div class="investigator-desk" data-ob-investigator-desk>
-    <div class="desk-entry">
-        <header class="desk-hero" aria-labelledby="investigator-title">
-            <img class="desk-hero__image" src="~/images/investigator-desk/investigation-office.webp" asp-append-version="true"
-                 alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
-            <div class="desk-hero__copy">
-                <p class="ob-eyebrow desk-hero__label">@Text["JourneyDashboardEyebrow"]</p>
-                <h1 id="investigator-title">@Text["DeskTitle"]</h1>
-                <p class="desk-hero__description">@Text["JourneyDashboardSubtitle"]</p>
-                <a class="ob-button desk-hero__action" asp-controller="Cases" asp-action="Index" data-ob-desk-start>
-                    @Text["DeskStartAction"]<span class="desk-arrow" aria-hidden="true"></span>
-                </a>
-                <a class="ob-button desk-hero__action" href="#desk-investigations" data-ob-desk-resume hidden>
-                    @Text["JourneyContinueHeading"]<span class="desk-arrow" aria-hidden="true"></span>
-                </a>
-            </div>
-        </header>
-        <div class="desk-entry__navigation">
-            <partial name="_InvestigatorWorkspaceNav" />
+<div class="investigator-desk" data-ob-investigator-desk
+     data-resume-label="@Text["DeskCurrentFile"]"
+     data-open-label="@Text["JourneyOpenCaseAction"]"
+     data-continue-label="@Text["JourneyContinueAction"]"
+     data-new-case="@Text["DeskNewCase"]"
+     data-new-cases="@Text["DeskNewCases", "{count}"]">
+    <header class="desk-hero" aria-labelledby="investigator-title">
+        <div class="desk-hero__copy">
+            <h1 id="investigator-title">@Text["DeskTitle"]</h1>
+            <p class="desk-hero__description">@Text["JourneyDashboardSubtitle"]</p>
+            <button type="button" class="desk-lens-toggle" data-ob-desk-lens-toggle aria-pressed="true" hidden>
+                <span class="desk-lens-toggle__icon" aria-hidden="true"></span>
+                <span>@Text["DeskLens"]</span>
+                <span class="desk-lens-toggle__state">
+                    <span class="desk-lens-toggle__on" aria-hidden="true">@Text["DeskLensOn"]</span>
+                    <span class="desk-lens-toggle__off" aria-hidden="true">@Text["DeskLensOff"]</span>
+                </span>
+            </button>
+            <a class="desk-link desk-hero__guide" asp-controller="InvestigatorDashboard" asp-action="Guide" data-ob-desk-guide hidden>
+                @GuideText["Title"]<span class="desk-arrow" aria-hidden="true"></span>
+            </a>
         </div>
-    </div>
+
+        <div class="desk-notices">
+            <aside class="desk-dispatch" data-ob-desk-dispatch aria-labelledby="desk-dispatch-heading" hidden>
+                <div class="desk-dispatch__copy" role="status">
+                    <h2 id="desk-dispatch-heading" data-ob-desk-dispatch-heading></h2>
+                    <p data-ob-desk-dispatch-detail dir="auto" hidden></p>
+                </div>
+                <a class="desk-dispatch__open" asp-controller="Cases" asp-action="Index" data-ob-desk-dispatch-link>
+                    <span data-ob-desk-dispatch-action>@Text["JourneyNavLibrary"]</span><span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+                <button type="button" class="desk-dispatch__close" data-ob-desk-dispatch-close aria-label="@Text["DeskDismissDispatch"]">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </aside>
+            <aside class="desk-dispatch desk-review-note" data-ob-desk-review aria-labelledby="desk-review-heading" hidden>
+                <div class="desk-dispatch__copy">
+                    <h2 id="desk-review-heading">@Text["DeskClockReviewTitle"]</h2>
+                    <p>@Text["DeskClockReviewMessage"]</p>
+                </div>
+                <button type="button" class="desk-dispatch__close" data-ob-desk-review-dismiss aria-label="@Text["DeskClockDismissReview"]">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </aside>
+            <span class="ob-visually-hidden" role="status" data-ob-desk-review-status></span>
+        </div>
+
+        <div class="desk-scene" data-ob-desk-scene>
+            <div class="desk-scene__picture">
+                <img class="desk-hero__image" src="~/images/investigator-desk/investigation-office.webp" asp-append-version="true"
+                     alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+                <span class="desk-scene__light" aria-hidden="true"></span>
+                <span class="desk-scene__lens" data-ob-desk-lens aria-hidden="true"></span>
+            </div>
+            <nav class="desk-tools" aria-label="@Text["DeskToolsLabel"]">
+                <a class="desk-tool desk-tool--file" asp-controller="Cases" asp-action="Index" data-ob-desk-resume>
+                    <span class="desk-tool__icon" aria-hidden="true"></span>
+                    <span class="desk-tool__copy">
+                        <strong data-ob-desk-file-label>@Text["DeskStartAction"]</strong>
+                        <span data-ob-desk-file-caption dir="auto">@Text["DeskFirstFile"]</span>
+                    </span>
+                    <span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+                <a class="desk-tool desk-tool--notebook" asp-controller="InvestigatorDashboard" asp-action="Guide" data-ob-desk-notebook>
+                    <span class="desk-tool__icon" aria-hidden="true"></span>
+                    <span class="desk-tool__copy">
+                        <strong>@Text["AdvNavNotebook"]</strong>
+                        <span data-ob-desk-notebook-caption dir="auto">@GuideText["Title"]</span>
+                    </span>
+                    <span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+                <a class="desk-tool desk-tool--archive" asp-controller="Cases" asp-action="Index" data-ob-desk-archive>
+                    <span class="desk-tool__icon" aria-hidden="true"></span>
+                    <span class="desk-tool__copy">
+                        <strong>@Text["JourneyNavLibrary"]</strong>
+                        <span>@Text["DeskLibraryDescription"]</span>
+                    </span>
+                    <span class="desk-arrow" aria-hidden="true"></span>
+                </a>
+            </nav>
+        </div>
+        <section class="desk-clock" aria-labelledby="desk-clock-title" data-ob-desk-clock>
+            <div class="desk-clock__dial" aria-hidden="true" dir="ltr">
+                <span class="desk-clock__index desk-clock__index--top">XII</span>
+                <span class="desk-clock__index desk-clock__index--right">III</span>
+                <span class="desk-clock__index desk-clock__index--bottom">VI</span>
+                <span class="desk-clock__index desk-clock__index--left">IX</span>
+                <span class="desk-clock__hand desk-clock__hand--hour"></span>
+                <span class="desk-clock__hand desk-clock__hand--minute"></span>
+                <span class="desk-clock__hand desk-clock__hand--second"></span>
+            </div>
+            <div class="desk-clock__reading">
+                <h2 id="desk-clock-title">@Text["DeskClockTitle"]</h2>
+                <time tabindex="-1" dir="ltr" datetime="PT0S" data-ob-desk-clock-time>00:00:00</time>
+                <p data-ob-desk-clock-idle>@Text["DeskClockIdle"]</p>
+            </div>
+        </section>
+    </header>
 
     <partial name="_JourneyStorageWarning" />
 
@@ -42,60 +120,30 @@
         {
             var title = isArabic && !string.IsNullOrWhiteSpace(item.TitleAr) ? item.TitleAr : item.TitleEn;
             var titleId = $"desk-case-{item.Id}";
-            <template data-ob-desk-case data-case-id="@item.Id" data-case-slug="@item.Slug" data-case-revision="@item.Revision">
+            <template data-ob-desk-case data-case-id="@item.Id" data-case-slug="@item.Slug" data-case-revision="@item.Revision"
+                      data-notebook-url="@Url.Action("Notebook", "Cases", new { slug = item.Slug })">
                 <article class="desk-file">
-                    <div class="desk-file__cover">
-                        @if (item.CoverMediaId is Guid coverId)
-                        {
-                            <img alt="" loading="lazy" decoding="async" hidden
-                                 data-ob-desk-cover="@Url.Action("Media", "Cases", new { slug = item.Slug, mediaId = coverId })" />
-                        }
-                    </div>
-                    <div class="desk-file__body">
-                        <bdi class="desk-file__code">@item.Code</bdi>
-                        <h3 id="@titleId">@title</h3>
-                        <p class="desk-file__notice" data-ob-desk-revision-warning hidden>@Text["JourneyPendingRevision"]</p>
-                        <div class="desk-file__actions">
-                            <a class="desk-link" asp-controller="Cases" asp-action="Open" asp-route-slug="@item.Slug"
-                               data-ob-desk-open aria-describedby="@titleId">
-                                @Text["JourneyOpenCaseAction"]<span class="desk-arrow" aria-hidden="true"></span>
-                            </a>
-                            <a class="desk-link" href="#desk-investigations" data-ob-desk-continue aria-describedby="@titleId" hidden>
-                                @Text["JourneyContinueAction"]<span class="desk-arrow" aria-hidden="true"></span>
-                            </a>
+                    <a class="desk-file__open" asp-controller="Cases" asp-action="Open" asp-route-slug="@item.Slug"
+                       aria-labelledby="@titleId" data-ob-desk-open>
+                        <div class="desk-file__cover">
+                            @if (item.CoverMediaId is Guid coverId)
+                            {
+                                <img alt="" loading="lazy" decoding="async" hidden
+                                     data-ob-desk-cover="@Url.Action("Media", "Cases", new { slug = item.Slug, mediaId = coverId })" />
+                            }
                         </div>
-                    </div>
+                        <div class="desk-file__body">
+                            <bdi class="desk-file__code">@item.Code</bdi>
+                            <h3 id="@titleId" dir="auto" data-ob-desk-case-title>@title</h3>
+                            <p class="desk-file__notice" data-ob-desk-revision-warning hidden>@Text["JourneyPendingRevision"]</p>
+                            <span class="desk-file__action">
+                                <span data-ob-desk-open-label>@Text["JourneyOpenCaseAction"]</span>
+                                <span class="desk-arrow" aria-hidden="true"></span>
+                            </span>
+                        </div>
+                    </a>
                 </article>
             </template>
         }
     </section>
-
-    <div class="desk-destinations">
-        <a class="desk-destination" asp-controller="Cases" asp-action="Index">
-            <span class="desk-destination__art">
-                <img src="~/images/investigator-desk/case-archive.webp" asp-append-version="true"
-                     alt="" width="1672" height="941" loading="lazy" decoding="async" />
-            </span>
-            <span class="desk-destination__body">
-                <span class="desk-destination__copy">
-                    <strong class="desk-destination__title">@Text["JourneyNavLibrary"]</strong>
-                    <span>@Text["DeskLibraryDescription"]</span>
-                </span>
-                <span class="desk-destination__arrow" aria-hidden="true"><span class="desk-arrow"></span></span>
-            </span>
-        </a>
-        <a class="desk-destination" asp-controller="InvestigatorDashboard" asp-action="Guide">
-            <span class="desk-destination__art">
-                <img src="~/images/investigator-desk/field-manual.webp" asp-append-version="true"
-                     alt="" width="1672" height="941" loading="lazy" decoding="async" />
-            </span>
-            <span class="desk-destination__body">
-                <span class="desk-destination__copy">
-                    <strong class="desk-destination__title">@GuideText["Title"]</strong>
-                    <span>@Text["DeskGuideDescription"]</span>
-                </span>
-                <span class="desk-destination__arrow" aria-hidden="true"><span class="desk-arrow"></span></span>
-            </span>
-        </a>
-    </div>
 </div>

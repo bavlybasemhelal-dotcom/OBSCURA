@@ -399,23 +399,17 @@
   .cinematic-visual img {
     transform: translate(var(--entry-offset-x, 0px), var(--entry-offset-y, 0px));
     scale: 1.045;
-    transition: transform 280ms ease-out;
-    animation: entry-image-reveal 820ms cubic-bezier(.18,.7,.24,1) both;
+    transition: transform var(--ob-motion-enter) var(--ob-motion-ease);
+    animation: entry-image-reveal var(--ob-motion-art) var(--ob-motion-ease) both;
   }
 
-  .intro__copy { animation: entry-copy-reveal 480ms 80ms ease-out both; }
-  .intro__controls { animation: entry-copy-reveal 400ms 160ms ease-out both; }
-  .guide-hero__copy { animation: entry-copy-reveal 520ms 85ms ease-out both; }
-  .guide-hero__jump, .guide-start__button { transition: background-color 160ms, color 160ms, border-color 160ms; }
-  .intro__skip, .intro__back, .intro__next { transition: background-color 160ms, border-color 160ms, color 160ms; }
+  .intro__copy { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
+  .intro__controls { animation: ob-motion-fade var(--ob-motion-reveal) var(--ob-motion-ease); }
+  .guide-hero__copy { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
 
   @keyframes entry-image-reveal {
     from { opacity: .52; scale: 1.10; }
     to { opacity: 1; scale: 1.045; }
   }
 
-  @keyframes entry-copy-reveal {
-    from { opacity: 0; transform: translateY(.7rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 }

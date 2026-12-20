@@ -455,12 +455,26 @@
   <data name="JourneyNavLibrary" xml:space="preserve"><value>مكتبة القضايا</value></data>
   <data name="JourneyNavHowToPlay" xml:space="preserve"><value>طريقة اللعب</value></data>
   <data name="JourneyDashboardEyebrow" xml:space="preserve"><value>مكتب المحقق</value></data>
-  <data name="DeskTitle" xml:space="preserve"><value>كل تفصيلة ممكن تغيّر الحكاية.</value></data>
-  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>افتح الملف، دقّق في اللي قدامك، وامشِ ورا الأدلة لحد ما توصل للحقيقة.</value></data>
+  <data name="DeskTitle" xml:space="preserve"><value>مكتب المحقق</value></data>
+  <data name="JourneyDashboardSubtitle" xml:space="preserve"><value>كمّل من آخر نقطة، أو اختار أول قضية ليك من الأرشيف.</value></data>
+  <data name="DeskToolsLabel" xml:space="preserve"><value>أدوات المكتب</value></data>
+  <data name="DeskLens" xml:space="preserve"><value>عدسة المكتب</value></data>
+  <data name="DeskLensOn" xml:space="preserve"><value>شغّالة</value></data>
+  <data name="DeskLensOff" xml:space="preserve"><value>مقفولة</value></data>
+  <data name="DeskClockTitle" xml:space="preserve"><value>وقت التحقيق</value></data>
+  <data name="DeskClockIdle" xml:space="preserve"><value>بيبدأ مع أول ملف تفتحه</value></data>
+  <data name="DeskClockReviewTitle" xml:space="preserve"><value>لحظة لمراجعة القرائن</value></data>
+  <data name="DeskClockReviewMessage" xml:space="preserve"><value>خُد لحظة تراجع فيها القرائن اللي جمعتها قبل ما تتابع الخيط اللي بعده.</value></data>
+  <data name="DeskClockDismissReview" xml:space="preserve"><value>إغلاق تذكير المراجعة</value></data>
+  <data name="DeskFirstFile" xml:space="preserve"><value>اختار أول قضية ليك</value></data>
+  <data name="DeskCurrentFile" xml:space="preserve"><value>كمّل تحقيقك</value></data>
+  <data name="DeskNewCase" xml:space="preserve"><value>وصل ملف جديد للأرشيف</value></data>
+  <data name="DeskNewCases" xml:space="preserve"><value>ملفات جديدة في الأرشيف ({0})</value></data>
+  <data name="DeskDismissDispatch" xml:space="preserve"><value>اقفل إشعار الأرشيف</value></data>
   <data name="DeskStartAction" xml:space="preserve"><value>ابدأ تحقيقك</value></data>
   <data name="DeskInvestigationsTitle" xml:space="preserve"><value>تحقيقاتك الجارية</value></data>
   <data name="DeskEmpty" xml:space="preserve"><value>اختار قضية من المكتبة. أول ما تفتح ملفها، تقدر ترجع هنا وتكمّل تحقيقك.</value></data>
-  <data name="DeskLibraryDescription" xml:space="preserve"><value>افتح الأرشيف واختار القضية اللي هتحقّق فيها.</value></data>
+  <data name="DeskLibraryDescription" xml:space="preserve"><value>تصفّح القضايا المنشورة</value></data>
   <data name="DeskGuideDescription" xml:space="preserve"><value>اتعرّف على أدوات التحقيق، من فحص أول دليل لحد تقديم الاستنتاج.</value></data>
   <data name="JourneyContinueHeading" xml:space="preserve"><value>استكمل تحقيقك</value></data>
   <data name="JourneyContinueAction" xml:space="preserve"><value>متابعة القضية</value></data>
@@ -474,8 +488,13 @@
   <data name="LibraryFiltersLabel" xml:space="preserve"><value>ابحث عن قضية</value></data>
   <data name="LibraryFilesHeading" xml:space="preserve"><value>ملفات الأرشيف</value></data>
   <data name="LibraryStartAction" xml:space="preserve"><value>افتح الملف</value></data>
-  <data name="LibraryRevisitAction" xml:space="preserve"><value>ارجع للقضية</value></data>
-  <data name="LibrarySolvedStatus" xml:space="preserve"><value>تم حلّها</value></data>
+  <data name="LibraryStartInvestigation" xml:space="preserve"><value>ابدأ التحقيق</value></data>
+  <data name="LibraryContinueInvestigation" xml:space="preserve"><value>تابع التحقيق</value></data>
+  <data name="LibraryRevisitAction" xml:space="preserve"><value>راجع القضية</value></data>
+  <data name="LibraryNotStartedStatus" xml:space="preserve"><value>لم تبدأ</value></data>
+  <data name="LibrarySolvedStatus" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="LibraryCloseFile" xml:space="preserve"><value>اقفل الملف</value></data>
+  <data name="LibraryDossierSeal" xml:space="preserve"><value>ملف سري</value></data>
   <data name="JourneyLibrarySearchLabel" xml:space="preserve"><value>البحث في القضايا</value></data>
   <data name="JourneyLibrarySearchPlaceholder" xml:space="preserve"><value>العنوان أو الملخص أو الرمز</value></data>
   <data name="JourneyLibraryCategoryLabel" xml:space="preserve"><value>التصنيف</value></data>
@@ -569,7 +588,16 @@
   <data name="EngineDiscoveredHeading" xml:space="preserve"><value>الأدلة المكتشفة</value></data>
   <data name="EngineSceneMarkersHeading" xml:space="preserve"><value>نقاط الفحص</value></data>
   <data name="EngineEvidenceMarkersHeading" xml:space="preserve"><value>تفاصيل للفحص</value></data>
-  <data name="EngineBoardMoveHint" xml:space="preserve"><value>اسحب البطاقة، أو حدّدها بالكيبورد وحرّكها بالأسهم.</value></data>
+  <data name="EngineBoardMoveHint" xml:space="preserve"><value>اسحب البطاقة من الدبوس النحاسي، أو حدّدها بالكيبورد وحرّكها بالأسهم.</value></data>
+  <data name="EngineBoardZoomHeading" xml:space="preserve"><value>تكبير اللوحة</value></data>
+  <data name="EngineBoardFitWidth" xml:space="preserve"><value>ملاءمة العرض</value></data>
+  <data name="EngineBoardShowNew" xml:space="preserve"><value>اعرض أحدث دليل</value></data>
+  <data name="EngineBoardNewNotice" xml:space="preserve"><value>أدلة جديدة على اللوحة ({0})</value></data>
+  <data name="EngineBoardSelectionNotice" xml:space="preserve"><value>تم اختيار {0}. اختر دليلًا ثانيًا للربط.</value></data>
+  <data name="EngineBoardLinkedNotice" xml:space="preserve"><value>تم ربط الدليلين.</value></data>
+  <data name="EngineBoardLinkTarget" xml:space="preserve"><value>اربط بهذا الدليل</value></data>
+  <data name="EngineBoardOpenEvidence" xml:space="preserve"><value>افتح الدليل</value></data>
+  <data name="EngineBoardNewEvidence" xml:space="preserve"><value>دليل جديد</value></data>
   <data name="EngineZoomIn" xml:space="preserve"><value>تكبير</value></data>
   <data name="EngineZoomOut" xml:space="preserve"><value>تصغير</value></data>
   <data name="EngineFit" xml:space="preserve"><value>عرض الصورة كاملة</value></data>
@@ -616,7 +644,7 @@
   <data name="EngineBoardMarkImportant" xml:space="preserve"><value>تمييز كمهم</value></data>
   <data name="EngineBoardUnmarkImportant" xml:space="preserve"><value>دليل مهم</value></data>
   <data name="EngineBoardSelectToLink" xml:space="preserve"><value>اختر للربط</value></data>
-  <data name="EngineBoardSelected" xml:space="preserve"><value>محدد</value></data>
+  <data name="EngineBoardSelected" xml:space="preserve"><value>إلغاء الاختيار</value></data>
   <data name="EngineBoardLinkHeading" xml:space="preserve"><value>ربط دليلين</value></data>
   <data name="EngineBoardFromLabel" xml:space="preserve"><value>الدليل الأول</value></data>
   <data name="EngineBoardToLabel" xml:space="preserve"><value>الدليل الثاني</value></data>

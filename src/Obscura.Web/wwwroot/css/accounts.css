@@ -342,7 +342,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-account__action, .auth-submit, .auth-password__toggle { transition: border-color 150ms, background-color 150ms, color 150ms, box-shadow 150ms; }
-  .auth-art img { animation: auth-reveal 480ms ease-out both; }
-  @keyframes auth-reveal { from { opacity: .5; } to { opacity: 1; } }
+  .auth-art img { animation: ob-motion-fade var(--ob-motion-file) var(--ob-motion-ease); }
 }

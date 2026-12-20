@@ -87,7 +87,6 @@
         <div class="engine-header__copy">
             <p class="engine-header__case"><bdi>@e.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="scenes-title">@Text["EngineNavScenes"]</h1>
-            <p class="engine-header__count">@Text["EngineDiscoveredHeading"] <bdi dir="ltr" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</bdi></p>
         </div>
         <div class="engine-header__actions">
             <a class="engine-action" href="@links.Action("Map")">@Text["EngineNavMap"]<span class="engine-arrow" aria-hidden="true">→</span></a>
@@ -97,7 +96,6 @@
 
     <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
-    <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
 
     <section class="engine-panel" aria-labelledby="scene-locations-heading">
         <h2 id="scene-locations-heading">@Text["EngineLocationsHeading"]</h2>
@@ -106,7 +104,17 @@
 
     <div class="ob-scene-workspace">
         <div class="ob-stage-container" data-ob-stage-container hidden>
-            <partial name="_InvestigationStageToolbar" model="false" />
+            <div class="ob-stage-controls">
+                <partial name="_InvestigationStageToolbar" model="false" />
+                <div class="ob-stage-progress">
+                    <p class="engine-header__count">@Text["EngineDiscoveredHeading"] <bdi dir="ltr" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</bdi></p>
+                    @if (e.EvidenceIndex.Count > 0)
+                    {
+                        <progress class="ob-stage-progress__meter" max="@e.EvidenceIndex.Count" value="0"
+                                  aria-label="@Text["EngineDiscoveredHeading"]" data-ob-discovery-meter></progress>
+                    }
+                </div>
+            </div>
 
             <div class="ob-stage-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavScenes"]" data-ob-stage-viewport>
                 <div class="ob-stage-layer" data-ob-stage-layer>
@@ -114,6 +122,7 @@
                     <div class="ob-stage-pins" data-ob-stage-pins></div>
                 </div>
                 <partial name="_StageImageStatus" />
+                <p class="ob-stage-feedback" data-ob-engine-live role="status" dir="auto"></p>
             </div>
         </div>
 

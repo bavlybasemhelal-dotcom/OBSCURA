@@ -280,5 +280,5 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :root:has(.field-guide) { scroll-behavior: smooth; }
-  .field-guide__hero-copy { animation: entry-copy-reveal 500ms 60ms ease-out both; }
+  .field-guide__hero-copy { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
 }

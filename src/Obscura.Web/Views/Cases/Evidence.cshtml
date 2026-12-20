@@ -100,7 +100,6 @@
         <div class="engine-header__copy">
             <p class="engine-header__case"><bdi>@v.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="evidence-title">@Text["EngineNavEvidence"]</h1>
-            <p class="engine-header__count">@Text["EngineDiscoveredHeading"] <bdi dir="ltr" data-ob-ev-count-badge>0 / @v.Evidence.Count</bdi></p>
         </div>
         <div class="engine-header__actions">
             <a class="engine-action" href="@links.Action("Scenes")">@Text["EngineNavScenes"]<span class="engine-arrow" aria-hidden="true">→</span></a>
@@ -110,7 +109,6 @@
 
     <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
-    <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
 
     <div class="ob-state" data-ob-ev-empty hidden>
         <span class="ob-state__icon" aria-hidden="true">◇</span>
@@ -153,7 +151,17 @@
             <p class="ob-alert ob-tone--info" data-ob-uv-hint hidden role="status">@Text["EngineUvActiveHint"]</p>
 
             <div class="ob-stage-container" data-ob-stage-container>
-                <partial name="_InvestigationStageToolbar" model="true" />
+                <div class="ob-stage-controls">
+                    <partial name="_InvestigationStageToolbar" model="true" />
+                    <div class="ob-stage-progress">
+                        <p class="engine-header__count">@Text["EngineDiscoveredHeading"] <bdi dir="ltr" data-ob-ev-count-badge>0 / @v.Evidence.Count</bdi></p>
+                        @if (v.Evidence.Count > 0)
+                        {
+                            <progress class="ob-stage-progress__meter" max="@v.Evidence.Count" value="0"
+                                      aria-label="@Text["EngineDiscoveredHeading"]" data-ob-discovery-meter></progress>
+                        }
+                    </div>
+                </div>
 
                 <div class="ob-stage-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavEvidence"]" data-ob-stage-viewport>
                     <div class="ob-stage-layer" data-ob-stage-layer>
@@ -163,6 +171,7 @@
                     <div class="ob-flashlight-mask" data-ob-flashlight-mask hidden aria-hidden="true"></div>
                     <div class="ob-uv-overlay" data-ob-uv-overlay hidden aria-hidden="true"></div>
                     <partial name="_StageImageStatus" />
+                    <p class="ob-stage-feedback" data-ob-engine-live role="status" dir="auto"></p>
                 </div>
             </div>
 

@@ -137,11 +137,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ob-story-stage {
-    animation: ob-story-fade 300ms ease-out;
-  }
-  @keyframes ob-story-fade {
-    from { opacity: .75; transform: translateY(.25rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .ob-story-stage { animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease); }
 }

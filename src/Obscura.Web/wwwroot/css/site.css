@@ -2,7 +2,6 @@
 :root {
   --ob-space: clamp(1rem, 3vw, 3rem);
   --ob-page-width: 82rem;
-  --ob-motion: 220ms;
   --ob-control-border: var(--ob-text-muted);
 }
 
@@ -133,12 +132,4 @@ h1, h2, h3 { line-height: 1.24; }
 @media (max-width: 52rem) {
   .ob-workspace { grid-template-columns: minmax(0, 1fr); }
   .ob-workspace__nav { display: flex; flex-wrap: wrap; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ob-enter { animation: ob-enter var(--ob-motion) ease-out; }
-  @keyframes ob-enter {
-    from { opacity: .8; transform: translateY(.25rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 }

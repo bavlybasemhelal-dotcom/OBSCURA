@@ -1,0 +1,309 @@
+/* Timing follows the interaction: press, reveal, dismiss, and open a case file. */
+:root {
+  --ob-motion-press: 105ms;
+  --ob-motion-quick: 185ms;
+  --ob-motion-enter: 400ms;
+  --ob-motion-dismiss: 255ms;
+  --ob-motion-reveal: 500ms;
+  --ob-motion-progress: 640ms;
+  --ob-motion-file: 780ms;
+  --ob-motion-art: 810ms;
+  --ob-motion-ease: cubic-bezier(.2, .72, .28, 1);
+  --ob-motion-exit: cubic-bezier(.4, 0, .85, .55);
+  --ob-motion-gold-edge: color-mix(in srgb, var(--ob-accent-hover) 67%, transparent);
+  --ob-motion-gold-glow: 0 .3rem 1.5rem color-mix(in srgb, var(--ob-accent) 34%, transparent);
+}
+
+.ob-theme :where(button:enabled, a:any-link):where(.ob-button, .engine-action, .ob-board-mini-btn,
+  .auth-submit, .site-account__action, .desk-link, .intro__next, .intro__back):focus-visible {
+  box-shadow: 0 0 0 1px var(--ob-motion-gold-edge), var(--ob-motion-gold-glow);
+}
+
+.ob-theme :where(.case-file, .desk-file):focus-within,
+.ob-theme .ob-board-card.is-dragging {
+  border-color: var(--ob-accent);
+  box-shadow: 0 .55rem 1.5rem #04081073, var(--ob-motion-gold-glow);
+}
+
+.ob-board-card.is-dragging { z-index: 2; }
+
+.ob-stage-controls { display: grid; gap: .35rem; }
+
+.ob-stage-progress {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr);
+  align-items: center;
+  gap: .35rem .7rem;
+  min-inline-size: 0;
+  padding: .4rem .65rem;
+  border: 1px solid #66553c;
+  border-radius: .58rem;
+  background: #0b1520;
+}
+
+progress.ob-stage-progress__meter {
+  inline-size: 100%;
+  block-size: .58rem;
+  accent-color: var(--ob-accent);
+}
+
+progress.ob-progress-native {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ob-progress-track {
+  display: block;
+  inline-size: 100%;
+  block-size: .42rem;
+  border-radius: 999px;
+  background: #364450;
+  overflow: hidden;
+}
+
+.ob-stage-progress .ob-progress-track {
+  block-size: .58rem;
+}
+
+.ob-progress-fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b48548, #ffe2a1);
+  transform: scaleX(var(--ob-progress-fill, 0));
+  transform-origin: left center;
+}
+
+.ob-progress-fill:dir(rtl) {
+  background: linear-gradient(270deg, #b48548, #ffe2a1);
+  transform-origin: right center;
+}
+
+.ob-stage-feedback {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: .75rem;
+  inset-inline: .6rem;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  pointer-events: none;
+}
+
+.ob-stage-notice {
+  max-inline-size: min(100%, 32rem);
+  padding: .55rem .85rem;
+  border: 1px solid #78ac94;
+  border-radius: .55rem;
+  color: var(--ob-text);
+  background: #0a1923;
+  box-shadow: 0 .45rem 1.3rem #000a;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ob-stage-notice--discovery {
+  border-color: #fae1a7;
+  color: #fff0cb;
+  box-shadow: 0 .45rem 1.3rem #000a, var(--ob-motion-gold-glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-theme :where(button:enabled, a:any-link):where(.ob-button, .engine-action,
+    .auth-submit, .site-account__action, .desk-link, .intro__next, .guide-start__button):hover {
+    box-shadow: inset 0 0 0 1px var(--ob-motion-gold-edge), var(--ob-motion-gold-glow);
+  }
+
+  .ob-theme :where(.case-file, .desk-file):hover {
+    border-color: var(--ob-accent);
+    box-shadow: 0 .55rem 1.5rem #04081073, var(--ob-motion-gold-glow);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ob-enter { animation: ob-motion-fade var(--ob-motion-enter) var(--ob-motion-ease); }
+
+  .engine-header__copy,
+  [data-ob-tabs] [role="tabpanel"]:not([hidden]) {
+    animation: ob-motion-rise var(--ob-motion-reveal) var(--ob-motion-ease);
+  }
+
+  .briefing-sheets__account {
+    transform-origin: center top;
+    animation: ob-motion-open-file var(--ob-motion-file) var(--ob-motion-ease);
+  }
+
+  .ob-file-opening::before,
+  .case-file-hero--briefing::before {
+    --ob-cover-direction: 1;
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid #d5b077;
+    border-inline-start: .35rem solid #9d7648;
+    background: linear-gradient(145deg, #101b28a8, #12192326 55%, #090e18d9),
+      #1a2430 url("../images/case-library/closed-dossier.webp") center / cover;
+    transform-origin: left center;
+    animation: ob-motion-turn-cover var(--ob-motion-file) cubic-bezier(.42, .02, .25, 1) both;
+  }
+
+  .ob-file-opening:dir(rtl)::before,
+  .case-file-hero--briefing:dir(rtl)::before {
+    --ob-cover-direction: -1;
+    transform-origin: right center;
+  }
+
+  .ob-file-opening:focus-within::before,
+  .case-file-hero--briefing:focus-within::before { display: none; }
+
+  .ob-theme :where(button:enabled, a:any-link):where(.ob-button, .engine-action, .ob-board-mini-btn,
+    .auth-submit, .auth-password__toggle, .site-account__action, .desk-link, .case-nav__toggle,
+    .intro__skip, .intro__next, .intro__back, .guide-hero__jump, .guide-start__button),
+  .ob-theme :where(.ob-language button, .case-nav__link, .ob-workspace__nav a, .ob-investigator-nav a,
+    .desk-destination, .room-station__entry, .room-reading-link, .engine-location-tab,
+    .engine-marker-choice, .ob-inventory-item, .ob-timeline-btn) {
+    transition: background-color var(--ob-motion-quick) var(--ob-motion-ease),
+      border-color var(--ob-motion-quick) var(--ob-motion-ease),
+      color var(--ob-motion-quick) var(--ob-motion-ease),
+      box-shadow var(--ob-motion-quick) var(--ob-motion-ease),
+      scale var(--ob-motion-press) var(--ob-motion-ease);
+  }
+
+  .ob-theme :where(button:enabled, a:any-link):where(.ob-button, .engine-action, .ob-board-mini-btn,
+    .auth-submit, .site-account__action, .desk-link, .intro__next, .intro__back,
+    .ob-language button, .case-nav__toggle, .engine-marker-choice):where(:not(.case-file__preview)):active {
+    scale: .95;
+  }
+
+  .ob-theme :where(.case-file, .desk-file, .ob-board-card, .ob-suspect-card) {
+    transition: border-color var(--ob-motion-quick) var(--ob-motion-ease),
+      box-shadow var(--ob-motion-reveal) var(--ob-motion-ease);
+  }
+
+  .case-file:focus-within .case-file__media img { transform: scale(1.07); }
+
+  .ob-progress-track[data-advancing] .ob-progress-fill {
+    transition: transform var(--ob-motion-progress) var(--ob-motion-ease);
+  }
+
+  [data-ob-adv-live]:not([hidden]) {
+    animation: ob-motion-rise var(--ob-motion-enter) var(--ob-motion-ease);
+  }
+
+  .ob-stage-notice { animation: ob-motion-notice var(--ob-motion-enter) var(--ob-motion-ease); }
+  .ob-stage-pin.has-discovery-pulse::before {
+    animation: ob-motion-pin-confirm var(--ob-motion-file) var(--ob-motion-ease);
+  }
+
+  .ob-evidence-award { animation: ob-motion-evidence var(--ob-motion-file) var(--ob-motion-ease); }
+
+  dialog.ob-dialog[open] { animation: ob-motion-dialog-in var(--ob-motion-enter) var(--ob-motion-ease); }
+
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    dialog.ob-dialog {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(.94);
+      transition: opacity var(--ob-motion-dismiss) var(--ob-motion-exit),
+        transform var(--ob-motion-dismiss) var(--ob-motion-exit),
+        display var(--ob-motion-dismiss) allow-discrete,
+        overlay var(--ob-motion-dismiss) allow-discrete;
+    }
+
+    dialog.ob-dialog[open] {
+      opacity: 1;
+      transform: none;
+      animation: none;
+      transition-duration: var(--ob-motion-enter);
+      transition-timing-function: var(--ob-motion-ease);
+    }
+
+    dialog.ob-dialog::backdrop {
+      background-color: transparent;
+      transition: background-color var(--ob-motion-dismiss) var(--ob-motion-exit),
+        display var(--ob-motion-dismiss) allow-discrete,
+        overlay var(--ob-motion-dismiss) allow-discrete;
+    }
+
+    dialog.ob-dialog[open]::backdrop {
+      background-color: color-mix(in srgb, var(--ob-background) 86%, transparent);
+      transition-duration: var(--ob-motion-enter);
+      transition-timing-function: var(--ob-motion-ease);
+    }
+
+    dialog.ob-dialog:not([open]),
+    dialog.ob-dialog:not([open])::backdrop { pointer-events: none; }
+
+    @starting-style {
+      dialog.ob-dialog[open] {
+        opacity: 0;
+        transform: translateY(2.5rem) scale(.91);
+      }
+
+      dialog.ob-dialog[open]::backdrop { background-color: transparent; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .ob-theme :where(button:enabled, a:any-link):where(.ob-button, .engine-action,
+    .site-account__action, .auth-submit, .intro__next):where(:not(.case-file__preview)):hover:not(:active) {
+    scale: 1.025;
+  }
+
+  .case-file:hover .case-file__media img { transform: scale(1.075); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 52rem) {
+  .case-nav__toggle[aria-expanded="true"] + .case-nav__groups:not([hidden]) {
+    animation: ob-motion-rise var(--ob-motion-enter) var(--ob-motion-ease);
+  }
+}
+
+@keyframes ob-motion-fade {
+  from { opacity: .42; }
+  to { opacity: 1; }
+}
+
+@keyframes ob-motion-rise {
+  from { opacity: .32; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ob-motion-open-file {
+  from { opacity: .54; transform: perspective(62rem) rotateX(-12deg) translateY(.95rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ob-motion-dialog-in {
+  from { opacity: 0; transform: translateY(2.5rem) scale(.91); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ob-motion-turn-cover {
+  0% { opacity: 1; transform: perspective(75rem) rotateY(0); }
+  28% { opacity: 1; transform: perspective(75rem) rotateY(calc(15deg * var(--ob-cover-direction))); }
+  72% { opacity: .96; }
+  100% { opacity: 0; transform: perspective(75rem) rotateY(calc(108deg * var(--ob-cover-direction))); visibility: hidden; }
+}
+
+@keyframes ob-motion-notice {
+  from { opacity: 0; transform: translateY(-1rem) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ob-motion-pin-confirm {
+  0% { box-shadow: 0 0 0 0 #ffe6afef; scale: .8; }
+  30% { box-shadow: 0 0 0 .42rem #ffe6afc0, 0 0 1.4rem #edc780bc; scale: 1.2; }
+  100% { box-shadow: 0 0 0 1.25rem #ffe6af00; scale: 1; }
+}
+
+@keyframes ob-motion-evidence {
+  from { box-shadow: 0 0 0 1px var(--ob-motion-gold-edge), var(--ob-motion-gold-glow); }
+  to { box-shadow: 0 0 0 0 transparent; }
+}

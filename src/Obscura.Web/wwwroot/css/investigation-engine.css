@@ -650,32 +650,63 @@
   border-radius: .6rem;
 }
 
-/* The board uses the real card positions to draw connection lines. */
 .engine-board-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .65rem;
-  padding: .65rem .8rem;
-  margin-block-end: .55rem;
+  padding: .8rem 1rem;
+  margin-block-end: .65rem;
   border: 1px solid var(--engine-line);
   border-radius: .85rem;
   background: var(--engine-panel);
 }
 
 .engine-board-toolbar p { font-size: .86rem; }
-.ob-board-stage {
-  position: relative;
-  inline-size: 100%;
-  block-size: var(--ob-board-height, 28rem);
-  background:
-    radial-gradient(circle, #ecc27a42 1px, transparent 1.35px) 0 0 / 1.1rem 1.1rem,
-    radial-gradient(ellipse at top, #342b2a, #131b26 68%, #0c1521);
-  border: 1px solid #8c7352;
+.engine-board-toolbar__actions,
+.engine-board-discovery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.engine-board-discovery {
+  justify-content: space-between;
+  margin-block-end: .65rem;
+  padding: .65rem .8rem;
+  border: 1px solid #a57c46;
+  border-radius: .75rem;
+  background: linear-gradient(125deg, #34291e, #19222c);
+  color: #ffe2b0;
+}
+
+.engine-board-discovery[hidden] { display: none; }
+
+.ob-board-viewport {
+  max-block-size: clamp(23rem, 68vh, 42rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  border: 1px solid #92764f;
   border-radius: 1rem;
-  box-shadow: inset 0 0 3rem #05080fb0, 0 1rem 2rem #04080f50;
-  overflow: hidden;
+  background: #0b121d;
+  box-shadow: 0 .8rem 1.8rem #04080f70;
+}
+
+.ob-board-viewport:focus-visible { outline: 2px solid #92d9ff; outline-offset: 3px; }
+.ob-board-extent { position: relative; overflow: clip; }
+
+.ob-board-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: scale(var(--ob-board-zoom, 1));
+  transform-origin: top left;
+  background:
+    radial-gradient(circle, #f0c58238 1px, transparent 1.35px) 0 0 / 1.2rem 1.2rem,
+    linear-gradient(110deg, #37302b, #1c2630 58%, #121c28);
+  box-shadow: inset 0 0 4rem #060910b0;
 }
 
 .ob-board-lines {
@@ -686,19 +717,27 @@
   pointer-events: none;
 }
 
-.ob-board-line { stroke: #ffc695; stroke-width: 2.5; filter: drop-shadow(0 1px 2px #160507); }
-.ob-board-cards { position: relative; inline-size: 100%; block-size: 100%; }
+.ob-board-line {
+  fill: none;
+  stroke: #f4ad89;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 0 #682d2b);
+}
+
+.ob-board-cards { position: absolute; inset: 0; }
 
 .ob-board-card {
   position: absolute;
   display: grid;
   gap: .4rem;
-  inline-size: 13rem;
+  inline-size: 13.5rem;
   max-inline-size: calc(100% - 16px);
-  padding: .15rem .65rem .65rem;
+  padding: .15rem .72rem .72rem;
   border: 1px solid #78654e;
   border-radius: .65rem;
-  background: linear-gradient(140deg, #23323d, #101c28 58%);
+  background: linear-gradient(150deg, #313b42, #14212c 52%, #111c28);
   box-shadow: 0 .5rem 1rem #090708b5, inset 0 1px #ffffff20;
   overflow-wrap: anywhere;
   cursor: grab;
@@ -707,27 +746,66 @@
 .engine-board-grip {
   display: grid;
   place-items: center;
-  min-block-size: 1.7rem;
+  min-block-size: 2.75rem;
   touch-action: none;
 }
 
 .engine-board-grip::before {
-  inline-size: 1.85rem;
-  block-size: .52rem;
-  border-radius: .38rem;
-  background: radial-gradient(circle, #ebc58d 1px, transparent 1.3px) center / .31rem .31rem, #101a24;
-  box-shadow: 0 0 0 1px #9c8654;
+  inline-size: .75rem;
+  block-size: .75rem;
+  border: 1px solid #e7b976;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff1bc, #c69855 36%, #59412c 78%);
+  box-shadow: 0 2px 3px #0a0808, 0 0 0 .22rem #131c25, 0 0 0 .28rem #a7885655;
   content: "";
 }
 
-@media (pointer: coarse) {
-  .engine-board-grip { min-block-size: 2.75rem; }
-}
-
 .ob-board-card:is(:hover, :focus-within, .is-selected) { z-index: 1; }
+.ob-board-card.is-dragging { z-index: 2; user-select: none; }
 .ob-board-card:active { cursor: grabbing; }
 .ob-board-card.is-important { border-color: #eac078; }
 .ob-board-card.is-selected { outline: 2px solid #92d9ff; outline-offset: -2px; }
+.ob-board-card.has-contradiction { border-inline-start: 3px solid #e8978b; }
+
+.ob-board-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  inline-size: fit-content;
+  padding: .23rem .4rem;
+  border: 1px solid currentColor;
+  border-radius: .38rem;
+  font-size: .73rem;
+  font-weight: 700;
+}
+
+.ob-board-badge--new {
+  position: absolute;
+  inset-block-start: .65rem;
+  inset-inline-end: .65rem;
+  color: #ffe0a4;
+  background: #3b2d1e;
+  pointer-events: none;
+}
+
+.ob-board-card__status { min-block-size: 2.75rem; }
+.ob-board-badge--contradiction { min-block-size: 2.75rem; color: #ffc1b9; background: #3e2429; }
+.ob-board-badge--contradiction::before { content: "!" / ""; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ob-board-card.is-new-evidence:not(.is-dragging) { animation: ob-board-clue-reveal .85s ease-out; }
+  .ob-board-card.is-new-evidence .ob-board-badge--new { animation: ob-board-badge-reveal .45s ease-out; }
+
+  @keyframes ob-board-clue-reveal {
+    0% { box-shadow: 0 0 0 2px #ffdf97, 0 0 1.6rem #ffcc70ba; }
+    40% { box-shadow: 0 0 0 3px #ffdb91cb, 0 0 2.1rem #ffcc709c; }
+  }
+
+  @keyframes ob-board-badge-reveal {
+    from { transform: translateY(4px); opacity: .45; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
 
 .ob-board-card img {
   inline-size: 100%;
@@ -738,12 +816,13 @@
 }
 
 .ob-board-card h3 { font-size: .96rem; }
-.ob-board-card .ob-actions { gap: .4rem; }
-.ob-board-mini-btn { padding-inline: .55rem; justify-content: flex-start; font-size: .78rem; }
+.ob-board-card .ob-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+.ob-board-mini-btn { min-block-size: 2.75rem; padding-inline: .55rem; justify-content: flex-start; font-size: .78rem; }
 .ob-board-mini-btn::before { color: var(--engine-brass); }
 .ob-board-mini-btn[data-card-action="mark"]::before { content: "☆" / ""; }
 .ob-board-mini-btn[data-card-action="mark"][aria-pressed="true"]::before { content: "★" / ""; }
 .ob-board-mini-btn[data-card-action="link"]::before { content: "⇄" / ""; }
+.ob-board-mini-btn[data-card-action="open"]::before { content: "↗" / ""; }
 
 .ob-board-controls-grid {
   display: grid;

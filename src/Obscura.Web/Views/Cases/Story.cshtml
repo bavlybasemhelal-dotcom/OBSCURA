@@ -48,7 +48,7 @@
         </div>
 
         <figure class="case-story__frame">
-            <div class="case-story__visual">
+            <div class="case-story__visual @(chapterNumber == 1 ? "ob-file-opening" : null)">
                 @if (mediaUrl is not null)
                 {
                     <img src="@mediaUrl" alt="@mediaAlt" fetchpriority="high" decoding="async" data-ob-story-image />
