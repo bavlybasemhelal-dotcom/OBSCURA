@@ -1,5 +1,6 @@
 @model Obscura.Web.ViewModels.Cases.InvestigatorDashboardViewModel
 @inject IStringLocalizer<SharedResource> Text
+@inject IStringLocalizer<InvestigatorGuideResource> GuideText
 @{
     Layout = "_WorkspaceLayout";
     ViewData["Title"] = Text["InvestigatorDashboardTitle"];
@@ -19,7 +20,7 @@
         </div>
         <div class="ob-actions">
             <a class="ob-button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
-            <a class="ob-button ob-button--secondary" asp-controller="Home" asp-action="HowToPlay">@Text["JourneyNavHowToPlay"]</a>
+            <a class="ob-button ob-button--secondary" asp-controller="InvestigatorDashboard" asp-action="Guide">@GuideText["Title"]</a>
         </div>
     </div>
 

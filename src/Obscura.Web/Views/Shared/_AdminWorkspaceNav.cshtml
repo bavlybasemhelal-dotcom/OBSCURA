@@ -7,7 +7,6 @@
     <a asp-controller="AdminCases" asp-action="Index" aria-current="@(current == "cases" ? "page" : null)">@Text["AdminCasesLink"]</a>
     <a asp-controller="AdminCategories" asp-action="Index" aria-current="@(current == "categories" ? "page" : null)">@Text["AdminCategoriesLink"]</a>
     <a asp-controller="AdminCases" asp-action="Create" aria-current="@(current == "create-case" ? "page" : null)">@Text["AdminNewCase"]</a>
-    <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
 </nav>
 <dialog id="ob-confirm-dialog" class="ob-dialog" aria-labelledby="ob-confirm-title">
     <h2 id="ob-confirm-title">@Text["AdminConfirmDeleteTitle"]</h2>

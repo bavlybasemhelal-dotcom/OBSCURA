@@ -10,17 +10,18 @@
     var isAdmin = signedIn && User.IsInRole(AppRoles.Admin);
     var isUser = signedIn && User.IsInRole(AppRoles.User);
     var isPlaytest = isAdmin && ViewData["IsPlaytest"] is true;
-    var loadInvestigationAssets = isUser || isPlaytest;
+    var cinematicEntry = ViewData["CinematicEntry"] is true;
+    var loadInvestigationAssets = !cinematicEntry && (isUser || isPlaytest);
     var accountKey = loadInvestigationAssets ? OpaqueAccountKey.FromPrincipal(User) : null;
     var adminShortcut = ViewData["AdminShortcut"] is true;
-    var adminStudio = ViewData["AdminStudio"] is true || isAdmin;
+    var adminStudio = !cinematicEntry && (ViewData["AdminStudio"] is true || isAdmin);
 }
 <!DOCTYPE html>
 <html lang="@culture.Name" dir="@direction">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    @if (isAdmin || isUser)
+    @if (!cinematicEntry && (isAdmin || isUser))
     {
         <meta name="ob-csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
     }
@@ -30,6 +31,11 @@
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/accounts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/entry.css" asp-append-version="true" />
+    @if (ViewData["InvestigatorGuide"] is true)
+    {
+        <link rel="stylesheet" href="~/css/investigator-guide.css" asp-append-version="true" />
+        <script type="module" src="~/js/investigator-guide.js" asp-append-version="true"></script>
+    }
     @if (adminStudio)
     {
         <link rel="stylesheet" href="~/css/admin-studio.css" asp-append-version="true" />
@@ -44,7 +50,7 @@
         <link rel="modulepreload" href="~/js/rule-evaluator.js" asp-append-version="true" data-ob-rules-module />
     }
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
-    @if (ViewData["CinematicEntry"] is true)
+    @if (cinematicEntry)
     {
         <script type="module" src="~/js/entry.js" asp-append-version="true"></script>
     }
@@ -63,47 +69,43 @@
 <body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey"
       data-ob-playtest="@(isPlaytest ? "true" : null)"
       data-ob-path-base="@(loadInvestigationAssets ? Context.Request.PathBase.Value : null)">
-    <a class="ob-skip-link" href="#main-content">@Text["SkipToContent"]</a>
-    <header class="site-header">
-        <div class="ob-container site-header__inner">
-            <a class="site-brand" asp-controller="@(adminShortcut ? "Account" : "Home")"
-               asp-action="@(adminShortcut ? "AdminLogin" : "Index")"
-               data-ob-admin-shortcut="@(adminShortcut ? "true" : null)"
-               aria-label="@Text[adminShortcut ? "AdminShortcutLabel" : "BrandHome"]">
-                <img src="~/images/obscura-logo.png" asp-append-version="true" width="60" height="40" alt="" />
-                <span dir="ltr">OBSCURA</span>
-            </a>
-            <div class="site-header__controls">
-                <partial name="_LanguageSwitch" />
-                @if (signedIn || (!adminShortcut && ViewData["IsAdminLogin"] is not true))
-                {
-                    <nav class="site-account" aria-label="@Text["AccountNavigation"]">
-                        @if (signedIn)
-                        {
-                            <a asp-controller="@(User.IsInRole(AppRoles.Admin) ? "AdminDashboard" : "InvestigatorDashboard")"
-                               asp-action="Index">@Text[User.IsInRole(AppRoles.Admin) ? "AdminDashboardTitle" : "InvestigatorDashboardTitle"]</a>
-                            <form asp-controller="Account" asp-action="Logout" method="post" data-ob-logout>
-                                <button type="submit" class="ob-button ob-button--secondary">@Text["LogoutAction"]</button>
-                            </form>
-                        }
-                        else
-                        {
-                            <a asp-controller="Account" asp-action="Login">@Text["LoginTitle"]</a>
-                            <a asp-controller="Account" asp-action="Register">@Text["RegisterTitle"]</a>
-                        }
-                    </nav>
-                }
+    <a class="ob-skip-link" href="@(cinematicEntry ? "#intro-content" : "#main-content")">@Text["SkipToContent"]</a>
+    @if (!cinematicEntry)
+    {
+        <header class="site-header @(ViewData["FieldGuide"] is true ? "site-header--guide" : null)">
+            <div class="ob-container site-header__inner">
+                <a class="site-brand" href="@(adminShortcut ? Url.Action("AdminLogin", "Account") : null)"
+                   data-ob-admin-shortcut="@(adminShortcut ? "true" : null)"
+                   aria-label="@(adminShortcut ? Text["AdminShortcutLabel"].Value : null)">
+                    <img src="~/images/obscura-logo.png" asp-append-version="true" width="60" height="40" alt="" />
+                    <span dir="ltr">OBSCURA</span>
+                </a>
+                <div class="site-header__controls">
+                    <partial name="_LanguageSwitch" />
+                    @if (signedIn || (!adminShortcut && ViewData["IsAdminLogin"] is not true))
+                    {
+                        <nav class="site-account" aria-label="@Text["AccountNavigation"]">
+                            @if (signedIn)
+                            {
+                                <a class="site-account__action" asp-controller="@(isAdmin ? "AdminDashboard" : "InvestigatorDashboard")"
+                                   asp-action="Index">@Text["HomeLink"]</a>
+                                <form asp-controller="Account" asp-action="Logout" method="post" data-ob-logout>
+                                    <button type="submit" class="site-account__action">@Text["LogoutAction"]</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="site-account__action" asp-controller="Account" asp-action="Login">@Text["LoginTitle"]</a>
+                                <a class="site-account__action site-account__action--primary" asp-controller="Account" asp-action="Register">@Text["RegisterTitle"]</a>
+                            }
+                        </nav>
+                    }
+                </div>
             </div>
-        </div>
-    </header>
-    <main id="main-content" class="ob-container site-content @(ViewData["CinematicEntry"] is true ? null : "ob-enter")" tabindex="-1">
+        </header>
+    }
+    <main id="main-content" class="@(cinematicEntry ? "site-onboarding" : "ob-container site-content ob-enter")" tabindex="-1">
         @RenderBody()
     </main>
-    <footer class="site-footer">
-        <div class="ob-container site-footer__inner">
-            <span class="site-footer__brand" dir="ltr">OBSCURA</span>
-            <a asp-controller="Home" asp-action="Index">@Text["HomeLink"]</a>
-        </div>
-    </footer>
 </body>
 </html>

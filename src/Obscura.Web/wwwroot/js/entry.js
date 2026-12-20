@@ -1,4 +1,5 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 function showImageState(frame) {
     const image = frame.querySelector(".cinematic-visual img");
@@ -40,24 +41,20 @@ function setupParallax(frame, image) {
     }
 
     function move(event) {
-        if (reducedMotion.matches || image.classList.contains("cinematic-image-failed")) return;
+        if (!finePointer.matches || event.pointerType !== "mouse" || reducedMotion.matches ||
+            image.classList.contains("cinematic-image-failed")) return;
         const bounds = image.parentElement.getBoundingClientRect();
-        const limit = event.pointerType === "touch" ? 12 : 20;
         const relativeX = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
         const relativeY = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-        offsetX = (0.5 - relativeX) * limit;
-        offsetY = (0.5 - relativeY) * limit;
+        offsetX = (0.5 - relativeX) * 22;
+        offsetY = (0.5 - relativeY) * 16;
         draw();
     }
 
     frame.addEventListener("pointermove", move, { passive: true });
-    frame.addEventListener("pointerdown", event => {
-        if (event.pointerType === "touch") move(event);
-    }, { passive: true });
-    for (const event of ["pointerleave", "pointerup", "pointercancel"]) {
-        frame.addEventListener(event, reset, { passive: true });
-    }
+    frame.addEventListener("pointerleave", reset, { passive: true });
     reducedMotion.addEventListener("change", reset);
+    finePointer.addEventListener("change", reset);
 }
 
 for (const frame of document.querySelectorAll("[data-cinematic-frame]")) {

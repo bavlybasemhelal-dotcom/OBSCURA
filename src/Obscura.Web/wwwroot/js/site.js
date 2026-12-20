@@ -104,13 +104,16 @@ setupDialogs();
 
 function setupPasswordToggle(button) {
   const field = document.getElementById(button.getAttribute("aria-controls"));
-  if (!(field instanceof HTMLInputElement)) return;
+  const label = button.querySelector("[data-ob-password-label]");
+  if (!(field instanceof HTMLInputElement) || !label) return;
 
-  const showLabel = button.textContent.trim();
+  const showLabel = label.textContent.trim();
   button.addEventListener("click", () => {
     const reveal = field.type === "password";
     field.type = reveal ? "text" : "password";
-    button.textContent = reveal ? button.dataset.hideLabel : showLabel;
+    const nextLabel = reveal ? button.dataset.hideLabel : showLabel;
+    button.title = nextLabel;
+    label.textContent = nextLabel;
   });
   button.hidden = false;
 }

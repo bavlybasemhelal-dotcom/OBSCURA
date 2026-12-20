@@ -5,42 +5,56 @@
     ViewData["Title"] = title;
     ViewData["CinematicEntry"] = true;
 }
-<section class="cinematic-frame intro" data-cinematic-frame aria-labelledby="intro-title">
+<section class="intro" data-cinematic-frame aria-labelledby="intro-title">
     <partial name="_CinematicImage" model="Model.Image" />
-    <div class="cinematic-copy">
-        <p class="ob-eyebrow">@Text["IntroTitle"]</p>
-        <p class="intro-progress">
-            <span class="ob-visually-hidden">@Text["IntroProgress", Model.Chapter, Model.Total]</span>
-            <span dir="ltr" aria-hidden="true">@Model.Chapter / @Model.Total</span>
-            <span class="intro-progress__marks" aria-hidden="true">
-                @for (var chapter = 1; chapter <= Model.Total; chapter++)
+
+    <header class="intro__header">
+        <div class="site-brand intro__brand">
+            <img src="~/images/obscura-logo.png" asp-append-version="true" width="60" height="40" alt="" />
+            <span dir="ltr">OBSCURA</span>
+        </div>
+        <partial name="_LanguageSwitch" />
+        <a class="intro__skip" asp-action="HowToPlay" aria-label="@Text["IntroSkipLabel"]">@Text["IntroSkip"]</a>
+    </header>
+
+    <div id="intro-content" class="intro__content" tabindex="-1">
+        <div class="intro__copy">
+            <h1 id="intro-title">@title</h1>
+            <p>@Text[Model.TextKey + "Description"]</p>
+        </div>
+
+        <div class="intro__controls">
+            <p class="intro-progress">
+                <span class="ob-visually-hidden">@Text["IntroProgress", Model.Chapter, Model.Total]</span>
+                <span class="intro-progress__marks" aria-hidden="true">
+                    @for (var chapter = 1; chapter <= Model.Total; chapter++)
+                    {
+                        <span class="@(chapter < Model.Chapter ? "is-past" : null) @(chapter == Model.Chapter ? "is-current" : null)"></span>
+                    }
+                </span>
+                <span class="intro-progress__count" dir="ltr" aria-hidden="true">@Model.Chapter.ToString("00") / @Model.Total.ToString("00")</span>
+            </p>
+
+            <nav class="intro__actions" aria-label="@Text["IntroTitle"]">
+                @if (Model.Chapter > 1)
                 {
-                    <span class="@(chapter <= Model.Chapter ? "is-filled" : null) @(chapter == Model.Chapter ? "is-current" : null)"></span>
+                    <a class="intro__back" asp-action="Onboarding" asp-route-chapter="@(Model.Chapter - 1)" aria-label="@Text["IntroBack"]">
+                        <span class="intro__arrow" aria-hidden="true"></span>
+                    </a>
                 }
-            </span>
-        </p>
-        <h1 id="intro-title">@title</h1>
-        <p class="cinematic-description">@Text[Model.TextKey + "Description"]</p>
-        <div class="ob-actions intro-actions">
-            @if (Model.Chapter > 1)
-            {
-                <a class="ob-button ob-button--secondary" asp-action="Onboarding"
-                   asp-route-chapter="@(Model.Chapter - 1)">@Text["IntroBack"]</a>
-            }
-            @if (Model.Chapter < Model.Total)
-            {
-                <a class="ob-button" asp-action="Onboarding"
-                   asp-route-chapter="@(Model.Chapter + 1)">@Text["IntroNext"]</a>
-                <form asp-action="CompleteOnboarding" method="post">
-                    <button type="submit" class="intro-skip">@Text["IntroSkip"]</button>
-                </form>
-            }
-            else
-            {
-                <form asp-action="CompleteOnboarding" method="post">
-                    <button type="submit" class="ob-button">@Text["IntroFinish"]</button>
-                </form>
-            }
+                @if (Model.Chapter < Model.Total)
+                {
+                    <a class="ob-button intro__next" asp-action="Onboarding" asp-route-chapter="@(Model.Chapter + 1)">
+                        @Text["IntroNext"]<span class="intro__arrow" aria-hidden="true"></span>
+                    </a>
+                }
+                else
+                {
+                    <a class="ob-button intro__next" asp-action="HowToPlay">
+                        @Text["HowToPlayTitle"]<span class="intro__arrow" aria-hidden="true"></span>
+                    </a>
+                }
+            </nav>
         </div>
     </div>
 </section>

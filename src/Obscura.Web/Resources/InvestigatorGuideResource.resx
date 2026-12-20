@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>Investigator Field Guide</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>A full walkthrough of the tools you will use in a case, from choosing a file to reading the final report. Pick a chapter whenever you need help mid-investigation.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse the chapters</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>Try it.</value>
+  </data>
+  <data name="Finish" xml:space="preserve">
+    <value>Ready for a case?</value>
+  </data>
+  <data name="FinishDescription" xml:space="preserve">
+    <value>Choose a file from the library. You can come back to the right chapter from the case navigation whenever you need it.</value>
+  </data>
+  <data name="BackToIndex" xml:space="preserve">
+    <value>Back to chapters</value>
+  </data>
+  <data name="WorkflowTitle" xml:space="preserve"><value>Follow a lead from start to finish</value></data>
+  <data name="workflow.look" xml:space="preserve"><value>Find something worth checking</value></data>
+  <data name="workflow.inspect" xml:space="preserve"><value>Read the small details</value></data>
+  <data name="workflow.connect" xml:space="preserve"><value>Check it against another clue</value></data>
+  <data name="workflow.submit" xml:space="preserve"><value>Submit a supported conclusion</value></data>
+  <data name="library.Title" xml:space="preserve">
+    <value>Open your first case</value>
+  </data>
+  <data name="library.Intro" xml:space="preserve">
+    <value>The library is where you choose what to investigate. The story tells you what is known, and the briefing gives you a starting point.</value>
+  </data>
+  <data name="library.Alt" xml:space="preserve">
+    <value>Three dark archive folders on a museum records counter.</value>
+  </data>
+  <data name="library.Choose.Title" xml:space="preserve">
+    <value>Choose a file</value>
+  </data>
+  <data name="library.Choose.Body" xml:space="preserve">
+    <value>From the Investigator Dashboard, open the Case Library. Search by case name or code, or filter by category and difficulty. Choose Easy if you want a smaller investigation while learning the tools.</value>
+  </data>
+  <data name="library.Briefing.Title" xml:space="preserve">
+    <value>Read the story and briefing</value>
+  </data>
+  <data name="library.Briefing.Body" xml:space="preserve">
+    <value>Open a file and read its chapters in order. In the briefing, note what happened, the people already known, and the required objectives. You can reopen the story or the briefing later from the case navigation.</value>
+  </data>
+  <data name="library.Room.Title" xml:space="preserve">
+    <value>Enter the Investigation Room</value>
+  </data>
+  <data name="library.Room.Body" xml:space="preserve">
+    <value>The room gives you shortcuts to the scene, map, evidence, and other tools. The progress summary shows what you have already explored or collected. Open an objective if you need to decide what to do next.</value>
+  </data>
+  <data name="library.Practice" xml:space="preserve">
+    <value>Open an Easy case and write down one question the briefing leaves open.</value>
+  </data>
+  <data name="scenes.Title" xml:space="preserve">
+    <value>Explore the scene and map</value>
+  </data>
+  <data name="scenes.Intro" xml:space="preserve">
+    <value>A location can contain visible observations, collectible evidence, or a lead that opens another room. Start with the locations you can already visit.</value>
+  </data>
+  <data name="scenes.Alt" xml:space="preserve">
+    <value>An empty museum display case and a folded paper on the floor nearby.</value>
+  </data>
+  <data name="scenes.Navigate.Title" xml:space="preserve">
+    <value>Move, zoom, and reset</value>
+  </data>
+  <data name="scenes.Navigate.Body" xml:space="preserve">
+    <value>Drag the scene to look around. Use the wheel or the plus and minus buttons to zoom. On touch, drag with one finger and pinch with two. With the scene focused, use the arrow keys to pan and plus or minus to zoom. Fit shows the whole image again. Reset restores the initial view.</value>
+  </data>
+  <data name="scenes.Discover.Title" xml:space="preserve">
+    <value>Read a marker and collect evidence</value>
+  </data>
+  <data name="scenes.Discover.Body" xml:space="preserve">
+    <value>Select a marker on the image and read the observation. If it has linked evidence, the item is added to your inventory and you can open it in the Evidence Viewer. An observation without an item may still point you in the right direction.</value>
+  </data>
+  <data name="scenes.Map.Title" xml:space="preserve">
+    <value>Use the Case Map</value>
+  </data>
+  <data name="scenes.Map.Body" xml:space="preserve">
+    <value>Use the location controls or the Case Map to see what you have visited, what is available and what is locked. If a location is locked, follow another lead: inspect an item, ask a question or complete the relevant puzzle or objective.</value>
+  </data>
+  <data name="scenes.Practice" xml:space="preserve">
+    <value>Collect one item, open it in the viewer, then check the map for a newly available location.</value>
+  </data>
+  <data name="evidence.Title" xml:space="preserve">
+    <value>Inspect evidence properly</value>
+  </data>
+  <data name="evidence.Intro" xml:space="preserve">
+    <value>Once you collect an item, open it and inspect the details. A detail can unlock a clue or give you the exact reference needed later.</value>
+  </data>
+  <data name="evidence.Alt" xml:space="preserve">
+    <value>An antique magnifier over an archive ticket and a separate reverse view with its seal.</value>
+  </data>
+  <data name="evidence.Pages.Title" xml:space="preserve">
+    <value>Read both sides and every page</value>
+  </data>
+  <data name="evidence.Pages.Body" xml:space="preserve">
+    <value>Choose a discovered item in the inventory. Use the page selectors or Previous and Next to look at both sides or all pages. Rotate if the image is sideways; Fit and Reset help you recover the view.</value>
+  </data>
+  <data name="evidence.Inspect.Title" xml:space="preserve">
+    <value>Focus the detail</value>
+  </data>
+  <data name="evidence.Inspect.Body" xml:space="preserve">
+    <value>Switch to the magnifier if the detail requires it, then select the marked point. Read the detail label and explanation and check the close-up when provided. The detail is recorded as inspected when the required tool is active.</value>
+  </data>
+  <data name="evidence.Tools.Title" xml:space="preserve">
+    <value>Use the tools the item supports</value>
+  </data>
+  <data name="evidence.Tools.Body" xml:space="preserve">
+    <value>Direct View shows the normal image. Flashlight moves a light spot with your pointer or touch. UV reveals authored marks when supported. Buttons that are disabled have no role on this page. Expand gives more space, and Escape exits the expanded view.</value>
+  </data>
+  <data name="evidence.Scanner.Title" xml:space="preserve">
+    <value>Read the transcription</value>
+  </data>
+  <data name="evidence.Scanner.Body" xml:space="preserve">
+    <value>When Scanner (Transcription) is supported, open it to read the case author's transcription of the document. Record the name, time or reference there and use Compare to carry that item into a side-by-side check.</value>
+  </data>
+  <data name="evidence.Practice" xml:space="preserve">
+    <value>Inspect a marked detail, then flip the item and check whether the other side changes your interpretation.</value>
+  </data>
+  <data name="organize.Title" xml:space="preserve">
+    <value>Organize your evidence and notes</value>
+  </data>
+  <data name="organize.Intro" xml:space="preserve">
+    <value>Use the board for relationships between items and the notebook for the questions you still need to answer.</value>
+  </data>
+  <data name="organize.Alt" xml:space="preserve">
+    <value>A museum evidence board with a few photos, notes and threads connecting them.</value>
+  </data>
+  <data name="organize.Arrange.Title" xml:space="preserve">
+    <value>Arrange the cards</value>
+  </data>
+  <data name="organize.Arrange.Body" xml:space="preserve">
+    <value>Open the Evidence Board and mark the clues that matter. Drag a card to move it, or focus the card and move it with the arrow keys. Arrange Cards tidies the layout. Open an item's detail from its card when you need to check what it actually says.</value>
+  </data>
+  <data name="organize.Link.Title" xml:space="preserve">
+    <value>Link related clues</value>
+  </data>
+  <data name="organize.Link.Body" xml:space="preserve">
+    <value>Select two cards, or choose two different clues in the link form. Add a short note explaining the connection. Edit the note or unlink the pair when you learn something that changes the relationship.</value>
+  </data>
+  <data name="organize.Notes.Title" xml:space="preserve">
+    <value>Keep a usable notebook</value>
+  </data>
+  <data name="organize.Notes.Body" xml:space="preserve">
+    <value>In Notebook, pick Observation, Question or Theory, then add a short heading and details and save. Edit notes as your understanding changes. Clearing the notebook removes the notes for this case and leaves the discovered evidence and interviews available.</value>
+  </data>
+  <data name="organize.Practice" xml:space="preserve">
+    <value>Link two clues with a one-line reason. Turn any uncertainty about the link into a notebook question.</value>
+  </data>
+  <data name="interviews.Title" xml:space="preserve">
+    <value>Question people and check the timeline</value>
+  </data>
+  <data name="interviews.Intro" xml:space="preserve">
+    <value>A person's role explains why they matter. Answers and records are what let you check whether their account holds up.</value>
+  </data>
+  <data name="interviews.Alt" xml:space="preserve">
+    <value>An interview record next to an orderly timeline ledger on a desk.</value>
+  </data>
+  <data name="interviews.Profiles.Title" xml:space="preserve">
+    <value>Read the profiles and relationships</value>
+  </data>
+  <data name="interviews.Profiles.Body" xml:space="preserve">
+    <value>Open Suspects &amp; Relationships. Read each character's role, background, and known connections. A connection may become visible after a finding. Use the profile's interview link to reach that character.</value>
+  </data>
+  <data name="interviews.Ask.Title" xml:space="preserve">
+    <value>Ask and read the transcript</value>
+  </data>
+  <data name="interviews.Ask.Body" xml:space="preserve">
+    <value>In Interrogation, select a character and use Ask on an available question. Read the reply in the transcript. When a question is locked, revisit the scene or inspect more evidence and come back after the relevant clue is unlocked.</value>
+  </data>
+  <data name="interviews.Timeline.Title" xml:space="preserve">
+    <value>Check when the event happened</value>
+  </data>
+  <data name="interviews.Timeline.Body" xml:space="preserve">
+    <value>Select an event in Timeline and read its time and detail. Open related evidence or a recorded statement when the event includes one. Check the order of events before treating a mismatch as a contradiction.</value>
+  </data>
+  <data name="interviews.Practice" xml:space="preserve">
+    <value>Ask a question with a specific factual answer and look for a record that can confirm or challenge it.</value>
+  </data>
+  <data name="connections.Title" xml:space="preserve">
+    <value>Compare clues and detect contradictions</value>
+  </data>
+  <data name="connections.Intro" xml:space="preserve">
+    <value>Comparison examines two pieces of evidence. Contradictions pairs a recorded reply with evidence that can put it in doubt.</value>
+  </data>
+  <data name="connections.Alt" xml:space="preserve">
+    <value>Two separate archive photos of physical marks set beside a ruler for comparison.</value>
+  </data>
+  <data name="connections.Compare.Title" xml:space="preserve">
+    <value>Compare two distinct clues</value>
+  </data>
+  <data name="connections.Compare.Body" xml:space="preserve">
+    <value>In Evidence Comparison, choose two different discovered items and select Compare Pair. Inspect the images and read any recorded details on each side. A documented match adds a finding; an unrecognized pair can still help you review the items.</value>
+  </data>
+  <data name="connections.Contradictions.Title" xml:space="preserve">
+    <value>Pair a reply with the right detail</value>
+  </data>
+  <data name="connections.Contradictions.Body" xml:space="preserve">
+    <value>Select a question you have already asked, the discovered clue that challenges the answer, and the inspected detail if the rule requires it. Check the contradiction. If a detail does not appear, inspect it with the correct tool first.</value>
+  </data>
+  <data name="connections.Follow.Title" xml:space="preserve">
+    <value>Follow the result</value>
+  </data>
+  <data name="connections.Follow.Body" xml:space="preserve">
+    <value>Read the explanation of a confirmed link or contradiction. It may open another question, item or location. If validation does not confirm the pairing, check the date or detail and try a better-supported pair.</value>
+  </data>
+  <data name="connections.Practice" xml:space="preserve">
+    <value>Look for a shared reference on two records, then ask whether that reference also challenges a recorded statement.</value>
+  </data>
+  <data name="puzzles.Title" xml:space="preserve">
+    <value>Work through puzzles, hints and objectives</value>
+  </data>
+  <data name="puzzles.Intro" xml:space="preserve">
+    <value>Use the Objective list to choose what to check next. Some clues require a puzzle to be solved, while other puzzles are optional.</value>
+  </data>
+  <data name="puzzles.Alt" xml:space="preserve">
+    <value>Brass sorting discs and cards in a wooden archive tray.</value>
+  </data>
+  <data name="puzzles.Answers.Title" xml:space="preserve">
+    <value>Match the requested answer format</value>
+  </data>
+  <data name="puzzles.Answers.Body" xml:space="preserve">
+    <value>In Puzzle Lab, read the prompt and its units. Choose an option, type the requested text or number, or use the move buttons to reorder the options. Select Check Answer. A wrong answer leaves the puzzle open for another try. A locked puzzle needs an earlier finding.</value>
+  </data>
+  <data name="puzzles.Hints.Title" xml:space="preserve">
+    <value>Use a hint when you are stuck</value>
+  </data>
+  <data name="puzzles.Hints.Body" xml:space="preserve">
+    <value>The Hint Center reveals hints gradually, with their cost shown before you disclose them. You may need to reveal an earlier hint or discover another clue first. The total cost can affect the hint component of your deduction score.</value>
+  </data>
+  <data name="puzzles.Objectives.Title" xml:space="preserve">
+    <value>Check required and optional objectives</value>
+  </data>
+  <data name="puzzles.Objectives.Body" xml:space="preserve">
+    <value>In Case Objectives, distinguish the required entries from the optional ones. They update as you explore, inspect, ask, or solve puzzles. If a required entry is still pending, read its title, then go back to the tool it describes.</value>
+  </data>
+  <data name="puzzles.Practice" xml:space="preserve">
+    <value>Choose one pending objective, identify the tool it points to, and return after taking the relevant action.</value>
+  </data>
+  <data name="theories.Title" xml:space="preserve">
+    <value>Build and challenge a working theory</value>
+  </data>
+  <data name="theories.Intro" xml:space="preserve">
+    <value>A theory is an explanation to test before you submit it. Keep the strongest evidence for it and the strongest reason to doubt it together.</value>
+  </data>
+  <data name="theories.Alt" xml:space="preserve">
+    <value>Two differently arranged sets of photographs beside open investigators notebooks.</value>
+  </data>
+  <data name="theories.Build.Title" xml:space="preserve">
+    <value>Save a first explanation</value>
+  </data>
+  <data name="theories.Build.Body" xml:space="preserve">
+    <value>In Theory Builder, give the hypothesis a clear title. Choose a suspect and motive, attach discovered evidence supporting it, and write how that evidence supports your reasoning. Save the hypothesis so you can revisit it.</value>
+  </data>
+  <data name="theories.Challenge.Title" xml:space="preserve">
+    <value>Record evidence against it</value>
+  </data>
+  <data name="theories.Challenge.Body" xml:space="preserve">
+    <value>Add an opposing clue or an unanswered question. Save a different explanation if the same facts still fit more than one theory. Edit or remove a hypothesis as new evidence arrives.</value>
+  </data>
+  <data name="theories.Transfer.Title" xml:space="preserve">
+    <value>Prepare the strongest one</value>
+  </data>
+  <data name="theories.Transfer.Body" xml:space="preserve">
+    <value>Use Prepare for Deduction on the hypothesis you want to take forward. Open Submit Deduction and load the selected theory, then review the suspect, motive and clues before submitting.</value>
+  </data>
+  <data name="theories.Practice" xml:space="preserve">
+    <value>Try to explain a clue in two ways. Keep the version that accounts for more of the confirmed facts.</value>
+  </data>
+  <data name="deduction.Title" xml:space="preserve">
+    <value>Submit, review, and read the ending</value>
+  </data>
+  <data name="deduction.Intro" xml:space="preserve">
+    <value>A successful deduction needs the right suspect and motive and the evidence that directly proves your explanation.</value>
+  </data>
+  <data name="deduction.Alt" xml:space="preserve">
+    <value>An open report with photographs grouped to support a conclusion.</value>
+  </data>
+  <data name="deduction.Accuse.Title" xml:space="preserve">
+    <value>Submit only supporting proof</value>
+  </data>
+  <data name="deduction.Accuse.Body" xml:space="preserve">
+    <value>In Submit Deduction, choose the suspect and motive, then check the discovered items that directly support them. Read your selection before pressing Evaluate Deduction. Unrelated evidence can lower the score and prevent an exact pass.</value>
+  </data>
+  <data name="deduction.Review.Title" xml:space="preserve">
+    <value>Read the evaluation and retry</value>
+  </data>
+  <data name="deduction.Review.Body" xml:space="preserve">
+    <value>Read the score breakdown and feedback for the suspect, motive, evidence, and hint independence. If the deduction is incomplete, return to the clue or interview that needs work and retry. Feedback helps direct your review while the official explanation remains locked.</value>
+  </data>
+  <data name="deduction.Ending.Title" xml:space="preserve">
+    <value>Open reconstruction and debrief</value>
+  </data>
+  <data name="deduction.Ending.Body" xml:space="preserve">
+    <value>Once verified, use the result links to read the illustrated reconstruction in order, then check the debrief for the official explanation, key proof and your investigation metrics. If an older link is locked, return to Submit Deduction and evaluate again to reopen the result.</value>
+  </data>
+  <data name="deduction.Practice" xml:space="preserve">
+    <value>Before submitting, explain what every selected clue proves. Remove an item that only describes the setting or the people.</value>
+  </data>
+  <data name="progress.Title" xml:space="preserve">
+    <value>Resume or reset your progress</value>
+  </data>
+  <data name="progress.Intro" xml:space="preserve">
+    <value>Progress belongs to your account, the case, and its current revision in this browser. The dashboard helps you return to the right file.</value>
+  </data>
+  <data name="progress.Alt" xml:space="preserve">
+    <value>A closed folio on an archive cabinet with a folded report beside it.</value>
+  </data>
+  <data name="progress.Resume.Title" xml:space="preserve">
+    <value>Continue from the dashboard</value>
+  </data>
+  <data name="progress.Resume.Body" xml:space="preserve">
+    <value>Sign in to the same account in the same browser and look for Continue on the dashboard or the case card. The resume link opens the last supported workspace for the current case revision.</value>
+  </data>
+  <data name="progress.Reset.Title" xml:space="preserve">
+    <value>Reset a single investigation</value>
+  </data>
+  <data name="progress.Reset.Body" xml:space="preserve">
+    <value>If you want to start over, go to the Investigation Room and choose Reset Local Progress. Confirm only if you want to clear the discoveries, notes, and other saved progress for this case. Other cases are separate.</value>
+  </data>
+  <data name="progress.Storage.Title" xml:space="preserve">
+    <value>Understand storage and revisions</value>
+  </data>
+  <data name="progress.Storage.Body" xml:space="preserve">
+    <value>Return to the browser profile where you started to find your saved progress. If storage is restricted, follow the on-screen notice about tab-only or temporary progress. If the case revision changes, read the notice before starting the updated case.</value>
+  </data>
+  <data name="progress.Practice" xml:space="preserve">
+    <value>Back in the current case, write a note, refresh, and use Continue to see how returning to that file works.</value>
+  </data>
+</root>

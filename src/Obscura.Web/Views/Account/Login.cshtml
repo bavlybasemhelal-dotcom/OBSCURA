@@ -3,23 +3,33 @@
 @{
     var admin = ViewData["IsAdminLogin"] is true;
     var title = Text[admin ? "AdminLoginTitle" : "LoginTitle"];
+    Layout = "_AuthLayout";
     ViewData["Title"] = title;
+    ViewData["AuthScene"] = admin ? "admin" : "investigator";
+    ViewData["AuthCaption"] = Text[admin ? "AuthAdminCaption" : "AuthLoginCaption"].Value;
 }
-<section class="ob-card auth-card" aria-labelledby="auth-title">
+<header class="auth-card__heading">
     <h1 id="auth-title">@title</h1>
-    <form class="ob-form" asp-controller="Account" asp-action="@(admin ? "AdminLogin" : "Login")"
-          method="post" data-ob-validation>
-        <input asp-for="ReturnUrl" type="hidden" />
-        <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
-        <partial name="_CredentialsFields" model="Model" />
-        <button type="submit" class="ob-button">@Text["SignInAction"]</button>
-    </form>
+    <p>@Text[admin ? "AuthAdminIntro" : "AuthLoginIntro"]</p>
+</header>
+<form class="ob-form" asp-controller="Account" asp-action="@(admin ? "AdminLogin" : "Login")"
+      method="post" data-ob-validation>
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
+    <partial name="_CredentialsFields" model="Model" />
+    <button type="submit" class="ob-button auth-submit">
+        <span class="auth-submit__label">@Text[admin ? "AuthAdminAction" : "SignInAction"]</span>
+        <span class="auth-submit__seal" aria-hidden="true"></span>
+    </button>
+</form>
+<div class="auth-card__links">
     @if (admin)
     {
         <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@Text["BackToPlayerLogin"]</a>
     }
     else
     {
+        <span>@Text["AuthNewInvestigator"]</span>
         <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">@Text["RegisterTitle"]</a>
     }
-</section>
+</div>

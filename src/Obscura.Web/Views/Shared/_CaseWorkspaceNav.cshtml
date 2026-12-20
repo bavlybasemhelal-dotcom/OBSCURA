@@ -1,10 +1,23 @@
 @using Obscura.Web.ViewModels.Cases
 @inject IStringLocalizer<SharedResource> Text
+@inject IStringLocalizer<InvestigatorGuideResource> GuideText
 @{
     var slug = ViewData["CaseSlug"] as string ?? "";
     var current = ViewData["CaseNav"] as string ?? "";
     var storyCount = ViewData["CaseStoryCount"] is int count ? count : 0;
     var links = new CaseWorkspaceLinks(Url, ViewData, slug);
+    var guideChapter = current switch
+    {
+        "scenes" or "map" => "scenes",
+        "evidence" => "evidence",
+        "board" or "notebook" => "organize",
+        "suspects" or "interrogation" or "timeline" => "interviews",
+        "compare" or "contradictions" => "connections",
+        "puzzles" or "hints" or "objectives" => "puzzles",
+        "theories" => "theories",
+        "deduction" => "deduction",
+        _ => "library"
+    };
 }
 @if (links.PlaytestCaseId is Guid playtestCaseId)
 {
@@ -42,6 +55,7 @@
     }
     @if (!links.IsPlaytest)
     {
+        <a asp-controller="InvestigatorDashboard" asp-action="Guide" asp-fragment="@guideChapter">@GuideText["Title"]</a>
         <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
         <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
     }

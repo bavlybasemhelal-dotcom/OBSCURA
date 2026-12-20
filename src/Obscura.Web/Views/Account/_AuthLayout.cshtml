@@ -1,0 +1,17 @@
+@{
+    Layout = "_Layout";
+    var scene = ViewData["AuthScene"] as string;
+    var caption = ViewData["AuthCaption"] as string;
+}
+<section class="auth-shell" aria-labelledby="auth-title">
+    <figure class="auth-art">
+        <img src="@($"~/images/accounts/{scene}.webp")" asp-append-version="true"
+             width="1122" height="1402" alt="" fetchpriority="high" decoding="async" />
+        <figcaption>@caption</figcaption>
+    </figure>
+    <div class="auth-panel">
+        <div class="auth-card">
+            @RenderBody()
+        </div>
+    </div>
+</section>

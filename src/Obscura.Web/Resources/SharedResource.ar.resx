@@ -53,6 +53,16 @@
   <data name="AdminShortcutLabel" xml:space="preserve"><value>دخول مشرف OBSCURA. اضغط مرتين أو استخدم Enter.</value></data>
   <data name="RegisterTitle" xml:space="preserve"><value>أنشئ حسابًا</value></data>
   <data name="SignInAction" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="AuthLoginCaption" xml:space="preserve"><value>الدليل الجاي مستنيك تلاقيه.</value></data>
+  <data name="AuthLoginIntro" xml:space="preserve"><value>سجّل دخولك وافتح مكتبة القضايا أو كمّل تحقيق بدأته.</value></data>
+  <data name="AuthRegisterCaption" xml:space="preserve"><value>هنا بتبدأ أول مهمة ليك.</value></data>
+  <data name="AuthRegisterIntro" xml:space="preserve"><value>أنشئ حساب المحقق عشان تفتح أول ملف قضية.</value></data>
+  <data name="AuthRegisterAction" xml:space="preserve"><value>أنشئ حساب المحقق</value></data>
+  <data name="AuthAdminCaption" xml:space="preserve"><value>وراء كل قضية سجلّ.</value></data>
+  <data name="AuthAdminIntro" xml:space="preserve"><value>استخدم حساب المشرف المُجهّز عشان تدير القضايا والأدلة.</value></data>
+  <data name="AuthAdminAction" xml:space="preserve"><value>ادخل استوديو القضايا</value></data>
+  <data name="AuthNewInvestigator" xml:space="preserve"><value>أول مرة هنا؟</value></data>
+  <data name="AuthHaveAccount" xml:space="preserve"><value>عندك حساب بالفعل؟</value></data>
   <data name="LogoutAction" xml:space="preserve"><value>تسجيل الخروج</value></data>
   <data name="LoginFailed" xml:space="preserve"><value>تعذّر تسجيل الدخول. راجع البيانات وحاول مرة أخرى.</value></data>
   <data name="AccountAlreadyExists" xml:space="preserve"><value>البريد الإلكتروني مسجّل بالفعل.</value></data>
@@ -66,19 +76,15 @@
   <data name="InvestigatorWelcome" xml:space="preserve"><value>أنت مسجّل دخولك كمحقق.</value></data>
   <data name="CheckAdminAccess" xml:space="preserve"><value>تحقّق من صلاحية المشرف</value></data>
   <data name="AdminAccessConfirmed" xml:space="preserve"><value>تم التحقّق من صلاحية المشرف.</value></data>
-  <data name="LandingEyebrow" xml:space="preserve"><value>ملف القضية</value></data>
-  <data name="LandingDescription" xml:space="preserve"><value>استكشف المكان، وتتبّع الأدلة، وراجع كل رواية قبل ما تقرر إيه اللي حصل.</value></data>
   <data name="IntroTitle" xml:space="preserve"><value>المقدمة</value></data>
-  <data name="IntroStart" xml:space="preserve"><value>ابدأ المقدمة</value></data>
-  <data name="IntroReplay" xml:space="preserve"><value>أعد المقدمة</value></data>
   <data name="IntroBack" xml:space="preserve"><value>السابق</value></data>
   <data name="IntroNext" xml:space="preserve"><value>التالي</value></data>
-  <data name="IntroSkip" xml:space="preserve"><value>تخطَّ المقدمة</value></data>
-  <data name="IntroFinish" xml:space="preserve"><value>أنهِ المقدمة</value></data>
+  <data name="IntroSkip" xml:space="preserve"><value>تخطّي</value></data>
+  <data name="IntroSkipLabel" xml:space="preserve"><value>تخطَّ المقدمة</value></data>
   <data name="IntroProgress" xml:space="preserve"><value>الفصل {0} من {1}</value></data>
   <data name="IntroWelcomeTitle" xml:space="preserve"><value>أهلًا بك، أيها المحقق.</value></data>
   <data name="IntroWelcomeDescription" xml:space="preserve"><value>كل قضية بتبدأ بسؤال. خُد وقتك في استكشاف المكان وحدّد إيه اللي يستحق نظرة أقرب.</value></data>
-  <data name="IntroWelcomeAlt" xml:space="preserve"><value>مكتب أرشيف يضيئه مصباح قراءة نحاسي.</value></data>
+  <data name="IntroWelcomeAlt" xml:space="preserve"><value>ضوء ذهبي ينساب من باب أرشيف موارب.</value></data>
   <data name="IntroCluesTitle" xml:space="preserve"><value>كل دليل بيحكي حكاية.</value></data>
   <data name="IntroCluesDescription" xml:space="preserve"><value>دقّق في التفاصيل واحتفظ باللي ممكن يفيدك. ملاحظة صغيرة ممكن تغيّر اتجاه التحقيق كله.</value></data>
   <data name="IntroCluesAlt" xml:space="preserve"><value>عدسة مكبّرة فوق بطاقة أرشيف وصورة.</value></data>
@@ -87,18 +93,31 @@
   <data name="IntroAccountsAlt" xml:space="preserve"><value>كرسيان متقابلان على جانبي طاولة مقابلة خالية.</value></data>
   <data name="IntroTruthTitle" xml:space="preserve"><value>اكشف الحقيقة.</value></data>
   <data name="IntroTruthDescription" xml:space="preserve"><value>اجمع الوقائع واختار التفسير اللي الأدلة بتدعمه. قوة استنتاجك جاية من قوة أدلتك.</value></data>
-  <data name="IntroTruthAlt" xml:space="preserve"><value>صور وبطاقات أرشيف مرتبة في شعاع ضوء الصباح.</value></data>
+  <data name="IntroTruthAlt" xml:space="preserve"><value>ضوء الصباح يقع على وثيقة عاجية داخل درج أرشيف مفتوح.</value></data>
   <data name="EntryImageLoading" xml:space="preserve"><value>جارٍ تحميل المشهد</value></data>
   <data name="EntryImageUnavailable" xml:space="preserve"><value>تعذّر تحميل صورة المشهد.</value></data>
   <data name="HowToPlayTitle" xml:space="preserve"><value>طريقة اللعب</value></data>
-  <data name="GuideSceneTitle" xml:space="preserve"><value>استكشف المكان</value></data>
-  <data name="GuideSceneDescription" xml:space="preserve"><value>حرّك المشهد عشان تشوف أماكن مختلفة، وقرّب الصورة لفحص التفاصيل. افتح النقاط المعلّمة لقراءة الملاحظات.</value></data>
-  <data name="GuideEvidenceTitle" xml:space="preserve"><value>اجمع الأدلة</value></data>
-  <data name="GuideEvidenceDescription" xml:space="preserve"><value>اجمع الأدلة المرتبطة بالقضية وافحص تفاصيلها. خليك متابع كل دليل بيدعم إيه.</value></data>
-  <data name="GuideInterviewsTitle" xml:space="preserve"><value>قارن الروايات</value></data>
-  <data name="GuideInterviewsDescription" xml:space="preserve"><value>اقرأ المقابلات وقارن كل رواية بالأدلة وتسلسل الأحداث. دوّر على التفاصيل اللي بتتعارض.</value></data>
+  <data name="GuideIntro" xml:space="preserve"><value>ادخل مسرح القضية، تتبّع الأدلة، واكتشف إيه اللي حصل. أربع خطوات تاخدك من أول معاينة لحد استنتاجك الأول.</value></data>
+  <data name="GuideStepsAction" xml:space="preserve"><value>شوف خطوات التحقيق</value></data>
+  <data name="GuideSceneTitle" xml:space="preserve"><value>ابدأ من مسرح القضية</value></data>
+  <data name="GuideSceneDescription" xml:space="preserve"><value>اقرأ ملف القضية عشان تعرف إيه اللي محتاج تفسّره. بعدها افتح مستكشف مسرح الجريمة، وحرّك الصورة وقرّبها لما تلاحظ حاجة ملفتة.</value></data>
+  <data name="GuideSceneTip" xml:space="preserve"><value>اضغط على العلامات عشان تقرأ الملاحظات وتجمع الأدلة اللي تلاقيها.</value></data>
+  <data name="GuideSceneAlt" xml:space="preserve"><value>صندوق عرض خالي في قاعة متحف وبطاقة ورقية على الأرض.</value></data>
+  <data name="GuideEvidenceTitle" xml:space="preserve"><value>افحص الدليل عن قرب</value></data>
+  <data name="GuideEvidenceDescription" xml:space="preserve"><value>افتح الدليل في العارض. قلّب بين وشّه وضهره أو صفحاته لما تكون متاحة، واستخدم المكبّر لفحص التفاصيل المعلّمة.</value></data>
+  <data name="GuideEvidenceTip" xml:space="preserve"><value>اربط الأدلة اللي ليها علاقة ببعض على لوحة الأدلة، أو سجّل ملاحظة مهمة في دفتر المحقق.</value></data>
+  <data name="GuideEvidenceAlt" xml:space="preserve"><value>عدسة مكبّرة والوجهان الأمامي والخلفي لتذكرة ورقية معروضة للفحص.</value></data>
+  <data name="GuideInterviewsTitle" xml:space="preserve"><value>اختبر كل رواية</value></data>
+  <data name="GuideInterviewsDescription" xml:space="preserve"><value>اطرح الأسئلة المتاحة في غرفة الاستجواب واقرأ الإجابات. قارن كلام الشخصيات بالأدلة اللي جمعتها والخط الزمني.</value></data>
+  <data name="GuideInterviewsTip" xml:space="preserve"><value>لو فيه حاجة مش راكبة، اختار الإفادة والدليل المرتبط بيها في كاشف التناقضات.</value></data>
+  <data name="GuideInterviewsAlt" xml:space="preserve"><value>سجلان ورقيان مختلفان موضوعان جنب بعض للمقارنة.</value></data>
   <data name="GuideDeductionTitle" xml:space="preserve"><value>قدّم استنتاجك</value></data>
-  <data name="GuideDeductionDescription" xml:space="preserve"><value>اختار المشتبه به والدافع، وبعدها حدّد الأدلة اللي بتدعم تفسيرك. الاستنتاج الصحيح يكشف النهاية.</value></data>
+  <data name="GuideDeductionDescription" xml:space="preserve"><value>اختار المشتبه به والدافع، وحدّد الأدلة اللي بتدعم تفسيرك بشكل مباشر.</value></data>
+  <data name="GuideDeductionTip" xml:space="preserve"><value>راجع نتيجة التقييم وعدّل استنتاجك لو محتاج. الحل الصحيح يفتح إعادة بناء الأحداث والتقرير الختامي.</value></data>
+  <data name="GuideDeductionAlt" xml:space="preserve"><value>تقرير مفتوح عليه مجموعة صور لأدلة بتدعم استنتاج واحد.</value></data>
+  <data name="GuideStartTitle" xml:space="preserve"><value>قضيتك الأولى مستنياك.</value></data>
+  <data name="GuideStartDescription" xml:space="preserve"><value>سجّل دخولك، افتح ملف من مكتبة القضايا، وشوف أول دليل هيودّيك لفين.</value></data>
+  <data name="GuideStartAction" xml:space="preserve"><value>سجّل دخولك وابدأ التحقيق</value></data>
   <data name="AdminCasesLink" xml:space="preserve"><value>القضايا</value></data>
   <data name="AdminCategoriesLink" xml:space="preserve"><value>التصنيفات</value></data>
   <data name="AdminNewCase" xml:space="preserve"><value>قضية جديدة</value></data>

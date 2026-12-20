@@ -10,6 +10,9 @@ namespace Obscura.Web.Controllers;
 [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class InvestigatorDashboardController(InvestigatorCaseReader reader) : Controller
 {
+    [HttpGet("/Investigator/Guide")]
+    public IActionResult Guide() => View();
+
     [HttpGet("/Investigator")]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {

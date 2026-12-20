@@ -1,20 +1,51 @@
 @inject IStringLocalizer<SharedResource> Text
 @{
     ViewData["Title"] = Text["HowToPlayTitle"];
-    var steps = new[] { "Scene", "Evidence", "Interviews", "Deduction" };
+    ViewData["FieldGuide"] = true;
+    var steps = new (string Key, string Image)[]
+    {
+        ("Scene", "scene.webp"),
+        ("Evidence", "evidence.webp"),
+        ("Interviews", "interviews.webp"),
+        ("Deduction", "deduction.webp")
+    };
 }
 <section class="entry-guide" aria-labelledby="guide-title">
-    <header class="entry-guide__header">
-        <h1 id="guide-title">@Text["HowToPlayTitle"]</h1>
-        <a class="ob-button ob-button--secondary" asp-action="Onboarding">@Text["IntroReplay"]</a>
+    <header class="guide-hero">
+        <img class="guide-hero__image" src="~/images/how-to-play/hero.webp" asp-append-version="true"
+             width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+        <div class="guide-hero__copy">
+            <h1 id="guide-title">@Text["HowToPlayTitle"]</h1>
+            <p>@Text["GuideIntro"]</p>
+            <a class="guide-hero__jump" href="#guide-steps">@Text["GuideStepsAction"]<span class="guide-arrow" aria-hidden="true"></span></a>
+        </div>
     </header>
-    <ol class="entry-guide__steps">
-        @foreach (var step in steps)
+
+    <ol class="entry-guide__steps" id="guide-steps" role="list" tabindex="-1">
+        @for (var index = 0; index < steps.Length; index++)
         {
-            <li class="ob-card">
-                <h2>@Text["Guide" + step + "Title"]</h2>
-                <p>@Text["Guide" + step + "Description"]</p>
+            var step = steps[index];
+            var prefix = "Guide" + step.Key;
+            <li class="guide-step">
+                <div class="guide-step__copy">
+                    <span class="guide-step__number" aria-hidden="true">@((index + 1).ToString("00"))</span>
+                    <h2>@Text[prefix + "Title"]</h2>
+                    <p>@Text[prefix + "Description"]</p>
+                    <p class="guide-step__tip">@Text[prefix + "Tip"]</p>
+                </div>
+                <img class="guide-step__image" src="@($"~/images/how-to-play/{step.Image}")" asp-append-version="true"
+                     width="1448" height="1086" alt="@Text[prefix + "Alt"]" loading="lazy" decoding="async" />
             </li>
         }
     </ol>
+
+    <section class="guide-start" aria-labelledby="guide-start-title">
+        <div>
+            <h2 id="guide-start-title">@Text["GuideStartTitle"]</h2>
+            <p>@Text["GuideStartDescription"]</p>
+        </div>
+        <a class="ob-button guide-start__button" asp-controller="Account" asp-action="Login">
+            @Text["GuideStartAction"]<span class="guide-arrow" aria-hidden="true"></span>
+        </a>
+    </section>
 </section>

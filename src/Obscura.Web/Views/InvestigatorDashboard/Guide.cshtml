@@ -1,0 +1,119 @@
+@inject IStringLocalizer<InvestigatorGuideResource> GuideText
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = GuideText["Title"];
+    ViewData["InvestigatorGuide"] = true;
+    ViewData["InvestigatorNav"] = "guide";
+    var workflow = new (string Tag, string Chapter, string Label)[]
+    {
+        ("look", "scenes", "EngineNavScenes"),
+        ("inspect", "evidence", "EngineNavEvidence"),
+        ("connect", "connections", "AdvNavCompare"),
+        ("submit", "deduction", "ResNavDeduction")
+    };
+    var chapters = new (string Id, string Image, string[] Topics)[]
+    {
+        ("library", "investigator-guide/library.webp", ["Choose", "Briefing", "Room"]),
+        ("scenes", "how-to-play/scene.webp", ["Navigate", "Discover", "Map"]),
+        ("evidence", "how-to-play/evidence.webp", ["Pages", "Inspect", "Tools", "Scanner"]),
+        ("organize", "investigator-guide/board.webp", ["Arrange", "Link", "Notes"]),
+        ("interviews", "how-to-play/interviews.webp", ["Profiles", "Ask", "Timeline"]),
+        ("connections", "investigator-guide/comparison.webp", ["Compare", "Contradictions", "Follow"]),
+        ("puzzles", "investigator-guide/lab.webp", ["Answers", "Hints", "Objectives"]),
+        ("theories", "investigator-guide/theories.webp", ["Build", "Challenge", "Transfer"]),
+        ("deduction", "how-to-play/deduction.webp", ["Accuse", "Review", "Ending"]),
+        ("progress", "investigator-guide/ledger.webp", ["Resume", "Reset", "Storage"])
+    };
+}
+<div class="field-guide" id="guide-top" data-ob-field-guide>
+    <div class="field-guide__workspace">
+        <partial name="_InvestigatorWorkspaceNav" />
+    </div>
+    <header class="field-guide__hero">
+        <img class="field-guide__hero-image" src="~/images/investigator-guide/hero.webp" asp-append-version="true"
+             width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+        <div class="field-guide__hero-copy">
+            <h1>@GuideText["Title"]</h1>
+            <p>@GuideText["Intro"]</p>
+            <div class="ob-actions">
+                <a class="ob-button field-guide__button" href="#guide-index">@GuideText["Browse"]</a>
+                <a class="ob-button ob-button--secondary field-guide__button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="field-route" aria-labelledby="guide-route-title">
+        <h2 id="guide-route-title">@GuideText["WorkflowTitle"]</h2>
+        <ol role="list">
+            @for (var i = 0; i < workflow.Length; i++)
+            {
+                var step = workflow[i];
+                <li>
+                    <a href="@($"#{step.Chapter}")">
+                        <span class="field-guide__number" aria-hidden="true">@((i + 1).ToString("00"))</span>
+                        <strong>@GuideText[$"workflow.{step.Tag}"]</strong>
+                        <span>@Text[step.Label]</span>
+                    </a>
+                </li>
+            }
+        </ol>
+    </section>
+
+    <div class="field-guide__layout">
+        <nav class="field-guide__index" id="guide-index" aria-labelledby="guide-index-title" tabindex="-1">
+            <h2 id="guide-index-title">@GuideText["Index"]</h2>
+            <ol class="field-guide__index-links" role="list">
+                @for (var i = 0; i < chapters.Length; i++)
+                {
+                    var item = chapters[i];
+                    <li>
+                        <a href="@($"#{item.Id}")" data-ob-guide-link>
+                            <span class="field-guide__number" aria-hidden="true">@((i + 1).ToString("00"))</span>
+                            <span>@GuideText[$"{item.Id}.Title"]</span>
+                        </a>
+                    </li>
+                }
+            </ol>
+        </nav>
+
+        <div class="field-guide__chapters">
+            @for (var i = 0; i < chapters.Length; i++)
+            {
+                var chapter = chapters[i];
+                <article class="field-chapter" id="@chapter.Id" aria-labelledby="@($"{chapter.Id}-title")" tabindex="-1" data-ob-guide-chapter>
+                    <div class="field-chapter__feature">
+                        <img class="field-chapter__image" src="@($"~/images/{chapter.Image}")" asp-append-version="true"
+                             width="1448" height="1086" loading="lazy" decoding="async" alt="@GuideText[$"{chapter.Id}.Alt"]" />
+                        <div class="field-chapter__intro">
+                            <span class="field-guide__number" aria-hidden="true">@((i + 1).ToString("00"))</span>
+                            <h2 id="@($"{chapter.Id}-title")">@GuideText[$"{chapter.Id}.Title"]</h2>
+                            <p>@GuideText[$"{chapter.Id}.Intro"]</p>
+                        </div>
+                    </div>
+                    <dl class="field-chapter__instructions">
+                        @foreach (var topic in chapter.Topics)
+                        {
+                            <div>
+                                <dt>@GuideText[$"{chapter.Id}.{topic}.Title"]</dt>
+                                <dd>@GuideText[$"{chapter.Id}.{topic}.Body"]</dd>
+                            </div>
+                        }
+                    </dl>
+                    <p class="field-chapter__practice"><strong>@GuideText["Practice"]</strong> @GuideText[$"{chapter.Id}.Practice"]</p>
+                    <a class="field-chapter__index-link" href="#guide-index">@GuideText["BackToIndex"]</a>
+                </article>
+            }
+
+            <section class="field-guide__finish" aria-labelledby="guide-finish-title">
+                <div>
+                    <h2 id="guide-finish-title">@GuideText["Finish"]</h2>
+                    <p>@GuideText["FinishDescription"]</p>
+                </div>
+                <div class="ob-actions">
+                    <a class="ob-button field-guide__button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+                    <a class="ob-button ob-button--secondary field-guide__button" href="#guide-index">@GuideText["BackToIndex"]</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>دليل المحقق</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>دليل عملي لكل أداة هتستخدمها في القضية، من اختيار الملف لقراءة التقرير الختامي. اختار الفصل اللي محتاجه وارجع لقضيتك لما تخلص.</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>شوف فصول الدليل</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>فصول الدليل</value>
+  </data>
+  <data name="Practice" xml:space="preserve">
+    <value>جرّبها.</value>
+  </data>
+  <data name="Finish" xml:space="preserve">
+    <value>جاهز تفتح قضية؟</value>
+  </data>
+  <data name="FinishDescription" xml:space="preserve">
+    <value>اختار ملف من مكتبة القضايا. تقدر ترجع للفصل المناسب من قائمة التنقّل داخل القضية في أي وقت.</value>
+  </data>
+  <data name="BackToIndex" xml:space="preserve">
+    <value>ارجع لفهرس الفصول</value>
+  </data>
+  <data name="WorkflowTitle" xml:space="preserve"><value>من أول خيط لحد الاستنتاج</value></data>
+  <data name="workflow.look" xml:space="preserve"><value>دَوّر على تفصيلة تستحق الفحص</value></data>
+  <data name="workflow.inspect" xml:space="preserve"><value>افحص التفاصيل الصغيرة</value></data>
+  <data name="workflow.connect" xml:space="preserve"><value>اتأكد منها بدليل تاني</value></data>
+  <data name="workflow.submit" xml:space="preserve"><value>قدّم استنتاجك بالأدلة</value></data>
+  <data name="library.Title" xml:space="preserve">
+    <value>افتح أول قضية</value>
+  </data>
+  <data name="library.Intro" xml:space="preserve">
+    <value>مكتبة القضايا هي نقطة البداية. القصة بتعرّفك باللي حصل لحد دلوقتي، والملف التمهيدي يحدد أول خيط تشتغل عليه.</value>
+  </data>
+  <data name="library.Alt" xml:space="preserve">
+    <value>ثلاث ملفات أرشيف بألوان مختلفة على سطح مكتب السجلات.</value>
+  </data>
+  <data name="library.Choose.Title" xml:space="preserve">
+    <value>اختار ملف</value>
+  </data>
+  <data name="library.Choose.Body" xml:space="preserve">
+    <value>من لوحة المحقق افتح مكتبة القضايا. ابحث باسم القضية أو رمزها، أو صفّي بالتصنيف والصعوبة. اختيار «سهل» مناسب لو عايز تبدأ بتحقيق أصغر وإنت بتتعلّم الأدوات.</value>
+  </data>
+  <data name="library.Briefing.Title" xml:space="preserve">
+    <value>اقرأ القصة والإحاطة</value>
+  </data>
+  <data name="library.Briefing.Body" xml:space="preserve">
+    <value>افتح الملف واقرأ فصول القصة بالترتيب. في الإحاطة ركّز على اللي حصل، مين الأشخاص المعروفين، وإيه الأهداف المطلوبة. تقدر تعيد قراءة القصة أو الإحاطة من قائمة القضية.</value>
+  </data>
+  <data name="library.Room.Title" xml:space="preserve">
+    <value>ادخل غرفة التحقيق</value>
+  </data>
+  <data name="library.Room.Body" xml:space="preserve">
+    <value>غرفة التحقيق فيها اختصارات للمشهد والخريطة والأدلة وباقي الأدوات. ملخص التقدم بيبيّن اللي زرته واللي جمعته. ارجع للأهداف لو محتار تبدأ بإيه.</value>
+  </data>
+  <data name="library.Practice" xml:space="preserve">
+    <value>افتح قضية سهلة واكتب سؤالًا واحدًا الإحاطة لسه ما جاوبتش عليه.</value>
+  </data>
+  <data name="scenes.Title" xml:space="preserve">
+    <value>استكشف المشهد والخريطة</value>
+  </data>
+  <data name="scenes.Intro" xml:space="preserve">
+    <value>المكان ممكن تلاقي فيه ملاحظة، أو دليل تجمعه، أو خيط يفتح مكان تاني. ابدأ بالأماكن المتاحة دلوقتي.</value>
+  </data>
+  <data name="scenes.Alt" xml:space="preserve">
+    <value>صندوق عرض متحف خالي وورقة مطوية على الأرض قريب منه.</value>
+  </data>
+  <data name="scenes.Navigate.Title" xml:space="preserve">
+    <value>حرّك الصورة وقرّبها</value>
+  </data>
+  <data name="scenes.Navigate.Body" xml:space="preserve">
+    <value>اسحب المشهد عشان تشوف أجزاؤه، وقرّب بالعجلة أو أزرار الزائد والناقص. على اللمس اسحب بإصبع وقرّب بإصبعين. لما التركيز يبقى على المشهد، الأسهم بتحرّكه والزائد والناقص بيغيّروا التقريب. «ملاءمة» ترجع الصورة كاملة، و«إعادة العرض» ترجع الوضع الأول.</value>
+  </data>
+  <data name="scenes.Discover.Title" xml:space="preserve">
+    <value>افتح علامة واجمع الدليل</value>
+  </data>
+  <data name="scenes.Discover.Body" xml:space="preserve">
+    <value>اختار علامة على الصورة واقرأ الملاحظة. لو العلامة مرتبطة بدليل، الدليل بيتضاف لمخزونك وتقدر تفتحه في عارض الأدلة. الملاحظة ممكن تفيدك حتى لو ما أضافتش دليل.</value>
+  </data>
+  <data name="scenes.Map.Title" xml:space="preserve">
+    <value>استخدم خريطة القضية</value>
+  </data>
+  <data name="scenes.Map.Body" xml:space="preserve">
+    <value>من أزرار الأماكن أو خريطة القضية شوف اللي زرته، واللي متاح، واللي لسه مقفول. لو مكان مقفول، كمّل خيط تاني: افحص دليل، اطرح سؤال، أو حل اللغز أو الهدف المرتبط.</value>
+  </data>
+  <data name="scenes.Practice" xml:space="preserve">
+    <value>اجمع دليل وافتحه في العارض، وبعدها راجع الخريطة وشوف لو ظهر مكان جديد.</value>
+  </data>
+  <data name="evidence.Title" xml:space="preserve">
+    <value>افحص الأدلة بالتفصيل</value>
+  </data>
+  <data name="evidence.Intro" xml:space="preserve">
+    <value>بعد ما تجمع دليل، افتحه وافحص تفاصيله. تفصيلة صغيرة ممكن تفتح خيط جديد أو تديك المرجع المطلوب في خطوة تانية.</value>
+  </data>
+  <data name="evidence.Alt" xml:space="preserve">
+    <value>عدسة فوق تذكرة أرشيف وصورة منفصلة لضهرها وعليه ختم.</value>
+  </data>
+  <data name="evidence.Pages.Title" xml:space="preserve">
+    <value>راجع الوش والضهر والصفحات</value>
+  </data>
+  <data name="evidence.Pages.Body" xml:space="preserve">
+    <value>اختار دليل مكتشف من المخزون. استخدم أزرار الصفحات أو السابق والتالي عشان تراجع الوش والضهر أو كل الصفحات. دوّر الصورة لو جاية بالعرض، واستخدم الملاءمة وإعادة العرض عشان ترجع للعرض الطبيعي.</value>
+  </data>
+  <data name="evidence.Inspect.Title" xml:space="preserve">
+    <value>ركّز على التفصيلة</value>
+  </data>
+  <data name="evidence.Inspect.Body" xml:space="preserve">
+    <value>شغّل المكبّر لو التفصيلة بتحتاجه، وبعدها اضغط على علامتها. اقرأ اسم التفصيلة وشرحها وشوف لقطة التقريب لو متاحة. التفصيلة بتتسجّل كمفحوصة لما تكون الأداة المطلوبة مفعّلة.</value>
+  </data>
+  <data name="evidence.Tools.Title" xml:space="preserve">
+    <value>استخدم أدوات الدليل المتاحة</value>
+  </data>
+  <data name="evidence.Tools.Body" xml:space="preserve">
+    <value>العرض المباشر بيوريك الصورة العادية. الكشاف بيحرّك بقعة النور مع المؤشر أو اللمس. UV بيظهّر العلامات اللي اتعملت للدليل لو مدعوم. الأزرار المعطّلة مش مطلوبة للصفحة الحالية. «توسيع» يديك مساحة أكبر، وEsc يرجّعك.</value>
+  </data>
+  <data name="evidence.Scanner.Title" xml:space="preserve">
+    <value>اقرأ التفريغ النصّي</value>
+  </data>
+  <data name="evidence.Scanner.Body" xml:space="preserve">
+    <value>لو الماسح متاح، افتحه لقراءة التفريغ اللي كتبه مؤلف القضية للوثيقة. سجّل الاسم أو الوقت أو المرجع اللي يهمك، واستخدم «قارن الأدلة» عشان تنقل الدليل للمقارنة جنب دليل تاني.</value>
+  </data>
+  <data name="evidence.Practice" xml:space="preserve">
+    <value>افحص تفصيلة معلّمة، وبعدها اقلب الدليل وشوف هل الضهر غيّر فهمك ولا لأ.</value>
+  </data>
+  <data name="organize.Title" xml:space="preserve">
+    <value>رتّب الأدلة والملاحظات</value>
+  </data>
+  <data name="organize.Intro" xml:space="preserve">
+    <value>استخدم اللوحة للعلاقات بين الأدلة، والدفتر للأسئلة والملاحظات اللي لسه محتاج تتابعها.</value>
+  </data>
+  <data name="organize.Alt" xml:space="preserve">
+    <value>لوحة أدلة عليها صور وملاحظات وخيوط بتربطها.</value>
+  </data>
+  <data name="organize.Arrange.Title" xml:space="preserve">
+    <value>رتّب البطاقات</value>
+  </data>
+  <data name="organize.Arrange.Body" xml:space="preserve">
+    <value>افتح لوحة الأدلة وعلّم المهم منها. اسحب البطاقة لتحريكها، أو ركّز عليها وحرّكها بالأسهم. زر ترتيب البطاقات ينظّم العرض. افتح التفصيلة من البطاقة لو عايز تتأكد من اللي مكتوب فيها.</value>
+  </data>
+  <data name="organize.Link.Title" xml:space="preserve">
+    <value>اربط الأدلة المرتبطة</value>
+  </data>
+  <data name="organize.Link.Body" xml:space="preserve">
+    <value>اختار بطاقتين، أو حدّد دليلين مختلفين في نموذج الربط. اكتب ملاحظة قصيرة بتشرح العلاقة. عدّل الملاحظة أو فك الربط لو ظهر دليل يغيّر فهمك للعلاقة.</value>
+  </data>
+  <data name="organize.Notes.Title" xml:space="preserve">
+    <value>خلّي دفترك منظم</value>
+  </data>
+  <data name="organize.Notes.Body" xml:space="preserve">
+    <value>في دفتر المحقق اختار «ملاحظة» أو «سؤال» أو «فرضية»، واكتب عنوان قصير وتفاصيل واحفظها. عدّل الملاحظات مع تغيّر فهمك. مسح الدفتر يشيل ملاحظات القضية الحالية وتفضل الأدلة المكتشفة والإفادات متاحة.</value>
+  </data>
+  <data name="organize.Practice" xml:space="preserve">
+    <value>اربط دليلين واكتب سبب في سطر. لو فيه حاجة مش مؤكدة في الربط، حوّلها لسؤال في الدفتر.</value>
+  </data>
+  <data name="interviews.Title" xml:space="preserve">
+    <value>استجوب الشخصيات وراجع الخط الزمني</value>
+  </data>
+  <data name="interviews.Intro" xml:space="preserve">
+    <value>دور الشخصية يوضح علاقتها بالقضية. الإفادات والسجلات هي اللي تخلّيك تقدر تراجع هل روايتها منطقية.</value>
+  </data>
+  <data name="interviews.Alt" xml:space="preserve">
+    <value>محضر مقابلة جنب سجل مرتب للأحداث على المكتب.</value>
+  </data>
+  <data name="interviews.Profiles.Title" xml:space="preserve">
+    <value>راجع الشخصيات والعلاقات</value>
+  </data>
+  <data name="interviews.Profiles.Body" xml:space="preserve">
+    <value>افتح «المشتبه بهم والعلاقات» واقرأ دور كل شخصية وخلفيتها وعلاقاتها المعروفة. ممكن علاقة تظهر بعد اكتشاف خيط. افتح رابط الاستجواب من ملف الشخصية عشان تروح لأسئلتها.</value>
+  </data>
+  <data name="interviews.Ask.Title" xml:space="preserve">
+    <value>اطرح سؤال واقرأ المحضر</value>
+  </data>
+  <data name="interviews.Ask.Body" xml:space="preserve">
+    <value>في الاستجواب اختار الشخصية واضغط «اطرح السؤال» عند سؤال متاح. اقرأ الرد في المحضر. السؤال المقفول ممكن يحتاج فحص دليل أو اكتشاف جديد، فارجعله بعد ما تتابع الخيط المرتبط.</value>
+  </data>
+  <data name="interviews.Timeline.Title" xml:space="preserve">
+    <value>اتأكد الحدث حصل إمتى</value>
+  </data>
+  <data name="interviews.Timeline.Body" xml:space="preserve">
+    <value>اختار حدث في الخط الزمني واقرأ وقته وتفاصيله. افتح الدليل أو الإفادة المسجلة لو الحدث مرتبط بيهم. راجع ترتيب الأحداث قبل ما تعتبر الاختلاف تناقض.</value>
+  </data>
+  <data name="interviews.Practice" xml:space="preserve">
+    <value>اطرح سؤال إجابته فيها معلومة محددة، ودوّر على سجل يأكدها أو يعارضها.</value>
+  </data>
+  <data name="connections.Title" xml:space="preserve">
+    <value>قارن الأدلة واكشف التناقضات</value>
+  </data>
+  <data name="connections.Intro" xml:space="preserve">
+    <value>المقارنة بتفحص دليلين. كاشف التناقضات بيربط إفادة مسجّلة بدليل ممكن يعارضها.</value>
+  </data>
+  <data name="connections.Alt" xml:space="preserve">
+    <value>صورتان لسجلين عليهما علامات مادية بجوار مسطرة للمقارنة.</value>
+  </data>
+  <data name="connections.Compare.Title" xml:space="preserve">
+    <value>قارن دليلين مختلفين</value>
+  </data>
+  <data name="connections.Compare.Body" xml:space="preserve">
+    <value>في مقارنة الأدلة اختار دليلين مختلفين من اللي جمعتهم واضغط «قارن الزوج». راجع الصور والتفاصيل اللي فحصتها. لو القضية موثّقة علاقة بين الدليلين، هتظهر نتيجة المقارنة. ولو مفيش نتيجة، لسه تقدر تستخدم العرض لفحصهم جنب بعض.</value>
+  </data>
+  <data name="connections.Contradictions.Title" xml:space="preserve">
+    <value>اربط الإفادة بالتفصيلة الصح</value>
+  </data>
+  <data name="connections.Contradictions.Body" xml:space="preserve">
+    <value>اختار سؤال طرحته بالفعل، والدليل المكتشف اللي يعارض الإجابة، والتفصيلة المفحوصة لو مطلوبة. اضغط فحص التناقض. لو التفصيلة مش في القائمة، ارجع للعارض وافحصها بالأداة المناسبة الأول.</value>
+  </data>
+  <data name="connections.Follow.Title" xml:space="preserve">
+    <value>تابع الخيط الناتج</value>
+  </data>
+  <data name="connections.Follow.Body" xml:space="preserve">
+    <value>اقرأ شرح المقارنة أو التناقض المؤكّد. النتيجة ممكن تفتح سؤال أو دليل أو مكان جديد. لو الفحص ما أكّدش العلاقة، ارجع للوقت أو التفصيلة وجرّب زوج تاني عندك دليل أقوى عليه.</value>
+  </data>
+  <data name="connections.Practice" xml:space="preserve">
+    <value>دوّر على مرجع مشترك في سجلين، وبعدها شوف هل نفس المرجع بيعارض إفادة مسجلة.</value>
+  </data>
+  <data name="puzzles.Title" xml:space="preserve">
+    <value>حل الألغاز واستخدم التلميحات والأهداف</value>
+  </data>
+  <data name="puzzles.Intro" xml:space="preserve">
+    <value>قائمة الأهداف بتساعدك تختار تراجع إيه بعد كده. ألغاز معيّنة بتفتح خيوط مطلوبة، وفي ألغاز تانية اختيارية.</value>
+  </data>
+  <data name="puzzles.Alt" xml:space="preserve">
+    <value>أقراص نحاسية وبطاقات للترتيب في صينية أرشيف خشبية.</value>
+  </data>
+  <data name="puzzles.Answers.Title" xml:space="preserve">
+    <value>اختار صيغة الإجابة المناسبة</value>
+  </data>
+  <data name="puzzles.Answers.Body" xml:space="preserve">
+    <value>في مختبر الألغاز اقرأ المطلوب ووحدة القياس لو موجودة. اختار إجابة، اكتب النص أو الرقم المطلوب، أو استخدم أزرار التحريك لترتيب الاختيارات. بعدها افحص الإجابة. المحاولة الغلط ينفع تعيدها، واللغز المقفول محتاج خيط يفتح قبله.</value>
+  </data>
+  <data name="puzzles.Hints.Title" xml:space="preserve">
+    <value>خُد تلميح لو وقفت</value>
+  </data>
+  <data name="puzzles.Hints.Body" xml:space="preserve">
+    <value>مركز التلميحات بيكشفها بالتدريج وبيوريك تكلفة كل تلميح قبله. ممكن تحتاج تكشف التلميح اللي قبله أو تلاقي دليل الأول. إجمالي التكلفة ممكن يأثر على جزء التلميحات في تقييم الاستنتاج.</value>
+  </data>
+  <data name="puzzles.Objectives.Title" xml:space="preserve">
+    <value>راجع المطلوب والاختياري</value>
+  </data>
+  <data name="puzzles.Objectives.Body" xml:space="preserve">
+    <value>في أهداف القضية فرّق بين الأساسي والاختياري. الحالة بتتحدّث مع الاستكشاف والفحص والأسئلة والألغاز. لو هدف مطلوب فاضل، اقرأ عنوانه وارجع للأداة المرتبطة بيه.</value>
+  </data>
+  <data name="puzzles.Practice" xml:space="preserve">
+    <value>اختار هدف لسه ناقص، حدّد الأداة اللي بيشير ليها، ونفّذ الخطوة وارجع شوف حالة الهدف.</value>
+  </data>
+  <data name="theories.Title" xml:space="preserve">
+    <value>كوّن فرضية واختبرها</value>
+  </data>
+  <data name="theories.Intro" xml:space="preserve">
+    <value>الفرضية تفسير بتختبره قبل التقديم. خلّي أقوى دليل مؤيد وأقوى سبب للشك قدامك مع بعض.</value>
+  </data>
+  <data name="theories.Alt" xml:space="preserve">
+    <value>مجموعتان مختلفتان من الصور بجوار دفترين مفتوحين لمراجعة تفسيرين.</value>
+  </data>
+  <data name="theories.Build.Title" xml:space="preserve">
+    <value>احفظ أول تفسير</value>
+  </data>
+  <data name="theories.Build.Body" xml:space="preserve">
+    <value>في بناء الفرضيات ادّيها عنوان واضح. اختار مشتبه ودافع، وضيف أدلة مكتشفة بتدعم التفسير، واكتب إزاي كل دليل بيدعمه. احفظها عشان ترجع لها.</value>
+  </data>
+  <data name="theories.Challenge.Title" xml:space="preserve">
+    <value>سجّل اللي يعارضها</value>
+  </data>
+  <data name="theories.Challenge.Body" xml:space="preserve">
+    <value>ضيف دليل معارض أو سؤال لسه من غير إجابة. احفظ تفسير مختلف لو نفس المعطيات لسه بتدعم أكتر من فرضية، وعدّل أو امسح فرضية لما تلاقي دليل جديد.</value>
+  </data>
+  <data name="theories.Transfer.Title" xml:space="preserve">
+    <value>حضّر أقوى فرضية</value>
+  </data>
+  <data name="theories.Transfer.Body" xml:space="preserve">
+    <value>اضغط «تجهيز للاستنتاج» عند الفرضية اللي عايز تكمّل بيها. افتح تقديم الاستنتاج وحمّل الفرضية المحددة، وراجع المشتبه والدافع والأدلة قبل التقييم.</value>
+  </data>
+  <data name="theories.Practice" xml:space="preserve">
+    <value>جرّب تفسّر دليل بطريقتين. احتفظ بالتفسير اللي بيشرح عدد أكبر من الوقائع المؤكدة.</value>
+  </data>
+  <data name="deduction.Title" xml:space="preserve">
+    <value>قدّم استنتاجك واقرأ النهاية</value>
+  </data>
+  <data name="deduction.Intro" xml:space="preserve">
+    <value>عشان الاستنتاج ينجح، لازم المشتبه والدافع يبقوا صح، والأدلة المختارة تثبت تفسيرك مباشرة.</value>
+  </data>
+  <data name="deduction.Alt" xml:space="preserve">
+    <value>ملف تقرير مفتوح فيه مجموعة صور مرتّبة لإسناد الاستنتاج.</value>
+  </data>
+  <data name="deduction.Accuse.Title" xml:space="preserve">
+    <value>قدّم الأدلة اللي بتثبت الاستنتاج</value>
+  </data>
+  <data name="deduction.Accuse.Body" xml:space="preserve">
+    <value>في تقديم الاستنتاج اختار المشتبه والدافع، وبعدها علّم الأدلة المكتشفة اللي بتدعمهم مباشرة. راجع الاختيارات قبل التقييم. الدليل غير المرتبط ممكن يخصم من النتيجة ويمنع نجاح الاستنتاج.</value>
+  </data>
+  <data name="deduction.Review.Title" xml:space="preserve">
+    <value>اقرأ التقييم وجرّب تاني</value>
+  </data>
+  <data name="deduction.Review.Body" xml:space="preserve">
+    <value>اقرأ توزيع الدرجات والتعليقات على المشتبه والدافع والأدلة والتلميحات. لو الاستنتاج ناقص، ارجع للدليل أو الإفادة اللي تحتاج مراجعة وجرّب تاني. التقييم يرشدك للمراجعة والتفسير الرسمي بيفضل مقفول.</value>
+  </data>
+  <data name="deduction.Ending.Title" xml:space="preserve">
+    <value>افتح إعادة الأحداث والتقرير</value>
+  </data>
+  <data name="deduction.Ending.Body" xml:space="preserve">
+    <value>بعد التحقق من الحل، افتح إعادة بناء الأحداث من رابط النتيجة واقرأ الفصول بالترتيب. في التقرير الختامي هتلاقي التفسير الرسمي والأدلة الحاسمة ومؤشرات تحقيقك. لو رابط قديم ظهر مقفول، ارجع لتقديم الاستنتاج وقيّم الحل تاني لفتح النتيجة.</value>
+  </data>
+  <data name="deduction.Practice" xml:space="preserve">
+    <value>قبل التقييم، اسأل نفسك كل دليل مختار بيثبت إيه. شيل أي دليل دوره مجرد وصف المكان أو الشخصيات.</value>
+  </data>
+  <data name="progress.Title" xml:space="preserve">
+    <value>ارجع لتقدمك أو ابدأ من جديد</value>
+  </data>
+  <data name="progress.Intro" xml:space="preserve">
+    <value>التقدّم مربوط بحسابك والقضية وإصدارها الحالي في نفس المتصفح. لوحة المحقق بتساعدك ترجع للملف الصح.</value>
+  </data>
+  <data name="progress.Alt" xml:space="preserve">
+    <value>ملف مربوط على خزانة الأرشيف وبجواره تقرير مطوي.</value>
+  </data>
+  <data name="progress.Resume.Title" xml:space="preserve">
+    <value>كمّل من لوحة المحقق</value>
+  </data>
+  <data name="progress.Resume.Body" xml:space="preserve">
+    <value>ادخل بنفس الحساب ونفس المتصفح ودوّر على «متابعة» في لوحة المحقق أو بطاقة القضية. الرابط بيرجّعك لآخر صفحة مدعومة في إصدار القضية الحالي.</value>
+  </data>
+  <data name="progress.Reset.Title" xml:space="preserve">
+    <value>صفّر تحقيق قضية واحدة</value>
+  </data>
+  <data name="progress.Reset.Body" xml:space="preserve">
+    <value>لو عايز تبدأ من أول القضية، افتح غرفة التحقيق واختار إعادة ضبط التقدم المحلي. أكّد لو عايز تمسح الاكتشافات والملاحظات وباقي التقدم للقضية دي. القضايا التانية منفصلة.</value>
+  </data>
+  <data name="progress.Storage.Title" xml:space="preserve">
+    <value>اعرف حدود الحفظ والإصدارات</value>
+  </data>
+  <data name="progress.Storage.Body" xml:space="preserve">
+    <value>ارجع لنفس المتصفح وملفه الشخصي اللي بدأت فيه عشان تلاقي تقدمك المحفوظ. لو التخزين متقيّد، راجع التنبيه عشان تعرف هل التقدم مؤقت في التبويب أو الصفحة. لو إصدار القضية اتغير، اقرأ التنبيه قبل ما تبدأ النسخة الجديدة.</value>
+  </data>
+  <data name="progress.Practice" xml:space="preserve">
+    <value>في القضية الحالية اكتب ملاحظة، اعمل تحديث، واستخدم «متابعة» عشان تتأكد إنك عارف ترجع للملف.</value>
+  </data>
+</root>

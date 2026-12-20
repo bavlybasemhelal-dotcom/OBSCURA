@@ -5,20 +5,16 @@ namespace Obscura.Web.Controllers;
 
 public sealed class HomeController : Controller
 {
-    private const string IntroCookie = "Obscura.Intro.v1";
     private static readonly (CinematicImage Image, string CopyKey)[] IntroChapters =
     [
-        (new("welcome.webp", "IntroWelcomeAlt"), "IntroWelcome"),
-        (new("clues.webp", "IntroCluesAlt"), "IntroClues"),
-        (new("accounts.webp", "IntroAccountsAlt"), "IntroAccounts"),
-        (new("truth.webp", "IntroTruthAlt"), "IntroTruth")
+        (new("welcome-cinema.webp", "IntroWelcomeAlt"), "IntroWelcome"),
+        (new("clues-cinema.webp", "IntroCluesAlt"), "IntroClues"),
+        (new("accounts-cinema.webp", "IntroAccountsAlt"), "IntroAccounts"),
+        (new("truth-cinema.webp", "IntroTruthAlt"), "IntroTruth")
     ];
 
     [HttpGet]
-    public IActionResult Index()
-    {
-        return View(new LandingPresentation(IntroChapters[0].Image, Request.Cookies[IntroCookie] == "seen"));
-    }
+    public IActionResult Index() => Onboarding();
 
     [HttpGet("/Onboarding/{chapter:int?}")]
     public IActionResult Onboarding(int chapter = 1)
@@ -29,25 +25,7 @@ public sealed class HomeController : Controller
         }
 
         var scene = IntroChapters[chapter - 1];
-        return View(new OnboardingPresentation(chapter, IntroChapters.Length, scene.Image, scene.CopyKey));
-    }
-
-    [HttpPost("/Onboarding/Complete")]
-    [ValidateAntiForgeryToken]
-    public IActionResult CompleteOnboarding()
-    {
-        Response.Cookies.Append(IntroCookie, "seen", new CookieOptions
-        {
-            Path = Request.PathBase.HasValue ? Request.PathBase.Value : "/",
-            HttpOnly = true,
-            SameSite = SameSiteMode.Lax,
-            Secure = Request.IsHttps,
-            MaxAge = TimeSpan.FromDays(365)
-        });
-
-        return User.Identity?.IsAuthenticated == true
-            ? RedirectToAction(nameof(Index))
-            : RedirectToAction(nameof(AccountController.Register), "Account");
+        return View(nameof(Onboarding), new OnboardingPresentation(chapter, IntroChapters.Length, scene.Image, scene.CopyKey));
     }
 
     [HttpGet("/HowToPlay")]

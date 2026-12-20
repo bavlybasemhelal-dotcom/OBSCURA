@@ -15,9 +15,9 @@ namespace Obscura.Tests;
 public sealed class FoundationTests
 {
     [Theory]
-    [InlineData("en", "ltr", "Every detail holds a clue.")]
-    [InlineData("ar", "rtl", "كل تفصيل يحمل دليلًا.")]
-    public async Task GuestHomeUsesRequestedLanguage(string culture, string direction, string heading)
+    [InlineData("en", "ltr", "Welcome, detective.")]
+    [InlineData("ar", "rtl", "أهلًا بك، أيها المحقق.")]
+    public async Task GuestHomeOpensFirstIntroChapterInRequestedLanguage(string culture, string direction, string heading)
     {
         using var factory = new FoundationFactory("Development");
         using var client = factory.CreateClient();
@@ -27,7 +27,43 @@ public sealed class FoundationTests
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains($"lang=\"{culture}\" dir=\"{direction}\"", html);
-        Assert.Contains($"<h1 id=\"foundation-title\">{heading}</h1>", html);
+        Assert.Contains($"<h1 id=\"intro-title\">{heading}</h1>", html);
+    }
+
+    [Theory]
+    [InlineData("/", "/Onboarding/2")]
+    [InlineData("/Onboarding/4", "/HowToPlay")]
+    public async Task IntroductionOffersDirectSkipAndCorrectNextDestination(string page, string next)
+    {
+        using var factory = new FoundationFactory("Development");
+        using var client = factory.CreateClient();
+        var html = await client.GetStringAsync(page);
+
+        Assert.Matches("<a class=\"intro__skip\"[^>]*href=\"/HowToPlay\"", html);
+        Assert.Matches($"<a class=\"ob-button intro__next\"[^>]*href=\"{Regex.Escape(next)}\"", html);
+        Assert.DoesNotContain("<footer", html);
+
+        var guide = await client.GetStringAsync("/HowToPlay");
+        Assert.Contains("id=\"guide-title\"", guide);
+        Assert.Matches("<a class=\"ob-button guide-start__button\"[^>]*href=\"/Login\"", guide);
+        Assert.DoesNotContain("Replay the introduction", guide);
+        Assert.DoesNotContain("<footer", guide);
+    }
+
+    [Theory]
+    [InlineData("/Login", "investigator")]
+    [InlineData("/Register", "register")]
+    [InlineData("/Admin/Login", "admin")]
+    public async Task AccountScreenLoadsItsArtworkAndPostsToItsOwnRoute(string route, string image)
+    {
+        using var factory = new FoundationFactory("Development");
+        using var client = factory.CreateClient();
+        var html = await client.GetStringAsync(route);
+
+        Assert.Contains($"/images/accounts/{image}.webp", html);
+        Assert.Matches($"<form\\b[^>]*\\baction=\"{Regex.Escape(route)}\"", html);
+        Assert.Contains("name=\"__RequestVerificationToken\"", html);
+        Assert.Contains("data-ob-password-toggle", html);
     }
 
     [Theory]

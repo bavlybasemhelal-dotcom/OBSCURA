@@ -53,6 +53,16 @@
   <data name="AdminShortcutLabel" xml:space="preserve"><value>OBSCURA administrator sign-in. Double-click, double-tap, or press Enter.</value></data>
   <data name="RegisterTitle" xml:space="preserve"><value>Create an account</value></data>
   <data name="SignInAction" xml:space="preserve"><value>Sign in</value></data>
+  <data name="AuthLoginCaption" xml:space="preserve"><value>The next clue is yours to find.</value></data>
+  <data name="AuthLoginIntro" xml:space="preserve"><value>Sign in to open the Case Library or pick up an investigation.</value></data>
+  <data name="AuthRegisterCaption" xml:space="preserve"><value>Your first assignment starts here.</value></data>
+  <data name="AuthRegisterIntro" xml:space="preserve"><value>Create your investigator account to open your first case.</value></data>
+  <data name="AuthRegisterAction" xml:space="preserve"><value>Create investigator account</value></data>
+  <data name="AuthAdminCaption" xml:space="preserve"><value>Behind every case is a record.</value></data>
+  <data name="AuthAdminIntro" xml:space="preserve"><value>Use your configured admin account to manage cases and evidence.</value></data>
+  <data name="AuthAdminAction" xml:space="preserve"><value>Enter the case studio</value></data>
+  <data name="AuthNewInvestigator" xml:space="preserve"><value>New to OBSCURA?</value></data>
+  <data name="AuthHaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
   <data name="LogoutAction" xml:space="preserve"><value>Sign out</value></data>
   <data name="LoginFailed" xml:space="preserve"><value>Sign-in failed. Check your credentials and try again.</value></data>
   <data name="AccountAlreadyExists" xml:space="preserve"><value>An account already exists for this email address.</value></data>
@@ -66,19 +76,15 @@
   <data name="InvestigatorWelcome" xml:space="preserve"><value>You are signed in as an investigator.</value></data>
   <data name="CheckAdminAccess" xml:space="preserve"><value>Check admin access</value></data>
   <data name="AdminAccessConfirmed" xml:space="preserve"><value>Admin access confirmed.</value></data>
-  <data name="LandingEyebrow" xml:space="preserve"><value>The case file</value></data>
-  <data name="LandingDescription" xml:space="preserve"><value>Explore a scene, follow the evidence, and test each account before you decide what happened.</value></data>
   <data name="IntroTitle" xml:space="preserve"><value>Introduction</value></data>
-  <data name="IntroStart" xml:space="preserve"><value>Start the introduction</value></data>
-  <data name="IntroReplay" xml:space="preserve"><value>Replay the introduction</value></data>
   <data name="IntroBack" xml:space="preserve"><value>Back</value></data>
   <data name="IntroNext" xml:space="preserve"><value>Next</value></data>
-  <data name="IntroSkip" xml:space="preserve"><value>Skip introduction</value></data>
-  <data name="IntroFinish" xml:space="preserve"><value>Finish introduction</value></data>
+  <data name="IntroSkip" xml:space="preserve"><value>Skip</value></data>
+  <data name="IntroSkipLabel" xml:space="preserve"><value>Skip introduction</value></data>
   <data name="IntroProgress" xml:space="preserve"><value>Chapter {0} of {1}</value></data>
   <data name="IntroWelcomeTitle" xml:space="preserve"><value>Welcome, detective.</value></data>
   <data name="IntroWelcomeDescription" xml:space="preserve"><value>A case starts with a question. Take a moment to look around and decide what deserves a closer look.</value></data>
-  <data name="IntroWelcomeAlt" xml:space="preserve"><value>An archive desk lit by a brass reading lamp.</value></data>
+  <data name="IntroWelcomeAlt" xml:space="preserve"><value>Golden light spills through a half-open archive door.</value></data>
   <data name="IntroCluesTitle" xml:space="preserve"><value>Every clue tells a story.</value></data>
   <data name="IntroCluesDescription" xml:space="preserve"><value>Look closely and keep the details that might matter. A small observation can change the rest of the investigation.</value></data>
   <data name="IntroCluesAlt" xml:space="preserve"><value>A magnifying glass over an unmarked archive tag and a photograph.</value></data>
@@ -87,18 +93,31 @@
   <data name="IntroAccountsAlt" xml:space="preserve"><value>Two chairs face each other across an empty interview table.</value></data>
   <data name="IntroTruthTitle" xml:space="preserve"><value>Uncover the truth.</value></data>
   <data name="IntroTruthDescription" xml:space="preserve"><value>Bring the facts together and choose the explanation they support. Your deduction is as strong as the evidence behind it.</value></data>
-  <data name="IntroTruthAlt" xml:space="preserve"><value>Photographs and archive cards arranged in a beam of dawn light.</value></data>
+  <data name="IntroTruthAlt" xml:space="preserve"><value>Morning light catches a cream document in an open archive drawer.</value></data>
   <data name="EntryImageLoading" xml:space="preserve"><value>Loading the scene</value></data>
   <data name="EntryImageUnavailable" xml:space="preserve"><value>The scene image could not load.</value></data>
   <data name="HowToPlayTitle" xml:space="preserve"><value>How to play</value></data>
-  <data name="GuideSceneTitle" xml:space="preserve"><value>Explore the scene</value></data>
-  <data name="GuideSceneDescription" xml:space="preserve"><value>Pan to inspect different areas and zoom in on details. Open marked points to read what you notice.</value></data>
-  <data name="GuideEvidenceTitle" xml:space="preserve"><value>Collect the evidence</value></data>
-  <data name="GuideEvidenceDescription" xml:space="preserve"><value>Collect relevant clues and examine their details. Keep track of what each one supports.</value></data>
-  <data name="GuideInterviewsTitle" xml:space="preserve"><value>Compare the accounts</value></data>
-  <data name="GuideInterviewsDescription" xml:space="preserve"><value>Read the interviews and compare each statement with the evidence and timeline. Look for details that disagree.</value></data>
-  <data name="GuideDeductionTitle" xml:space="preserve"><value>Submit your deduction</value></data>
-  <data name="GuideDeductionDescription" xml:space="preserve"><value>Choose the suspect and motive, then select the evidence that supports your explanation. A correct deduction reveals the resolution.</value></data>
+  <data name="GuideIntro" xml:space="preserve"><value>Walk into the scene, follow the evidence, and work out what happened. These four steps will get you through your first investigation.</value></data>
+  <data name="GuideStepsAction" xml:space="preserve"><value>See the steps</value></data>
+  <data name="GuideSceneTitle" xml:space="preserve"><value>Start at the scene</value></data>
+  <data name="GuideSceneDescription" xml:space="preserve"><value>Read the case briefing to learn what you need to explain. Open the Crime Scene Explorer, pan around the room, and zoom in when something catches your eye.</value></data>
+  <data name="GuideSceneTip" xml:space="preserve"><value>Select marked points to read observations and collect the evidence you find.</value></data>
+  <data name="GuideSceneAlt" xml:space="preserve"><value>An empty display case in a museum gallery, with a paper tag on the floor.</value></data>
+  <data name="GuideEvidenceTitle" xml:space="preserve"><value>Look closer at the evidence</value></data>
+  <data name="GuideEvidenceDescription" xml:space="preserve"><value>Open a clue in the Evidence Viewer. Switch sides or pages when available, and use the magnifier to inspect marked details.</value></data>
+  <data name="GuideEvidenceTip" xml:space="preserve"><value>Use the Evidence Board to connect related clues, or note an important detail in your notebook.</value></data>
+  <data name="GuideEvidenceAlt" xml:space="preserve"><value>A magnifier and the two sides of a paper ticket laid out for inspection.</value></data>
+  <data name="GuideInterviewsTitle" xml:space="preserve"><value>Put each account to the test</value></data>
+  <data name="GuideInterviewsDescription" xml:space="preserve"><value>Ask the available interview questions and read the answers. Check what each person says against the timeline and the evidence you collected.</value></data>
+  <data name="GuideInterviewsTip" xml:space="preserve"><value>If something doesn't add up, pair the statement with a clue in the Contradictions tool.</value></data>
+  <data name="GuideInterviewsAlt" xml:space="preserve"><value>Two different paper records laid next to one another for comparison.</value></data>
+  <data name="GuideDeductionTitle" xml:space="preserve"><value>Make your case</value></data>
+  <data name="GuideDeductionDescription" xml:space="preserve"><value>Choose a suspect and a motive, then submit the clues that directly support your explanation.</value></data>
+  <data name="GuideDeductionTip" xml:space="preserve"><value>Use the feedback to revise your deduction. The correct deduction unlocks the reconstruction and final report.</value></data>
+  <data name="GuideDeductionAlt" xml:space="preserve"><value>An open report showing several clue photos gathered to support a conclusion.</value></data>
+  <data name="GuideStartTitle" xml:space="preserve"><value>Your first case is waiting.</value></data>
+  <data name="GuideStartDescription" xml:space="preserve"><value>Sign in, open a file from the Case Library, and see where the first clue takes you.</value></data>
+  <data name="GuideStartAction" xml:space="preserve"><value>Sign in &amp; start investigating</value></data>
   <data name="AdminCasesLink" xml:space="preserve"><value>Cases</value></data>
   <data name="AdminCategoriesLink" xml:space="preserve"><value>Categories</value></data>
   <data name="AdminNewCase" xml:space="preserve"><value>New case</value></data>

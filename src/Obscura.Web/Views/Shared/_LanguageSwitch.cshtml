@@ -12,6 +12,7 @@
     <fieldset>
         <legend class="ob-visually-hidden">@Text["LanguageNavigation"]</legend>
         <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <span class="ob-language__symbol" aria-hidden="true"></span>
         <button type="submit" name="culture" value="en" lang="en" dir="ltr"
                 aria-current="@(culture == "en" ? "true" : null)">English</button>
         <button type="submit" name="culture" value="ar" lang="ar" dir="rtl"
