@@ -52,7 +52,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="deduction-title"
          data-ob-deduction-root
          data-ob-payload="@payloadJson"
@@ -79,24 +79,25 @@
          data-open-reconstruction="@Text["ResOpenReconstruction"]"
          data-open-debrief="@Text["ResOpenDebrief"]"
          data-retry-hint="@Text["ResRetryGuidance"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/deduction.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="deduction-title">@Text["ResNavDeduction"]</h1>
-            <p class="ob-muted">@Text["ResDeductionSubtitle"]</p>
+            <p>@Text["ResDeductionSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <button type="button" class="ob-button ob-button--secondary" data-ob-load-theory hidden>
+        <div class="engine-header__actions">
+            <button type="button" class="engine-action" data-ob-load-theory hidden>
                 @Text["ResLoadTheoryAction"]
             </button>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Theories")">@Text["AdvNavTheories"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
+            <a class="engine-action" href="@links.Action("Theories")">@Text["AdvNavTheories"]</a>
+            <a class="engine-action" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
         </div>
-    </div>
+    </header>
 
-    <div class="ob-journey-stats" aria-label="@Text["ResWeightsHeading"]">
+    <div class="ob-journey-stats analysis-weights" role="group" aria-label="@Text["ResWeightsHeading"]">
         <article class="ob-journey-stat">
             <span class="ob-muted">@Text["ResScoreSuspect"]</span>
             <strong dir="ltr">@w.SuspectWeight%</strong>
@@ -115,7 +116,7 @@
         </article>
     </div>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--info" data-ob-deduction-info hidden role="status"></p>
     <p class="ob-alert ob-tone--danger" data-ob-deduction-error hidden role="alert"></p>
@@ -141,12 +142,12 @@
             </fieldset>
 
             <div class="ob-actions">
-                <button type="submit" class="ob-button" data-ob-deduct-submit>@Text["ResSubmitDeductionAction"]</button>
+                <button type="submit" class="engine-action engine-action--primary" data-ob-deduct-submit>@Text["ResSubmitDeductionAction"]</button>
             </div>
         </form>
 
         <section class="ob-observation-card ob-result-panel" aria-labelledby="deduction-result-heading" data-ob-result-panel hidden>
-            <h2 id="deduction-result-heading" data-ob-result-heading></h2>
+            <h2 id="deduction-result-heading" data-ob-result-heading aria-live="polite"></h2>
             <div class="ob-score-grid" data-ob-score-grid></div>
             <ul class="ob-guidance-list" data-ob-guidance-list></ul>
             <p class="ob-muted" data-ob-retry-note hidden></p>

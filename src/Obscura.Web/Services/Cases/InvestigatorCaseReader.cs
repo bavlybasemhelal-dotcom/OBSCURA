@@ -96,18 +96,9 @@ public sealed record InvestigationRoomDto(
     PublicCaseHeaderDto Case,
     string? SummaryEn,
     string? SummaryAr,
-    Guid? CoverMediaId,
-    string CoverAltEn,
-    string CoverAltAr,
     int StoryChapterCount,
     int TotalLocations,
     int TotalEvidence,
-    int TotalCharacters,
-    int TotalQuestions,
-    int TotalTimelineEvents,
-    int TotalPuzzles,
-    int TotalHints,
-    IReadOnlyList<Guid> StartingLocationIds,
     IReadOnlyList<Guid> StartingEvidenceIds,
     IReadOnlyList<PublicObjectiveDto> Objectives);
 
@@ -307,21 +298,9 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
         }
 
         var header = await BuildHeaderAsync(published, cancellationToken);
-        var cover = await FindPublicMediaAsync(published.Id, published.CoverMediaId, MediaRole.Cover, cancellationToken);
         var storyCount = await db.StoryChapters.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
         var totalLocations = await db.Locations.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
         var totalEvidence = await db.Evidence.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-        var totalCharacters = await db.Characters.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-        var totalQuestions = await db.InterviewQuestions.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-        var totalTimeline = await db.TimelineEvents.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-        var totalPuzzles = await db.Puzzles.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-        var totalHints = await db.Hints.AsNoTracking().CountAsync(x => x.CaseId == published.Id, cancellationToken);
-
-        var startingLocations = await db.Locations.AsNoTracking()
-            .Where(x => x.CaseId == published.Id && x.StartsAccessible && x.ConditionGroupId == null)
-            .OrderBy(x => x.Order)
-            .Select(x => x.Id)
-            .ToListAsync(cancellationToken);
 
         var startingEvidence = await db.Evidence.AsNoTracking()
             .Where(x => x.CaseId == published.Id && x.StartsAvailable && x.ConditionGroupId == null)
@@ -339,18 +318,9 @@ public sealed class InvestigatorCaseReader(ApplicationDbContext db)
             header,
             published.SummaryEn,
             published.SummaryAr,
-            cover?.Id,
-            cover?.AltEn ?? "",
-            cover?.AltAr ?? "",
             storyCount,
             totalLocations,
             totalEvidence,
-            totalCharacters,
-            totalQuestions,
-            totalTimeline,
-            totalPuzzles,
-            totalHints,
-            startingLocations,
             startingEvidence,
             objectives);
     }

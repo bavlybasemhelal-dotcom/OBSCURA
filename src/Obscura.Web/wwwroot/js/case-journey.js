@@ -132,9 +132,27 @@ function hydrateCaseNavigation() {
   hydrateLibraryCards(cards, progressMap);
 }
 
+function setupStoryImage(root) {
+  const image = root.querySelector("[data-ob-story-image]");
+  if (!image) return;
+
+  const warning = root.querySelector("[data-ob-story-image-warning]");
+  const fullImage = root.querySelector("[data-ob-story-full-image]");
+  function showImageFallback() {
+    image.hidden = true;
+    warning.hidden = false;
+    fullImage.hidden = true;
+  }
+
+  image.addEventListener("error", showImageFallback, { once: true });
+  if (image.complete && image.naturalWidth === 0) showImageFallback();
+}
+
 function trackStoryPage() {
   const root = document.querySelector("[data-ob-story-tracker]");
   if (!root) return;
+
+  setupStoryImage(root);
 
   const caseId = root.dataset.caseId;
   const slug = root.dataset.caseSlug;
@@ -156,6 +174,12 @@ function trackStoryPage() {
 function trackBriefingPage() {
   const root = document.querySelector("[data-ob-briefing-tracker]");
   if (!root) return;
+
+  for (const image of root.querySelectorAll("[data-ob-briefing-image]")) {
+    const hideUnavailableImage = () => { image.hidden = true; };
+    image.addEventListener("error", hideUnavailableImage, { once: true });
+    if (image.complete && image.naturalWidth === 0) hideUnavailableImage();
+  }
 
   const caseId = root.dataset.caseId;
   const slug = root.dataset.caseSlug;
@@ -179,29 +203,37 @@ function setupInvestigationRoom() {
   const starting = {
     startingEvidenceIds: parseCsvIds(root.dataset.startingEvidence)
   };
-  const totals = {
-    locations: Number(root.dataset.totalLocations || 0),
-    evidence: Number(root.dataset.totalEvidence || 0),
-    objectives: Number(root.dataset.totalObjectives || 0)
-  };
-
   const storyStatusEl = root.querySelector("[data-ob-room-story-status]");
   const briefingStatusEl = root.querySelector("[data-ob-room-briefing-status]");
-  const locCountEl = root.querySelector("[data-ob-room-locations-count]");
-  const evCountEl = root.querySelector("[data-ob-room-evidence-count]");
-  const objCountEl = root.querySelector("[data-ob-room-objectives-count]");
+  const metrics = [
+    ["locations", "visitedLocationIds", root.dataset.totalLocations],
+    ["evidence", "discoveredEvidenceIds", root.dataset.totalEvidence],
+    ["objectives", "completedObjectiveIds", root.dataset.totalObjectives]
+  ].map(([name, field, total]) => ({
+    field,
+    total: Number(total),
+    count: root.querySelector(`[data-ob-room-${name}-count]`),
+    meter: root.querySelector(`[data-ob-room-${name}-meter]`)
+  }));
+  const objectives = [...root.querySelectorAll("[data-ob-objective-id]")].map(item => ({
+    item,
+    status: item.querySelector("[data-ob-room-objective-status]")
+  }));
 
   function render(progress) {
     const doneLabel = root.dataset.statusDone || "Reviewed";
     const pendingLabel = root.dataset.statusPending || "Pending";
     if (storyStatusEl) storyStatusEl.textContent = progress.storyCompleted ? doneLabel : pendingLabel;
     if (briefingStatusEl) briefingStatusEl.textContent = progress.briefingRead ? doneLabel : pendingLabel;
-    if (locCountEl) locCountEl.textContent = `${Math.min(progress.visitedLocationIds.length, totals.locations)} / ${totals.locations}`;
-    if (evCountEl) evCountEl.textContent = `${Math.min(progress.discoveredEvidenceIds.length, totals.evidence)} / ${totals.evidence}`;
-    if (objCountEl) objCountEl.textContent = `${Math.min(progress.completedObjectiveIds.length, totals.objectives)} / ${totals.objectives}`;
-    for (const item of document.querySelectorAll("[data-ob-objective-id]")) {
+    for (const { field, total, count, meter } of metrics) {
+      const value = Math.min(progress[field].length, total);
+      count.textContent = `${value} / ${total}`;
+      if (meter) meter.value = value;
+    }
+    for (const { item, status } of objectives) {
       const done = progress.completedObjectiveIds.includes(item.dataset.obObjectiveId);
       item.classList.toggle("is-completed", done);
+      status.textContent = done ? root.dataset.objectiveDone : root.dataset.objectivePending;
     }
   }
 
@@ -216,9 +248,11 @@ function setupInvestigationRoom() {
 
   const resetDialog = document.getElementById("ob-reset-progress-dialog");
   const confirmResetBtn = document.getElementById("ob-reset-progress-confirm");
+  const resetNotice = root.querySelector("[data-ob-room-reset-notice]");
   confirmResetBtn?.addEventListener("click", () => {
     resetCaseProgress(caseId, slug, revision, starting);
-    showProgressNotice(root, root.dataset.resetDone);
+    resetNotice.textContent = root.dataset.resetDone;
+    resetNotice.hidden = false;
     if (resetDialog && resetDialog.open) {
       resetDialog.close();
     }

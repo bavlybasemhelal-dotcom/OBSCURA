@@ -14,6 +14,13 @@
     ViewData["CaseSlug"] = w.Case.Slug;
     ViewData["CaseNav"] = "objectives";
     ViewData["CaseStoryCount"] = w.StoryChapterCount;
+    var required = w.Objectives.Where(o => o.IsRequired).ToList();
+    var optional = w.Objectives.Where(o => !o.IsRequired).ToList();
+    var groups = new[]
+    {
+        (Id: "required", Label: "AdvObjectivesRequiredStat", Items: required),
+        (Id: "optional", Label: "AdvObjectivesOptionalStat", Items: optional)
+    };
 
     var payloadJson = JsonSerializer.Serialize(new
     {
@@ -24,8 +31,6 @@
         objectives = w.Objectives.Select(o => new
         {
             id = o.Id,
-            key = o.Key,
-            label = Pick(o.LabelEn, o.LabelAr),
             isRequired = o.IsRequired,
             conditionGroupId = o.ConditionGroupId
         }),
@@ -44,48 +49,100 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="case-file-page"
          aria-labelledby="objectives-title"
          data-ob-objectives-root
          data-ob-payload="@payloadJson"
-         data-required-badge="@Text["JourneyObjectiveRequired"]"
-         data-optional-badge="@Text["JourneyObjectiveOptional"]"
          data-complete-badge="@Text["AdvObjectiveCompleted"]"
-         data-pending-badge="@Text["JourneyRoomStatusPending"]"
+         data-pending-badge="@Text["RoomObjectivePending"]"
          data-mode-all="@Text["AdvObjectiveModeAll"]"
          data-mode-any="@Text["AdvObjectiveModeAny"]"
-         data-empty-label="@Text["AdvObjectivesEmpty"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="case-file-hero case-file-hero--objectives">
+        <img class="case-file-hero__backdrop" src="~/images/case-file/objectives-board.webp" asp-append-version="true"
+             width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+        <div class="case-file-hero__copy">
+            <p class="case-file-hero__meta"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="objectives-title">@Text["AdvNavObjectives"]</h1>
-            <p class="ob-muted">@Text["AdvObjectivesSubtitle"]</p>
+            <p class="case-file-hero__intro">@Text["AdvObjectivesSubtitle"]</p>
+            <div class="ob-actions">
+                <a class="ob-button case-file-action case-file-action--gold" href="#objective-board">
+                    @Text["ObjectivesBrowseAction"]<span class="case-file-action__arrow case-file-action__arrow--down" aria-hidden="true"></span>
+                </a>
+                <a class="ob-button case-file-action case-file-action--quiet" href="@links.Action("Room")">@Text["JourneyRoomTitle"]</a>
+            </div>
         </div>
-        <div class="ob-actions">
-            <a class="ob-button" href="@links.Action("Deduction")">@Text["ResNavDeduction"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Room")">@Text["JourneyRoomTitle"]</a>
-        </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <p class="ob-alert ob-tone--warning" role="status" data-ob-storage-warning
+       data-tab-message="@Text["RoomProgressTabNotice"]" data-memory-message="@Text["RoomProgressPageNotice"]" hidden></p>
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
-    <div class="ob-journey-stats">
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["AdvObjectivesRequiredStat"]</span>
-            <strong data-ob-obj-required-count>0 / 0</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["AdvObjectivesOptionalStat"]</span>
-            <strong data-ob-obj-optional-count>0 / 0</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["AdvObjectivesTotalStat"]</span>
-            <strong data-ob-obj-total-count>0 / @w.Objectives.Count</strong>
-        </article>
-    </div>
+    <section class="objective-board" id="objective-board" aria-labelledby="objective-board-title" tabindex="-1">
+        <h2 id="objective-board-title">@Text["ObjectivesBoardTitle"]</h2>
+        @if (w.Objectives.Count > 0)
+        {
+            <div class="objective-board__meters" data-ob-objective-meters hidden>
+                <div class="objective-meter objective-meter--total" data-ob-objective-meter="total">
+                    <span id="objective-total-label">@Text["AdvObjectivesTotalStat"]</span>
+                    <bdi dir="ltr" data-ob-obj-count>0 / @w.Objectives.Count</bdi>
+                    <progress max="@w.Objectives.Count" value="0" aria-labelledby="objective-total-label"></progress>
+                </div>
+                @foreach (var group in groups)
+                {
+                    if (group.Items.Count > 0)
+                    {
+                        var labelId = $"objective-meter-{group.Id}";
+                        <div class="objective-meter" data-ob-objective-meter="@group.Id">
+                            <span id="@labelId">@Text[group.Label]</span>
+                            <bdi dir="ltr" data-ob-obj-count>0 / @group.Items.Count</bdi>
+                            <progress max="@group.Items.Count" value="0" aria-labelledby="@labelId"></progress>
+                        </div>
+                    }
+                }
+            </div>
+            <div class="objective-board__groups">
+                @foreach (var group in groups)
+                {
+                    if (group.Items.Count > 0)
+                    {
+                        var groupId = $"objective-group-{group.Id}";
+                        <section class="case-file-panel objective-group objective-group--@group.Id" aria-labelledby="@groupId">
+                            <h3 id="@groupId">@Text[group.Label]</h3>
+                            <ul role="list">
+                                @foreach (var objective in group.Items)
+                                {
+                                    <li class="objective-task" data-ob-objective-card="@objective.Id">
+                                        <span class="objective-task__mark" aria-hidden="true"></span>
+                                        <div class="objective-task__copy">
+                                            <h4>@Pick(objective.LabelEn, objective.LabelAr)</h4>
+                                            <p class="objective-task__detail" data-ob-objective-detail hidden>
+                                                <span></span><bdi dir="ltr"></bdi>
+                                            </p>
+                                        </div>
+                                        <span class="case-file-tag objective-task__status" data-ob-objective-status hidden></span>
+                                    </li>
+                                }
+                            </ul>
+                        </section>
+                    }
+                }
+            </div>
+        }
+        else
+        {
+            <p class="case-file-panel">@Text["AdvObjectivesEmpty"]</p>
+        }
+    </section>
 
-    <div class="ob-objective-cards" data-ob-objective-cards></div>
+    <section class="case-file-panel case-file-finish" aria-labelledby="objective-finish-title">
+        <div>
+            <h2 id="objective-finish-title">@Text["RoomDeductionTitle"]</h2>
+            <p>@Text["RoomDeductionDescription"]</p>
+        </div>
+        <a class="ob-button case-file-action case-file-action--gold" href="@links.Action("Deduction")">
+            @Text["ResNavDeduction"]<span class="case-file-action__arrow" aria-hidden="true"></span>
+        </a>
+    </section>
 </section>

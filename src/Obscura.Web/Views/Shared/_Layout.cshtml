@@ -43,6 +43,22 @@
     {
         <link rel="stylesheet" href="~/css/case-library.css" asp-append-version="true" />
     }
+    @if (ViewData["CaseStory"] is true)
+    {
+        <link rel="stylesheet" href="~/css/case-story.css" asp-append-version="true" />
+    }
+    @if (ViewData["CaseNav"] is string)
+    {
+        <link rel="stylesheet" href="~/css/case-navigation.css" asp-append-version="true" />
+    }
+    @if (ViewData["CaseNav"] is "room")
+    {
+        <link rel="stylesheet" href="~/css/investigation-room.css" asp-append-version="true" />
+    }
+    @if (ViewData["CaseNav"] is "briefing" or "objectives")
+    {
+        <link rel="stylesheet" href="~/css/case-file-pages.css" asp-append-version="true" />
+    }
     @if (ViewData["InvestigatorGuide"] is true)
     {
         <link rel="stylesheet" href="~/css/investigator-guide.css" asp-append-version="true" />

@@ -88,53 +88,12 @@
   margin-block-start: .6rem;
 }
 
-/* Case Briefing & Room */
-.ob-briefing-banner {
-  border-radius: .5rem;
-  overflow: hidden;
-  border: 1px solid var(--ob-border);
-  background: var(--ob-background);
-}
-.ob-briefing-banner img {
-  inline-size: 100%;
-  max-block-size: 22rem;
-  object-fit: cover;
-}
-.ob-briefing-copy {
-  display: grid;
-  gap: .7rem;
-  max-inline-size: 70ch;
-  overflow-wrap: anywhere;
-}
-.ob-briefing-lead {
-  font-size: 1.08rem;
-  color: var(--ob-accent-hover);
-}
-
-.ob-cast-grid,
+/* Shared investigation cards */
 .ob-tool-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
   gap: .85rem;
 }
-.ob-cast-card {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  padding: .85rem;
-  background: var(--ob-background);
-  border: 1px solid var(--ob-border);
-  border-radius: .5rem;
-}
-.ob-cast-card img {
-  inline-size: 3.75rem;
-  block-size: 3.75rem;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--ob-accent);
-  flex-shrink: 0;
-}
-
 .ob-objective-list {
   display: grid;
   gap: .6rem;

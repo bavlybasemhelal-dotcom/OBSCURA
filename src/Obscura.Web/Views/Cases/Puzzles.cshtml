@@ -56,7 +56,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="puzzles-title"
          data-ob-puzzles-root
          data-ob-payload="@payloadJson"
@@ -78,21 +78,22 @@
          data-locked-error="@Text["AdvPuzzleLockedError"]"
          data-request-error="@Text["AdvServerCheckError"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/puzzles.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="puzzles-title">@Text["AdvNavPuzzles"]</h1>
-            <p class="ob-muted">@Text["AdvPuzzlesSubtitle"]</p>
+            <p>@Text["AdvPuzzlesSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <span class="ob-badge ob-tone--info" data-ob-puzzles-count-badge>0 / @w.Puzzles.Count</span>
+        <div class="engine-header__actions">
+            <span class="ob-badge ob-tone--info">@Text["AdvSolvedCountHeading"] <bdi dir="ltr" data-ob-puzzles-count-badge>0 / @w.Puzzles.Count</bdi></span>
             <span class="ob-badge ob-tone--warning" data-ob-puzzles-locked-badge hidden></span>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
 

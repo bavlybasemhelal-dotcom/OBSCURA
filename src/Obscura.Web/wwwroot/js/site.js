@@ -160,6 +160,17 @@ function setupCaseNavigation(toggle) {
   if (!navigation) return;
 
   const narrow = window.matchMedia("(max-width: 52rem)");
+  const currentLink = navigation.querySelector('[aria-current="page"]');
+
+  function revealCurrentLink() {
+    if (!currentLink || navigation.scrollHeight <= navigation.clientHeight) return;
+    const viewport = navigation.getBoundingClientRect();
+    const item = currentLink.getBoundingClientRect();
+    if (item.top < viewport.top || item.bottom > viewport.bottom) {
+      navigation.scrollTop += item.top - viewport.top - navigation.clientHeight / 3;
+    }
+  }
+
   function setExpanded(expanded) {
     if (!expanded && navigation.contains(document.activeElement)) toggle.focus();
     navigation.hidden = !expanded;
@@ -172,14 +183,19 @@ function setupCaseNavigation(toggle) {
       setExpanded(false);
     } else {
       setExpanded(true);
+      revealCurrentLink();
       if (document.activeElement === toggle) {
-        (navigation.querySelector('[aria-current="page"]') ?? navigation.querySelector("a"))?.focus();
+        (currentLink ?? navigation.querySelector("a"))?.focus({ preventScroll: true });
       }
       toggle.hidden = true;
     }
   }
 
   toggle.addEventListener("click", () => setExpanded(navigation.hidden));
+  toggle.parentElement.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !narrow.matches || navigation.hidden) return;
+    setExpanded(false);
+  });
   narrow.addEventListener("change", adaptToWidth);
   adaptToWidth();
 }

@@ -163,23 +163,26 @@ if (progressUrl && rulesUrl) {
           img.className = "ob-suspect-portrait";
           img.src = data.mediaUrlPrefix + s.portraitMediaId;
           img.alt = s.portraitAlt || s.name;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("error", () => img.remove(), { once: true });
           head.appendChild(img);
         }
-        const titles = createEl("div");
+        const titles = createEl("div", "analysis-suspect-title");
         titles.append(createEl("h2", "", s.name), createEl("p", "ob-muted", s.role));
         head.appendChild(titles);
         card.appendChild(head);
 
-        if (s.background) card.appendChild(createEl("p", "", s.background));
+        if (s.background) card.appendChild(createEl("p", "analysis-suspect-background", s.background));
         if (s.motive) {
-          const motiveP = createEl("p", "ob-muted");
+          const motiveP = createEl("p", "analysis-suspect-motive");
           motiveP.append(createEl("strong", "", `${root.dataset.motiveLabel}: `), document.createTextNode(s.motive));
           card.appendChild(motiveP);
         }
 
-        const footer = createEl("div", "ob-actions");
+        const footer = createEl("div", "ob-actions analysis-card-actions");
         footer.appendChild(createEl("span", "ob-badge ob-tone--info", `${root.dataset.questionsLabel}: ${s.questionCount}`));
-        const link = createEl("a", "ob-button ob-button--secondary", root.dataset.interrogateLabel);
+        const link = createEl("a", "engine-action", root.dataset.interrogateLabel);
         link.href = data.interrogationUrlPrefix + encodeURIComponent(s.key);
         footer.appendChild(link);
         card.appendChild(footer);
@@ -245,6 +248,7 @@ if (progressUrl && rulesUrl) {
     const activeNameEl = root.querySelector("[data-ob-active-char-name]");
     const panelEl = activeNameEl?.closest("section");
     const activeRoleEl = root.querySelector("[data-ob-active-char-role]");
+    const activePortrait = root.querySelector("[data-ob-active-char-portrait]");
     const questionListEl = root.querySelector("[data-ob-question-list]");
     const transcriptListEl = root.querySelector("[data-ob-transcript-list]");
     const showAllCheck = root.querySelector("[data-ob-transcript-all]");
@@ -253,6 +257,7 @@ if (progressUrl && rulesUrl) {
     const errorEl = root.querySelector("[data-ob-adv-error]");
 
     let activeChar = initialChar;
+    let displayedCharacterId;
     const charsById = new Map(data.characters.map(c => [c.id, c]));
     const questionsById = new Map((data.questions || []).map(q => [q.id, q]));
 
@@ -271,7 +276,7 @@ if (progressUrl && rulesUrl) {
     }
 
     const tabs = data.characters.map((character, index) => {
-      const tab = createEl("button", "ob-button ob-button--secondary", character.name);
+      const tab = createEl("button", "engine-action", character.name);
       tab.type = "button";
       tab.id = `interrogation-tab-${character.id}`;
       tab.role = "tab";
@@ -346,10 +351,22 @@ if (progressUrl && rulesUrl) {
       renderAll();
     }
 
+    activePortrait?.addEventListener("error", () => { activePortrait.hidden = true; });
+
     function renderQuestions() {
       if (!questionListEl) return;
       if (activeNameEl) activeNameEl.textContent = activeChar.name;
       if (activeRoleEl) activeRoleEl.textContent = activeChar.role;
+      if (activePortrait && displayedCharacterId !== activeChar.id) {
+        displayedCharacterId = activeChar.id;
+        activePortrait.hidden = !activeChar.portraitMediaId;
+        if (activeChar.portraitMediaId) {
+          activePortrait.alt = activeChar.portraitAlt || activeChar.name;
+          activePortrait.src = data.mediaUrlPrefix + activeChar.portraitMediaId;
+        } else {
+          activePortrait.removeAttribute("src");
+        }
+      }
 
       const list = (data.questions || []).filter(q => q.characterId === activeChar.id);
       questionListEl.replaceChildren();
@@ -371,7 +388,7 @@ if (progressUrl && rulesUrl) {
           if (asked) {
             actionWrap.appendChild(createEl("span", "ob-badge ob-tone--success", root.dataset.askedLabel));
           }
-          const askBtn = createEl("button", asked ? "ob-button ob-button--secondary" : "ob-button", root.dataset.askLabel);
+          const askBtn = createEl("button", asked ? "engine-action" : "engine-action engine-action--primary", root.dataset.askLabel);
           askBtn.type = "button";
           askBtn.addEventListener("click", () => { void askQuestion(q); });
           actionWrap.appendChild(askBtn);
@@ -399,13 +416,13 @@ if (progressUrl && rulesUrl) {
         const card = createEl("article", "ob-transcript-entry");
         const header = createEl("div", "ob-journey-head");
         header.appendChild(createEl("strong", "", ch ? ch.name : ""));
-        const contraLink = createEl("a", "ob-button ob-button--secondary", root.dataset.testContradiction);
+        const contraLink = createEl("a", "engine-action", root.dataset.testContradiction);
         contraLink.href = `${data.contradictionsUrl}?question=${encodeURIComponent(entry.questionId)}`;
         header.appendChild(contraLink);
         card.appendChild(header);
 
         if (q) card.appendChild(createEl("p", "ob-muted", q.text));
-        card.appendChild(createEl("p", "", pickText(data.isAr, entry.answerEn, entry.answerAr)));
+        card.appendChild(createEl("blockquote", "analysis-statement-preview", pickText(data.isAr, entry.answerEn, entry.answerAr)));
         transcriptListEl.appendChild(card);
       }
     }
@@ -453,11 +470,14 @@ if (progressUrl && rulesUrl) {
         const li = document.createElement("li");
         const btn = createEl("button", "ob-timeline-btn");
         btn.type = "button";
+        btn.dataset.eventId = ev.id;
         btn.setAttribute("aria-current", String(ev.id === selectedId));
-        btn.append(createEl("span", "ob-eyebrow", ev.displayTime), createEl("strong", "", ev.title));
+        btn.append(createEl("span", "analysis-ledger-time", ev.displayTime), createEl("strong", "", ev.title));
         btn.addEventListener("click", () => {
           selectedId = ev.id;
-          renderEventList();
+          for (const node of listEl.querySelectorAll("[data-event-id]")) {
+            node.setAttribute("aria-current", String(node.dataset.eventId === selectedId));
+          }
           renderSelectedDetail();
         });
         li.appendChild(btn);
@@ -480,7 +500,7 @@ if (progressUrl && rulesUrl) {
         const box = createEl("div", "ob-rel-card");
         box.appendChild(createEl("strong", "", root.dataset.linkedEvLabel));
         if (item && discovered) {
-          const link = createEl("a", "ob-button ob-button--secondary", `${item.name} — ${root.dataset.inspectEvLabel}`);
+          const link = createEl("a", "engine-action", `${item.name} — ${root.dataset.inspectEvLabel}`);
           link.href = data.evidenceUrlPrefix + encodeURIComponent(item.key);
           box.appendChild(link);
         } else {
@@ -498,13 +518,13 @@ if (progressUrl && rulesUrl) {
         if (transcript && q) {
           box.appendChild(createEl("p", "ob-muted", `${ch ? ch.name + ": " : ""}${q.text}`));
           box.appendChild(createEl("p", "", pickText(data.isAr, transcript.answerEn, transcript.answerAr)));
-          const contraLink = createEl("a", "ob-button ob-button--secondary", root.dataset.testContradiction);
+          const contraLink = createEl("a", "engine-action", root.dataset.testContradiction);
           contraLink.href = `${data.contradictionsUrl}?question=${encodeURIComponent(ev.interviewQuestionId)}`;
           box.appendChild(contraLink);
         } else {
           box.appendChild(createEl("p", "ob-muted", root.dataset.stmtUnasked));
           if (ch) {
-            const link = createEl("a", "ob-button ob-button--secondary", `${root.dataset.openInterrogation}: ${ch.name}`);
+            const link = createEl("a", "engine-action", `${root.dataset.openInterrogation}: ${ch.name}`);
             link.href = data.interrogationUrlPrefix + encodeURIComponent(ch.key);
             box.appendChild(link);
           }
@@ -606,17 +626,20 @@ if (progressUrl && rulesUrl) {
       const item = evidenceById.get(evId);
       if (!item) return;
 
-      container.append(createEl("h3", "", item.name), createEl("p", "ob-muted", item.description || ""));
+      container.appendChild(createEl("h2", "", item.name));
+      if (item.description) container.appendChild(createEl("p", "ob-muted", item.description));
       if (item.thumbnailMediaId) {
         const img = document.createElement("img");
         img.className = "ob-compare-thumb";
         img.src = data.mediaUrlPrefix + item.thumbnailMediaId;
         img.alt = item.thumbnailAlt || item.name;
+        img.decoding = "async";
+        img.addEventListener("error", () => img.remove(), { once: true });
         container.appendChild(img);
       }
 
       const inspectedDetails = (item.details || []).filter(d => progress.inspectedDetailIds.includes(d.id));
-      container.appendChild(createEl("h4", "", root.dataset.inspectedDetailsHeading));
+      container.appendChild(createEl("h3", "analysis-detail-title", root.dataset.inspectedDetailsHeading));
       if (inspectedDetails.length === 0) {
         container.appendChild(createEl("p", "ob-muted", root.dataset.noDetails));
       } else {
@@ -918,7 +941,7 @@ if (progressUrl && rulesUrl) {
         const card = createEl("article", `ob-puzzle-card${solved ? " is-solved" : ""}`);
         card.dataset.obPuzzleId = p.id;
 
-        const head = createEl("div", "ob-journey-head");
+        const head = createEl("div", "analysis-puzzle-heading");
         const tags = createEl("div", "ob-tag-row");
         tags.append(
           createEl("span", "ob-badge ob-tone--info", p.kindLabel),
@@ -927,7 +950,7 @@ if (progressUrl && rulesUrl) {
           createEl("span", `ob-badge ${solved ? "ob-tone--success" : "ob-tone--info"}`,
             solved ? root.dataset.solvedBadge : root.dataset.unsolvedBadge)
         );
-        head.append(createEl("h2", "", p.prompt), tags);
+        head.append(tags, createEl("h2", "", p.prompt));
         card.appendChild(head);
 
         const feedbackEl = createEl("p", "ob-alert");
@@ -993,20 +1016,25 @@ if (progressUrl && rulesUrl) {
               li.appendChild(createEl("span", "", `${idx + 1}. ${opt ? opt.text : ""}`));
               const btns = createEl("div", "ob-actions");
 
-              const upBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.moveUp);
+              const upBtn = createEl("button", "engine-action", root.dataset.moveUp);
               upBtn.type = "button";
               upBtn.disabled = idx === 0;
+              upBtn.setAttribute("aria-label", `${root.dataset.moveUp} — ${opt?.text || ""}`);
               upBtn.addEventListener("click", () => {
                 [current[idx - 1], current[idx]] = [current[idx], current[idx - 1]];
                 renderOrderRows();
+                ol.children[idx - 1]?.querySelector("button:not(:disabled)")?.focus();
               });
 
-              const downBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.moveDown);
+              const downBtn = createEl("button", "engine-action", root.dataset.moveDown);
               downBtn.type = "button";
               downBtn.disabled = idx === current.length - 1;
+              downBtn.setAttribute("aria-label", `${root.dataset.moveDown} — ${opt?.text || ""}`);
               downBtn.addEventListener("click", () => {
                 [current[idx + 1], current[idx]] = [current[idx], current[idx + 1]];
                 renderOrderRows();
+                const controls = ol.children[idx + 1]?.querySelectorAll("button:not(:disabled)");
+                controls?.[controls.length - 1]?.focus();
               });
 
               btns.append(upBtn, downBtn);
@@ -1016,7 +1044,7 @@ if (progressUrl && rulesUrl) {
           }
 
           renderOrderRows();
-          const resetBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.resetOrder);
+          const resetBtn = createEl("button", "engine-action", root.dataset.resetOrder);
           resetBtn.type = "button";
           resetBtn.addEventListener("click", () => {
             orderDrafts.set(p.id, [...initialOrder]);
@@ -1027,7 +1055,7 @@ if (progressUrl && rulesUrl) {
           getAnswerPayload = () => ({ orderedOptionIds: [...orderDrafts.get(p.id)] });
         }
 
-        const submitBtn = createEl("button", "ob-button", root.dataset.submitLabel);
+        const submitBtn = createEl("button", "engine-action engine-action--primary", root.dataset.submitLabel);
         submitBtn.type = "submit";
         form.appendChild(submitBtn);
 
@@ -1220,10 +1248,10 @@ if (progressUrl && rulesUrl) {
           createEl("h3", "", note.title),
           createEl("span", "ob-badge ob-tone--info", catLabels[note.category] || note.category)
         );
-        card.append(head, createEl("p", "", note.body));
+        card.append(head, createEl("p", "analysis-note-copy", note.body));
 
         const actions = createEl("div", "ob-actions");
-        const editBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.editLabel);
+        const editBtn = createEl("button", "engine-action", root.dataset.editLabel);
         editBtn.type = "button";
         editBtn.addEventListener("click", () => {
           if (!flushAutosave()) return;
@@ -1237,7 +1265,7 @@ if (progressUrl && rulesUrl) {
           titleInput.focus();
         });
 
-        const delBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.deleteLabel);
+        const delBtn = createEl("button", "engine-action engine-action--remove", root.dataset.deleteLabel);
         delBtn.type = "button";
         delBtn.addEventListener("click", () => {
           const deletingCurrent = idInput.value === note.id;
@@ -1351,15 +1379,18 @@ if (progressUrl && rulesUrl) {
         li.appendChild(head);
 
         if (revealed) {
+          li.classList.add("is-revealed");
           li.append(
             createEl("p", "", pickText(data.isAr, revealed.textEn, revealed.textAr)),
             createEl("span", "ob-badge ob-tone--success", root.dataset.revealedBadge)
           );
         } else if (!unlocked) {
+          li.classList.add("is-locked");
           li.appendChild(createEl("span", "ob-badge ob-tone--info", root.dataset.lockedBadge));
         } else if (!nextRevealOffered) {
           nextRevealOffered = true;
-          const btn = createEl("button", "ob-button", root.dataset.revealAction);
+          li.classList.add("is-available");
+          const btn = createEl("button", "engine-action engine-action--primary", root.dataset.revealAction);
           btn.type = "button";
           btn.addEventListener("click", () => { void revealHint(hint); });
           li.appendChild(btn);
@@ -1511,7 +1542,7 @@ if (progressUrl && rulesUrl) {
         }
 
         const actions = createEl("div", "ob-actions");
-        const selectBtn = createEl("button", isSelected ? "ob-button ob-button--secondary" : "ob-button", root.dataset.sendDeductionLabel);
+        const selectBtn = createEl("button", isSelected ? "engine-action" : "engine-action engine-action--primary", root.dataset.sendDeductionLabel);
         selectBtn.type = "button";
         selectBtn.addEventListener("click", () => {
           if (!saveTheoryProgress({ ...progress, selectedTheoryId: t.id, deductionDraft: deductionDraftFor(t) })) return;
@@ -1519,7 +1550,7 @@ if (progressUrl && rulesUrl) {
           renderTheories();
         });
 
-        const editBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.editLabel);
+        const editBtn = createEl("button", "engine-action", root.dataset.editLabel);
         editBtn.type = "button";
         editBtn.addEventListener("click", () => {
           idInput.value = t.id;
@@ -1534,7 +1565,7 @@ if (progressUrl && rulesUrl) {
           titleInput.focus();
         });
 
-        const delBtn = createEl("button", "ob-button ob-button--secondary", root.dataset.deleteLabel);
+        const delBtn = createEl("button", "engine-action engine-action--remove", root.dataset.deleteLabel);
         delBtn.type = "button";
         delBtn.addEventListener("click", () => {
           const next = { ...progress, theories: progress.theories.filter(item => item.id !== t.id) };
@@ -1619,56 +1650,42 @@ if (progressUrl && rulesUrl) {
     if (!data) return;
 
     const progress = initCaseState(root, data, "Objectives");
-    const reqCountEl = root.querySelector("[data-ob-obj-required-count]");
-    const optCountEl = root.querySelector("[data-ob-obj-optional-count]");
-    const totalCountEl = root.querySelector("[data-ob-obj-total-count]");
-    const cardsEl = root.querySelector("[data-ob-objective-cards]");
+    const scoreboard = root.querySelector("[data-ob-objective-meters]");
+    const meters = [...root.querySelectorAll("[data-ob-objective-meter]")].map(el => ({
+      category: el.dataset.obObjectiveMeter,
+      count: el.querySelector("[data-ob-obj-count]"),
+      meter: el.querySelector("progress")
+    }));
+    const cards = new Map([...root.querySelectorAll("[data-ob-objective-card]")].map(card => [
+      card.dataset.obObjectiveCard,
+      { card, badge: card.querySelector("[data-ob-objective-status]"), detail: card.querySelector("[data-ob-objective-detail]") }
+    ]));
 
     function renderObjectives(activeProgress) {
-      if (!cardsEl) return;
-      cardsEl.replaceChildren();
-      const objectives = data.objectives || [];
-      if (objectives.length === 0) {
-        cardsEl.appendChild(createEl("p", "ob-muted", root.dataset.emptyLabel));
-        return;
-      }
-
-      let reqTotal = 0;
-      let reqDone = 0;
-      let optTotal = 0;
-      let optDone = 0;
-
-      for (const obj of objectives) {
+      const done = { required: 0, optional: 0, total: 0 };
+      for (const obj of data.objectives || []) {
         const status = evaluateObjectiveStatus(obj, data.conditionGroups, activeProgress);
-        if (obj.isRequired) {
-          reqTotal++;
-          if (status.completed) reqDone++;
-        } else {
-          optTotal++;
-          if (status.completed) optDone++;
+        if (status.completed) {
+          done[obj.isRequired ? "required" : "optional"]++;
+          done.total++;
         }
 
-        const card = createEl("article", `ob-objective-card${status.completed ? " is-completed" : ""}`);
-        const head = createEl("div", "ob-journey-head");
-        head.appendChild(createEl("h2", "", obj.label));
-        const tags = createEl("div", "ob-tag-row");
-        tags.append(
-          createEl("span", `ob-badge ${obj.isRequired ? "ob-tone--warning" : "ob-tone--info"}`,
-            obj.isRequired ? root.dataset.requiredBadge : root.dataset.optionalBadge),
-          createEl("span", `ob-badge ${status.completed ? "ob-tone--success" : "ob-tone--info"}`,
-            status.completed ? root.dataset.completeBadge : root.dataset.pendingBadge)
-        );
-        head.appendChild(tags);
-        card.appendChild(head);
-
-        const modeText = status.mode === 1 ? root.dataset.modeAny : root.dataset.modeAll;
-        card.appendChild(createEl("p", "ob-muted", `${modeText} (${status.satisfiedCount} / ${status.totalConditions})`));
-        cardsEl.appendChild(card);
+        const { card, badge, detail } = cards.get(obj.id);
+        card.classList.toggle("is-completed", status.completed);
+        badge.textContent = status.completed ? root.dataset.completeBadge : root.dataset.pendingBadge;
+        badge.hidden = false;
+        detail.hidden = status.completed || status.totalConditions < 2;
+        if (!detail.hidden) {
+          detail.querySelector("span").textContent = status.mode === 1 ? root.dataset.modeAny : root.dataset.modeAll;
+          detail.querySelector("bdi").textContent = `${status.satisfiedCount} / ${status.totalConditions}`;
+        }
       }
 
-      if (reqCountEl) reqCountEl.textContent = `${reqDone} / ${reqTotal}`;
-      if (optCountEl) optCountEl.textContent = `${optDone} / ${optTotal}`;
-      if (totalCountEl) totalCountEl.textContent = `${reqDone + optDone} / ${objectives.length}`;
+      for (const { category, count, meter } of meters) {
+        meter.value = done[category];
+        count.textContent = `${meter.value} / ${meter.max}`;
+      }
+      if (scoreboard) scoreboard.hidden = false;
     }
 
     document.addEventListener("obscura:progress-changed", ({ detail }) => {

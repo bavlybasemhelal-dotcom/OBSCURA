@@ -36,7 +36,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="notebook-title"
          data-ob-notebook-root
          data-ob-payload="@payloadJson"
@@ -50,28 +50,29 @@
          data-validation-error="@Text["AdvNotebookValidationError"]"
          data-save-error="@Text["AdvProgressSaveError"]"
          data-cleared-label="@Text["AdvNotebookCleared"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/notebook.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="notebook-title">@Text["AdvNavNotebook"]</h1>
-            <p class="ob-muted">@Text["AdvNotebookSubtitle"]</p>
+            <p>@Text["AdvNotebookSubtitle"]</p>
         </div>
-        <div class="ob-actions">
+        <div class="engine-header__actions">
             <span class="ob-badge ob-tone--info" data-ob-notebook-status role="status" hidden></span>
-            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-clear-notebook-dialog" hidden>
+            <button type="button" class="engine-action engine-action--remove" data-ob-dialog="ob-clear-notebook-dialog" hidden>
                 @Text["AdvNotebookClearAction"]
             </button>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
 
     <div class="ob-notebook-layout">
-        <form class="ob-observation-card ob-form" data-ob-note-form>
+        <form class="ob-observation-card ob-form analysis-notebook-sheet" data-ob-note-form>
             <h2 data-ob-note-form-heading>@Text["AdvNotebookNewHeading"]</h2>
             <input type="hidden" data-ob-note-id />
             <div class="ob-field">
@@ -91,8 +92,8 @@
                 <textarea id="note-body" rows="4" maxlength="1000" required data-ob-note-body></textarea>
             </div>
             <div class="ob-actions">
-                <button type="submit" class="ob-button">@Text["AdvNotebookSaveAction"]</button>
-                <button type="button" class="ob-button ob-button--secondary" data-ob-note-cancel hidden>@Text["AdminCancel"]</button>
+                <button type="submit" class="engine-action engine-action--primary">@Text["AdvNotebookSaveAction"]</button>
+                <button type="button" class="engine-action" data-ob-note-cancel hidden>@Text["AdminCancel"]</button>
             </div>
         </form>
 
@@ -100,10 +101,10 @@
             <div class="ob-journey-head">
                 <h2 id="notebook-entries-heading">@Text["AdvNotebookEntriesHeading"]</h2>
                 <div class="ob-filter-tabs" role="group" aria-label="@Text["AdvNotebookCategoryLabel"]" data-ob-note-filters>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="all" aria-pressed="true">@Text["AdvNotebookFilterAll"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="observation" aria-pressed="false">@Text["AdvNotebookCatObservation"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="question" aria-pressed="false">@Text["AdvNotebookCatQuestion"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-note-filter="theory" aria-pressed="false">@Text["AdvNotebookCatTheory"]</button>
+                    <button type="button" class="engine-action" data-ob-note-filter="all" aria-pressed="true">@Text["AdvNotebookFilterAll"]</button>
+                    <button type="button" class="engine-action" data-ob-note-filter="observation" aria-pressed="false">@Text["AdvNotebookCatObservation"]</button>
+                    <button type="button" class="engine-action" data-ob-note-filter="question" aria-pressed="false">@Text["AdvNotebookCatQuestion"]</button>
+                    <button type="button" class="engine-action" data-ob-note-filter="theory" aria-pressed="false">@Text["AdvNotebookCatTheory"]</button>
                 </div>
             </div>
             <div class="ob-note-list" data-ob-note-list></div>
@@ -111,13 +112,13 @@
     </div>
 </section>
 
-<dialog id="ob-clear-notebook-dialog" class="ob-dialog" aria-labelledby="clear-notebook-title">
+<dialog id="ob-clear-notebook-dialog" class="ob-dialog analysis-dialog" aria-labelledby="clear-notebook-title">
     <h2 id="clear-notebook-title">@Text["AdvNotebookClearConfirmTitle"]</h2>
     <p>@Text["AdvNotebookClearConfirmBody"]</p>
     <div class="ob-actions">
-        <button type="button" class="ob-button" id="ob-clear-notebook-confirm">@Text["AdvNotebookClearAction"]</button>
+        <button type="button" class="engine-action engine-action--remove" id="ob-clear-notebook-confirm">@Text["AdvNotebookClearAction"]</button>
         <form method="dialog">
-            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminCancel"]</button>
+            <button type="submit" class="engine-action">@Text["AdminCancel"]</button>
         </form>
     </div>
 </dialog>

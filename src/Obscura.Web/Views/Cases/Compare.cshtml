@@ -54,7 +54,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="compare-title"
          data-ob-compare-root
          data-ob-payload="@payloadJson"
@@ -68,52 +68,54 @@
          data-no-details="@Text["AdvCompareNoInspectedDetails"]"
          data-no-confirmed="@Text["AdvCompareNoConfirmed"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/compare.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="compare-title">@Text["AdvNavCompare"]</h1>
-            <p class="ob-muted">@Text["AdvCompareSubtitle"]</p>
+            <p>@Text["AdvCompareSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
+        <div class="engine-header__actions">
+            <a class="engine-action" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
+            <a class="engine-action" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
-    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
-    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
 
     <div class="ob-state" data-ob-compare-need-two hidden>
         <span class="ob-state__icon" aria-hidden="true">◇</span>
         <p>@Text["AdvCompareNeedTwoEvidence"]</p>
-        <a class="ob-button" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
+        <a class="engine-action engine-action--primary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
     </div>
 
     <div data-ob-compare-main hidden>
-        <form class="ob-compare-form" data-ob-compare-form>
-            <div class="ob-compare-selectors">
-                <div class="ob-field">
-                    <label for="compare-first">@Text["AdvCompareFirstLabel"]</label>
-                    <select id="compare-first" data-ob-compare-first required></select>
+        <form class="analysis-compare-form" data-ob-compare-form>
+            <div class="ob-compare-panes">
+                <div class="engine-panel analysis-compare-station">
+                    <div class="ob-field">
+                        <label for="compare-first">@Text["AdvCompareFirstLabel"]</label>
+                        <select id="compare-first" data-ob-compare-first required></select>
+                    </div>
+                    <article class="ob-observation-card" data-ob-compare-pane-a></article>
                 </div>
-                <div class="ob-field">
-                    <label for="compare-second">@Text["AdvCompareSecondLabel"]</label>
-                    <select id="compare-second" data-ob-compare-second required></select>
+                <div class="engine-panel analysis-compare-station">
+                    <div class="ob-field">
+                        <label for="compare-second">@Text["AdvCompareSecondLabel"]</label>
+                        <select id="compare-second" data-ob-compare-second required></select>
+                    </div>
+                    <article class="ob-observation-card" data-ob-compare-pane-b></article>
                 </div>
             </div>
-            <div class="ob-actions">
-                <button type="submit" class="ob-button">@Text["AdvCompareSubmitAction"]</button>
+            <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+            <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+            <div class="analysis-submit-strip">
+                <button type="submit" class="engine-action engine-action--primary">@Text["AdvCompareSubmitAction"]</button>
             </div>
         </form>
-
-        <div class="ob-compare-panes">
-            <article class="ob-observation-card" data-ob-compare-pane-a></article>
-            <article class="ob-observation-card" data-ob-compare-pane-b></article>
-        </div>
 
         <section class="ob-observation-card" aria-labelledby="compare-confirmed-heading">
             <h2 id="compare-confirmed-heading">@Text["AdvCompareConfirmedHeading"]</h2>

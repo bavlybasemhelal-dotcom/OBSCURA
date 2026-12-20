@@ -18,49 +18,99 @@
         "deduction" => "deduction",
         _ => "library"
     };
+
+    var caseFile = new List<(string Page, string Label, string? Href, string Icon)>
+    {
+        ("room", Text["JourneyRoomTitle"].Value, links.Action("Room"), "desk"),
+        ("briefing", Text["JourneyBriefingTitle"].Value, links.Action("Briefing"), "file")
+    };
+    if (storyCount > 0)
+    {
+        caseFile.Add(("story", Text["JourneyStoryReread"].Value, links.Action("Story", new { chapter = 1 }), "book"));
+    }
+    caseFile.Add(("objectives", Text["AdvNavObjectives"].Value, links.Action("Objectives"), "check"));
+
+    (string Page, string Label, string? Href, string Icon)[] outsideCase = links.IsPlaytest
+        ? [
+            ("admin", Text["AdminCasesLink"].Value, Url.Action("Index", "AdminCases"), "file")
+        ]
+        : [
+            ("guide", GuideText["Title"].Value, Url.Action("Guide", "InvestigatorDashboard", null, null, null, guideChapter), "book"),
+            ("library", Text["JourneyNavLibrary"].Value, Url.Action("Index", "Cases"), "file"),
+            ("dashboard", Text["InvestigatorDashboardTitle"].Value, Url.Action("Index", "InvestigatorDashboard"), "desk")
+        ];
+
+    var sections = new (string Id, string LabelKey, IReadOnlyList<(string Page, string Label, string? Href, string Icon)> Items)[]
+    {
+        ("file", "CaseNavSectionFile", caseFile),
+        ("scene", "CaseNavSectionScene", [
+            ("scenes", Text["EngineNavScenes"].Value, links.Action("Scenes"), "focus"),
+            ("map", Text["EngineNavMap"].Value, links.Action("Map"), "map"),
+            ("evidence", Text["EngineNavEvidence"].Value, links.Action("Evidence"), "lens"),
+            ("board", Text["EngineNavBoard"].Value, links.Action("Board"), "board")
+        ]),
+        ("people", "CaseNavSectionPeople", [
+            ("suspects", Text["AdvNavSuspects"].Value, links.Action("Suspects"), "person"),
+            ("interrogation", Text["AdvNavInterrogation"].Value, links.Action("Interrogation"), "speech"),
+            ("timeline", Text["AdvNavTimeline"].Value, links.Action("Timeline"), "clock")
+        ]),
+        ("analysis", "CaseNavSectionAnalysis", [
+            ("compare", Text["AdvNavCompare"].Value, links.Action("Compare"), "compare"),
+            ("contradictions", Text["AdvNavContradictions"].Value, links.Action("Contradictions"), "focus"),
+            ("puzzles", Text["AdvNavPuzzles"].Value, links.Action("Puzzles"), "diamond"),
+            ("notebook", Text["AdvNavNotebook"].Value, links.Action("Notebook"), "book"),
+            ("hints", Text["AdvNavHints"].Value, links.Action("Hints"), "lamp"),
+            ("theories", Text["AdvNavTheories"].Value, links.Action("Theories"), "board"),
+            ("deduction", Text["ResNavDeduction"].Value, links.Action("Deduction"), "check")
+        ]),
+        ("outside", "CaseNavSectionOutside", outsideCase)
+    };
+    var currentLabel = sections.SelectMany(section => section.Items).FirstOrDefault(item => item.Page == current).Label;
 }
-@if (links.PlaytestCaseId is Guid playtestCaseId)
-{
-    <div class="ob-playtest-nav-banner" role="note">
-        <strong>@Text["AdminPlaytestCase"]</strong>
-        <a asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@playtestCaseId" asp-route-step="validate">@Text["StepValidate"]</a>
-        <a asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@playtestCaseId">@Text["AdminPreviewCase"]</a>
+
+<div class="case-nav">
+    <div class="case-nav__heading">
+        <span class="case-nav__icon case-nav__icon--focus" aria-hidden="true"></span>
+        <strong>@Text["CaseNavToolsTitle"]</strong>
     </div>
-}
-<button type="button" class="ob-button ob-button--secondary ob-workspace__toggle"
-        aria-controls="case-workspace-navigation" aria-expanded="true" data-ob-case-nav-toggle hidden>
-    @Text["JourneyRoomNavLabel"]
-</button>
-<nav id="case-workspace-navigation" class="ob-workspace__nav" aria-label="@Text["JourneyRoomNavLabel"]">
-    <a href="@links.Action("Room")" aria-current="@(current == "room" ? "page" : null)">@Text["JourneyRoomTitle"]</a>
-    <a href="@links.Action("Scenes")" aria-current="@(current == "scenes" ? "page" : null)">@Text["EngineNavScenes"]</a>
-    <a href="@links.Action("Map")" aria-current="@(current == "map" ? "page" : null)">@Text["EngineNavMap"]</a>
-    <a href="@links.Action("Evidence")" aria-current="@(current == "evidence" ? "page" : null)">@Text["EngineNavEvidence"]</a>
-    <a href="@links.Action("Board")" aria-current="@(current == "board" ? "page" : null)">@Text["EngineNavBoard"]</a>
-    <a href="@links.Action("Suspects")" aria-current="@(current == "suspects" ? "page" : null)">@Text["AdvNavSuspects"]</a>
-    <a href="@links.Action("Interrogation")" aria-current="@(current == "interrogation" ? "page" : null)">@Text["AdvNavInterrogation"]</a>
-    <a href="@links.Action("Timeline")" aria-current="@(current == "timeline" ? "page" : null)">@Text["AdvNavTimeline"]</a>
-    <a href="@links.Action("Compare")" aria-current="@(current == "compare" ? "page" : null)">@Text["AdvNavCompare"]</a>
-    <a href="@links.Action("Contradictions")" aria-current="@(current == "contradictions" ? "page" : null)">@Text["AdvNavContradictions"]</a>
-    <a href="@links.Action("Puzzles")" aria-current="@(current == "puzzles" ? "page" : null)">@Text["AdvNavPuzzles"]</a>
-    <a href="@links.Action("Notebook")" aria-current="@(current == "notebook" ? "page" : null)">@Text["AdvNavNotebook"]</a>
-    <a href="@links.Action("Hints")" aria-current="@(current == "hints" ? "page" : null)">@Text["AdvNavHints"]</a>
-    <a href="@links.Action("Theories")" aria-current="@(current == "theories" ? "page" : null)">@Text["AdvNavTheories"]</a>
-    <a href="@links.Action("Objectives")" aria-current="@(current == "objectives" ? "page" : null)">@Text["AdvNavObjectives"]</a>
-    <a href="@links.Action("Deduction")" aria-current="@(current == "deduction" ? "page" : null)">@Text["ResNavDeduction"]</a>
-    <a href="@links.Action("Briefing")" aria-current="@(current == "briefing" ? "page" : null)">@Text["JourneyBriefingTitle"]</a>
-    @if (storyCount > 0)
+    @if (links.PlaytestCaseId is Guid playtestCaseId)
     {
-        <a href="@links.Action("Story", new { chapter = 1 })">@Text["JourneyStoryReread"]</a>
+        <div class="ob-playtest-nav-banner case-nav__playtest" role="note">
+            <strong>@Text["AdminPlaytestCase"]</strong>
+            <a asp-controller="AdminStudio" asp-action="Step" asp-route-caseId="@playtestCaseId" asp-route-step="validate">@Text["StepValidate"]</a>
+            <a asp-controller="AdminCases" asp-action="Preview" asp-route-caseId="@playtestCaseId">@Text["AdminPreviewCase"]</a>
+        </div>
     }
-    @if (!links.IsPlaytest)
-    {
-        <a asp-controller="InvestigatorDashboard" asp-action="Guide" asp-fragment="@guideChapter">@GuideText["Title"]</a>
-        <a asp-controller="Cases" asp-action="Index">@Text["JourneyNavLibrary"]</a>
-        <a asp-controller="InvestigatorDashboard" asp-action="Index">@Text["InvestigatorDashboardTitle"]</a>
-    }
-    else
-    {
-        <a asp-controller="AdminCases" asp-action="Index">@Text["AdminCasesLink"]</a>
-    }
-</nav>
+    <button type="button" class="case-nav__toggle" aria-controls="case-workspace-navigation"
+            aria-expanded="true" data-ob-case-nav-toggle hidden>
+        <span class="case-nav__icon case-nav__icon--focus" aria-hidden="true"></span>
+        <span class="case-nav__toggle-copy">
+            <strong>@Text["CaseNavToolsTitle"]</strong>
+            @if (!string.IsNullOrWhiteSpace(currentLabel))
+            {
+                <span>@currentLabel</span>
+            }
+        </span>
+    </button>
+    <nav id="case-workspace-navigation" class="case-nav__groups" aria-label="@Text["JourneyRoomNavLabel"]">
+        @foreach (var section in sections)
+        {
+            var sectionId = $"case-nav-section-{section.Id}";
+            <div class="case-nav__group" role="group" aria-labelledby="@sectionId">
+                <p class="case-nav__group-title" id="@sectionId">@Text[section.LabelKey]</p>
+                <ul class="case-nav__list" role="list">
+                    @foreach (var item in section.Items)
+                    {
+                        <li>
+                            <a class="case-nav__link @(item.Page == "deduction" ? "case-nav__link--deduction" : null)"
+                               href="@item.Href" aria-current="@(current == item.Page ? "page" : null)">
+                                <span class="case-nav__icon case-nav__icon--@item.Icon" aria-hidden="true"></span>
+                                <span>@item.Label</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </nav>
+</div>

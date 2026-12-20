@@ -244,9 +244,9 @@ if (progressUrl && rulesUrl) {
       resultActions.replaceChildren();
       if (resData.isCorrect && resData.reconstructionUrl && resData.debriefUrl) {
         retryNote.hidden = true;
-        const reconLink = createEl("a", "ob-button", root.dataset.openReconstruction);
+        const reconLink = createEl("a", "engine-action engine-action--primary", root.dataset.openReconstruction);
         reconLink.href = resData.reconstructionUrl;
-        const debriefLink = createEl("a", "ob-button ob-button--secondary", root.dataset.openDebrief);
+        const debriefLink = createEl("a", "engine-action", root.dataset.openDebrief);
         debriefLink.href = resData.debriefUrl;
         resultActions.append(reconLink, debriefLink);
       } else {

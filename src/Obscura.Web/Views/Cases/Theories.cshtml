@@ -49,7 +49,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="theories-title"
          data-ob-theories-root
          data-ob-payload="@payloadJson"
@@ -68,23 +68,23 @@
          data-validation-error="@Text["AdvTheoryValidationError"]"
          data-save-error="@Text["AdvProgressSaveError"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/theories.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="theories-title">@Text["AdvNavTheories"]</h1>
-            <p class="ob-muted">@Text["AdvTheoriesSubtitle"]</p>
+            <p>@Text["AdvTheoriesSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <span class="ob-badge ob-tone--info" data-ob-theories-count-badge>0</span>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
-            <a class="ob-button" href="@links.Action("Deduction")">@Text["ResNavDeduction"]</a>
+        <div class="engine-header__actions">
+            <span class="ob-badge ob-tone--info">@Text["AdvTheoryCountHeading"] <bdi dir="ltr" data-ob-theories-count-badge>0</bdi></span>
+            <a class="engine-action" href="@links.Action("Objectives")">@Text["AdvNavObjectives"]</a>
+            <a class="engine-action engine-action--primary" href="@links.Action("Deduction")">@Text["ResNavDeduction"]</a>
         </div>
-    </div>
+    </header>
 
-    <p class="ob-alert ob-tone--info" role="note">@Text["AdvTheoriesWorkingDisclaimer"]</p>
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
     <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
@@ -105,25 +105,25 @@
                 <label for="theory-motive">@Text["AdvTheoryMotiveLabel"]</label>
                 <select id="theory-motive" data-ob-theory-motive required></select>
             </div>
-            <fieldset class="ob-fieldset">
+            <fieldset class="ob-fieldset analysis-theory-support">
                 <legend>@Text["AdvTheorySupportEvidenceLegend"]</legend>
                 <div class="ob-check-grid" data-ob-theory-support-checks></div>
+                <div class="ob-field">
+                    <label for="theory-support-text">@Text["AdvTheorySupportReasoningLabel"]</label>
+                    <textarea id="theory-support-text" rows="2" maxlength="500" data-ob-theory-support-text></textarea>
+                </div>
             </fieldset>
-            <div class="ob-field">
-                <label for="theory-support-text">@Text["AdvTheorySupportReasoningLabel"]</label>
-                <textarea id="theory-support-text" rows="2" maxlength="500" data-ob-theory-support-text></textarea>
-            </div>
-            <fieldset class="ob-fieldset">
+            <fieldset class="ob-fieldset analysis-theory-oppose">
                 <legend>@Text["AdvTheoryOpposeEvidenceLegend"]</legend>
                 <div class="ob-check-grid" data-ob-theory-oppose-checks></div>
+                <div class="ob-field">
+                    <label for="theory-oppose-text">@Text["AdvTheoryOpposeReasoningLabel"]</label>
+                    <textarea id="theory-oppose-text" rows="2" maxlength="500" data-ob-theory-oppose-text></textarea>
+                </div>
             </fieldset>
-            <div class="ob-field">
-                <label for="theory-oppose-text">@Text["AdvTheoryOpposeReasoningLabel"]</label>
-                <textarea id="theory-oppose-text" rows="2" maxlength="500" data-ob-theory-oppose-text></textarea>
-            </div>
             <div class="ob-actions">
-                <button type="submit" class="ob-button">@Text["AdvTheorySaveAction"]</button>
-                <button type="button" class="ob-button ob-button--secondary" data-ob-theory-cancel hidden>@Text["AdminCancel"]</button>
+                <button type="submit" class="engine-action engine-action--primary">@Text["AdvTheorySaveAction"]</button>
+                <button type="button" class="engine-action" data-ob-theory-cancel hidden>@Text["AdminCancel"]</button>
             </div>
         </form>
 

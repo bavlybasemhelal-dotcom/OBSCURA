@@ -1,4 +1,5 @@
 @using System.Globalization
+@using Obscura.Web.Models.Cases
 @using Obscura.Web.ViewModels.Cases
 @model Obscura.Web.ViewModels.Cases.InvestigationRoomViewModel
 @inject IStringLocalizer<SharedResource> Text
@@ -10,237 +11,214 @@
     var caseTitle = isAr && !string.IsNullOrWhiteSpace(r.Case.TitleAr) ? r.Case.TitleAr : r.Case.TitleEn;
     var category = isAr && !string.IsNullOrWhiteSpace(r.Case.CategoryNameAr) ? r.Case.CategoryNameAr : r.Case.CategoryNameEn;
     var summary = isAr && !string.IsNullOrWhiteSpace(r.SummaryAr) ? r.SummaryAr : r.SummaryEn;
+    var difficultyTone = r.Case.Difficulty switch
+    {
+        CaseDifficulty.Easy => "ob-tone--success",
+        CaseDifficulty.Medium => "ob-tone--warning",
+        _ => "ob-tone--danger"
+    };
     ViewData["Title"] = $"{caseTitle} — {Text["JourneyRoomTitle"]}";
     ViewData["CaseSlug"] = r.Case.Slug;
     ViewData["CaseNav"] = "room";
     ViewData["CaseStoryCount"] = r.StoryChapterCount;
-    var startLocationsCsv = string.Join(",", r.StartingLocationIds);
-    var startEvidenceCsv = string.Join(",", r.StartingEvidenceIds);
+    var stations = new (string Id, string Title, string Description, string Action, string Label, (string Action, string Label)[] Tools)[]
+    {
+        ("scene", "RoomSceneStation", "RoomSceneStationDescription", "Map", "EngineNavMap",
+            [("Scenes", "EngineNavScenes")]),
+        ("evidence", "RoomEvidenceStation", "RoomEvidenceStationDescription", "Evidence", "EngineNavEvidence",
+            [("Board", "EngineNavBoard")]),
+        ("interview", "RoomInterviewStation", "RoomInterviewStationDescription", "Interrogation", "AdvNavInterrogation",
+            [("Suspects", "AdvNavSuspects"), ("Timeline", "AdvNavTimeline")]),
+        ("analysis", "RoomAnalysisStation", "RoomAnalysisStationDescription", "Compare", "AdvNavCompare",
+            [("Contradictions", "AdvNavContradictions"), ("Puzzles", "AdvNavPuzzles"), ("Hints", "AdvNavHints"),
+             ("Notebook", "AdvNavNotebook"), ("Theories", "AdvNavTheories")])
+    };
 }
 
 @section WorkspaceNavigation {
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card" aria-labelledby="room-title"
+<section class="investigation-room" aria-labelledby="room-title"
          data-ob-room-root
          data-case-id="@r.Case.Id"
          data-case-slug="@r.Case.Slug"
          data-case-revision="@r.Case.Revision"
-         data-starting-locations="@startLocationsCsv"
-         data-starting-evidence="@startEvidenceCsv"
+         data-starting-evidence="@string.Join(",", r.StartingEvidenceIds)"
          data-total-locations="@r.TotalLocations"
          data-total-evidence="@r.TotalEvidence"
          data-total-objectives="@r.Objectives.Count"
          data-status-done="@Text["JourneyRoomStatusDone"]"
          data-status-pending="@Text["JourneyRoomStatusPending"]"
-         data-reset-done="@Text["JourneyRoomResetDone"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", r.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@r.Case.Code @(!string.IsNullOrWhiteSpace(category) ? $"· {category}" : "") · #@r.Case.Revision</p>
-            <h1 id="room-title">@caseTitle</h1>
-            @if (!string.IsNullOrWhiteSpace(summary))
-            {
-                <p class="ob-muted">@summary</p>
-            }
-        </div>
-        <div class="ob-actions">
-            <span class="ob-badge ob-tone--info">@Text[$"AdminDifficulty{r.Case.Difficulty}"]</span>
-            <button type="button" class="ob-button ob-button--secondary" data-ob-dialog="ob-reset-progress-dialog" hidden>
-                @Text["JourneyRoomResetAction"]
-            </button>
-        </div>
-    </div>
+         data-objective-done="@Text["RoomObjectiveDone"]"
+         data-objective-pending="@Text["RoomObjectivePending"]"
+         data-reset-done="@Text["RoomRestartDone"]"
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
 
     @if (links.IsPlaytest)
     {
         <p class="ob-alert ob-tone--warning" role="note">@Text["AdminPlaytestActiveBanner"]</p>
     }
-    <p class="ob-alert ob-tone--info" role="note">@Text["JourneyRoomLocalNotice"]</p>
-    <partial name="_JourneyStorageWarning" />
+
+    <header class="room-desk">
+        <img class="room-desk__image" src="~/images/investigation-room/room.webp" asp-append-version="true"
+             width="1672" height="941" alt="" decoding="async" fetchpriority="high" />
+        <div class="room-desk__copy">
+            <p class="room-desk__eyebrow">@Text["JourneyRoomTitle"]</p>
+            <h1 id="room-title">@caseTitle</h1>
+            <div class="room-desk__meta">
+                <bdi>@r.Case.Code</bdi>
+                @if (!string.IsNullOrWhiteSpace(category))
+                {
+                    <span>@category</span>
+                }
+                <span class="room-desk__difficulty @difficultyTone">@Text[$"AdminDifficulty{r.Case.Difficulty}"]</span>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(summary))
+            {
+                <p class="room-desk__summary">@summary</p>
+            }
+            <div class="ob-actions">
+                <a class="ob-button room-action room-action--primary" href="@links.Action("Scenes")">
+                    @Text["RoomExploreAction"]<span class="room-arrow" aria-hidden="true"></span>
+                </a>
+                <a class="ob-button room-action room-action--quiet" href="#room-stations">
+                    @Text["RoomStationsTitle"]<span class="room-arrow room-arrow--down" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <p class="ob-alert ob-tone--warning" role="status" data-ob-storage-warning
+       data-tab-message="@Text["RoomProgressTabNotice"]" data-memory-message="@Text["RoomProgressPageNotice"]" hidden></p>
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
-    <h2>@Text["JourneyRoomProgressHeading"]</h2>
-    <div class="ob-journey-stats">
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomStoryStatus"]</span>
-            <strong data-ob-room-story-status>@Text["JourneyRoomStatusPending"]</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomBriefingStatus"]</span>
-            <strong data-ob-room-briefing-status>@Text["JourneyRoomStatusPending"]</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomLocationsStat"]</span>
-            <strong data-ob-room-locations-count>0 / @r.TotalLocations</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomEvidenceStat"]</span>
-            <strong data-ob-room-evidence-count>@r.StartingEvidenceIds.Count / @r.TotalEvidence</strong>
-        </article>
-        <article class="ob-journey-stat">
-            <span class="ob-muted">@Text["JourneyRoomObjectivesStat"]</span>
-            <strong data-ob-room-objectives-count>0 / @r.Objectives.Count</strong>
-        </article>
-    </div>
-</section>
-
-<section class="ob-card" aria-labelledby="room-active-tools">
-    <h2 id="room-active-tools">@Text["JourneyRoomActiveTools"]</h2>
-    <div class="ob-tool-grid">
-        <article class="ob-tool-card">
-            <h3>@Text["EngineNavScenes"]</h3>
-            <p class="ob-muted">@Text["JourneyLocationsLabel"]: @r.TotalLocations</p>
-            <a class="ob-button" href="@links.Action("Scenes")">
-                @Text["EngineNavScenes"]
+    <section class="room-progress" aria-labelledby="room-progress-title">
+        <div class="room-progress__heading">
+            <h2 id="room-progress-title">@Text["JourneyRoomProgressHeading"]</h2>
+            <a class="ob-button room-action room-action--quiet" href="@links.Action("Objectives")">
+                @Text["AdvNavObjectives"]<span class="room-arrow" aria-hidden="true"></span>
             </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["EngineNavMap"]</h3>
-            <p class="ob-muted">@Text["JourneyStartingLocations"]: @r.StartingLocationIds.Count / @r.TotalLocations</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Map")">
-                @Text["EngineNavMap"]
+        </div>
+        <div class="room-progress__meters">
+            <div class="room-meter">
+                <span id="room-locations-label">@Text["JourneyRoomLocationsStat"]</span>
+                <bdi dir="ltr" data-ob-room-locations-count>0 / @r.TotalLocations</bdi>
+                @if (r.TotalLocations > 0)
+                {
+                    <progress max="@r.TotalLocations" value="0" aria-labelledby="room-locations-label" data-ob-room-locations-meter></progress>
+                }
+            </div>
+            <div class="room-meter">
+                <span id="room-evidence-label">@Text["JourneyRoomEvidenceStat"]</span>
+                <bdi dir="ltr" data-ob-room-evidence-count>@r.StartingEvidenceIds.Count / @r.TotalEvidence</bdi>
+                @if (r.TotalEvidence > 0)
+                {
+                    <progress max="@r.TotalEvidence" value="@r.StartingEvidenceIds.Count" aria-labelledby="room-evidence-label" data-ob-room-evidence-meter></progress>
+                }
+            </div>
+            <div class="room-meter">
+                <span id="room-objectives-label">@Text["RoomObjectivesCompleted"]</span>
+                <bdi dir="ltr" data-ob-room-objectives-count>0 / @r.Objectives.Count</bdi>
+                @if (r.Objectives.Count > 0)
+                {
+                    <progress max="@r.Objectives.Count" value="0" aria-labelledby="room-objectives-label" data-ob-room-objectives-meter></progress>
+                }
+            </div>
+        </div>
+        <div class="room-progress__reading">
+            <a class="room-reading-link" href="@links.Action("Briefing")">
+                <strong>@Text["JourneyBriefingTitle"]</strong>
+                <span data-ob-room-briefing-status>@Text["JourneyRoomStatusPending"]</span>
+                <span class="room-arrow" aria-hidden="true"></span>
             </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["EngineNavEvidence"]</h3>
-            <p class="ob-muted">@Text["AdminEvidenceLabel"]: @r.TotalEvidence</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">
-                @Text["EngineNavEvidence"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["EngineNavBoard"]</h3>
-            <p class="ob-muted">@Text["EngineBoardLinksHeading"]</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Board")">
-                @Text["EngineNavBoard"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavSuspects"]</h3>
-            <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Suspects")">
-                @Text["AdvNavSuspects"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavInterrogation"]</h3>
-            <p class="ob-muted">@Text["AdvQuestionsCountLabel"]: @r.TotalQuestions</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">
-                @Text["AdvNavInterrogation"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavTimeline"]</h3>
-            <p class="ob-muted">@Text["AdvTimelineEventsCountLabel"]: @r.TotalTimelineEvents</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Timeline")">
-                @Text["AdvNavTimeline"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavCompare"]</h3>
-            <p class="ob-muted">@Text["AdvCompareShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Compare")">
-                @Text["AdvNavCompare"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavContradictions"]</h3>
-            <p class="ob-muted">@Text["AdvContradictionsShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">
-                @Text["AdvNavContradictions"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavPuzzles"]</h3>
-            <p class="ob-muted">@Text["AdminPuzzlesTitle"]: @r.TotalPuzzles</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Puzzles")">
-                @Text["AdvNavPuzzles"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavNotebook"]</h3>
-            <p class="ob-muted">@Text["AdvNotebookShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Notebook")">
-                @Text["AdvNavNotebook"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavHints"]</h3>
-            <p class="ob-muted">@Text["AdvHintsCountLabel"]: @r.TotalHints</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Hints")">
-                @Text["AdvNavHints"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavTheories"]</h3>
-            <p class="ob-muted">@Text["AdvTheoriesShortDesc"]</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Theories")">
-                @Text["AdvNavTheories"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["AdvNavObjectives"]</h3>
-            <p class="ob-muted">@Text["JourneyRoomObjectivesStat"]: @r.Objectives.Count</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Objectives")">
-                @Text["AdvNavObjectives"]
-            </a>
-        </article>
-        <article class="ob-tool-card">
-            <h3>@Text["ResNavDeduction"]</h3>
-            <p class="ob-muted">@Text["ResDeductionShortDesc"]</p>
-            <a class="ob-button" href="@links.Action("Deduction")">
-                @Text["ResNavDeduction"]
-            </a>
-        </article>
-        @if (r.StoryChapterCount > 0)
-        {
-            <article class="ob-tool-card">
-                <h3>@Text["JourneyStoryEyebrow"]</h3>
-                <p class="ob-muted">@Text["JourneyChaptersLabel"]: @r.StoryChapterCount</p>
-                <a class="ob-button ob-button--secondary" href="@links.Action("Story", new { chapter = 1 })">
-                    @Text["JourneyStoryReread"]
-                </a>
-            </article>
-        }
-        <article class="ob-tool-card">
-            <h3>@Text["JourneyBriefingTitle"]</h3>
-            <p class="ob-muted">@Text["JourneyBriefingKnownRoles"]: @r.TotalCharacters</p>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Briefing")">
-                @Text["JourneyBriefingTitle"]
-            </a>
-        </article>
-    </div>
-</section>
-
-@if (r.Objectives.Count > 0)
-{
-    <section class="ob-card" aria-labelledby="room-objectives-title">
-        <h2 id="room-objectives-title">@Text["JourneyBriefingObjectives"]</h2>
-        <ul class="ob-objective-list">
-            @foreach (var obj in r.Objectives)
+            @if (r.StoryChapterCount > 0)
             {
-                var label = isAr && !string.IsNullOrWhiteSpace(obj.LabelAr) ? obj.LabelAr : obj.LabelEn;
-                <li data-ob-objective-id="@obj.Id">
-                    <span>@label</span>
-                    <span class="ob-badge @(obj.IsRequired ? "ob-tone--warning" : "ob-tone--info")">
-                        @(obj.IsRequired ? Text["JourneyObjectiveRequired"] : Text["JourneyObjectiveOptional"])
-                    </span>
-                </li>
+                <a class="room-reading-link" href="@links.Action("Story", new { chapter = 1 })">
+                    <strong>@Text["JourneyStoryEyebrow"]</strong>
+                    <span data-ob-room-story-status>@Text["JourneyRoomStatusPending"]</span>
+                    <span class="room-arrow" aria-hidden="true"></span>
+                </a>
             }
-        </ul>
+        </div>
     </section>
-}
 
-<dialog id="ob-reset-progress-dialog" class="ob-dialog" aria-labelledby="reset-dialog-title">
-    <h2 id="reset-dialog-title">@Text["JourneyRoomResetConfirmTitle"]</h2>
-    <p>@Text["JourneyRoomResetConfirmBody"]</p>
+    <section class="room-stations" id="room-stations" aria-labelledby="room-stations-title" tabindex="-1">
+        <h2 id="room-stations-title">@Text["RoomStationsTitle"]</h2>
+        <div class="room-stations__grid">
+            @foreach (var station in stations)
+            {
+                var stationTitleId = $"room-station-{station.Id}";
+                <article class="room-station" aria-labelledby="@stationTitleId">
+                    <a class="room-station__entry" href="@links.Action(station.Action)">
+                        <img src="@($"~/images/investigation-room/{station.Id}-station.webp")" asp-append-version="true"
+                             width="1672" height="941" alt="" loading="lazy" decoding="async" />
+                        <span class="room-station__entry-copy">
+                            <strong id="@stationTitleId">@Text[station.Title]</strong>
+                            <span class="room-station__destination">@Text[station.Label]<span class="room-arrow" aria-hidden="true"></span></span>
+                        </span>
+                    </a>
+                    <div class="room-station__details">
+                        <p>@Text[station.Description]</p>
+                        <div class="room-station__tools">
+                            @foreach (var tool in station.Tools)
+                            {
+                                <a class="ob-button room-action room-action--quiet" href="@links.Action(tool.Action)">
+                                    @Text[tool.Label]<span class="room-arrow" aria-hidden="true"></span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+
+    @if (r.Objectives.Count > 0)
+    {
+        <section class="room-objectives" aria-labelledby="room-objectives-title">
+            <h2 id="room-objectives-title">@Text["JourneyBriefingObjectives"]</h2>
+            <ul role="list">
+                @foreach (var obj in r.Objectives)
+                {
+                    var label = isAr && !string.IsNullOrWhiteSpace(obj.LabelAr) ? obj.LabelAr : obj.LabelEn;
+                    <li data-ob-objective-id="@obj.Id">
+                        <span class="room-objective__mark" aria-hidden="true"></span>
+                        <span class="room-objective__label">@label</span>
+                        <span class="room-objective__type">@(obj.IsRequired ? Text["JourneyObjectiveRequired"] : Text["JourneyObjectiveOptional"])</span>
+                        <span class="room-objective__status" data-ob-room-objective-status>@Text["RoomObjectivePending"]</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section class="room-deduction" aria-labelledby="room-deduction-title">
+        <div>
+            <h2 id="room-deduction-title">@Text["RoomDeductionTitle"]</h2>
+            <p>@Text["RoomDeductionDescription"]</p>
+        </div>
+        <a class="ob-button room-action room-action--primary" href="@links.Action("Deduction")">
+            @Text["ResNavDeduction"]<span class="room-arrow" aria-hidden="true"></span>
+        </a>
+    </section>
+
+    <div class="room-restart">
+        <p class="room-restart__notice ob-alert ob-tone--success" data-ob-room-reset-notice hidden role="status"></p>
+        <button type="button" class="ob-button room-action room-action--quiet" data-ob-dialog="ob-reset-progress-dialog" hidden>
+            @Text["JourneyRoomResetAction"]
+        </button>
+    </div>
+</section>
+
+<dialog id="ob-reset-progress-dialog" class="ob-dialog room-restart-dialog" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">@Text["JourneyRoomResetAction"]</h2>
+    <p>@Text["RoomRestartWarning"]</p>
     <div class="ob-actions">
-        <button type="button" class="ob-button" id="ob-reset-progress-confirm">@Text["JourneyRoomResetConfirmAccept"]</button>
         <form method="dialog">
-            <button type="submit" class="ob-button ob-button--secondary">@Text["AdminCancel"]</button>
+            <button type="submit" class="ob-button room-action room-action--quiet" autofocus>@Text["AdminCancel"]</button>
         </form>
+        <button type="button" class="ob-button room-action room-action--primary" id="ob-reset-progress-confirm">@Text["JourneyRoomResetConfirmAccept"]</button>
     </div>
 </dialog>

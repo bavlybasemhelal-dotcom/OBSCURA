@@ -1,9 +1,10 @@
 @inject IStringLocalizer<SharedResource> Text
 @{
     Layout = "_Layout";
+    var caseWorkspace = ViewData["CaseNav"] is string;
 }
-<div class="ob-workspace">
-    <aside class="ob-workspace__rail" aria-label="@Text["WorkspaceNavigation"]">
+<div class="ob-workspace @(caseWorkspace ? "ob-workspace--case" : null)">
+    <aside class="ob-workspace__rail @(caseWorkspace ? "ob-workspace__rail--case" : null)" aria-label="@Text["WorkspaceNavigation"]">
         @await RenderSectionAsync("WorkspaceNavigation", required: true)
     </aside>
     <div class="ob-workspace__body">

@@ -491,13 +491,17 @@
   <data name="JourneyObjectivesLabel" xml:space="preserve"><value>Objectives</value></data>
   <data name="JourneyStoryEyebrow" xml:space="preserve"><value>Case Story</value></data>
   <data name="JourneyStoryProgress" xml:space="preserve"><value>Chapter {0} of {1}</value></data>
+  <data name="JourneyStoryFullImage" xml:space="preserve"><value>View full image</value></data>
+  <data name="JourneyStoryNewTab" xml:space="preserve"><value>opens in a new tab</value></data>
   <data name="JourneyStoryPrevious" xml:space="preserve"><value>Previous chapter</value></data>
   <data name="JourneyStoryNext" xml:space="preserve"><value>Next chapter</value></data>
   <data name="JourneyStorySkipToBriefing" xml:space="preserve"><value>Skip to briefing</value></data>
   <data name="JourneyStoryProceedBriefing" xml:space="preserve"><value>Continue to Case Briefing</value></data>
   <data name="JourneyStoryReread" xml:space="preserve"><value>Re-read story</value></data>
   <data name="JourneyBriefingTitle" xml:space="preserve"><value>Case Briefing</value></data>
-  <data name="JourneyBriefingPremise" xml:space="preserve"><value>Premise &amp; briefing</value></data>
+  <data name="JourneyBriefingPremise" xml:space="preserve"><value>What we know so far</value></data>
+  <data name="BriefingStartingTitle" xml:space="preserve"><value>Your starting leads</value></data>
+  <data name="BriefingFollowObjectives" xml:space="preserve"><value>Track these objectives</value></data>
   <data name="JourneyBriefingKnownRoles" xml:space="preserve"><value>Known individuals</value></data>
   <data name="JourneyBriefingObjectives" xml:space="preserve"><value>Investigation objectives</value></data>
   <data name="JourneyBriefingEnterRoom" xml:space="preserve"><value>Enter Investigation Room</value></data>
@@ -507,27 +511,50 @@
   <data name="JourneyStartingEvidence" xml:space="preserve"><value>Starting evidence</value></data>
   <data name="JourneyRoomTitle" xml:space="preserve"><value>Investigation Room</value></data>
   <data name="JourneyRoomNavLabel" xml:space="preserve"><value>Case navigation</value></data>
+  <data name="CaseNavToolsTitle" xml:space="preserve"><value>Investigation tools</value></data>
+  <data name="CaseNavSectionFile" xml:space="preserve"><value>Case file</value></data>
+  <data name="CaseNavSectionScene" xml:space="preserve"><value>Scene and evidence</value></data>
+  <data name="CaseNavSectionPeople" xml:space="preserve"><value>People and accounts</value></data>
+  <data name="CaseNavSectionAnalysis" xml:space="preserve"><value>Analysis and deduction</value></data>
+  <data name="CaseNavSectionOutside" xml:space="preserve"><value>Outside this case</value></data>
   <data name="JourneyRoomOverview" xml:space="preserve"><value>Case overview</value></data>
-  <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>Local progress summary</value></data>
-  <data name="JourneyRoomLocalNotice" xml:space="preserve"><value>Progress is stored locally in this browser for your account and current case revision only. No gameplay changes are written to the database.</value></data>
+  <data name="JourneyRoomProgressHeading" xml:space="preserve"><value>Investigation progress</value></data>
+  <data name="RoomExploreAction" xml:space="preserve"><value>Explore the scene</value></data>
+  <data name="RoomStationsTitle" xml:space="preserve"><value>Investigation stations</value></data>
+  <data name="RoomSceneStation" xml:space="preserve"><value>Map desk</value></data>
+  <data name="RoomSceneStationDescription" xml:space="preserve"><value>See which locations you can visit, then go to the scene to look for leads.</value></data>
+  <data name="RoomEvidenceStation" xml:space="preserve"><value>Examination table</value></data>
+  <data name="RoomEvidenceStationDescription" xml:space="preserve"><value>Inspect what you collected and keep the clues that belong together on the board.</value></data>
+  <data name="RoomInterviewStation" xml:space="preserve"><value>Interview room</value></data>
+  <data name="RoomInterviewStationDescription" xml:space="preserve"><value>Ask about the events, review the people involved, and check when each account fits.</value></data>
+  <data name="RoomAnalysisStation" xml:space="preserve"><value>Analysis desk</value></data>
+  <data name="RoomAnalysisStationDescription" xml:space="preserve"><value>Compare clues, follow contradictions, and write down the explanation you want to test.</value></data>
+  <data name="RoomObjectivesCompleted" xml:space="preserve"><value>Objectives completed</value></data>
+  <data name="RoomObjectiveDone" xml:space="preserve"><value>Completed</value></data>
+  <data name="RoomObjectivePending" xml:space="preserve"><value>Pending</value></data>
+  <data name="RoomDeductionTitle" xml:space="preserve"><value>Ready to present your deduction?</value></data>
+  <data name="RoomDeductionDescription" xml:space="preserve"><value>Choose the evidence that supports your explanation and see how it holds up.</value></data>
+  <data name="RoomRestartWarning" xml:space="preserve"><value>Restart this case? You will lose the clues, notes, and objectives you have completed here.</value></data>
+  <data name="RoomRestartDone" xml:space="preserve"><value>The investigation is back at the starting point.</value></data>
+  <data name="RoomCaseUpdated" xml:space="preserve"><value>The case file has changed. This investigation starts from the beginning.</value></data>
+  <data name="RoomProgressRecovered" xml:space="preserve"><value>Your previous progress could not be restored. The investigation starts from the beginning.</value></data>
+  <data name="RoomProgressTabNotice" xml:space="preserve"><value>Your progress is available until you close this tab or sign out.</value></data>
+  <data name="RoomProgressPageNotice" xml:space="preserve"><value>Your progress is available until you leave this page.</value></data>
   <data name="JourneyRoomStorageFallback" xml:space="preserve"><value>Browser storage is unavailable. Progress lasts while this page stays open.</value></data>
   <data name="JourneyStorageTabFallback" xml:space="preserve"><value>Local storage is unavailable. Progress is saved until you close this tab or sign out.</value></data>
   <data name="JourneyPendingRevision" xml:space="preserve"><value>This case has changed. Open the case to start the current revision.</value></data>
   <data name="JourneyRoomRevisionUpdated" xml:space="preserve"><value>This case was updated to revision #{0}. Earlier local progress belonged to an older revision and has been cleared for a clean start.</value></data>
   <data name="JourneyRoomCorruptRecovered" xml:space="preserve"><value>Saved local progress could not be read and was reset to the case starting state.</value></data>
-  <data name="JourneyRoomResetAction" xml:space="preserve"><value>Reset local progress</value></data>
+  <data name="JourneyRoomResetAction" xml:space="preserve"><value>Start this case again</value></data>
   <data name="JourneyRoomResetConfirmTitle" xml:space="preserve"><value>Reset local progress</value></data>
   <data name="JourneyRoomResetConfirmBody" xml:space="preserve"><value>Clear your browser progress for this case and return to the starting state?</value></data>
   <data name="JourneyRoomResetConfirmAccept" xml:space="preserve"><value>Reset progress</value></data>
   <data name="JourneyRoomResetDone" xml:space="preserve"><value>Local progress for this case has been reset.</value></data>
-  <data name="JourneyRoomStoryStatus" xml:space="preserve"><value>Story status</value></data>
-  <data name="JourneyRoomBriefingStatus" xml:space="preserve"><value>Briefing status</value></data>
   <data name="JourneyRoomStatusDone" xml:space="preserve"><value>Reviewed</value></data>
   <data name="JourneyRoomStatusPending" xml:space="preserve"><value>Not yet reviewed</value></data>
   <data name="JourneyRoomEvidenceStat" xml:space="preserve"><value>Evidence discovered</value></data>
   <data name="JourneyRoomLocationsStat" xml:space="preserve"><value>Locations explored</value></data>
   <data name="JourneyRoomObjectivesStat" xml:space="preserve"><value>Objectives tracked</value></data>
-  <data name="JourneyRoomActiveTools" xml:space="preserve"><value>Available case sections</value></data>
   <data name="JourneyToolScenes" xml:space="preserve"><value>Crime Scene Explorer &amp; Map</value></data>
   <data name="JourneyToolEvidence" xml:space="preserve"><value>Evidence Viewer &amp; Board</value></data>
   <data name="JourneyToolInterviews" xml:space="preserve"><value>Suspects, Interrogation &amp; Timeline</value></data>
@@ -539,14 +566,18 @@
   <data name="EngineNavMap" xml:space="preserve"><value>Case Map</value></data>
   <data name="EngineNavEvidence" xml:space="preserve"><value>Evidence Viewer</value></data>
   <data name="EngineNavBoard" xml:space="preserve"><value>Evidence Board</value></data>
+  <data name="EngineDiscoveredHeading" xml:space="preserve"><value>Evidence collected</value></data>
+  <data name="EngineSceneMarkersHeading" xml:space="preserve"><value>Points to examine</value></data>
+  <data name="EngineEvidenceMarkersHeading" xml:space="preserve"><value>Details to examine</value></data>
+  <data name="EngineBoardMoveHint" xml:space="preserve"><value>Drag a card or focus it and use the arrow keys to move it.</value></data>
   <data name="EngineZoomIn" xml:space="preserve"><value>Zoom in</value></data>
   <data name="EngineZoomOut" xml:space="preserve"><value>Zoom out</value></data>
-  <data name="EngineFit" xml:space="preserve"><value>Fit</value></data>
+  <data name="EngineFit" xml:space="preserve"><value>Fit image</value></data>
   <data name="EngineResetView" xml:space="preserve"><value>Reset</value></data>
   <data name="EngineRotate" xml:space="preserve"><value>Rotate 90°</value></data>
   <data name="EngineExpand" xml:space="preserve"><value>Expand</value></data>
-  <data name="EngineCollapse" xml:space="preserve"><value>Exit expand</value></data>
-  <data name="EnginePanHint" xml:space="preserve"><value>Drag or use arrow keys to pan; wheel, pinch, or +/- to zoom; click a marker to inspect.</value></data>
+  <data name="EngineCollapse" xml:space="preserve"><value>Exit full view</value></data>
+  <data name="EnginePanHint" xml:space="preserve"><value>Drag or use the arrow keys to move the image. Use + and − to zoom.</value></data>
   <data name="EngineLocationsHeading" xml:space="preserve"><value>Locations</value></data>
   <data name="EngineLocationLocked" xml:space="preserve"><value>Locked</value></data>
   <data name="EngineLocationVisited" xml:space="preserve"><value>Visited</value></data>
@@ -574,16 +605,16 @@
   <data name="EngineToolCompare" xml:space="preserve"><value>Compare evidence</value></data>
   <data name="EngineToolUnsupported" xml:space="preserve"><value>Not supported on this page</value></data>
   <data name="EngineToolRequiredPrompt" xml:space="preserve"><value>Activate {0} in the toolkit to inspect this detail.</value></data>
-  <data name="EngineTranscriptionHeading" xml:space="preserve"><value>Authored transcription</value></data>
-  <data name="EngineTranscriptionDisclaimer" xml:space="preserve"><value>Authored case transcription (not automated OCR).</value></data>
+  <data name="EngineTranscriptionHeading" xml:space="preserve"><value>Document transcript</value></data>
+  <data name="EngineTranscriptionDisclaimer" xml:space="preserve"><value>Transcript from the case file.</value></data>
   <data name="EngineTranscriptionEmpty" xml:space="preserve"><value>No transcription is authored for this page.</value></data>
   <data name="EngineDetailHeading" xml:space="preserve"><value>Detail close-up</value></data>
-  <data name="EngineDetailPrompt" xml:space="preserve"><value>Select a marker on the evidence image to inspect its close-up and authored notes.</value></data>
+  <data name="EngineDetailPrompt" xml:space="preserve"><value>Choose a marker to examine a detail and read the notes from the case file.</value></data>
   <data name="EngineDetailInspected" xml:space="preserve"><value>Detail inspected</value></data>
-  <data name="EngineUvActiveHint" xml:space="preserve"><value>UV mode active — authored ultraviolet details are now visible.</value></data>
-  <data name="EngineBoardSubtitle" xml:space="preserve"><value>Arrange discovered cards, mark key clues, and connect related items with notes. Saved locally in your browser.</value></data>
+  <data name="EngineUvActiveHint" xml:space="preserve"><value>Look for violet markers to inspect details revealed by the UV light.</value></data>
+  <data name="EngineBoardSubtitle" xml:space="preserve"><value>Pin the clues that matter and connect them to build your theory.</value></data>
   <data name="EngineBoardMarkImportant" xml:space="preserve"><value>Mark important</value></data>
-  <data name="EngineBoardUnmarkImportant" xml:space="preserve"><value>Important ★</value></data>
+  <data name="EngineBoardUnmarkImportant" xml:space="preserve"><value>Important</value></data>
   <data name="EngineBoardSelectToLink" xml:space="preserve"><value>Select to link</value></data>
   <data name="EngineBoardSelected" xml:space="preserve"><value>Selected</value></data>
   <data name="EngineBoardLinkHeading" xml:space="preserve"><value>Connect two clues</value></data>
@@ -602,7 +633,7 @@
   <data name="EngineEvidenceLocked" xml:space="preserve"><value>Discover this evidence before opening it.</value></data>
   <data name="EngineMoveCard" xml:space="preserve"><value>Use the arrow keys to move this card.</value></data>
   <data name="EngineBoardLinkLimit" xml:space="preserve"><value>The board can hold up to 120 connections.</value></data>
-  <data name="EngineBoardSaveError" xml:space="preserve"><value>Board changes could not be saved. The case revision may have changed or progress may be full.</value></data>
+  <data name="EngineBoardSaveError" xml:space="preserve"><value>Your board changes could not be saved. Refresh the case and try again.</value></data>
   <data name="AdvNavSuspects" xml:space="preserve"><value>Suspects &amp; Relationships</value></data>
   <data name="AdvNavInterrogation" xml:space="preserve"><value>Interrogation</value></data>
   <data name="AdvNavTimeline" xml:space="preserve"><value>Timeline</value></data>
@@ -624,7 +655,11 @@
   <data name="AdvContradictionsShortDesc" xml:space="preserve"><value>Test a statement against discovered evidence.</value></data>
   <data name="AdvNotebookShortDesc" xml:space="preserve"><value>Categorized observations, questions, and theories.</value></data>
   <data name="AdvTheoriesShortDesc" xml:space="preserve"><value>Build competing hypotheses for deduction.</value></data>
-  <data name="AdvSuspectsSubtitle" xml:space="preserve"><value>Review known backgrounds, potential motives, and case relationships.</value></data>
+  <data name="AdvAskedCountHeading" xml:space="preserve"><value>Questions asked</value></data>
+  <data name="AdvSolvedCountHeading" xml:space="preserve"><value>Puzzles solved</value></data>
+  <data name="AdvRevealedCountHeading" xml:space="preserve"><value>Hints revealed</value></data>
+  <data name="AdvTheoryCountHeading" xml:space="preserve"><value>Saved theories</value></data>
+  <data name="AdvSuspectsSubtitle" xml:space="preserve"><value>Open a profile to see what you know about each person and how they connect to the case.</value></data>
   <data name="AdvSuspectsEmpty" xml:space="preserve"><value>No characters are listed for this case.</value></data>
   <data name="AdvSuspectMotiveLabel" xml:space="preserve"><value>Potential motive</value></data>
   <data name="AdvInterrogateAction" xml:space="preserve"><value>Interrogate</value></data>
@@ -632,7 +667,7 @@
   <data name="AdvRelationshipsSubtitle" xml:space="preserve"><value>Verified links between people in this case. Some links appear after further findings.</value></data>
   <data name="AdvRelationshipsLockedCount" xml:space="preserve"><value>{0} locked link(s)</value></data>
   <data name="AdvRelationshipsEmpty" xml:space="preserve"><value>No unlocked relationships are visible yet.</value></data>
-  <data name="AdvInterrogationSubtitle" xml:space="preserve"><value>Choose a person and ask available questions. Finding new clues can unlock follow-up questions.</value></data>
+  <data name="AdvInterrogationSubtitle" xml:space="preserve"><value>Choose who to question. New evidence may give you a reason to bring them back in.</value></data>
   <data name="AdvAvailableQuestionsHeading" xml:space="preserve"><value>Questions</value></data>
   <data name="AdvAskQuestionAction" xml:space="preserve"><value>Ask</value></data>
   <data name="AdvQuestionAskedBadge" xml:space="preserve"><value>Asked</value></data>
@@ -643,7 +678,7 @@
   <data name="AdvTranscriptShowAll" xml:space="preserve"><value>Show all characters</value></data>
   <data name="AdvTranscriptEmpty" xml:space="preserve"><value>No statements recorded yet. Ask an available question to begin the transcript.</value></data>
   <data name="AdvTestContradictionAction" xml:space="preserve"><value>Test for contradiction</value></data>
-  <data name="AdvTimelineSubtitle" xml:space="preserve"><value>Inspect ordered events and compare chronology against recorded statements.</value></data>
+  <data name="AdvTimelineSubtitle" xml:space="preserve"><value>Follow the events in order. Compare their timing with the statements you've recorded.</value></data>
   <data name="AdvTimelineEmpty" xml:space="preserve"><value>No timeline events are listed for this case.</value></data>
   <data name="AdvTimelineSelectPrompt" xml:space="preserve"><value>Select a timeline event to review its details and linked records.</value></data>
   <data name="AdvTimelineLinkedEvidence" xml:space="preserve"><value>Linked evidence</value></data>
@@ -653,7 +688,7 @@
   <data name="AdvTimelineCompareHeading" xml:space="preserve"><value>Compare with a recorded statement</value></data>
   <data name="AdvTimelineCompareLabel" xml:space="preserve"><value>Recorded statement</value></data>
   <data name="AdvTimelineNoStatementsYet" xml:space="preserve"><value>Ask questions in Interrogation to compare statements against the timeline.</value></data>
-  <data name="AdvCompareSubtitle" xml:space="preserve"><value>Select two different discovered clues to inspect side-by-side and check for an authored link.</value></data>
+  <data name="AdvCompareSubtitle" xml:space="preserve"><value>Put two discovered clues side by side and check whether the details connect.</value></data>
   <data name="AdvCompareNeedTwoEvidence" xml:space="preserve"><value>Discover at least two evidence items before comparing them.</value></data>
   <data name="AdvCompareFirstLabel" xml:space="preserve"><value>First evidence item</value></data>
   <data name="AdvCompareSecondLabel" xml:space="preserve"><value>Second evidence item</value></data>
@@ -666,7 +701,7 @@
   <data name="AdvCompareNoInspectedDetails" xml:space="preserve"><value>No inspected details recorded for this item yet.</value></data>
   <data name="AdvCompareConfirmedHeading" xml:space="preserve"><value>Confirmed comparisons</value></data>
   <data name="AdvCompareNoConfirmed" xml:space="preserve"><value>No comparisons have been confirmed yet.</value></data>
-  <data name="AdvContradictionsSubtitle" xml:space="preserve"><value>Pair an asked statement with discovered evidence (and an inspected detail when relevant) to check for a contradiction.</value></data>
+  <data name="AdvContradictionsSubtitle" xml:space="preserve"><value>Put a statement up against a clue. Add a detail you've examined if it helps test what was said.</value></data>
   <data name="AdvContradictionPrerequisites" xml:space="preserve"><value>Ask at least one question in Interrogation and discover at least one piece of evidence first.</value></data>
   <data name="AdvContradictionStatementLabel" xml:space="preserve"><value>Asked statement</value></data>
   <data name="AdvContradictionEvidenceLabel" xml:space="preserve"><value>Discovered evidence</value></data>
@@ -678,7 +713,7 @@
   <data name="AdvContradictionConfirmedBadge" xml:space="preserve"><value>Contradiction confirmed</value></data>
   <data name="AdvContradictionConfirmedHeading" xml:space="preserve"><value>Confirmed contradictions</value></data>
   <data name="AdvContradictionNoConfirmed" xml:space="preserve"><value>No contradictions have been confirmed yet.</value></data>
-  <data name="AdvPuzzlesSubtitle" xml:space="preserve"><value>Solve available analytical puzzles. Optional puzzles remain optional and retries are allowed.</value></data>
+  <data name="AdvPuzzlesSubtitle" xml:space="preserve"><value>Work through the puzzles you've unlocked. Some lead to new evidence.</value></data>
   <data name="AdvPuzzlesEmpty" xml:space="preserve"><value>No puzzles are configured for this case.</value></data>
   <data name="AdvPuzzleSolvedBadge" xml:space="preserve"><value>Solved</value></data>
   <data name="AdvPuzzleUnsolvedBadge" xml:space="preserve"><value>Open</value></data>
@@ -694,7 +729,7 @@
   <data name="AdvOrderReset" xml:space="preserve"><value>Reset order</value></data>
   <data name="AdvPuzzlesLockedCount" xml:space="preserve"><value>{0} locked puzzle(s)</value></data>
   <data name="AdvPuzzleLockedError" xml:space="preserve"><value>This puzzle is locked until its prerequisite findings are complete.</value></data>
-  <data name="AdvNotebookSubtitle" xml:space="preserve"><value>Organize personal notes by category. Saved automatically in this browser only.</value></data>
+  <data name="AdvNotebookSubtitle" xml:space="preserve"><value>Write down observations, questions, and ideas worth following up.</value></data>
   <data name="AdvNotebookCatObservation" xml:space="preserve"><value>Observation</value></data>
   <data name="AdvNotebookCatQuestion" xml:space="preserve"><value>Question</value></data>
   <data name="AdvNotebookCatTheory" xml:space="preserve"><value>Theory</value></data>
@@ -712,7 +747,7 @@
   <data name="AdvNotebookClearConfirmTitle" xml:space="preserve"><value>Clear all notebook entries for this case?</value></data>
   <data name="AdvNotebookClearConfirmBody" xml:space="preserve"><value>Only your notebook entries will be removed. Discovered clues, transcripts, and theories remain intact.</value></data>
   <data name="AdvNotebookCleared" xml:space="preserve"><value>Notebook entries were cleared for this case.</value></data>
-  <data name="AdvHintsSubtitle" xml:space="preserve"><value>Reveal hints gradually in order when you need a nudge. Hint cost is tracked locally.</value></data>
+  <data name="AdvHintsSubtitle" xml:space="preserve"><value>Reveal the next hint if you get stuck. Its point cost is shown before you open it.</value></data>
   <data name="AdvHintsEmpty" xml:space="preserve"><value>No hints are configured for this case.</value></data>
   <data name="AdvHintItemTitle" xml:space="preserve"><value>Hint #{0}</value></data>
   <data name="AdvHintCostLabel" xml:space="preserve"><value>Cost: {0}</value></data>
@@ -722,7 +757,7 @@
   <data name="AdvHintWaitingBadge" xml:space="preserve"><value>Reveal previous hint first</value></data>
   <data name="AdvHintLockedBadge" xml:space="preserve"><value>Locked</value></data>
   <data name="AdvHintLockedError" xml:space="preserve"><value>This hint is locked or requires revealing an earlier hint first.</value></data>
-  <data name="AdvTheoriesSubtitle" xml:space="preserve"><value>Draft and compare multiple competing hypotheses locally before submitting a final deduction.</value></data>
+  <data name="AdvTheoriesSubtitle" xml:space="preserve"><value>Build more than one explanation and weigh the evidence for and against each.</value></data>
   <data name="AdvTheoriesWorkingDisclaimer" xml:space="preserve"><value>Working theories are personal notes stored only in this browser and do not confirm the official solution.</value></data>
   <data name="AdvTheoryNewHeading" xml:space="preserve"><value>Hypothesis details</value></data>
   <data name="AdvTheoryTitleLabel" xml:space="preserve"><value>Hypothesis title</value></data>
@@ -742,17 +777,19 @@
   <data name="AdvTheorySelectedDeduction" xml:space="preserve"><value>Selected for deduction</value></data>
   <data name="AdvTheorySelectedNotice" xml:space="preserve"><value>This hypothesis is ready to use in your deduction.</value></data>
   <data name="AdvTheoryValidationError" xml:space="preserve"><value>Enter a title and choose both a suspect and a motive.</value></data>
-  <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>Live status of required and optional case objectives derived from your current investigation progress.</value></data>
-  <data name="AdvObjectivesEmpty" xml:space="preserve"><value>No objectives are defined for this case.</value></data>
+  <data name="AdvObjectivesSubtitle" xml:space="preserve"><value>Review what you still need to do and follow the optional leads when you want to dig deeper.</value></data>
+  <data name="ObjectivesBrowseAction" xml:space="preserve"><value>Review my objectives</value></data>
+  <data name="ObjectivesBoardTitle" xml:space="preserve"><value>Investigation checklist</value></data>
+  <data name="AdvObjectivesEmpty" xml:space="preserve"><value>This case has no objectives yet.</value></data>
   <data name="AdvObjectiveCompleted" xml:space="preserve"><value>Completed</value></data>
-  <data name="AdvObjectiveModeAll" xml:space="preserve"><value>Requires all conditions</value></data>
-  <data name="AdvObjectiveModeAny" xml:space="preserve"><value>Requires any condition</value></data>
+  <data name="AdvObjectiveModeAll" xml:space="preserve"><value>Steps completed</value></data>
+  <data name="AdvObjectiveModeAny" xml:space="preserve"><value>One route is enough</value></data>
   <data name="AdvObjectivesRequiredStat" xml:space="preserve"><value>Required objectives</value></data>
   <data name="AdvObjectivesOptionalStat" xml:space="preserve"><value>Optional objectives</value></data>
   <data name="AdvObjectivesTotalStat" xml:space="preserve"><value>Total completed</value></data>
   <data name="ResNavDeduction" xml:space="preserve"><value>Submit Deduction</value></data>
   <data name="ResDeductionShortDesc" xml:space="preserve"><value>Submit your final culprit, motive, and supporting proof.</value></data>
-  <data name="ResDeductionSubtitle" xml:space="preserve"><value>Select the culprit, motive, and only the discovered evidence that directly proves your conclusion.</value></data>
+  <data name="ResDeductionSubtitle" xml:space="preserve"><value>Present your conclusion. Name the suspect, explain the motive, and pick the clues that support your case.</value></data>
   <data name="ResWeightsHeading" xml:space="preserve"><value>Evaluation weights</value></data>
   <data name="ResDeductionFormHeading" xml:space="preserve"><value>Final accusation</value></data>
   <data name="ResDeductionPenaltyNote" xml:space="preserve"><value>Selecting unrelated evidence reduces your evidence score and prevents an exact pass.</value></data>

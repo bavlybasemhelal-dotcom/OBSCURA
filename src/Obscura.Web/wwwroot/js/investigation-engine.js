@@ -35,6 +35,35 @@ if (progressMod && transformMod && rulesMod) {
     if (key) container.querySelector(`[data-focus-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   }
 
+  function createInspectMarker(id, x, y, label, selected, collected, open) {
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = "ob-stage-pin";
+    pin.dataset.focusKey = id;
+    pin.style.left = `${Number(x) * 100}%`;
+    pin.style.top = `${Number(y) * 100}%`;
+    pin.setAttribute("aria-label", label);
+    pin.setAttribute("aria-pressed", String(selected));
+    pin.title = label;
+    pin.classList.toggle("is-selected", selected);
+    pin.classList.toggle("is-collected", collected);
+    pin.addEventListener("click", open);
+    return pin;
+  }
+
+  function createMarkerChoice(id, label, selected, doneLabel, open) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "engine-marker-choice";
+    button.dataset.focusKey = id;
+    button.setAttribute("aria-pressed", String(selected));
+    button.classList.toggle("is-collected", Boolean(doneLabel));
+    button.textContent = label;
+    if (doneLabel) button.setAttribute("aria-label", `${label} — ${doneLabel}`);
+    button.addEventListener("click", open);
+    return button;
+  }
+
   const imageRequests = new WeakMap();
 
   function releaseImage(image) {
@@ -354,6 +383,8 @@ if (progressMod && transformMod && rulesMod) {
 
     const tabsEl = root.querySelector("[data-ob-location-tabs]");
     const pinsEl = root.querySelector("[data-ob-stage-pins]");
+    const markerMenu = root.querySelector("[data-ob-scene-marker-menu]");
+    const markerList = root.querySelector("[data-ob-scene-marker-list]");
     const locTitleEl = root.querySelector("[data-ob-location-title]");
     const locDescEl = root.querySelector("[data-ob-location-desc]");
     const obsLabelEl = root.querySelector("[data-ob-obs-label]");
@@ -388,12 +419,16 @@ if (progressMod && transformMod && rulesMod) {
         const visited = progress.visitedLocationIds.includes(loc.id);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `ob-button ${activeLocation?.id === loc.id ? "" : "ob-button--secondary"}`;
+        btn.className = "engine-location-tab";
         btn.dataset.focusKey = loc.id;
         btn.setAttribute("aria-pressed", String(activeLocation?.id === loc.id));
         btn.disabled = !accessible;
         const status = !accessible ? root.dataset.labelLocked : (visited ? root.dataset.labelVisited : root.dataset.labelAccessible);
-        btn.textContent = `${loc.title} (${status})`;
+        const title = document.createElement("strong");
+        title.textContent = loc.title;
+        const state = document.createElement("small");
+        state.textContent = status;
+        btn.append(title, state);
         btn.addEventListener("click", () => {
           selectLocation(loc);
         });
@@ -406,31 +441,28 @@ if (progressMod && transformMod && rulesMod) {
 
     function renderHotspots() {
       const focusKey = pinsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
+      const listFocus = markerList.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       pinsEl.replaceChildren();
+      markerList.replaceChildren();
+      markerMenu.hidden = true;
       if (!activeLocation) return;
 
       const spots = data.hotspots.filter(h =>
         h.locationId === activeLocation.id && isConditionGroupSatisfied(h.conditionGroupId, data.conditionGroups, progress));
 
       for (const spot of spots) {
-        const pin = document.createElement("button");
-        pin.type = "button";
-        pin.className = "ob-stage-pin";
-        pin.dataset.focusKey = spot.id;
-        pin.classList.toggle("is-selected", selectedHotspotId === spot.id);
-        if (spot.evidenceId && progress.discoveredEvidenceIds.includes(spot.evidenceId)) {
-          pin.classList.add("is-collected");
-        }
-        pin.style.left = `${Number(spot.x) * 100}%`;
-        pin.style.top = `${Number(spot.y) * 100}%`;
-        pin.textContent = spot.label;
-        pin.addEventListener("click", event => {
-          event.stopPropagation();
-          activateHotspot(spot);
-        });
+        const selected = selectedHotspotId === spot.id;
+        const collected = Boolean(spot.evidenceId && progress.discoveredEvidenceIds.includes(spot.evidenceId));
+        const done = collected ? root.dataset.alreadyCollectedLabel : "";
+        const open = () => activateHotspot(spot);
+        const pin = createInspectMarker(spot.id, spot.x, spot.y,
+          done ? `${spot.label} — ${done}` : spot.label, selected, collected, open);
         pinsEl.appendChild(pin);
+        markerList.appendChild(createMarkerChoice(spot.id, spot.label, selected, done, open));
       }
+      markerMenu.hidden = spots.length === 0;
       keepButtonFocus(pinsEl, focusKey);
+      keepButtonFocus(markerList, listFocus);
     }
 
     function activateHotspot(spot) {
@@ -457,7 +489,7 @@ if (progressMod && transformMod && rulesMod) {
           const title = document.createElement("strong");
           title.textContent = ev.name;
           const link = document.createElement("a");
-          link.className = "ob-button";
+          link.className = "engine-action engine-action--primary";
           link.href = `${data.evidenceUrlPrefix}${encodeURIComponent(ev.key)}`;
           link.textContent = root.dataset.inspectLabel;
           obsEvEl.append(badge, title, link);
@@ -542,6 +574,7 @@ if (progressMod && transformMod && rulesMod) {
     pinsEl?.replaceChildren();
     listEl?.replaceChildren();
 
+    let mapNumber = 0;
     for (const loc of data.locations) {
       const accessible = isLocationAccessible(loc, data.conditionGroups, progress);
       const visited = progress.visitedLocationIds.includes(loc.id);
@@ -549,23 +582,44 @@ if (progressMod && transformMod && rulesMod) {
       const tone = !accessible ? "ob-tone--danger" : (visited ? "ob-tone--success" : "ob-tone--info");
       const url = `${data.scenesUrlPrefix}${encodeURIComponent(loc.key)}`;
 
-      if (pinsEl && loc.mapX != null && loc.mapY != null) {
+      const hasPin = pinsEl && loc.mapX != null && loc.mapY != null;
+      const pinNumber = hasPin ? String(++mapNumber) : "";
+      if (hasPin) {
         const pin = document.createElement(accessible ? "a" : "span");
-        pin.className = `ob-stage-pin ${accessible ? "" : "is-locked"} ${visited ? "is-collected" : ""}`;
+        pin.className = `ob-stage-pin ob-stage-pin--map ${accessible ? "" : "is-locked"} ${visited ? "is-collected" : ""}`;
         pin.style.left = `${Number(loc.mapX) * 100}%`;
         pin.style.top = `${Number(loc.mapY) * 100}%`;
-        pin.textContent = loc.title;
+        pin.textContent = pinNumber;
+        pin.setAttribute("aria-label", `${pinNumber} — ${loc.title} — ${statusText}`);
+        pin.title = `${loc.title} — ${statusText}`;
         if (accessible) pin.setAttribute("href", url);
+        else pin.setAttribute("role", "img");
         pinsEl.appendChild(pin);
       }
 
       if (listEl) {
         const card = document.createElement("article");
-        card.className = `ob-tool-card ${accessible ? "" : "ob-tool-card--unavailable"}`;
+        card.className = `engine-map-location ${accessible ? "" : "is-locked"}`;
+        if (accessible && loc.mediaId) {
+          const image = document.createElement("img");
+          image.className = "engine-map-location__image";
+          image.alt = "";
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.src = data.mediaUrlPrefix + loc.mediaId;
+          image.addEventListener("error", () => image.remove(), { once: true });
+          card.appendChild(image);
+        }
         const head = document.createElement("div");
-        head.className = "ob-journey-head";
+        head.className = "engine-map-location__heading";
         const h3 = document.createElement("h3");
         h3.textContent = loc.title;
+        if (hasPin) {
+          const number = document.createElement("bdi");
+          number.className = "engine-map-location__number";
+          number.textContent = pinNumber;
+          head.appendChild(number);
+        }
         const badge = document.createElement("span");
         badge.className = `ob-badge ${tone}`;
         badge.textContent = statusText;
@@ -574,13 +628,15 @@ if (progressMod && transformMod && rulesMod) {
         const desc = document.createElement("p");
         desc.className = "ob-muted";
         desc.textContent = accessible ? loc.description || "" : "";
-        card.append(head, desc);
+        card.appendChild(head);
+        if (desc.textContent) card.appendChild(desc);
 
         if (accessible) {
           const link = document.createElement("a");
-          link.className = "ob-button ob-button--secondary";
+          link.className = "engine-action";
           link.href = url;
           link.textContent = root.dataset.enterLabel;
+          link.setAttribute("aria-label", `${root.dataset.enterLabel} — ${loc.title}`);
           card.appendChild(link);
         }
         listEl.appendChild(card);
@@ -616,6 +672,8 @@ if (progressMod && transformMod && rulesMod) {
     const prevPageBtn = root.querySelector("[data-ob-page-prev]");
     const nextPageBtn = root.querySelector("[data-ob-page-next]");
     const pinsEl = root.querySelector("[data-ob-stage-pins]");
+    const markerMenu = root.querySelector("[data-ob-detail-marker-menu]");
+    const markerList = root.querySelector("[data-ob-detail-marker-list]");
     const flashlightMask = root.querySelector("[data-ob-flashlight-mask]");
     const uvOverlay = root.querySelector("[data-ob-uv-overlay]");
     const uvHint = root.querySelector("[data-ob-uv-hint]");
@@ -758,7 +816,10 @@ if (progressMod && transformMod && rulesMod) {
 
     function renderDetails() {
       const focusKey = pinsEl.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
+      const listFocus = markerList.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
       pinsEl.replaceChildren();
+      markerList.replaceChildren();
+      markerMenu.hidden = true;
       const page = activeEvidence?.pages?.[activePageIndex];
       if (!page) return;
 
@@ -767,29 +828,22 @@ if (progressMod && transformMod && rulesMod) {
         // Author-configured UV details are revealed only when UV tool is active.
         if (detail.requiredTool === 4 && activeTool !== 4) continue;
 
-        const pin = document.createElement("button");
-        pin.type = "button";
-        pin.className = "ob-stage-pin";
-        pin.dataset.focusKey = detail.id;
+        const selected = activeDetail?.id === detail.id;
+        const collected = progress.inspectedDetailIds.includes(detail.id);
+        const done = collected ? root.dataset.detailInspected : "";
+        const open = () => inspectDetail(detail, page);
+        const pin = createInspectMarker(detail.id, detail.x, detail.y,
+          done ? `${detail.label} — ${done}` : detail.label, selected, collected, open);
         if (detail.requiredTool === 4) pin.classList.add("ob-stage-pin--uv");
-        if (progress.inspectedDetailIds.includes(detail.id)) pin.classList.add("is-collected");
-        if (activeDetail?.id === detail.id) pin.classList.add("is-selected");
-        pin.style.left = `${Number(detail.x) * 100}%`;
-        pin.style.top = `${Number(detail.y) * 100}%`;
-        pin.textContent = detail.label;
-        pin.addEventListener("click", event => {
-          event.stopPropagation();
-          inspectDetail(detail, page, pin);
-        });
         pinsEl.appendChild(pin);
+        markerList.appendChild(createMarkerChoice(detail.id, detail.label, selected, done, open));
       }
+      markerMenu.hidden = markerList.childElementCount === 0;
       keepButtonFocus(pinsEl, focusKey);
+      keepButtonFocus(markerList, listFocus);
     }
 
-    function inspectDetail(detail, page, pinEl) {
-      for (const p of pinsEl.querySelectorAll(".ob-stage-pin")) {
-        p.classList.toggle("is-selected", p === pinEl);
-      }
+    function inspectDetail(detail, page) {
       detailWarnEl.hidden = true;
 
       if (detail.requiredTool && detail.requiredTool !== 0 && activeTool !== detail.requiredTool) {
@@ -837,7 +891,7 @@ if (progressMod && transformMod && rulesMod) {
       pages.forEach((p, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `ob-button ${idx === activePageIndex ? "" : "ob-button--secondary"}`;
+        btn.className = "engine-action";
         btn.dataset.focusKey = p.id;
         btn.setAttribute("aria-pressed", String(idx === activePageIndex));
         btn.textContent = `${idx + 1}. ${p.role}`;
@@ -898,12 +952,24 @@ if (progressMod && transformMod && rulesMod) {
         btn.dataset.focusKey = item.id;
         btn.className = `ob-inventory-item ${activeEvidence?.id === item.id ? "is-active" : ""}`;
         btn.setAttribute("aria-pressed", String(activeEvidence?.id === item.id));
+        if (item.thumbnailMediaId) {
+          const img = document.createElement("img");
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.src = data.mediaUrlPrefix + item.thumbnailMediaId;
+          img.addEventListener("error", () => img.remove(), { once: true });
+          btn.appendChild(img);
+        }
+        const copy = document.createElement("span");
+        copy.className = "engine-inventory-copy";
         const strong = document.createElement("strong");
         strong.textContent = item.name;
         const meta = document.createElement("small");
         meta.className = "ob-muted";
         meta.textContent = item.kind;
-        btn.append(strong, meta);
+        copy.append(strong, meta);
+        btn.appendChild(copy);
         btn.addEventListener("click", () => selectEvidence(item));
         inventoryList.appendChild(btn);
       }
@@ -1136,7 +1202,7 @@ if (progressMod && transformMod && rulesMod) {
         actions.className = "ob-actions";
         const saveBtn = document.createElement("button");
         saveBtn.type = "button";
-        saveBtn.className = "ob-button ob-button--secondary";
+        saveBtn.className = "engine-action";
         saveBtn.textContent = root.dataset.saveNoteLabel;
         saveBtn.addEventListener("click", () => {
           link.note = input.value.trim().slice(0, 200);
@@ -1145,7 +1211,7 @@ if (progressMod && transformMod && rulesMod) {
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "ob-button ob-button--secondary";
+        delBtn.className = "engine-action engine-action--remove";
         delBtn.textContent = root.dataset.unlinkLabel;
         delBtn.addEventListener("click", () => {
           progress.board.links = progress.board.links.filter(l => l.id !== link.id);
@@ -1171,8 +1237,14 @@ if (progressMod && transformMod && rulesMod) {
         card.className = `ob-board-card ${isMarked ? "is-important" : ""} ${selectedCardId === item.id ? "is-selected" : ""}`;
         card.dataset.boardCard = item.id;
         card.dataset.focusKey = item.id;
+        card.dir = document.documentElement.dir || "ltr";
         card.tabIndex = 0;
         card.setAttribute("aria-label", `${item.name} — ${root.dataset.moveLabel}`);
+
+        const grip = document.createElement("span");
+        grip.className = "engine-board-grip";
+        grip.setAttribute("aria-hidden", "true");
+        card.appendChild(grip);
 
         if (item.thumbnailMediaId) {
           const img = document.createElement("img");
@@ -1196,6 +1268,7 @@ if (progressMod && transformMod && rulesMod) {
         markBtn.dataset.focusKey = `mark-${item.id}`;
         markBtn.setAttribute("aria-pressed", String(isMarked));
         markBtn.className = "ob-board-mini-btn";
+        markBtn.dataset.cardAction = "mark";
         markBtn.textContent = isMarked ? root.dataset.unmarkLabel : root.dataset.markLabel;
         markBtn.addEventListener("click", event => {
           event.stopPropagation();
@@ -1214,6 +1287,7 @@ if (progressMod && transformMod && rulesMod) {
         selBtn.setAttribute("aria-pressed", String(selectedCardId === item.id));
         selBtn.disabled = items.length < 2;
         selBtn.className = "ob-board-mini-btn";
+        selBtn.dataset.cardAction = "link";
         selBtn.textContent = selectedCardId === item.id ? root.dataset.selectedLabel : root.dataset.selectLabel;
         selBtn.addEventListener("click", event => {
           event.stopPropagation();
@@ -1232,6 +1306,7 @@ if (progressMod && transformMod && rulesMod) {
 
         const openLink = document.createElement("a");
         openLink.className = "ob-board-mini-btn";
+        openLink.dataset.cardAction = "open";
         openLink.href = `${data.evidenceUrlPrefix}${encodeURIComponent(item.key)}`;
         openLink.textContent = root.dataset.openViewerLabel;
 
@@ -1253,6 +1328,8 @@ if (progressMod && transformMod && rulesMod) {
         card.addEventListener("pointerdown", event => {
           if (dragState || event.target.closest("button, a")) return;
           if (event.button !== 0 && event.pointerType === "mouse") return;
+          // Leave the body of each card available for page scrolling on touch screens.
+          if (event.pointerType !== "mouse" && !grip.contains(event.target)) return;
           card.setPointerCapture(event.pointerId);
           dragState = { id: event.pointerId, startX: event.clientX, startY: event.clientY, origX: card.offsetLeft, origY: card.offsetTop };
         });

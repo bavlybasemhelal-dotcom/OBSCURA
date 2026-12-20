@@ -64,7 +64,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-engine-shell"
+<section class="ob-engine-shell"
          aria-labelledby="scenes-title"
          data-ob-scene-explorer
          data-ob-payload="@payloadJson"
@@ -80,39 +80,33 @@
          data-unlock-notice="@Text["EngineUnlockNotice"]"
          data-expand-label="@Text["EngineExpand"]"
          data-collapse-label="@Text["EngineCollapse"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", e.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@e.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header">
+        <img class="engine-header__art" src="~/images/investigation-tools/scenes.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@e.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="scenes-title">@Text["EngineNavScenes"]</h1>
+            <p class="engine-header__count">@Text["EngineDiscoveredHeading"] <bdi dir="ltr" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</bdi></p>
         </div>
-        <div class="ob-actions">
-            <span class="ob-badge ob-tone--info" data-ob-scene-discovery-badge>0 / @e.EvidenceIndex.Count</span>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Map")">@Text["EngineNavMap"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
+        <div class="engine-header__actions">
+            <a class="engine-action" href="@links.Action("Map")">@Text["EngineNavMap"]<span class="engine-arrow" aria-hidden="true">→</span></a>
+            <a class="engine-action engine-action--primary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]<span class="engine-arrow" aria-hidden="true">→</span></a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--success" data-ob-engine-live hidden role="status"></p>
 
-    <div class="ob-location-tabs" role="group" aria-label="@Text["EngineLocationsHeading"]" data-ob-location-tabs></div>
+    <section class="engine-panel" aria-labelledby="scene-locations-heading">
+        <h2 id="scene-locations-heading">@Text["EngineLocationsHeading"]</h2>
+        <div class="ob-location-tabs" role="group" aria-labelledby="scene-locations-heading" data-ob-location-tabs></div>
+    </section>
 
     <div class="ob-scene-workspace">
         <div class="ob-stage-container" data-ob-stage-container hidden>
-            <div class="ob-stage-toolbar">
-                <div class="ob-actions">
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-out aria-label="@Text["EngineZoomOut"]">−</button>
-                    <span class="ob-stage-zoom-readout" dir="ltr" data-ob-zoom-readout>100%</span>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-zoom-in aria-label="@Text["EngineZoomIn"]">+</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-fit>@Text["EngineFit"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-reset>@Text["EngineResetView"]</button>
-                    <button type="button" class="ob-button ob-button--secondary" data-ob-expand aria-expanded="false">@Text["EngineExpand"]</button>
-                </div>
-                <p class="ob-muted ob-stage-hint">@Text["EnginePanHint"]</p>
-            </div>
+            <partial name="_InvestigationStageToolbar" model="false" />
 
             <div class="ob-stage-viewport" dir="ltr" tabindex="0" role="region" aria-label="@Text["EngineNavScenes"]" data-ob-stage-viewport>
                 <div class="ob-stage-layer" data-ob-stage-layer>
@@ -126,8 +120,12 @@
         <aside class="ob-inspector-panel" aria-labelledby="scene-obs-title">
             <h2 id="scene-obs-title" data-ob-location-title>@Text["EngineObservationHeading"]</h2>
             <p class="ob-muted" data-ob-location-desc></p>
+            <section class="engine-marker-menu" data-ob-scene-marker-menu hidden aria-labelledby="scene-markers-heading">
+                <h3 id="scene-markers-heading">@Text["EngineSceneMarkersHeading"]</h3>
+                <div class="engine-marker-list" data-ob-scene-marker-list></div>
+            </section>
 
-            <div class="ob-observation-card" data-ob-observation-card>
+            <div class="ob-observation-card" data-ob-observation-card aria-live="polite">
                 <h3 data-ob-obs-label>@Text["EngineObservationHeading"]</h3>
                 <p data-ob-obs-text>@Text["EngineObservationPrompt"]</p>
                 <div class="ob-obs-evidence" data-ob-obs-evidence hidden></div>

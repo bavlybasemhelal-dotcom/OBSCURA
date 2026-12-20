@@ -57,7 +57,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="contradictions-title"
          data-ob-contradictions-root
          data-ob-payload="@payloadJson"
@@ -70,53 +70,58 @@
          data-request-error="@Text["AdvServerCheckError"]"
          data-locked-error="@Text["AdvContradictionLockedError"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/contradictions.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="contradictions-title">@Text["AdvNavContradictions"]</h1>
-            <p class="ob-muted">@Text["AdvContradictionsSubtitle"]</p>
+            <p>@Text["AdvContradictionsSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
+        <div class="engine-header__actions">
+            <a class="engine-action" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="engine-action" href="@links.Action("Evidence")">@Text["EngineNavEvidence"]</a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
-    <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
-    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
 
     <div class="ob-state" data-ob-contra-empty hidden>
         <span class="ob-state__icon" aria-hidden="true">◇</span>
         <p>@Text["AdvContradictionPrerequisites"]</p>
         <div class="ob-actions">
-            <a class="ob-button" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
+            <a class="engine-action engine-action--primary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="engine-action" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
         </div>
     </div>
 
     <div data-ob-contra-main hidden>
-        <form class="ob-form" data-ob-contra-form>
-            <div class="ob-compare-selectors">
-                <div class="ob-field">
-                    <label for="contra-statement">@Text["AdvContradictionStatementLabel"]</label>
-                    <select id="contra-statement" data-ob-contra-question required></select>
+        <form class="analysis-compare-form" data-ob-contra-form>
+            <div class="ob-compare-panes">
+                <div class="engine-panel analysis-compare-station">
+                    <div class="ob-field">
+                        <label for="contra-statement">@Text["AdvContradictionStatementLabel"]</label>
+                        <select id="contra-statement" data-ob-contra-question required></select>
+                    </div>
+                    <blockquote class="analysis-statement-preview" data-ob-contra-stmt-preview aria-live="polite"></blockquote>
                 </div>
-                <div class="ob-field">
-                    <label for="contra-evidence">@Text["AdvContradictionEvidenceLabel"]</label>
-                    <select id="contra-evidence" data-ob-contra-evidence required></select>
-                </div>
-                <div class="ob-field">
-                    <label for="contra-detail">@Text["AdvContradictionDetailLabel"]</label>
-                    <select id="contra-detail" data-ob-contra-detail></select>
+                <div class="engine-panel analysis-compare-station">
+                    <div class="ob-field">
+                        <label for="contra-evidence">@Text["AdvContradictionEvidenceLabel"]</label>
+                        <select id="contra-evidence" data-ob-contra-evidence required></select>
+                    </div>
+                    <div class="ob-field">
+                        <label for="contra-detail">@Text["AdvContradictionDetailLabel"]</label>
+                        <select id="contra-detail" data-ob-contra-detail></select>
+                    </div>
                 </div>
             </div>
-            <p class="ob-muted" data-ob-contra-stmt-preview></p>
-            <div class="ob-actions">
-                <button type="submit" class="ob-button">@Text["AdvContradictionSubmitAction"]</button>
+            <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
+            <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
+            <div class="analysis-submit-strip">
+                <button type="submit" class="engine-action engine-action--primary">@Text["AdvContradictionSubmitAction"]</button>
             </div>
         </form>
 

@@ -21,6 +21,7 @@
         slug = m.Case.Slug,
         revision = m.Case.Revision,
         scenesUrlPrefix = links.Action("Scenes") + "/",
+        mediaUrlPrefix = links.MediaPrefix(),
         evidence = m.EvidenceIndex.Select(ev => new
         {
             id = ev.Id,
@@ -38,6 +39,7 @@
             key = l.Key,
             title = Pick(l.TitleEn, l.TitleAr),
             description = Pick(l.DescriptionEn, l.DescriptionAr),
+            mediaId = l.PanoramaMediaId,
             mapX = l.MapX,
             mapY = l.MapY,
             startsAccessible = l.StartsAccessible,
@@ -52,7 +54,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card"
+<section class="ob-engine-shell"
          aria-labelledby="map-title"
          data-ob-case-map
          data-ob-payload="@payloadJson"
@@ -60,17 +62,20 @@
          data-label-visited="@Text["EngineLocationVisited"]"
          data-label-accessible="@Text["EngineLocationAccessible"]"
          data-enter-label="@Text["EngineEnterLocation"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", m.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@m.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header">
+        <img class="engine-header__art" src="~/images/investigation-tools/map.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@m.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="map-title">@Text["EngineNavMap"]</h1>
         </div>
-        <a class="ob-button ob-button--secondary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]</a>
-    </div>
+        <div class="engine-header__actions">
+            <a class="engine-action engine-action--primary" href="@links.Action("Scenes")">@Text["EngineNavScenes"]<span class="engine-arrow" aria-hidden="true">→</span></a>
+        </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     @if (m.MapMediaId is Guid mapMediaId)
@@ -87,6 +92,8 @@
         <p class="ob-alert ob-tone--info" role="note">@Text["EngineNoMapImage"]</p>
     }
 
-    <h2>@Text["EngineLocationsHeading"]</h2>
-    <div class="ob-tool-grid" data-ob-map-list></div>
+    <section class="engine-panel" aria-labelledby="map-locations-heading">
+        <h2 id="map-locations-heading">@Text["EngineLocationsHeading"]</h2>
+        <div class="engine-map-list" data-ob-map-list></div>
+    </section>
 </section>

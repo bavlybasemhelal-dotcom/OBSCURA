@@ -59,7 +59,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="suspects-title"
          data-ob-suspects-root
          data-ob-payload="@payloadJson"
@@ -68,21 +68,22 @@
          data-questions-label="@Text["AdvQuestionsCountLabel"]"
          data-locked-rel-template="@Text["AdvRelationshipsLockedCount", "{count}"]"
          data-no-rel-label="@Text["AdvRelationshipsEmpty"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/suspects.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="suspects-title">@Text["AdvNavSuspects"]</h1>
-            <p class="ob-muted">@Text["AdvSuspectsSubtitle"]</p>
+            <p>@Text["AdvSuspectsSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <a class="ob-button" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" href="#relationships">@Text["AdvRelationshipsHeading"]</a>
+        <div class="engine-header__actions">
+            <a class="engine-action engine-action--primary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="engine-action" href="#relationships">@Text["AdvRelationshipsHeading"]</a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     @if (w.Suspects.Count == 0)
@@ -96,15 +97,15 @@
     {
         <div class="ob-suspect-grid" data-ob-suspect-grid></div>
     }
-</section>
 
-<section id="relationships" class="ob-card" aria-labelledby="relationships-heading">
-    <div class="ob-journey-head">
-        <div>
-            <h2 id="relationships-heading">@Text["AdvRelationshipsHeading"]</h2>
-            <p class="ob-muted">@Text["AdvRelationshipsSubtitle"]</p>
+    <section id="relationships" class="engine-panel analysis-relationships" aria-labelledby="relationships-heading">
+        <div class="ob-journey-head">
+            <div>
+                <h2 id="relationships-heading">@Text["AdvRelationshipsHeading"]</h2>
+                <p class="ob-muted">@Text["AdvRelationshipsSubtitle"]</p>
+            </div>
+            <span class="ob-badge ob-tone--info" data-ob-rel-locked-badge hidden></span>
         </div>
-        <span class="ob-badge ob-tone--info" data-ob-rel-locked-badge hidden></span>
-    </div>
-    <div class="ob-rel-list" data-ob-rel-list></div>
+        <div class="ob-rel-list" data-ob-rel-list></div>
+    </section>
 </section>

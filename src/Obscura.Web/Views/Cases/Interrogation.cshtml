@@ -59,7 +59,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="interrogation-title"
          data-ob-interrogation-root
          data-ob-payload="@payloadJson"
@@ -72,22 +72,23 @@
          data-transcript-empty="@Text["AdvTranscriptEmpty"]"
          data-test-contradiction="@Text["AdvTestContradictionAction"]"
          data-unlock-notice="@Text["EngineUnlockNotice"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/interrogation.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="interrogation-title">@Text["AdvNavInterrogation"]</h1>
-            <p class="ob-muted">@Text["AdvInterrogationSubtitle"]</p>
+            <p>@Text["AdvInterrogationSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <span class="ob-badge ob-tone--info" data-ob-asked-count-badge>0 / @w.Questions.Count</span>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Suspects")">@Text["AdvNavSuspects"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
+        <div class="engine-header__actions">
+            <span class="ob-badge ob-tone--info">@Text["AdvAskedCountHeading"] <bdi dir="ltr" data-ob-asked-count-badge>0 / @w.Questions.Count</bdi></span>
+            <a class="engine-action" href="@links.Action("Suspects")">@Text["AdvNavSuspects"]</a>
+            <a class="engine-action" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
     <p class="ob-alert ob-tone--success" data-ob-adv-live hidden role="status"></p>
     <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
@@ -101,19 +102,22 @@
     }
     else
     {
-        <div class="ob-char-tabs" role="tablist" aria-label="@Text["AdvNavSuspects"]" data-ob-char-tabs></div>
+        <div class="ob-char-tabs analysis-tab-bar" role="tablist" aria-label="@Text["AdvNavSuspects"]" data-ob-char-tabs></div>
 
         <div class="ob-interrogation-grid">
             <section class="ob-observation-card" aria-labelledby="active-char-heading">
                 <div class="ob-active-char-head" data-ob-active-char-head>
-                    <h2 id="active-char-heading" data-ob-active-char-name></h2>
-                    <p class="ob-muted" data-ob-active-char-role></p>
+                    <img class="analysis-character-portrait" data-ob-active-char-portrait alt="" width="96" height="112" hidden />
+                    <div>
+                        <h2 id="active-char-heading" data-ob-active-char-name></h2>
+                        <p class="ob-muted" data-ob-active-char-role></p>
+                    </div>
                 </div>
                 <h3>@Text["AdvAvailableQuestionsHeading"]</h3>
                 <div class="ob-question-list" data-ob-question-list></div>
             </section>
 
-            <section class="ob-observation-card" aria-labelledby="transcript-heading">
+            <section class="ob-observation-card analysis-transcript" aria-labelledby="transcript-heading">
                 <div class="ob-journey-head">
                     <h2 id="transcript-heading">@Text["AdvTranscriptHeading"]</h2>
                     <label class="ob-inline-check">
@@ -121,7 +125,7 @@
                         <span>@Text["AdvTranscriptShowAll"]</span>
                     </label>
                 </div>
-                <div class="ob-transcript-list" data-ob-transcript-list></div>
+                <div class="ob-transcript-list" data-ob-transcript-list aria-live="polite"></div>
             </section>
         </div>
     }

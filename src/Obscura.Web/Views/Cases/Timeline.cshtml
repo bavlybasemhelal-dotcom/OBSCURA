@@ -65,7 +65,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-card ob-adv-shell"
+<section class="ob-engine-shell analysis-workspace"
          aria-labelledby="timeline-title"
          data-ob-timeline-root
          data-ob-payload="@payloadJson"
@@ -78,21 +78,22 @@
          data-compare-stmt-empty="@Text["AdvTimelineNoStatementsYet"]"
          data-select-event-prompt="@Text["AdvTimelineSelectPrompt"]"
          data-test-contradiction="@Text["AdvTestContradictionAction"]"
-         data-revision-warning="@Text["JourneyRoomRevisionUpdated", w.Case.Revision]"
-         data-corrupt-warning="@Text["JourneyRoomCorruptRecovered"]">
-    <div class="ob-journey-head">
-        <div>
-            <p class="ob-eyebrow">@w.Case.Code · @caseTitle</p>
+         data-revision-warning="@Text["RoomCaseUpdated"]"
+         data-corrupt-warning="@Text["RoomProgressRecovered"]">
+    <header class="engine-header analysis-header">
+        <img class="engine-header__art" src="~/images/analysis-tools/timeline.webp" asp-append-version="true" width="1672" height="941" alt="" />
+        <div class="engine-header__copy">
+            <p class="engine-header__case"><bdi>@w.Case.Code</bdi><span>@caseTitle</span></p>
             <h1 id="timeline-title">@Text["AdvNavTimeline"]</h1>
-            <p class="ob-muted">@Text["AdvTimelineSubtitle"]</p>
+            <p>@Text["AdvTimelineSubtitle"]</p>
         </div>
-        <div class="ob-actions">
-            <a class="ob-button ob-button--secondary" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
-            <a class="ob-button ob-button--secondary" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
+        <div class="engine-header__actions">
+            <a class="engine-action" href="@links.Action("Interrogation")">@Text["AdvNavInterrogation"]</a>
+            <a class="engine-action" href="@links.Action("Contradictions")">@Text["AdvNavContradictions"]</a>
         </div>
-    </div>
+    </header>
 
-    <partial name="_JourneyStorageWarning" />
+    <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
 
     @if (w.Events.Count == 0)
@@ -108,7 +109,7 @@
             <ol class="ob-timeline-rail" data-ob-timeline-list></ol>
 
             <aside class="ob-observation-card ob-timeline-detail" aria-labelledby="timeline-detail-heading">
-                <p class="ob-eyebrow" data-ob-tl-time></p>
+                <p class="analysis-ledger-time" data-ob-tl-time></p>
                 <h2 id="timeline-detail-heading" data-ob-tl-title>@Text["AdvTimelineSelectPrompt"]</h2>
                 <p data-ob-tl-body></p>
                 <div class="ob-tl-links" data-ob-tl-links></div>
@@ -119,7 +120,7 @@
                     <label for="tl-stmt-select">@Text["AdvTimelineCompareLabel"]</label>
                     <select id="tl-stmt-select" data-ob-tl-stmt-select></select>
                 </div>
-                <div class="ob-tl-stmt-preview" data-ob-tl-stmt-preview></div>
+                <div class="ob-tl-stmt-preview" data-ob-tl-stmt-preview aria-live="polite"></div>
             </aside>
         </div>
     }
