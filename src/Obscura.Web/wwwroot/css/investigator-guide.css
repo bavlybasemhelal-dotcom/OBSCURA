@@ -8,8 +8,16 @@
   gap: clamp(1.1rem, 3vw, 2.45rem);
 }
 
-.field-guide__workspace { margin-block-end: -.45rem; }
-.field-guide__workspace .ob-workspace__nav { display: flex; flex-wrap: wrap; }
+.field-guide__entry { --field-nav-overlap: 1.3rem; }
+
+.field-guide__workspace {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin-block-start: calc(0rem - var(--field-nav-overlap));
+  padding-inline: clamp(.45rem, 3.5vw, 2.5rem);
+}
 
 .field-guide__hero {
   position: relative;
@@ -258,7 +266,8 @@
 }
 
 @media (max-width: 42rem) {
-  .field-guide__hero { align-items: end; min-block-size: 28rem; }
+  .field-guide__entry { --field-nav-overlap: .65rem; }
+  .field-guide__hero { align-items: end; min-block-size: 28rem; padding-block-end: 2.1rem; }
   .field-guide__hero::after { background: linear-gradient(180deg, transparent 15%, rgb(8 13 21 / 93%) 67%, #080d15); }
   .field-route ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-chapter .field-chapter__feature, .field-chapter:nth-child(even) .field-chapter__feature {

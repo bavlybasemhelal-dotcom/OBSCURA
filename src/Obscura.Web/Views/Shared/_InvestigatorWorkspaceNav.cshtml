@@ -2,7 +2,9 @@
 @inject IStringLocalizer<InvestigatorGuideResource> GuideText
 @{
     var current = ViewData["InvestigatorNav"] as string ?? "";
-    var horizontalNavigation = ViewData["InvestigatorDesk"] is true || ViewData["CaseLibrary"] is true;
+    var horizontalNavigation = ViewData["InvestigatorDesk"] is true
+        || ViewData["CaseLibrary"] is true
+        || ViewData["InvestigatorGuide"] is true;
 }
 <nav class="@(horizontalNavigation ? "ob-investigator-nav" : "ob-workspace__nav")" aria-label="@Text["WorkspaceNavigation"]">
     <a asp-controller="InvestigatorDashboard" asp-action="Index" aria-current="@(current == "dashboard" ? "page" : null)">

@@ -26,21 +26,23 @@
     };
 }
 <div class="field-guide" id="guide-top" data-ob-field-guide>
-    <div class="field-guide__workspace">
-        <partial name="_InvestigatorWorkspaceNav" />
-    </div>
-    <header class="field-guide__hero">
-        <img class="field-guide__hero-image" src="~/images/investigator-guide/hero.webp" asp-append-version="true"
-             width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
-        <div class="field-guide__hero-copy">
-            <h1>@GuideText["Title"]</h1>
-            <p>@GuideText["Intro"]</p>
-            <div class="ob-actions">
-                <a class="ob-button field-guide__button" href="#guide-index">@GuideText["Browse"]</a>
-                <a class="ob-button ob-button--secondary field-guide__button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+    <div class="field-guide__entry">
+        <header class="field-guide__hero">
+            <img class="field-guide__hero-image" src="~/images/investigator-guide/hero.webp" asp-append-version="true"
+                 width="1672" height="941" alt="" fetchpriority="high" decoding="async" />
+            <div class="field-guide__hero-copy">
+                <h1>@GuideText["Title"]</h1>
+                <p>@GuideText["Intro"]</p>
+                <div class="ob-actions">
+                    <a class="ob-button field-guide__button" href="#guide-index">@GuideText["Browse"]</a>
+                    <a class="ob-button ob-button--secondary field-guide__button" asp-controller="Cases" asp-action="Index">@Text["JourneyBrowseLibrary"]</a>
+                </div>
             </div>
+        </header>
+        <div class="field-guide__workspace">
+            <partial name="_InvestigatorWorkspaceNav" />
         </div>
-    </header>
+    </div>
 
     <section class="field-route" aria-labelledby="guide-route-title">
         <h2 id="guide-route-title">@GuideText["WorkflowTitle"]</h2>
