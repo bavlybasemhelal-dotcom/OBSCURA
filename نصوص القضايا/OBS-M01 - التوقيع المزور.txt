@@ -1,0 +1,76 @@
+OBSCURA | OBS-M01 | التوقيع المزور
+The Forged Signature
+حالة القضية في المشروع — منشورة ضمن الست قضايا الرسمية
+
+المطلوب من الإنتاج
+مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
+
+الهوية والاستمرارية
+سجل رِد سلويس في ضوء آخر الدوام. تيراكوتا في مكتب السجل، ليلاك باهت في ركن الإرسال، دفتر سميك وملف أزرق. لون فخاري حقيقي للمجسم.
+ورق نقل وحافظة، والمجسم الخزفي موجود وسليم في مكانه. مفيش إيد تكتب التوقيع أو شرح مين أصدر الأمر.
+ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
+
+الصور المرجعية التي تتجمع من نسخة المشروع
+- ../docs/case-packs/OBS-M01/images/opening.jpg
+- ../docs/case-packs/OBS-M01/images/main.jpg
+- ../docs/case-packs/OBS-M01/images/feature.jpg
+- ../docs/case-packs/OBS-M01/images/sheet.jpg
+- ../docs/case-packs/OBS-M01/images/side.jpg
+- ../docs/case-packs/OBS-M01/images/carrier-front.jpg
+- ../docs/case-packs/OBS-M01/images/cover.jpg
+دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
+
+ضبط الموديل لجميع اللقطات
+أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
+Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
+Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
+بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
+
+────────────────────────────────────────────────────────────
+لقطة 01 | 00:00–00:03 | مكتب السجل
+مرجع التكوين لهذه اللقطة — opening.jpg
+التوجيه البصري — واسعة 28mm من الشارع على واجهة المكتب آخر الدوام. ضوء الشمس منخفض على الطوب الدافي، ونور ثابت واحد من نافذة الإرسال.
+Image prompt — Exterior of a modest terracotta records registry late in the workday, one warm office window and an adjacent muted lilac loading area, dusty daylight and quiet street, no signage or identifiable people.
+Image-to-video prompt — Slow approach angled across the façade. Keep the light steady and end looking toward the registry window.
+
+────────────────────────────────────────────────────────────
+لقطة 02 | 00:03–00:06 | سجل مفتوح
+مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
+التوجيه البصري — متوسطة 50mm فوق مكتب السجل، دفتر النقل مفتوح وورقة التفويض الكريمية ناحية ضوء النافذة. حواف الورق وسمك الدفتر أهم من الخط.
+Image prompt — Large open transfer ledger on a dark registry desk, cream authorization docket next to it, warm terracotta side light, worn paper edges and rubbed leather, all writing softly unreadable.
+Image-to-video prompt — Tilt gently from the edge of the desk onto the ledger and stop at a low angle so the exact writing stays soft.
+
+────────────────────────────────────────────────────────────
+لقطة 03 | 00:06–00:09 | سطر عالق
+مرجع التكوين لهذه اللقطة — sheet.jpg
+التوجيه البصري — ماكرو على أثر حبر في زاوية ورقة التفويض مع القلم متروكًا. الخط يبقى ملمس فقط، ومفيش حد في الكادر يمضي.
+Image prompt — Close-up of a dark ink trace at the edge of a cream authorization docket, a pen resting unused nearby, no readable signature, fine paper grain, side lighting.
+Image-to-video prompt — Rack focus from the nib to the paper fibers. The pen is stationary and the ink never moves.
+
+────────────────────────────────────────────────────────────
+لقطة 04 | 00:09–00:12 | الشحنة في مكانها
+مرجع التكوين لهذه اللقطة — side.jpg, carrier-front.jpg
+التوجيه البصري — متوسطة 45mm في ركن الإرسال، الحافظة الزرقاء مقفولة، والمجسم الخزفي الصغير ظاهر على سطح ثابت تحت ضوء أبرد. ما تبينش عملية نقل أو فتح غلاف.
+Image prompt — At a muted lilac dispatch bay, a closed blue paperwork pouch beside an unmarked ceramic scale model on a stable counter, cool side light with a trace of amber from the registry, no shipment in motion.
+Image-to-video prompt — Slide parallel to the counter between the pouch and the ceramic silhouette. Keep both exactly where they are.
+
+────────────────────────────────────────────────────────────
+لقطة 05 | 00:12–00:16 | الدفتر الذي ينتظر الإجابة
+مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
+التوجيه البصري — آخر لقطة من جانب السجل المفتوح. سطور مطموسة، ملمس الورق واضح، وفراغ كحلي يسمح بالعنوان جنب الدفتر. نفس الدفتر اللي بدأنا به.
+Image prompt — Close-up of the same open transfer ledger with a stark shadow falling across the page, crisp warm paper edge and dark negative space for a title, no readable figures or signature.
+Image-to-video prompt — Keep a steady hold after a short focus drift. Don't animate marks, numbers or hands.
+
+────────────────────────────────────────────────────────────
+النص التشويقي الاختياري على الصورة
+AR  التوقيع المزور
+AR  التوقيع يبدو صحيحًا. والتوقيت لا.
+EN  The Forged Signature
+EN  The signature looks right. The timing doesn't.
+من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
+
+المونتاج والتسليم
+الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
+سلّم OBS-M01-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
+لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-M01-intro-ar.mp4 وOBS-M01-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
+مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.

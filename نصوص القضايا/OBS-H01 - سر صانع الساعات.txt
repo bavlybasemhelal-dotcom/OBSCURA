@@ -1,0 +1,75 @@
+OBSCURA | OBS-H01 | سر صانع الساعات
+The Clockmaker's Secret
+حالة القضية في المشروع — منشورة ضمن الست قضايا الرسمية
+
+المطلوب من الإنتاج
+مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
+
+الهوية والاستمرارية
+ورشة ساعات قديمة بلون سيبيا دافي تقابل قاعة عرض متحف تيدجلاس بلون أخضر بترولي. الخشب غامق والنحاس عليه أثر زمن، مع منضدة فحص مضاءة بمحور ضيق.
+ساعة منضدية نحاسية واحدة بتصميم ثابت من كل الزوايا. البنية الداخلية مابتظهرش، والتروس الخلفية لو ظهرت تكون أدوات منفصلة عامة في تمويه.
+ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
+
+الصور المرجعية التي تتجمع من نسخة المشروع
+- ../docs/case-packs/OBS-H01/images/opening.jpg
+- ../docs/case-packs/OBS-H01/images/main.jpg
+- ../docs/case-packs/OBS-H01/images/feature.jpg
+- ../docs/case-packs/OBS-H01/images/cover.jpg
+- ../docs/case-packs/OBS-H01/images/sheet.jpg
+- ../docs/case-packs/OBS-H01/images/side.jpg
+دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
+
+ضبط الموديل لجميع اللقطات
+أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
+Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
+Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
+بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
+
+────────────────────────────────────────────────────────────
+لقطة 01 | 00:00–00:03 | موعد العرض
+مرجع التكوين لهذه اللقطة — opening.jpg
+التوجيه البصري — واسعة 28mm عند مدخل المتحف قبل الظهيرة. قاعة عرض هادية وراء الزجاج ورقّاص ضوء على طاولة قديمة. في العمق قاعدة العرض متجهزة ومفيش ناس بملامح واضحة.
+Image prompt — Exterior of Tideglass Museum just before a small midday unveiling, subdued teal architectural accents, soft natural daylight and warm light behind the entrance glass, a distant exhibition plinth in soft focus.
+Image-to-video prompt — Slow tracking movement along the museum façade toward the warm entrance, with reflections changing naturally but no figures crossing foreground.
+
+────────────────────────────────────────────────────────────
+لقطة 02 | 00:03–00:06 | الساعة تحت الضوء
+مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
+التوجيه البصري — متوسطة 50mm في ورشة ساعات. الساعة النحاسية على الخشب، قدامها طرف ورقة الإصلاح البنية. ركّز على الجسم الخارجي والزخرفة من غير فتح الغطاء.
+Image prompt — Ornate donated brass table clock on a dark horologist workbench, tan repair sheet near its base, sepia workroom and muted teal in the far reflection, realistic period craftsmanship, clock case closed.
+Image-to-video prompt — Push in from low on the bench toward the brass face. Keep the case closed and keep the clock face and hands geometrically stable.
+
+────────────────────────────────────────────────────────────
+لقطة 03 | 00:06–00:09 | أثر الاستخدام
+مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
+التوجيه البصري — ماكرو 90mm لزخرفة الساعة وانعكاس المصباح على المعدن. نخلي الانتقال من خشونة نحاس لتفصيل ورق، من غير ما ندخل الكاميرا جوه الآلية.
+Image prompt — Macro photograph of the same clock's exterior brass trim and age-darkened seams under raking lamplight, slight wear and fine metal grain, no visible internal mechanism, no engraved letters in focus.
+Image-to-video prompt — Translate parallel to the rim by a few centimeters, so one highlight travels across the brass, then stop.
+
+────────────────────────────────────────────────────────────
+لقطة 04 | 00:09–00:12 | سجل ورشة وسجل متحف
+مرجع التكوين لهذه اللقطة — sheet.jpg, side.jpg
+التوجيه البصري — متوسطة 45mm على منضدة عند باب القاعة. ورق الإصلاح البني ناحية، وغلاف خمري وسجل أزرق ناحية تانية. كادر يلمح لاختلاف ورق الجهتين من غير ما يجمع أرقام أو يقرأ التعارض نفسه.
+Image prompt — Museum counter with a tan workshop repair sheet, closed ruby receipt sleeve and blue custody register at opposite sides, muted teal walls and warm desk lighting, all markings unreadable.
+Image-to-video prompt — Pan slowly from the tan paper to the closed ruby sleeve and the edge of the blue register. Leave every page untouched.
+
+────────────────────────────────────────────────────────────
+لقطة 05 | 00:12–00:16 | وجه الساعة الساكن
+مرجع التكوين لهذه اللقطة — feature.jpg, cover.jpg
+التوجيه البصري — اقفل على الساعة نفسها في مساحة عرض داكنة، الجزء الفاضي جنب السيلويت يكفي عنوان القضية والسؤال. خلّي آخر حاجة واضحة هي هيئة الساعة، موش خردة أو حركة داخلية.
+Image prompt — Same brass table clock in a subdued dark display space, closed case and clean recognizable silhouette, muted teal edge and warm highlight, broad dark negative space for a title.
+Image-to-video prompt — Settle into a hold on the silhouette. Do not depict repair, mechanism swaps, movement numbers or the answer.
+
+────────────────────────────────────────────────────────────
+النص التشويقي الاختياري على الصورة
+AR  سر صانع الساعات
+AR  ما الذي تغيّر داخل هذه الساعة؟
+EN  The Clockmaker's Secret
+EN  What changed inside this clock?
+من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
+
+المونتاج والتسليم
+الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
+سلّم OBS-H01-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
+لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-H01-intro-ar.mp4 وOBS-H01-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
+مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.

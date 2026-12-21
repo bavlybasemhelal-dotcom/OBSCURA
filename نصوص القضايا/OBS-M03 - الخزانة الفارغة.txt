@@ -1,0 +1,76 @@
+OBSCURA | OBS-M03 | الخزانة الفارغة
+The Empty Locker
+حالة القضية في المشروع — حزمة تطبيق الطالب
+
+المطلوب من الإنتاج
+مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
+
+الهوية والاستمرارية
+ممر معرض نماذج ريدلاين بلون نعناع باهت وركن ورشة أحمر مطفي. خزائن صف طويل، باب أصفر لمّاع، بطاقة دخول برتقالية، صندوق نقل أزرق.
+فيه فرق بين فراغ الخزانة وحضور النموذج على طاولة المراجعة. ما نبيّنش نموذجين جنب بعض أو عملية تبديل.
+ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
+
+الصور المرجعية التي تتجمع من نسخة المشروع
+- ../docs/case-packs/OBS-M03/images/opening.jpg
+- ../docs/case-packs/OBS-M03/images/main.jpg
+- ../docs/case-packs/OBS-M03/images/feature.jpg
+- ../docs/case-packs/OBS-M03/images/cover.jpg
+- ../docs/case-packs/OBS-M03/images/sheet.jpg
+- ../docs/case-packs/OBS-M03/images/side.jpg
+- ../docs/case-packs/OBS-M03/images/carrier-front.jpg
+دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
+
+ضبط الموديل لجميع اللقطات
+أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
+Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
+Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
+بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
+
+────────────────────────────────────────────────────────────
+لقطة 01 | 00:00–00:03 | الممر قبل التحكيم
+مرجع التكوين لهذه اللقطة — opening.jpg, main.jpg
+التوجيه البصري — واسعة 24mm بطول الممر. أبواب الخزائن متتابعة تحت إضاءة نهار داخلية. عند أول شكل أصفر نخلي زاوية الخزانة تتبين من بعيد، من غير رموز تتحرك على الأبواب.
+Image prompt — A real model-fair intake corridor, muted mint walls, rows of metal lockers, one soft yellow locker door, long architectural perspective, clean daylight, no readable labels or people.
+Image-to-video prompt — Glide slowly down the corridor toward the yellow face, keeping the repeating lines straight.
+
+────────────────────────────────────────────────────────────
+لقطة 02 | 00:03–00:06 | الخزانة المفتوحة
+مرجع التكوين لهذه اللقطة — feature.jpg, cover.jpg
+التوجيه البصري — متوسطة 50mm جوه الفتحة الفاضية. الباب الأصفر مفتوح أصلًا قبل اللقطة. خلي الرف الداخلي والخدوش الصغيرة ثابتين، ومفيش حركة فتح جديدة.
+Image prompt — A previously opened yellow metal intake locker with an empty shelf, unobtrusive wear marks, mint corridor reflected on the paint, a close straight-on composition, unnumbered front.
+Image-to-video prompt — Walk the camera just close enough to reveal the bare shelf. The door stays fixed and no item enters.
+
+────────────────────────────────────────────────────────────
+لقطة 03 | 00:06–00:09 | بطاقة الدخول
+مرجع التكوين لهذه اللقطة — sheet.jpg
+التوجيه البصري — قريبة 85mm للبطاقة البرتقالية قرب صف الخزائن. كادر من مستوى الطاولة يلمح للونها بدون ما يطلع موديل أرقام غلط أو نص واضح.
+Image prompt — Orange model fair intake card on a simple table at the locker corridor, fine card texture, indistinct unreadable markings, yellow locker blurred behind.
+Image-to-video prompt — Focus from the rim of the table to the colored cardstock, with the lettering remaining soft and stable.
+
+────────────────────────────────────────────────────────────
+لقطة 04 | 00:09–00:12 | طاولة المراجعة
+مرجع التكوين لهذه اللقطة — side.jpg, carrier-front.jpg
+التوجيه البصري — لقطة متوسطة في الورشة الحمراء. صندوق نقل أزرق مقفول وإيصال كريمي قرب نموذج صغير على سطح المراجعة. خليك في السيلويت، ما تديش لقطة تقنية لقاعدة النموذج.
+Image prompt — Model fair review workbench in a subdued vermilion room, closed blue transit box and cream receipt, one small generic contestant model in soft silhouette on the review table, no readable identifiers.
+Image-to-video prompt — Orbit slightly around the blue box to bring the model silhouette into view, then cut before seeing the underside or base details.
+
+────────────────────────────────────────────────────────────
+لقطة 05 | 00:12–00:16 | من حافة الخزانة
+مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
+التوجيه البصري — العودة للعرض الفارغ، انعكاس أصفر خفيف على إطار الباب. خلّي طرف الكادر مظلم للعنوان بدل ما تفوّت النظرة على الفراغ.
+Image prompt — Empty yellow locker opening framed from the side, subtle mint reflections, sharp shelf edge and a broad dark area left for title, no model or human reflection.
+Image-to-video prompt — Hold still, with only a tiny camera settle; preserve the empty compartment through the last frame.
+
+────────────────────────────────────────────────────────────
+النص التشويقي الاختياري على الصورة
+AR  الخزانة الفارغة
+AR  رقم واحد. ونموذج لا يشبهه.
+EN  The Empty Locker
+EN  One entry number. A model that doesn't match.
+من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
+
+المونتاج والتسليم
+الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
+سلّم OBS-M03-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
+لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-M03-intro-ar.mp4 وOBS-M03-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
+مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.

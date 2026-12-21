@@ -1,0 +1,76 @@
+OBSCURA | OBS-M04 | المزاد الصامت
+The Silent Auction
+حالة القضية في المشروع — حزمة احتياطية
+
+المطلوب من الإنتاج
+مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
+
+الهوية والاستمرارية
+مزاد خليج الهلال، قاعة برقوقي غامقة ولبس رسمي من بعيد، ضوء الشموع والسبوت لايت على إناء خزفي. خلفية أوراق نحاسية في المكتب، ظرف قرمزي وقيد أخضر.
+الإناء في مكانه طوال الفيديو. الأظرف مقفولة، والحركة ما تورّيش فتح عرض أو بيع.
+ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
+
+الصور المرجعية التي تتجمع من نسخة المشروع
+- ../docs/case-packs/OBS-M04/images/opening.jpg
+- ../docs/case-packs/OBS-M04/images/main.jpg
+- ../docs/case-packs/OBS-M04/images/feature.jpg
+- ../docs/case-packs/OBS-M04/images/sheet.jpg
+- ../docs/case-packs/OBS-M04/images/side.jpg
+- ../docs/case-packs/OBS-M04/images/context.jpg
+- ../docs/case-packs/OBS-M04/images/cover.jpg
+دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
+
+ضبط الموديل لجميع اللقطات
+أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
+Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
+Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
+بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
+
+────────────────────────────────────────────────────────────
+لقطة 01 | 00:00–00:03 | آخر لحظات المزاد
+مرجع التكوين لهذه اللقطة — opening.jpg
+التوجيه البصري — واسعة 28mm في الصالة من مستوى مرتفع بسيط. صفوف قليلة من الأشخاص بملابس رسمية كظلال من الظهر، الصندوق المخصص للمظاريف في الطريق لسبوت ضوء على المسرح.
+Image prompt — Candlelit plum auction hall just before written bids close, a few anonymous seated figures seen from behind, a small ballot box and a distant ceramic display under a focused light, natural shadows.
+Image-to-video prompt — Drift down the center aisle. Keep the audience nearly still and let a soft candle reflection shift on the floor.
+
+────────────────────────────────────────────────────────────
+لقطة 02 | 00:03–00:06 | الإناء في دائرة الضوء
+مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
+التوجيه البصري — متوسطة 50mm على إناء واحد فوق قاعدة داكنة. البطاقة الكريمية بجانبه خارج التركيز. ما نعملش دوران للإناء أو تحوّل لون.
+Image prompt — One vintage porcelain vessel on a dark pedestal beneath a narrow warm spotlight, plum curtains, small cream provenance card out of focus, delicate glaze and stable shape, no readable label.
+Image-to-video prompt — Make a subtle arc around the pedestal without rotating the vessel. Let the ceramic glaze catch a narrow moving reflection.
+
+────────────────────────────────────────────────────────────
+لقطة 03 | 00:06–00:09 | المظاريف المقفولة
+مرجع التكوين لهذه اللقطة — sheet.jpg
+التوجيه البصري — قريبة 85mm لقماش طاولة وورق بطاقة مصدر كريمي ومعاها طرف مظروف مقفول. قفل ورق عادي مش ختم رسمي يثبت مين المالك.
+Image prompt — A closed bidding envelope next to a cream provenance card on quiet dark fabric, warm pools of candlelight, small paper textures, no opened contents and no legible ownership marks.
+Image-to-video prompt — Move focus between the envelope edge and the card. Both remain closed or still, and no hands touch them.
+
+────────────────────────────────────────────────────────────
+لقطة 04 | 00:09–00:12 | مكتب القيد
+مرجع التكوين لهذه اللقطة — side.jpg, context.jpg
+التوجيه البصري — متوسطة 45mm تروح لمكتب أوراق هادي بعيد عن الحضور. الحافظة القرمزية وقيد أخضر تحت ضوء نحاسي. طابع مكتب إداري مش خزنة سرية.
+Image prompt — Auction records office with a closed scarlet packet and muted green consignment slip on a brass-lit desk, plum shadows, neat shelves and no visible ownership text.
+Image-to-video prompt — Slide a short distance along the desk while leaving the packet unopened. End on a steady composition with the green slip softened.
+
+────────────────────────────────────────────────────────────
+لقطة 05 | 00:12–00:16 | العرض الذي توقف
+مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
+التوجيه البصري — رجوع للإناء من ورا حاجز القاعة. خليه على يمين الكادر، والشمال هادي للنص. الحركة تهدى كان القاعة مستنية قرار.
+Image prompt — Same porcelain auction vessel motionless on its display pedestal, distant room in soft dark plum, side negative space for title, no bids opened or attendants approaching.
+Image-to-video prompt — Hold the vessel under its light, slow the camera to stillness, and keep the shot through the title.
+
+────────────────────────────────────────────────────────────
+النص التشويقي الاختياري على الصورة
+AR  المزاد الصامت
+AR  المزاد يقترب من الإغلاق. لمن الإناء؟
+EN  The Silent Auction
+EN  Bidding is about to close. Whose vessel is it?
+من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
+
+المونتاج والتسليم
+الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
+سلّم OBS-M04-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
+لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-M04-intro-ar.mp4 وOBS-M04-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
+مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.

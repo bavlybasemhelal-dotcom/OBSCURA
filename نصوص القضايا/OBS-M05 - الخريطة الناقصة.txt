@@ -1,0 +1,76 @@
+OBSCURA | OBS-M05 | الخريطة الناقصة
+The Unfinished Map
+حالة القضية في المشروع — حزمة احتياطية
+
+المطلوب من الإنتاج
+مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
+
+الهوية والاستمرارية
+غرفة خرائط خشب بني ترابي ومختبر حفظ أخضر سيج. ورق أطلس واسع، كتان، قيد خياطة أزرق، حافظة تثبيت بنية فاتحة.
+الساحل على الورق مهم كصورة عامة. امتنع عن إظهار مكان الرافد الغائب أو الخريطة المعتمدة بشكل يسمح بمقارنة كاملة.
+ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
+
+الصور المرجعية التي تتجمع من نسخة المشروع
+- ../docs/case-packs/OBS-M05/images/opening.jpg
+- ../docs/case-packs/OBS-M05/images/main.jpg
+- ../docs/case-packs/OBS-M05/images/feature.jpg
+- ../docs/case-packs/OBS-M05/images/sheet.jpg
+- ../docs/case-packs/OBS-M05/images/side.jpg
+- ../docs/case-packs/OBS-M05/images/carrier-front.jpg
+- ../docs/case-packs/OBS-M05/images/cover.jpg
+دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
+
+ضبط الموديل لجميع اللقطات
+أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
+Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
+Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
+بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
+
+────────────────────────────────────────────────────────────
+لقطة 01 | 00:00–00:03 | قبل افتتاح المعرض
+مرجع التكوين لهذه اللقطة — opening.jpg
+التوجيه البصري — واسعة 28mm لواجهة مكتبة مع معرض خرائط في الداخل. ضوء صباح هادي، نافذة كبيرة وملامح الأطلس من بعيد من غير كتابة على الواجهة.
+Image prompt — Outside a modest library exhibition space at a quiet morning hour, large window showing blurred map tables, umber wood and muted sage tones, calm practical daylight, no readable signage.
+Image-to-video prompt — Push gently toward the display window. Keep the books and paper behind it just identifiable, not readable.
+
+────────────────────────────────────────────────────────────
+لقطة 02 | 00:03–00:06 | الأطلس على حامله
+مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
+التوجيه البصري — متوسطة مائلة فوق أطلس كبير مفتوح على الحامل. الصفحة مثبتة وموجودة فعلًا، مع حواف قديمة، ونخلي خطوط الساحل جزء محدود من الكادر.
+Image prompt — Large antique atlas open on a conservation mount, pale foldout visible, a partial coastline in muted ink, brown wooden support and soft cotton ties, shallow depth in an umber map room.
+Image-to-video prompt — Glide along the edge of the mounted page. Keep the atlas stationary and never show a complete side-by-side map.
+
+────────────────────────────────────────────────────────────
+لقطة 03 | 00:06–00:09 | قيد الخياطة
+مرجع التكوين لهذه اللقطة — sheet.jpg
+التوجيه البصري — لقطة دقيقة لجزء من قيد الخياطة الأزرق جنب الكعب، خيط الطي في كعب الكتاب واضح. الكلام أو وجود بصمات مش مطلوب.
+Image prompt — Blue stitching record beside the spine of the open atlas, precise paper fibers and slightly worn binding thread, soft unreadable marks, controlled warm side light.
+Image-to-video prompt — Pull focus from the binding thread to the blue paper edge. Do not undo the binding or turn any page.
+
+────────────────────────────────────────────────────────────
+لقطة 04 | 00:09–00:12 | مختبر الحفظ
+مرجع التكوين لهذه اللقطة — side.jpg, carrier-front.jpg
+التوجيه البصري — متوسطة 45mm على منضدة بخلفية أخضر سيج، حافظة تثبيت بني فاتح وورقة سجل كريمي. خريطة مرجعية ملفوفة في العمق، من غير ما تتفرد.
+Image prompt — Conservation lab with sage-green walls and a clean worktable, closed tan mounting sleeve, cream page register, a loosely rolled map proof indistinct in the background, no readable reference map.
+Image-to-video prompt — Track across the bench from the closed sleeve to the roll. Keep the proof wrapped and all writing indistinct.
+
+────────────────────────────────────────────────────────────
+لقطة 05 | 00:12–00:16 | خط ساحل غير مكتمل في الكادر
+مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
+التوجيه البصري — لقطة ماكرو لحافة الطي وخط واحد داخل الظل من غير تحديد الجزء الغايب. خلّي المساحة الباقية مظلمة للعنوان.
+Image prompt — Close-up of the atlas fold and a short fragment of coastline disappearing beneath out-of-focus shadow, detailed pale paper, restrained dark negative space for title, no missing tributary shown.
+Image-to-video prompt — Slide slowly along the fold then hold. The page and ink remain static.
+
+────────────────────────────────────────────────────────────
+النص التشويقي الاختياري على الصورة
+AR  الخريطة الناقصة
+AR  الساحل في مكانه. فما الذي غاب؟
+EN  The Unfinished Map
+EN  The coastline matches. What's missing?
+من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
+
+المونتاج والتسليم
+الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
+سلّم OBS-M05-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
+لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-M05-intro-ar.mp4 وOBS-M05-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
+مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.
