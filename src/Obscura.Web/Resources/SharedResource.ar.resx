@@ -471,6 +471,17 @@
   <data name="DeskNewCase" xml:space="preserve"><value>وصل ملف جديد للأرشيف</value></data>
   <data name="DeskNewCases" xml:space="preserve"><value>ملفات جديدة في الأرشيف ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>اقفل إشعار الأرشيف</value></data>
+  <data name="ArchivistName" xml:space="preserve"><value>أمين الأرشيف</value></data>
+  <data name="ArchivistPortraitAlt" xml:space="preserve"><value>أمين الأرشيف في ضوء مصباح دافئ يكشف نصف وجهه.</value></data>
+  <data name="ArchivistFoldNote" xml:space="preserve"><value>اطوِ القصاصة</value></data>
+  <data name="ArchivistDeskTitle" xml:space="preserve"><value>قصاصة على مكتبك</value></data>
+  <data name="ArchivistDeskCopy" xml:space="preserve"><value>كنت أتوقع وصولك مبكرًا. حين تفتح ملفك الأول، أعد النظر في التفصيلة التي تبدو لك عادية.</value></data>
+  <data name="ArchivistFileTitle" xml:space="preserve"><value>بين أوراق الملف</value></data>
+  <data name="ArchivistFileCopy" xml:space="preserve"><value>لا تثق في أول رواية تسمعها. أيّ تفصيلة فيها تستطيع أن تتحقق منها بنفسك؟</value></data>
+  <data name="ArchivistContradictionTitle" xml:space="preserve"><value>على هامش الإفادة</value></data>
+  <data name="ArchivistContradictionCopy" xml:space="preserve"><value>هناك شيء في هذا الملف لا يتطابق. ارجع إلى الإفادة، كلمةً كلمة. ما الذي جعلها تبدو مقنعة؟</value></data>
+  <data name="ArchivistDebriefTitle" xml:space="preserve"><value>قبل أن تغلق الملف</value></data>
+  <data name="ArchivistDebriefCopy" xml:space="preserve"><value>المحقق الجيد لا يبحث فقط عما حدث، بل عما يحاول الآخرون إخفاءه. أيّ تفصيلة كانت ستفوتك لو قرأت الملف مرة واحدة؟</value></data>
   <data name="DeskStartAction" xml:space="preserve"><value>ابدأ تحقيقك</value></data>
   <data name="DeskInvestigationsTitle" xml:space="preserve"><value>تحقيقاتك الجارية</value></data>
   <data name="DeskEmpty" xml:space="preserve"><value>اختار قضية من المكتبة. أول ما تفتح ملفها، تقدر ترجع هنا وتكمّل تحقيقك.</value></data>
@@ -639,6 +650,8 @@
   <data name="EngineDetailHeading" xml:space="preserve"><value>تفصيل مقرّب</value></data>
   <data name="EngineDetailPrompt" xml:space="preserve"><value>اختار علامة عشان تفحص التفصيلة وتقرأ ملاحظات ملف القضية.</value></data>
   <data name="EngineDetailInspected" xml:space="preserve"><value>تم فحص التفصيل</value></data>
+  <data name="EngineLinkedDiscoveriesHeading" xml:space="preserve"><value>اكتشافات من ربط القرائن</value></data>
+  <data name="EngineLinkedDiscoveryNotice" xml:space="preserve"><value>اكتشفت الرابط — {0}</value></data>
   <data name="EngineUvActiveHint" xml:space="preserve"><value>دوّر على العلامات البنفسجية عشان تفحص التفاصيل اللي ظهرت بضوء الأشعة فوق البنفسجية.</value></data>
   <data name="EngineBoardSubtitle" xml:space="preserve"><value>ثبّت القرائن المهمة واربطها ببعض عشان تبني نظريتك.</value></data>
   <data name="EngineBoardMarkImportant" xml:space="preserve"><value>تمييز كمهم</value></data>
@@ -716,6 +729,14 @@
   <data name="AdvTimelineCompareHeading" xml:space="preserve"><value>مقارنة مع إفادة مسجّلة</value></data>
   <data name="AdvTimelineCompareLabel" xml:space="preserve"><value>الإفادة المسجّلة</value></data>
   <data name="AdvTimelineNoStatementsYet" xml:space="preserve"><value>اطرح أسئلة في غرفة الاستجواب لمقارنة الإفادات بالخط الزمني.</value></data>
+  <data name="AdvTimelineSequenceHeading" xml:space="preserve"><value>تسلسل الأحداث</value></data>
+  <data name="AdvTimelineNavigation" xml:space="preserve"><value>التنقّل بين الأحداث</value></data>
+  <data name="AdvTimelinePosition" xml:space="preserve"><value>الحدث {0} من {1}</value></data>
+  <data name="AdvTimelinePrevious" xml:space="preserve"><value>الحدث السابق</value></data>
+  <data name="AdvTimelineNext" xml:space="preserve"><value>الحدث التالي</value></data>
+  <data name="AdvTimelineLinkedHeading" xml:space="preserve"><value>القرائن المرتبطة</value></data>
+  <data name="AdvTimelineNoLinks" xml:space="preserve"><value>لا توجد قرائن مرتبطة بهذا الحدث.</value></data>
+  <data name="AdvTimelineOpenStatement" xml:space="preserve"><value>افتح في سجل الاستجواب</value></data>
   <data name="AdvCompareSubtitle" xml:space="preserve"><value>حط دليلين جنب بعض وقارن التفاصيل عشان تشوف لو فيه رابط بينهم.</value></data>
   <data name="AdvCompareNeedTwoEvidence" xml:space="preserve"><value>اكتشف دليلين على الأقل قبل إجراء المقارنة.</value></data>
   <data name="AdvCompareFirstLabel" xml:space="preserve"><value>الدليل الأول</value></data>
@@ -775,6 +796,18 @@
   <data name="AdvNotebookClearConfirmTitle" xml:space="preserve"><value>مسح جميع ملاحظات الدفتر لهذه القضية؟</value></data>
   <data name="AdvNotebookClearConfirmBody" xml:space="preserve"><value>ستُحذف ملاحظات الدفتر فقط، وتظل الأدلة المكتشفة والمحاضر والنظريات محفوظة.</value></data>
   <data name="AdvNotebookCleared" xml:space="preserve"><value>تم مسح ملاحظات الدفتر لهذه القضية.</value></data>
+  <data name="AdvNotebookSaving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="AdvNotebookEditHeading" xml:space="preserve"><value>تعديل الملاحظة</value></data>
+  <data name="AdvNotebookCloseEdit" xml:space="preserve"><value>إغلاق المحرر</value></data>
+  <data name="AdvNotebookAutosaveHint" xml:space="preserve"><value>تُحفظ الملاحظة تلقائيًا بمجرد كتابة العنوان والتفاصيل.</value></data>
+  <data name="AdvNotebookLinkedHeading" xml:space="preserve"><value>الأدلة المرتبطة</value></data>
+  <data name="AdvNotebookLinksEmpty" xml:space="preserve"><value>لا توجد أدلة مرتبطة بعد.</value></data>
+  <data name="AdvNotebookNoDiscovered" xml:space="preserve"><value>اكتشف أدلة في هذه القضية لتربطها هنا.</value></data>
+  <data name="AdvNotebookChooseEvidence" xml:space="preserve"><value>اختَر الأدلة</value></data>
+  <data name="AdvNotebookLinkCount" xml:space="preserve"><value>(المحدد: {0})</value></data>
+  <data name="AdvNotebookDeleteConfirmTitle" xml:space="preserve"><value>تحذف الملاحظة دي؟</value></data>
+  <data name="AdvNotebookDeleted" xml:space="preserve"><value>تم حذف الملاحظة.</value></data>
+  <data name="AdvNotebookLimit" xml:space="preserve"><value>الدفتر ممتلئ. احذف ملاحظة قبل إضافة واحدة جديدة.</value></data>
   <data name="AdvHintsSubtitle" xml:space="preserve"><value>لو وقفت معاك، افتح التلميح التالي. هتشوف تكلفته بالنقاط قبل ما تفتحه.</value></data>
   <data name="AdvHintsEmpty" xml:space="preserve"><value>لا توجد تلميحات مضافة لهذه القضية.</value></data>
   <data name="AdvHintItemTitle" xml:space="preserve"><value>تلميح #{0}</value></data>

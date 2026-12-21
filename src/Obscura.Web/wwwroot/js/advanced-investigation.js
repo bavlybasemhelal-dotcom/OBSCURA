@@ -416,6 +416,7 @@ if (progressUrl && rulesUrl) {
         const ch = charsById.get(entry.characterId);
         const q = questionsById.get(entry.questionId);
         const card = createEl("article", "ob-transcript-entry");
+        card.id = "statement-" + entry.questionId;
         const header = createEl("div", "ob-journey-head");
         header.appendChild(createEl("strong", "", ch ? ch.name : ""));
         const contraLink = createEl("a", "engine-action", root.dataset.testContradiction);
@@ -440,6 +441,9 @@ if (progressUrl && rulesUrl) {
 
     showAllCheck?.addEventListener("change", renderTranscript);
     renderAll();
+    if (location.hash.startsWith("#statement-")) {
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" }));
+    }
   }
 
   // 3. Timeline
@@ -450,124 +454,178 @@ if (progressUrl && rulesUrl) {
     if (!data || !data.events?.length) return;
 
     const progress = initCaseState(root, data, "Timeline");
-    const listEl = root.querySelector("[data-ob-timeline-list]");
-    const timeEl = root.querySelector("[data-ob-tl-time]");
-    const titleEl = root.querySelector("[data-ob-tl-title]");
-    const bodyEl = root.querySelector("[data-ob-tl-body]");
-    const linksEl = root.querySelector("[data-ob-tl-links]");
-    const stmtSelect = root.querySelector("[data-ob-tl-stmt-select]");
-    const stmtPreview = root.querySelector("[data-ob-tl-stmt-preview]");
+    const list = root.querySelector("[data-ob-timeline-list]");
+    const viewport = root.querySelector("[data-ob-tl-viewport]");
+    const buttons = [...list.querySelectorAll("[data-ob-tl-event]")];
+    const position = root.querySelector("[data-ob-tl-position]");
+    const previous = root.querySelector("[data-ob-tl-previous]");
+    const next = root.querySelector("[data-ob-tl-next]");
+    const detail = root.querySelector("[data-ob-tl-detail]");
+    const time = root.querySelector("[data-ob-tl-time]");
+    const title = root.querySelector("[data-ob-tl-title]");
+    const body = root.querySelector("[data-ob-tl-body]");
+    const links = root.querySelector("[data-ob-tl-links]");
+    const linksEmpty = root.querySelector("[data-ob-tl-no-links]");
+    const announcement = root.querySelector("[data-ob-tl-announcement]");
+    const statementSelect = root.querySelector("[data-ob-tl-stmt-select]");
+    const statementPreview = root.querySelector("[data-ob-tl-stmt-preview]");
 
-    const evidenceById = new Map((data.evidence || []).map(e => [e.id, e]));
-    const charsById = new Map((data.characters || []).map(c => [c.id, c]));
-    const questionsById = new Map((data.questions || []).map(q => [q.id, q]));
-    const transcriptByQ = new Map((progress.interviewTranscript || []).map(t => [t.questionId, t]));
+    const evidenceById = new Map(data.evidence.map(item => [item.id, item]));
+    const discovered = new Set(progress.discoveredEvidenceIds);
+    const charactersById = new Map(data.characters.map(item => [item.id, item]));
+    const questionsById = new Map(data.questions.map(item => [item.id, item]));
+    const transcriptByQuestion = new Map(progress.interviewTranscript.map(item => [item.questionId, item]));
+    const numbers = new Intl.NumberFormat(data.isAr ? "ar" : "en");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    let selectedId = data.events[0].id;
+    let selectedIndex = 0;
+    let movement;
 
-    function renderEventList() {
-      if (!listEl) return;
-      listEl.replaceChildren();
-      for (const ev of data.events) {
-        const li = document.createElement("li");
-        const btn = createEl("button", "ob-timeline-btn");
-        btn.type = "button";
-        btn.dataset.eventId = ev.id;
-        btn.setAttribute("aria-current", String(ev.id === selectedId));
-        btn.append(createEl("span", "analysis-ledger-time", ev.displayTime), createEl("strong", "", ev.title));
-        btn.addEventListener("click", () => {
-          selectedId = ev.id;
-          for (const node of listEl.querySelectorAll("[data-event-id]")) {
-            node.setAttribute("aria-current", String(node.dataset.eventId === selectedId));
-          }
-          renderSelectedDetail();
-        });
-        li.appendChild(btn);
-        listEl.appendChild(li);
+    function updateNeighbor(button, event) {
+      button.setAttribute("aria-disabled", String(!event));
+      button.querySelector("bdi").textContent = event?.displayTime || "";
+      button.querySelector(".timeline-neighbor__event > span").textContent = event?.title || "";
+    }
+
+    function renderEvidence(evidenceId) {
+      const card = createEl("div", "timeline-source");
+      card.appendChild(createEl("p", "timeline-source__type", root.dataset.linkedEvLabel));
+      const evidence = evidenceById.get(evidenceId);
+      if (evidence && discovered.has(evidenceId)) {
+        const link = createEl("a", "timeline-source__link");
+        link.href = evidence.url;
+        link.append(createEl("strong", "", evidence.name), createEl("small", "", evidence.kind),
+          createEl("span", "timeline-source__action", root.dataset.inspectEvLabel));
+        card.appendChild(link);
+      } else {
+        card.appendChild(createEl("p", "ob-muted", root.dataset.evUndiscovered));
+      }
+      return card;
+    }
+
+    function renderStatement(questionId) {
+      const card = createEl("div", "timeline-source");
+      const question = questionsById.get(questionId);
+      const character = question ? charactersById.get(question.characterId) : null;
+      const transcript = transcriptByQuestion.get(questionId);
+      const actions = createEl("div", "timeline-source__actions");
+      card.appendChild(createEl("p", "timeline-source__type", root.dataset.linkedStmtLabel));
+      if (question && transcript) {
+        if (character) card.appendChild(createEl("strong", "", character.name));
+        card.append(createEl("p", "ob-muted", question.text),
+          createEl("blockquote", "analysis-statement-preview", pickText(data.isAr, transcript.answerEn, transcript.answerAr)));
+        const contradiction = createEl("a", "engine-action", root.dataset.testContradiction);
+        const url = new URL(data.contradictionsUrl, location.href);
+        url.searchParams.set("question", questionId);
+        contradiction.href = url.href;
+        actions.appendChild(contradiction);
+      } else {
+        card.appendChild(createEl("p", "ob-muted", root.dataset.stmtUnasked));
+      }
+      if (character) {
+        const label = transcript ? root.dataset.openStatement : root.dataset.openInterrogation;
+        const link = createEl("a", "engine-action engine-action--primary", label);
+        link.href = character.url + (transcript ? "#statement-" + encodeURIComponent(questionId) : "");
+        actions.prepend(link);
+      }
+      if (actions.childElementCount) card.appendChild(actions);
+      return card;
+    }
+
+    function renderEvent() {
+      const event = data.events[selectedIndex];
+      time.textContent = event.displayTime;
+      title.textContent = event.title;
+      body.textContent = event.details;
+      body.hidden = !event.details;
+      position.textContent = root.dataset.positionLabel
+        .replace("{current}", numbers.format(selectedIndex + 1)).replace("{total}", numbers.format(data.events.length));
+
+      const sources = [];
+      if (event.evidenceId) sources.push(renderEvidence(event.evidenceId));
+      if (event.interviewQuestionId) sources.push(renderStatement(event.interviewQuestionId));
+      links.replaceChildren(...sources);
+      linksEmpty.hidden = sources.length > 0;
+      updateNeighbor(previous, data.events[selectedIndex - 1]);
+      updateNeighbor(next, data.events[selectedIndex + 1]);
+    }
+
+    function revealOnRail(button, animate) {
+      // Scroll only the rail so using the adjacent-event buttons keeps the detail in view.
+      const windowRect = viewport.getBoundingClientRect();
+      const eventRect = button.getBoundingClientRect();
+      const gutter = 8;
+      const delta = eventRect.left < windowRect.left + gutter ? eventRect.left - windowRect.left - gutter
+        : Math.max(0, eventRect.right - windowRect.right + gutter);
+      if (delta) viewport.scrollBy({ left: delta, behavior: animate ? "smooth" : "instant" });
+    }
+
+    function selectEvent(index, focus = false) {
+      if (index < 0 || index >= buttons.length || index === selectedIndex) return;
+      const direction = Math.sign(index - selectedIndex) * (data.isAr ? -1 : 1);
+      buttons[selectedIndex].setAttribute("aria-current", "false");
+      buttons[selectedIndex].tabIndex = -1;
+      selectedIndex = index;
+      const button = buttons[index];
+      button.setAttribute("aria-current", "step");
+      button.tabIndex = 0;
+      renderEvent();
+
+      const event = data.events[index];
+      if (focus) button.focus({ preventScroll: true });
+      else announcement.textContent = event.displayTime + " · " + event.title + " · " + position.textContent;
+      revealOnRail(button, !focus && !reducedMotion.matches);
+
+      movement?.cancel();
+      if (!reducedMotion.matches) {
+        movement = detail.animate(
+          [{ opacity: .6, transform: "translateX(" + (direction * 11) + "px)" },
+            { opacity: 1, transform: "none" }],
+          { duration: 245, easing: "cubic-bezier(.2,.7,.25,1)" }
+        );
       }
     }
 
-    function renderSelectedDetail() {
-      const ev = data.events.find(item => item.id === selectedId);
-      if (!ev) return;
-      if (timeEl) timeEl.textContent = ev.displayTime;
-      if (titleEl) titleEl.textContent = ev.title;
-      if (bodyEl) bodyEl.textContent = ev.details;
-      if (!linksEl) return;
-      linksEl.replaceChildren();
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => selectEvent(index));
+    });
+    previous.addEventListener("click", () => selectEvent(selectedIndex - 1));
+    next.addEventListener("click", () => selectEvent(selectedIndex + 1));
+    list.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const forward = data.isAr ? "ArrowLeft" : "ArrowRight";
+      const back = data.isAr ? "ArrowRight" : "ArrowLeft";
+      let index;
+      if (event.key === forward || event.key === "ArrowDown") index = selectedIndex + 1;
+      else if (event.key === back || event.key === "ArrowUp") index = selectedIndex - 1;
+      else if (event.key === "Home") index = 0;
+      else if (event.key === "End") index = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      selectEvent(index, true);
+    });
 
-      if (ev.evidenceId) {
-        const item = evidenceById.get(ev.evidenceId);
-        const discovered = progress.discoveredEvidenceIds.includes(ev.evidenceId);
-        const box = createEl("div", "ob-rel-card");
-        box.appendChild(createEl("strong", "", root.dataset.linkedEvLabel));
-        if (item && discovered) {
-          const link = createEl("a", "engine-action", `${item.name} — ${root.dataset.inspectEvLabel}`);
-          link.href = data.evidenceUrlPrefix + encodeURIComponent(item.key);
-          box.appendChild(link);
-        } else {
-          box.appendChild(createEl("span", "ob-muted", root.dataset.evUndiscovered));
-        }
-        linksEl.appendChild(box);
+    if (!transcriptByQuestion.size) {
+      statementSelect.disabled = true;
+      statementPreview.appendChild(createEl("p", "ob-muted", root.dataset.compareStmtEmpty));
+    } else {
+      for (const entry of transcriptByQuestion.values()) {
+        const question = questionsById.get(entry.questionId);
+        const character = charactersById.get(entry.characterId);
+        const option = createEl("option", "", [character?.name, question?.text].filter(Boolean).join(" — "));
+        option.value = entry.questionId;
+        if (option.textContent) statementSelect.appendChild(option);
       }
-
-      if (ev.interviewQuestionId) {
-        const q = questionsById.get(ev.interviewQuestionId);
-        const ch = q ? charsById.get(q.characterId) : null;
-        const transcript = transcriptByQ.get(ev.interviewQuestionId);
-        const box = createEl("div", "ob-transcript-entry");
-        box.appendChild(createEl("strong", "", root.dataset.linkedStmtLabel));
-        if (transcript && q) {
-          box.appendChild(createEl("p", "ob-muted", `${ch ? ch.name + ": " : ""}${q.text}`));
-          box.appendChild(createEl("p", "", pickText(data.isAr, transcript.answerEn, transcript.answerAr)));
-          const contraLink = createEl("a", "engine-action", root.dataset.testContradiction);
-          contraLink.href = `${data.contradictionsUrl}?question=${encodeURIComponent(ev.interviewQuestionId)}`;
-          box.appendChild(contraLink);
-        } else {
-          box.appendChild(createEl("p", "ob-muted", root.dataset.stmtUnasked));
-          if (ch) {
-            const link = createEl("a", "engine-action", `${root.dataset.openInterrogation}: ${ch.name}`);
-            link.href = data.interrogationUrlPrefix + encodeURIComponent(ch.key);
-            box.appendChild(link);
-          }
-        }
-        linksEl.appendChild(box);
-      }
-    }
-
-    function renderStatementComparison() {
-      if (!stmtSelect || !stmtPreview) return;
-      stmtSelect.replaceChildren();
-      const entries = progress.interviewTranscript || [];
-      if (entries.length === 0) {
-        stmtSelect.disabled = true;
-        stmtPreview.replaceChildren(createEl("p", "ob-muted", root.dataset.compareStmtEmpty));
-        return;
-      }
-
-      stmtSelect.disabled = false;
-      for (const entry of entries) {
-        const q = questionsById.get(entry.questionId);
-        const ch = charsById.get(entry.characterId);
-        const opt = document.createElement("option");
-        opt.value = entry.questionId;
-        opt.textContent = `${ch ? ch.name : ""} — ${q ? q.text : entry.questionId}`;
-        stmtSelect.appendChild(opt);
-      }
-
-      function updatePreview() {
-        const entry = transcriptByQ.get(stmtSelect.value);
-        stmtPreview.replaceChildren();
-        if (!entry) return;
-        stmtPreview.appendChild(createEl("p", "", pickText(data.isAr, entry.answerEn, entry.answerAr)));
-      }
-      stmtSelect.addEventListener("change", updatePreview);
+      const updatePreview = () => {
+        const entry = transcriptByQuestion.get(statementSelect.value);
+        statementPreview.textContent = entry ? pickText(data.isAr, entry.answerEn, entry.answerAr) : "";
+      };
+      statementSelect.disabled = !statementSelect.options.length;
+      statementSelect.addEventListener("change", updatePreview);
       updatePreview();
     }
 
-    renderEventList();
-    renderSelectedDetail();
-    renderStatementComparison();
+    renderEvent();
   }
 
   // 4. Evidence Comparison
@@ -887,7 +945,8 @@ if (progressUrl && rulesUrl) {
       }
 
       const ruleId = res.data.contradictionRuleId;
-      if (ruleId && !progress.confirmedContradictionIds.includes(ruleId)) {
+      const newlyConfirmed = ruleId && !progress.confirmedContradictionIds.includes(ruleId);
+      if (newlyConfirmed) {
         progress.confirmedContradictionIds.push(ruleId);
       }
       if (ruleId && !progress.contradictionResults.some(r => r.ruleId === ruleId)) {
@@ -906,6 +965,11 @@ if (progressUrl && rulesUrl) {
       const explanation = pickText(data.isAr, res.data.explanationEn, res.data.explanationAr);
       showBanner(liveEl, unlocked ? `${explanation} — ${root.dataset.unlockNotice}` : explanation);
       renderConfirmed();
+      if (newlyConfirmed) {
+        document.dispatchEvent(new CustomEvent("obscura:archivist-moment", { detail: {
+          moment: "contradiction", caseId: data.caseId, revision: data.revision
+        } }));
+      }
     });
 
     updateStatementPreview();
@@ -1148,170 +1212,319 @@ if (progressUrl && rulesUrl) {
     if (!data) return;
 
     const progress = initCaseState(root, data, "Notebook");
-    const form = root.querySelector("[data-ob-note-form]");
-    const idInput = root.querySelector("[data-ob-note-id]");
-    const catSelect = root.querySelector("[data-ob-note-category]");
-    const titleInput = root.querySelector("[data-ob-note-title]");
-    const bodyInput = root.querySelector("[data-ob-note-body]");
-    const cancelBtn = root.querySelector("[data-ob-note-cancel]");
-    const statusBadge = root.querySelector("[data-ob-notebook-status]");
-    const listEl = root.querySelector("[data-ob-note-list]");
-    const filterButtons = [...root.querySelectorAll("[data-ob-note-filter]")];
-    const errorEl = root.querySelector("[data-ob-adv-error]");
-    const noticeEl = root.querySelector("[data-ob-case-notice]");
-    const clearDialog = document.getElementById("ob-clear-notebook-dialog");
-    const clearConfirmBtn = document.getElementById("ob-clear-notebook-confirm");
-
+    const startingEvidenceIds = data.evidence.filter(item => item.startsAvailable && !item.conditionGroupId).map(item => item.id);
+    const evidence = new Map(data.evidence.filter(item => progress.discoveredEvidenceIds.includes(item.id)).map(item => [item.id, item]));
     const catLabels = {
       observation: root.dataset.catObservation,
       question: root.dataset.catQuestion,
       theory: root.dataset.catTheory
     };
-    let activeFilter = "all";
-    let autosaveTimer = null;
+    const paper = root.querySelector("[data-ob-note-paper]");
+    const form = root.querySelector("[data-ob-note-form]");
+    const formHeading = root.querySelector("[data-ob-note-form-heading]");
+    const catSelect = root.querySelector("[data-ob-note-category]");
+    const titleInput = root.querySelector("[data-ob-note-title]");
+    const bodyInput = root.querySelector("[data-ob-note-body]");
+    const picker = root.querySelector("[data-ob-note-picker]");
+    const choices = root.querySelector("[data-ob-note-choices]");
+    const count = root.querySelector("[data-ob-note-link-count]");
+    const reader = root.querySelector("[data-ob-note-reader]");
+    const readTitle = root.querySelector("[data-ob-note-read-title]");
+    const readBody = root.querySelector("[data-ob-note-read-body]");
+    const readCategory = root.querySelector("[data-ob-note-read-category]");
+    const readLinks = root.querySelector("[data-ob-note-links]");
+    const readLinksEmpty = root.querySelector("[data-ob-note-links-empty]");
+    const empty = root.querySelector("[data-ob-note-empty]");
+    const newButton = root.querySelector("[data-ob-note-new]");
+    const editButton = root.querySelector("[data-ob-note-edit]");
+    const deleteButton = root.querySelector("[data-ob-note-delete]");
+    const cancelButton = root.querySelector("[data-ob-note-cancel]");
+    const status = root.querySelector("[data-ob-notebook-status]");
+    const list = root.querySelector("[data-ob-note-list]");
+    const listEmpty = root.querySelector("[data-ob-note-list-empty]");
+    const filter = root.querySelector("[data-ob-note-filter]");
+    const error = root.querySelector("[data-ob-adv-error]");
+    const clearDialog = document.getElementById("ob-clear-notebook-dialog");
+    const clearButton = root.querySelector('[data-ob-dialog="ob-clear-notebook-dialog"]');
+    const deleteDialog = document.getElementById("ob-delete-note-dialog");
 
-    function cancelAutosave() {
-      clearTimeout(autosaveTimer);
-      autosaveTimer = null;
+    let selectedId = null;
+    let editing = false;
+    let dirty = false;
+    let saveTimer = 0;
+    let pageTurn;
+
+    function noteName(note) {
+      // Older entries could be saved with only a body.
+      return note.title || note.body.split("\n")[0];
     }
 
-    function clearForm() {
-      cancelAutosave();
-      idInput.value = "";
-      titleInput.value = "";
-      bodyInput.value = "";
-      catSelect.value = "observation";
-      if (cancelBtn) cancelBtn.hidden = true;
+    function turnPage(leaf) {
+      pageTurn?.cancel();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      pageTurn = leaf.animate(
+        [{ opacity: .62, transform: "translateX(" + (data.isAr ? "-9px" : "9px") + ") rotateY(" + (data.isAr ? "4deg" : "-4deg") + ")" },
+          { opacity: 1, transform: "none" }],
+        { duration: 265, easing: "cubic-bezier(.2,.7,.25,1)" }
+      );
     }
 
-    function saveNotes(notes) {
-      const next = { ...progress, notes };
-      if (signingOut || !saveCaseProgress(next)) {
-        showBanner(statusBadge, "");
-        showBanner(errorEl, root.dataset.saveError);
+    function renderIndex() {
+      const focusedId = list.contains(document.activeElement) ? document.activeElement.dataset.noteEntry : null;
+      const visible = progress.notes.filter(note => filter.value === "all" || note.category === filter.value);
+      listEmpty.hidden = visible.length > 0;
+      clearButton.disabled = !progress.notes.length;
+      let focusTarget = null;
+      list.replaceChildren(...visible.map(note => {
+        const row = createEl("li");
+        const button = createEl("button", "notebook-index__entry");
+        button.type = "button";
+        button.dataset.noteEntry = note.id;
+        if (note.id === selectedId) button.setAttribute("aria-current", "true");
+        const title = createEl("span", "notebook-index__name", noteName(note));
+        title.dir = "auto";
+        button.append(title, createEl("span", "notebook-index__category", catLabels[note.category]));
+        button.addEventListener("click", () => {
+          if (note.id === selectedId && !editing) {
+            readTitle.focus();
+          } else if (canSwitchPage()) {
+            openNote(progress.notes.find(item => item.id === note.id), true);
+          }
+        });
+        if (note.id === focusedId) focusTarget = button;
+        row.appendChild(button);
+        return row;
+      }));
+      focusTarget?.focus({ preventScroll: true });
+    }
+
+    function renderLinkedEvidence(note) {
+      const items = (note.evidenceIds || []).map(id => evidence.get(id)).filter(Boolean);
+      readLinksEmpty.hidden = items.length > 0;
+      readLinks.replaceChildren(...items.map(item => {
+        const row = createEl("li");
+        const link = createEl("a", "notebook-evidence__link");
+        link.href = item.url;
+        const title = createEl("span", "notebook-evidence__name", item.name);
+        title.dir = "auto";
+        link.append(title, createEl("small", "", item.kind));
+        row.appendChild(link);
+        return row;
+      }));
+    }
+
+    function openNote(note, focus = false) {
+      selectedId = note?.id ?? null;
+      editing = false;
+      dirty = false;
+      form.hidden = true;
+      reader.hidden = !note;
+      empty.hidden = Boolean(note);
+      status.textContent = "";
+      showBanner(error, "");
+      if (note) {
+        readTitle.textContent = noteName(note);
+        readCategory.textContent = catLabels[note.category];
+        readBody.textContent = note.body;
+        renderLinkedEvidence(note);
+        if (focus) {
+          turnPage(reader);
+          readTitle.focus();
+        }
+      } else if (focus) {
+        newButton.focus();
+      }
+      renderIndex();
+    }
+
+    function selectedEvidenceIds() {
+      return [...choices.querySelectorAll("input:checked")].map(input => input.value);
+    }
+
+    function updateLinkCount() {
+      count.textContent = root.dataset.linkCount.replace("{count}", selectedEvidenceIds().length);
+    }
+
+    function openEditor(note, focus = true) {
+      selectedId = note?.id ?? null;
+      editing = true;
+      dirty = false;
+      reader.hidden = true;
+      empty.hidden = true;
+      form.hidden = false;
+      status.textContent = "";
+      showBanner(error, "");
+      formHeading.textContent = note ? root.dataset.editHeading : root.dataset.newHeading;
+      form.reset();
+      catSelect.value = note?.category ?? "observation";
+      titleInput.value = note?.title ?? "";
+      bodyInput.value = note?.body ?? "";
+      const checkedIds = new Set(note?.evidenceIds ?? []);
+      choices.replaceChildren(...[...evidence.values()].map(item => {
+        const label = createEl("label", "notebook-evidence__choice");
+        const input = createEl("input");
+        input.type = "checkbox";
+        input.value = item.id;
+        input.checked = checkedIds.has(item.id);
+        const caption = createEl("span");
+        const title = createEl("span", "notebook-evidence__name", item.name);
+        title.dir = "auto";
+        caption.append(title, createEl("small", "", item.kind));
+        label.append(input, caption);
+        return label;
+      }));
+      picker.hidden = evidence.size === 0;
+      picker.open = checkedIds.size > 0;
+      root.querySelector("[data-ob-note-picker-empty]").hidden = evidence.size > 0;
+      updateLinkCount();
+      renderIndex();
+      if (focus) {
+        turnPage(form);
+        titleInput.focus();
+      }
+    }
+
+    function latestProgress() {
+      return loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds }).progress;
+    }
+
+    function writeNotes(latest, notes) {
+      if (signingOut) return false;
+      if (!saveCaseProgress({ ...latest, notes })) {
+        status.textContent = "";
+        showBanner(error, root.dataset.saveError);
         return false;
       }
-      Object.assign(progress, next);
-      showBanner(errorEl, "");
-      showBanner(statusBadge, getProgressStorageMode() === "local" ? root.dataset.savedLabel : "");
-      renderNotes();
+      progress.notes = notes;
+      showBanner(error, "");
+      status.textContent = getProgressStorageMode() === "local" ? root.dataset.savedLabel : "";
       return true;
     }
 
-    function persistCurrentEdit(isSubmit) {
+    function flushEdit(explicit = false) {
+      clearTimeout(saveTimer);
+      if (!editing || signingOut || (!dirty && selectedId)) return true;
       const title = titleInput.value.trim();
       const body = bodyInput.value.trim();
       if (!title || !body) {
-        if (isSubmit) showBanner(errorEl, root.dataset.validationError);
-        return false;
-      }
-      const editId = idInput.value;
-      if (!editId && progress.notes.length >= MAX_NOTES) {
-        showBanner(errorEl, root.dataset.saveError);
+        status.textContent = "";
+        if (!explicit) return false;
+        showBanner(error, root.dataset.validationError);
+        (!title ? titleInput : bodyInput).focus();
         return false;
       }
 
-      const note = { id: editId || makeLocalId("note"), category: catSelect.value, title, body, updatedAt: new Date().toISOString() };
-      const notes = editId ? progress.notes.map(item => item.id === editId ? note : item) : [note, ...progress.notes];
-      if (!saveNotes(notes)) return false;
-      if (!isSubmit) {
-        idInput.value = note.id;
-        if (cancelBtn) cancelBtn.hidden = false;
+      const latest = latestProgress();
+      const replacing = latest.notes.some(note => note.id === selectedId);
+      if (selectedId && !replacing) {
+        status.textContent = "";
+        showBanner(error, root.dataset.saveError);
+        return false;
       }
+      if (!replacing && latest.notes.length >= MAX_NOTES) {
+        status.textContent = "";
+        showBanner(error, root.dataset.limitLabel);
+        return false;
+      }
+
+      const discovered = new Set(latest.discoveredEvidenceIds);
+      const note = {
+        id: selectedId ?? makeLocalId("note"),
+        category: catSelect.value,
+        title,
+        body,
+        evidenceIds: selectedEvidenceIds().filter(id => evidence.has(id) && discovered.has(id)),
+        updatedAt: new Date().toISOString()
+      };
+      const notes = replacing ? latest.notes.map(item => item.id === note.id ? note : item) : [note, ...latest.notes];
+      if (!writeNotes(latest, notes)) return false;
+      selectedId = note.id;
+      dirty = false;
+      formHeading.textContent = root.dataset.editHeading;
+      renderIndex();
       return true;
     }
 
-    function flushAutosave() {
-      if (autosaveTimer === null) return true;
-      cancelAutosave();
-      if (signingOut || !titleInput.value.trim() || !bodyInput.value.trim()) return true;
-      return persistCurrentEdit(false);
+    function canSwitchPage() {
+      if (!editing || !dirty) return true;
+      return flushEdit(true);
     }
 
-    function scheduleAutosave() {
-      cancelAutosave();
-      showBanner(statusBadge, "");
-      autosaveTimer = setTimeout(flushAutosave, 450);
+    function scheduleSave() {
+      dirty = true;
+      clearTimeout(saveTimer);
+      showBanner(error, "");
+      const ready = titleInput.value.trim() && bodyInput.value.trim();
+      status.textContent = ready ? root.dataset.savingLabel : "";
+      if (ready) saveTimer = setTimeout(flushEdit, 450);
     }
 
-    function renderNotes() {
-      if (!listEl) return;
-      listEl.replaceChildren();
-      const visible = (progress.notes || []).filter(n => activeFilter === "all" || n.category === activeFilter);
-      if (visible.length === 0) {
-        listEl.appendChild(createEl("p", "ob-muted", root.dataset.emptyLabel));
+    newButton.addEventListener("click", () => {
+      if (!canSwitchPage()) return;
+      if (progress.notes.length >= MAX_NOTES) {
+        showBanner(error, root.dataset.limitLabel);
         return;
       }
-
-      for (const note of visible) {
-        const card = createEl("article", "ob-note-card");
-        const head = createEl("div", "ob-journey-head");
-        head.append(
-          createEl("h3", "", note.title),
-          createEl("span", "ob-badge ob-tone--info", catLabels[note.category] || note.category)
-        );
-        card.append(head, createEl("p", "analysis-note-copy", note.body));
-
-        const actions = createEl("div", "ob-actions");
-        const editBtn = createEl("button", "engine-action", root.dataset.editLabel);
-        editBtn.type = "button";
-        editBtn.addEventListener("click", () => {
-          if (!flushAutosave()) return;
-          const current = progress.notes.find(item => item.id === note.id);
-          if (!current) return;
-          idInput.value = current.id;
-          catSelect.value = current.category;
-          titleInput.value = current.title;
-          bodyInput.value = current.body;
-          if (cancelBtn) cancelBtn.hidden = false;
-          titleInput.focus();
-        });
-
-        const delBtn = createEl("button", "engine-action engine-action--remove", root.dataset.deleteLabel);
-        delBtn.type = "button";
-        delBtn.addEventListener("click", () => {
-          const deletingCurrent = idInput.value === note.id;
-          if (!deletingCurrent && !flushAutosave()) return;
-          if (saveNotes(progress.notes.filter(n => n.id !== note.id)) && deletingCurrent) clearForm();
-        });
-
-        actions.append(editBtn, delBtn);
-        card.appendChild(actions);
-        listEl.appendChild(card);
-      }
-    }
-
-    form?.addEventListener("submit", event => {
+      openEditor();
+    });
+    editButton.addEventListener("click", () => openEditor(progress.notes.find(note => note.id === selectedId)));
+    form.addEventListener("submit", event => {
       event.preventDefault();
-      cancelAutosave();
-      if (persistCurrentEdit(true)) clearForm();
+      if (!flushEdit(true)) return;
+      const note = progress.notes.find(item => item.id === selectedId);
+      if (filter.value !== "all" && filter.value !== note.category) filter.value = "all";
+      openNote(note, true);
+      if (getProgressStorageMode() === "local") status.textContent = root.dataset.savedLabel;
     });
+    titleInput.addEventListener("input", scheduleSave);
+    bodyInput.addEventListener("input", scheduleSave);
+    catSelect.addEventListener("change", scheduleSave);
+    choices.addEventListener("change", () => {
+      updateLinkCount();
+      scheduleSave();
+    });
+    cancelButton.addEventListener("click", () => {
+      if (dirty && titleInput.value.trim() && bodyInput.value.trim() && !flushEdit()) return;
+      clearTimeout(saveTimer);
+      openNote(progress.notes.find(note => note.id === selectedId) ?? progress.notes[0], true);
+    });
+    filter.addEventListener("change", renderIndex);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && dirty) flushEdit();
+    });
+    window.addEventListener("pagehide", () => {
+      if (dirty) flushEdit();
+    }, { capture: true });
 
-    titleInput?.addEventListener("input", scheduleAutosave);
-    bodyInput?.addEventListener("input", scheduleAutosave);
-    catSelect?.addEventListener("change", scheduleAutosave);
-    cancelBtn?.addEventListener("click", clearForm);
-    window.addEventListener("pagehide", flushAutosave, { capture: true });
-
-    for (const btn of filterButtons) {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.obNoteFilter || "all";
-        for (const other of filterButtons) {
-          other.setAttribute("aria-pressed", String(other === btn));
-        }
-        renderNotes();
-      });
-    }
-
-    clearConfirmBtn?.addEventListener("click", () => {
-      if (saveNotes([])) {
-        clearForm();
-        showBanner(noticeEl, root.dataset.clearedLabel);
+    deleteButton.addEventListener("click", () => {
+      if (!selectedId) return;
+      deleteDialog.querySelector("[data-ob-note-delete-title]").textContent = readTitle.textContent;
+      deleteDialog.showModal();
+    });
+    deleteDialog.querySelector("[data-ob-note-delete-confirm]").addEventListener("click", () => {
+      const latest = latestProgress();
+      const removed = writeNotes(latest, latest.notes.filter(note => note.id !== selectedId));
+      deleteDialog.close();
+      if (removed) {
+        openNote(progress.notes.find(note => filter.value === "all" || note.category === filter.value), true);
+        status.textContent = root.dataset.deletedLabel;
       }
-      if (clearDialog?.open) clearDialog.close();
     });
 
-    renderNotes();
+    document.getElementById("ob-clear-notebook-confirm").addEventListener("click", () => {
+      const latest = latestProgress();
+      if (writeNotes(latest, [])) {
+        clearTimeout(saveTimer);
+        openEditor(undefined, false);
+        showBanner(root.querySelector("[data-ob-case-notice]"), root.dataset.clearedLabel);
+      }
+      clearDialog.close();
+      if (!progress.notes.length) newButton.focus();
+    });
+
+    paper.hidden = false;
+    if (progress.notes.length) openNote(progress.notes[0]);
+    else openEditor(undefined, false);
   }
 
   // 8. Hint Center (gradual ordered reveal with cost & count)

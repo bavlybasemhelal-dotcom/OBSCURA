@@ -37,6 +37,10 @@ function showRecoveryNotice(root, result) {
   }
 }
 
+function notifyFileOpened(caseId, revision) {
+  document.dispatchEvent(new CustomEvent("obscura:archivist-moment", { detail: { moment: "file", caseId, revision } }));
+}
+
 function setupStoryImage(root) {
   const image = root.querySelector("[data-ob-story-image]");
   if (!image) return;
@@ -74,6 +78,7 @@ function trackStoryPage() {
   progress.lastRoute = `${pathBase}/Cases/${slug}/Story/${chapter}`;
   saveCaseProgress(progress);
   showRecoveryNotice(root, result);
+  notifyFileOpened(caseId, revision);
 }
 
 function trackBriefingPage() {
@@ -96,6 +101,7 @@ function trackBriefingPage() {
   progress.lastRoute = `${pathBase}/Cases/${slug}/Briefing`;
   saveCaseProgress(progress);
   showRecoveryNotice(root, result);
+  notifyFileOpened(caseId, revision);
 }
 
 function setupInvestigationRoom() {
@@ -150,6 +156,7 @@ function setupInvestigationRoom() {
   if (!saveCaseProgress(loaded.progress)) render(loaded.progress);
 
   showRecoveryNotice(root, loaded);
+  notifyFileOpened(caseId, revision);
 
   const resetDialog = document.getElementById("ob-reset-progress-dialog");
   const confirmResetBtn = document.getElementById("ob-reset-progress-confirm");

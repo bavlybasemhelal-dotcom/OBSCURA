@@ -673,12 +673,13 @@ if (progressMod && transformMod && rulesMod) {
     const progress = loaded.progress;
     showRecovery(root, loaded);
 
-    recomputeDerivedUnlocks(progress, {
+    const evidenceRules = {
       conditionGroups: data.conditionGroups,
       effects: data.effects,
       evidence: data.evidence,
       objectives: data.objectives
-    });
+    };
+    recomputeDerivedUnlocks(progress, evidenceRules);
 
     const emptyEl = root.querySelector("[data-ob-ev-empty]");
     const mainEl = root.querySelector("[data-ob-ev-main]");
@@ -694,6 +695,8 @@ if (progressMod && transformMod && rulesMod) {
     const pinsEl = root.querySelector("[data-ob-stage-pins]");
     const markerMenu = root.querySelector("[data-ob-detail-marker-menu]");
     const markerList = root.querySelector("[data-ob-detail-marker-list]");
+    const discoveryPanel = root.querySelector("[data-ob-linked-discoveries]");
+    const discoveryList = root.querySelector("[data-ob-linked-discovery-list]");
     const flashlightMask = root.querySelector("[data-ob-flashlight-mask]");
     const uvOverlay = root.querySelector("[data-ob-uv-overlay]");
     const uvHint = root.querySelector("[data-ob-uv-hint]");
@@ -710,6 +713,50 @@ if (progressMod && transformMod && rulesMod) {
     let activePageIndex = 0;
     let activeTool = 0;
     let activeDetail = null;
+    let evidenceSigningOut = false;
+    document.addEventListener("obscura:signing-out", () => {
+      evidenceSigningOut = true;
+      discoveryPanel.hidden = true;
+      discoveryList.replaceChildren();
+    });
+
+    function syncEvidenceProgress() {
+      Object.assign(progress, loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds }).progress);
+      recomputeDerivedUnlocks(progress, evidenceRules);
+    }
+
+    // An All group binds multiple inspections to an authored, readable detail.
+    const linkedGroups = new Set(data.conditionGroups.filter(group => group.mode === 0
+      && new Set(group.conditions.filter(condition => condition.kind === 1 && condition.evidenceDetailId)
+        .map(condition => condition.evidenceDetailId)).size >= 2).map(group => group.id));
+    const linkedTargets = new Set(data.effects
+      .filter(effect => effect.trigger === 6 && effect.target === 1 && linkedGroups.has(effect.conditionGroupId))
+      .map(effect => effect.conditionGroupId + ":" + effect.evidenceDetailId));
+    const linkedDiscoveries = data.evidence.flatMap(evidence => evidence.pages.flatMap(page => page.details
+      .filter(detail => detail.requiredTool === 0 && detail.conditionGroupId
+        && linkedTargets.has(detail.conditionGroupId + ":" + detail.id))
+      .map(detail => ({ detail, evidenceId: evidence.id }))));
+
+    function unlockedDiscoveries() {
+      return linkedDiscoveries.filter(({ detail, evidenceId }) => progress.discoveredEvidenceIds.includes(evidenceId)
+        && progress.unlockedDetailIds.includes(detail.id)
+        && isConditionGroupSatisfied(detail.conditionGroupId, data.conditionGroups, progress));
+    }
+
+    function renderDiscoveries(discoveries = unlockedDiscoveries(), recentlyUnlocked = new Set()) {
+      discoveryPanel.hidden = discoveries.length === 0;
+      discoveryList.replaceChildren(...discoveries.map(({ detail }) => {
+        const note = document.createElement("article");
+        note.className = "engine-discovery-note";
+        note.classList.toggle("is-revealed", recentlyUnlocked.has(detail.id));
+        const heading = document.createElement("h4");
+        heading.textContent = detail.label;
+        const message = document.createElement("p");
+        message.textContent = detail.description;
+        note.append(heading, message);
+        return note;
+      }));
+    }
 
     const toolNames = {
       0: root.dataset.toolNone,
@@ -865,6 +912,7 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function inspectDetail(detail, page) {
+      if (evidenceSigningOut) return;
       detailWarnEl.hidden = true;
 
       if (detail.requiredTool && detail.requiredTool !== 0 && activeTool !== detail.requiredTool) {
@@ -873,6 +921,12 @@ if (progressMod && transformMod && rulesMod) {
         detailWarnEl.hidden = false;
         return;
       }
+
+      // Preserve the latest progress if the investigator uses the viewer in two tabs.
+      syncEvidenceProgress();
+      if (!progress.discoveredEvidenceIds.includes(activeEvidence?.id)
+        || !isDetailVisible(detail, data.conditionGroups, progress)) return;
+      const previousDiscoveries = new Set(unlockedDiscoveries().map(item => item.detail.id));
 
       stage.focusPoint(Number(detail.x), Number(detail.y), 2.1);
       activeDetail = detail;
@@ -890,18 +944,25 @@ if (progressMod && transformMod && rulesMod) {
         newlyUnlocked = true;
       }
       if (applyTriggeredEffects(1, detail.id, data.effects, progress)) newlyUnlocked = true;
-      if (recomputeDerivedUnlocks(progress, {
-        conditionGroups: data.conditionGroups,
-        effects: data.effects,
-        evidence: data.evidence,
-        objectives: data.objectives
-      })) newlyUnlocked = true;
+      if (recomputeDerivedUnlocks(progress, evidenceRules)) newlyUnlocked = true;
 
-      saveCaseProgress(progress);
+      progress.lastRoute = `${pathBase}/Cases/${data.slug}/Evidence/${activeEvidence.key}`;
+      if (!saveCaseProgress(progress)) {
+        syncEvidenceProgress();
+        showLive(root, root.dataset.progressSaveError);
+        return;
+      }
       const discovered = progress.discoveredEvidenceIds.length > previousEvidenceCount;
       renderInventory();
       renderDetails(discovered ? detail.id : null);
-      showLive(root, newlyUnlocked ? root.dataset.unlockNotice : root.dataset.detailInspected, discovered);
+      const currentDiscoveries = unlockedDiscoveries();
+      const newDiscoveries = currentDiscoveries.filter(item => !previousDiscoveries.has(item.detail.id));
+      renderDiscoveries(currentDiscoveries, new Set(newDiscoveries.map(item => item.detail.id)));
+      if (newDiscoveries.length) {
+        showLive(root, root.dataset.discoveryNotice.replace("{title}", () => newDiscoveries[0].detail.label), true);
+      } else {
+        showLive(root, newlyUnlocked ? root.dataset.unlockNotice : root.dataset.detailInspected, discovered);
+      }
     }
 
     function renderPage() {
@@ -940,6 +1001,13 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function selectEvidence(ev) {
+      if (evidenceSigningOut) return;
+      syncEvidenceProgress();
+      if (!progress.discoveredEvidenceIds.includes(ev.id)) {
+        renderInventory();
+        renderDiscoveries();
+        return;
+      }
       activeEvidence = ev;
       activePageIndex = 0;
       activeTool = 0;
@@ -951,6 +1019,7 @@ if (progressMod && transformMod && rulesMod) {
       progress.lastRoute = `${pathBase}/Cases/${data.slug}/Evidence/${ev.key}`;
       saveCaseProgress(progress);
       renderInventory();
+      renderDiscoveries();
       renderPage();
     }
 
@@ -1016,6 +1085,7 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     renderInventory();
+    renderDiscoveries();
     const items = discoveredItems();
     if (data.requestedEvidenceKey && !items.some(item => item.key === data.requestedEvidenceKey)) {
       showNotice(root, root.dataset.evidenceLocked);

@@ -663,6 +663,41 @@
   background: var(--engine-panel);
 }
 
+.engine-linked-discoveries {
+  display: grid;
+  gap: .7rem;
+  padding: clamp(.8rem, 2vw, 1.25rem);
+  border: 1px solid #826649;
+  border-radius: .85rem;
+  background: linear-gradient(128deg, #34291f, #14202b 60%);
+}
+
+.engine-linked-discoveries h3 { color: #e8c68c; font-size: 1rem; }
+.engine-linked-discoveries__list { display: grid; gap: .6rem; }
+.engine-discovery-note {
+  display: grid;
+  gap: .45rem;
+  padding: .8rem clamp(.8rem, 2vw, 1.2rem);
+  border: 1px solid #947049;
+  border-inline-start: .25rem solid #e0b875;
+  border-radius: .5rem;
+  background: linear-gradient(145deg, #faebce, #e8cda1);
+  color: #34251c;
+  overflow-wrap: anywhere;
+}
+
+.engine-discovery-note h4 { color: #422a18; font-size: 1.15rem; }
+.engine-discovery-note p { max-inline-size: 62ch; white-space: pre-wrap; line-height: 1.7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .engine-discovery-note.is-revealed { animation: engine-discovery-reveal .48s ease-out; }
+
+  @keyframes engine-discovery-reveal {
+    from { opacity: .65; transform: translateY(6px); box-shadow: 0 0 1.25rem #ffce7280; }
+    to { opacity: 1; transform: translateY(0); box-shadow: none; }
+  }
+}
+
 .engine-board-toolbar p { font-size: .86rem; }
 .engine-board-toolbar__actions,
 .engine-board-discovery {

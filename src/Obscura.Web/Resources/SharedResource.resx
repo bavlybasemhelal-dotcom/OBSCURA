@@ -471,6 +471,17 @@
   <data name="DeskNewCase" xml:space="preserve"><value>A new case has arrived</value></data>
   <data name="DeskNewCases" xml:space="preserve"><value>New cases in the archive ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>Dismiss archive notice</value></data>
+  <data name="ArchivistName" xml:space="preserve"><value>The Archivist</value></data>
+  <data name="ArchivistPortraitAlt" xml:space="preserve"><value>The Archivist, his face half-lit by a warm desk lamp.</value></data>
+  <data name="ArchivistFoldNote" xml:space="preserve"><value>Fold the note</value></data>
+  <data name="ArchivistDeskTitle" xml:space="preserve"><value>A note on your desk</value></data>
+  <data name="ArchivistDeskCopy" xml:space="preserve"><value>I expected you earlier. When you open your first file, look twice at the detail that seems most ordinary.</value></data>
+  <data name="ArchivistFileTitle" xml:space="preserve"><value>Between the pages</value></data>
+  <data name="ArchivistFileCopy" xml:space="preserve"><value>Don't trust the first account you hear. Which detail could you check for yourself?</value></data>
+  <data name="ArchivistContradictionTitle" xml:space="preserve"><value>In the margin of the statement</value></data>
+  <data name="ArchivistContradictionCopy" xml:space="preserve"><value>Something in this file doesn't fit. Read the statement word for word. Which part made it sound so convincing?</value></data>
+  <data name="ArchivistDebriefTitle" xml:space="preserve"><value>Before you close the file</value></data>
+  <data name="ArchivistDebriefCopy" xml:space="preserve"><value>A good investigator looks for what happened and for what others tried to hide. Which detail would you have missed if you'd read the file only once?</value></data>
   <data name="DeskStartAction" xml:space="preserve"><value>Start an investigation</value></data>
   <data name="DeskInvestigationsTitle" xml:space="preserve"><value>Your investigations</value></data>
   <data name="DeskEmpty" xml:space="preserve"><value>Choose a case from the library. Once you open its file, you can pick up your investigation here.</value></data>
@@ -639,6 +650,8 @@
   <data name="EngineDetailHeading" xml:space="preserve"><value>Detail close-up</value></data>
   <data name="EngineDetailPrompt" xml:space="preserve"><value>Choose a marker to examine a detail and read the notes from the case file.</value></data>
   <data name="EngineDetailInspected" xml:space="preserve"><value>Detail inspected</value></data>
+  <data name="EngineLinkedDiscoveriesHeading" xml:space="preserve"><value>Linked discoveries</value></data>
+  <data name="EngineLinkedDiscoveryNotice" xml:space="preserve"><value>Connection uncovered — {0}</value></data>
   <data name="EngineUvActiveHint" xml:space="preserve"><value>Look for violet markers to inspect details revealed by the UV light.</value></data>
   <data name="EngineBoardSubtitle" xml:space="preserve"><value>Pin the clues that matter and connect them to build your theory.</value></data>
   <data name="EngineBoardMarkImportant" xml:space="preserve"><value>Mark important</value></data>
@@ -716,6 +729,14 @@
   <data name="AdvTimelineCompareHeading" xml:space="preserve"><value>Compare with a recorded statement</value></data>
   <data name="AdvTimelineCompareLabel" xml:space="preserve"><value>Recorded statement</value></data>
   <data name="AdvTimelineNoStatementsYet" xml:space="preserve"><value>Ask questions in Interrogation to compare statements against the timeline.</value></data>
+  <data name="AdvTimelineSequenceHeading" xml:space="preserve"><value>Sequence of events</value></data>
+  <data name="AdvTimelineNavigation" xml:space="preserve"><value>Navigate events</value></data>
+  <data name="AdvTimelinePosition" xml:space="preserve"><value>Event {0} of {1}</value></data>
+  <data name="AdvTimelinePrevious" xml:space="preserve"><value>Previous event</value></data>
+  <data name="AdvTimelineNext" xml:space="preserve"><value>Next event</value></data>
+  <data name="AdvTimelineLinkedHeading" xml:space="preserve"><value>Related records</value></data>
+  <data name="AdvTimelineNoLinks" xml:space="preserve"><value>No records are linked to this event.</value></data>
+  <data name="AdvTimelineOpenStatement" xml:space="preserve"><value>Open in the transcript</value></data>
   <data name="AdvCompareSubtitle" xml:space="preserve"><value>Put two discovered clues side by side and check whether the details connect.</value></data>
   <data name="AdvCompareNeedTwoEvidence" xml:space="preserve"><value>Discover at least two evidence items before comparing them.</value></data>
   <data name="AdvCompareFirstLabel" xml:space="preserve"><value>First evidence item</value></data>
@@ -775,6 +796,18 @@
   <data name="AdvNotebookClearConfirmTitle" xml:space="preserve"><value>Clear all notebook entries for this case?</value></data>
   <data name="AdvNotebookClearConfirmBody" xml:space="preserve"><value>Only your notebook entries will be removed. Discovered clues, transcripts, and theories remain intact.</value></data>
   <data name="AdvNotebookCleared" xml:space="preserve"><value>Notebook entries were cleared for this case.</value></data>
+  <data name="AdvNotebookSaving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="AdvNotebookEditHeading" xml:space="preserve"><value>Edit note</value></data>
+  <data name="AdvNotebookCloseEdit" xml:space="preserve"><value>Close editor</value></data>
+  <data name="AdvNotebookAutosaveHint" xml:space="preserve"><value>Your note saves automatically once it has a title and details.</value></data>
+  <data name="AdvNotebookLinkedHeading" xml:space="preserve"><value>Linked evidence</value></data>
+  <data name="AdvNotebookLinksEmpty" xml:space="preserve"><value>No evidence linked yet.</value></data>
+  <data name="AdvNotebookNoDiscovered" xml:space="preserve"><value>Discover evidence in this case to link it here.</value></data>
+  <data name="AdvNotebookChooseEvidence" xml:space="preserve"><value>Choose evidence</value></data>
+  <data name="AdvNotebookLinkCount" xml:space="preserve"><value>({0} selected)</value></data>
+  <data name="AdvNotebookDeleteConfirmTitle" xml:space="preserve"><value>Delete this note?</value></data>
+  <data name="AdvNotebookDeleted" xml:space="preserve"><value>Note deleted.</value></data>
+  <data name="AdvNotebookLimit" xml:space="preserve"><value>This notebook is full. Delete a note before adding another.</value></data>
   <data name="AdvHintsSubtitle" xml:space="preserve"><value>Reveal the next hint if you get stuck. Its point cost is shown before you open it.</value></data>
   <data name="AdvHintsEmpty" xml:space="preserve"><value>No hints are configured for this case.</value></data>
   <data name="AdvHintItemTitle" xml:space="preserve"><value>Hint #{0}</value></data>

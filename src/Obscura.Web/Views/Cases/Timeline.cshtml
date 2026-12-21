@@ -21,14 +21,10 @@
         slug = w.Case.Slug,
         revision = w.Case.Revision,
         isAr,
-        evidenceUrlPrefix = links.Action("Evidence") + "/",
-        interrogationUrlPrefix = links.Action("Interrogation") + "/",
         contradictionsUrl = links.Action("Contradictions"),
         events = w.Events.Select(ev => new
         {
             id = ev.Id,
-            key = ev.Key,
-            order = ev.Order,
             displayTime = Pick(ev.DisplayTimeEn, ev.DisplayTimeAr),
             title = Pick(ev.TitleEn, ev.TitleAr),
             details = Pick(ev.DetailsEn, ev.DetailsAr),
@@ -38,15 +34,16 @@
         evidence = w.EvidenceIndex.Select(ev => new
         {
             id = ev.Id,
-            key = ev.Key,
             name = Pick(ev.NameEn, ev.NameAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            url = links.Action("Evidence", new { evidenceKey = ev.Key }),
             startsAvailable = ev.StartsAvailable,
             conditionGroupId = ev.ConditionGroupId
         }),
         characters = w.Characters.Select(c => new
         {
             id = c.Id,
-            key = c.Key,
+            url = links.Action("Interrogation", new { characterKey = c.Key }),
             name = Pick(c.NameEn, c.NameAr)
         }),
         questions = w.Questions.Select(q => new
@@ -65,7 +62,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-engine-shell analysis-workspace"
+<section class="ob-engine-shell analysis-workspace case-timeline"
          aria-labelledby="timeline-title"
          data-ob-timeline-root
          data-ob-payload="@payloadJson"
@@ -75,8 +72,9 @@
          data-linked-stmt-label="@Text["AdvTimelineLinkedStatement"]"
          data-stmt-unasked="@Text["AdvTimelineStatementUnasked"]"
          data-open-interrogation="@Text["AdvNavInterrogation"]"
+         data-open-statement="@Text["AdvTimelineOpenStatement"]"
          data-compare-stmt-empty="@Text["AdvTimelineNoStatementsYet"]"
-         data-select-event-prompt="@Text["AdvTimelineSelectPrompt"]"
+         data-position-label="@Text["AdvTimelinePosition", "{current}", "{total}"]"
          data-test-contradiction="@Text["AdvTestContradictionAction"]"
          data-revision-warning="@Text["RoomCaseUpdated"]"
          data-corrupt-warning="@Text["RoomProgressRecovered"]">
@@ -105,23 +103,65 @@
     }
     else
     {
-        <div class="ob-timeline-layout">
-            <ol class="ob-timeline-rail" data-ob-timeline-list></ol>
+        <section class="timeline-rail-panel" aria-labelledby="timeline-sequence-heading">
+            <div class="timeline-rail-panel__heading">
+                <h2 id="timeline-sequence-heading">@Text["AdvTimelineSequenceHeading"]</h2>
+                <p class="timeline-position" data-ob-tl-position></p>
+            </div>
+            <div class="timeline-viewport" data-ob-tl-viewport>
+                <ol class="ob-timeline-rail" role="list" data-ob-timeline-list>
+                    @for (var index = 0; index < w.Events.Count; index++)
+                    {
+                        var moment = w.Events[index];
+                        <li>
+                            <button class="ob-timeline-btn" type="button"
+                                    data-ob-tl-event
+                                    tabindex="@(index == 0 ? 0 : -1)"
+                                    aria-current="@(index == 0 ? "step" : "false")"
+                                    aria-controls="timeline-event-detail">
+                                <bdi class="timeline-time">@Pick(moment.DisplayTimeEn, moment.DisplayTimeAr)</bdi>
+                                <span class="timeline-marker" aria-hidden="true"></span>
+                                <strong>@Pick(moment.TitleEn, moment.TitleAr)</strong>
+                            </button>
+                        </li>
+                    }
+                </ol>
+            </div>
+            <nav class="timeline-neighbors" aria-label="@Text["AdvTimelineNavigation"]">
+                <button type="button" class="timeline-neighbor" data-ob-tl-previous aria-controls="timeline-event-detail" aria-disabled="true">
+                    <span class="timeline-neighbor__label">@Text["AdvTimelinePrevious"]</span>
+                    <span class="timeline-neighbor__event"><bdi class="timeline-time"></bdi><span></span></span>
+                </button>
+                <button type="button" class="timeline-neighbor" data-ob-tl-next aria-controls="timeline-event-detail" aria-disabled="true">
+                    <span class="timeline-neighbor__label">@Text["AdvTimelineNext"]</span>
+                    <span class="timeline-neighbor__event"><bdi class="timeline-time"></bdi><span></span></span>
+                </button>
+            </nav>
+        </section>
 
-            <aside class="ob-observation-card ob-timeline-detail" aria-labelledby="timeline-detail-heading">
-                <p class="analysis-ledger-time" data-ob-tl-time></p>
-                <h2 id="timeline-detail-heading" data-ob-tl-title>@Text["AdvTimelineSelectPrompt"]</h2>
-                <p data-ob-tl-body></p>
-                <div class="ob-tl-links" data-ob-tl-links></div>
+        <section class="timeline-detail" id="timeline-event-detail" aria-labelledby="timeline-detail-heading" data-ob-tl-detail>
+            <div class="timeline-detail__event">
+                <bdi class="timeline-time timeline-time--feature" data-ob-tl-time>@Pick(w.Events[0].DisplayTimeEn, w.Events[0].DisplayTimeAr)</bdi>
+                <h2 id="timeline-detail-heading" data-ob-tl-title>@Pick(w.Events[0].TitleEn, w.Events[0].TitleAr)</h2>
+                <p data-ob-tl-body>@Pick(w.Events[0].DetailsEn, w.Events[0].DetailsAr)</p>
+            </div>
+            <aside class="timeline-attach" aria-labelledby="timeline-linked-heading">
+                <h3 id="timeline-linked-heading">@Text["AdvTimelineLinkedHeading"]</h3>
+                <p class="ob-muted" data-ob-tl-no-links hidden>@Text["AdvTimelineNoLinks"]</p>
+                <div class="timeline-attach__list" data-ob-tl-links></div>
+            </aside>
+        </section>
+        <p class="ob-visually-hidden" data-ob-tl-announcement role="status"></p>
 
-                <hr class="ob-divider" />
-                <h3>@Text["AdvTimelineCompareHeading"]</h3>
+        <details class="timeline-comparison">
+            <summary>@Text["AdvTimelineCompareHeading"]</summary>
+            <div class="timeline-comparison__body">
                 <div class="ob-field">
                     <label for="tl-stmt-select">@Text["AdvTimelineCompareLabel"]</label>
                     <select id="tl-stmt-select" data-ob-tl-stmt-select></select>
                 </div>
-                <div class="ob-tl-stmt-preview" data-ob-tl-stmt-preview aria-live="polite"></div>
-            </aside>
-        </div>
+                <div data-ob-tl-stmt-preview aria-live="polite"></div>
+            </div>
+        </details>
     }
 </section>

@@ -1,0 +1,161 @@
+.archivist-dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: min(46rem, calc(100% - 1.35rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 1.35rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #b68c54;
+  border-radius: .75rem;
+  color: #35261b;
+  background: #181923;
+  box-shadow: 0 1.35rem 4rem #020508c9, 0 0 0 3px #dab57c34;
+}
+
+.archivist-dialog::backdrop { background: #0a101bd1; }
+
+.archivist-note {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  color: #35261b;
+  background: #ede0c1;
+  color-scheme: light;
+}
+
+.archivist-note__portrait {
+  position: relative;
+  min-block-size: 16rem;
+  overflow: hidden;
+  background: #161d26;
+}
+
+.archivist-note__portrait img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 41%;
+}
+
+.archivist-note__paper {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: clamp(.75rem, 2vw, 1.2rem);
+  min-inline-size: 0;
+  padding: clamp(1.05rem, 4vw, 2.4rem);
+  border-inline-start: 2px solid #9c6d3e;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, #9b75440b 5px 6px),
+    radial-gradient(ellipse at 22% 0, #fbefd2, #ebd4ab 94%);
+}
+
+.archivist-note__paper::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-end-start-radius: .22rem;
+  background: #c6a174;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.archivist-note__paper:dir(rtl)::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.archivist-note .archivist-note__title {
+  margin: 0;
+  color: #513820;
+  font-size: clamp(1.15rem, 2.9vw, 1.65rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.archivist-note .archivist-note__quote {
+  max-inline-size: 44ch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #312319;
+  font-size: clamp(1.02rem, 2.6vw, 1.36rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.archivist-note__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid #9b6d3d80;
+}
+
+.archivist-note .archivist-note__signature {
+  margin: 0;
+  color: #653822;
+  font-size: .96rem;
+  font-weight: 780;
+}
+
+.archivist-note__dismiss {
+  min-block-size: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid #755d43;
+  border-radius: .42rem;
+  background: #212c37;
+  color: #fff1d5;
+  font: inherit;
+  font-size: .87rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.archivist-note__dismiss:hover { background: #3a4954; }
+.archivist-note__dismiss:focus-visible { outline: 2px solid #1b596d; outline-offset: 2px; }
+
+.archive-dossier__archivist {
+  grid-column: 1 / -1;
+  padding: .6rem clamp(.75rem, 2.2vw, 1.35rem);
+  background: #192330;
+}
+
+.archive-dossier__archivist .archivist-note {
+  grid-template-columns: minmax(3.8rem, 6.25rem) minmax(0, 1fr);
+  border: 1px solid #927351;
+  border-radius: .5rem;
+  overflow: hidden;
+}
+
+.archive-dossier__archivist .archivist-note__portrait { min-block-size: 6rem; }
+.archive-dossier__archivist .archivist-note__paper { gap: .5rem; padding: .72rem .9rem; }
+.archive-dossier__archivist .archivist-note__title { font-size: 1.05rem; }
+.archive-dossier__archivist .archivist-note__quote { font-size: 1rem; }
+.archive-dossier__archivist .archivist-note__footer { padding-block-start: .38rem; }
+
+@media (max-width: 33rem) {
+  .archivist-dialog .archivist-note { grid-template-columns: minmax(0, 1fr); }
+  .archivist-dialog .archivist-note__portrait { min-block-size: clamp(6.4rem, 28vh, 12rem); }
+  .archivist-dialog .archivist-note__portrait img { object-position: center 43%; }
+  .archivist-dialog .archivist-note__paper { border-inline-start: 0; border-block-start: 2px solid #9c6d3e; }
+  .archive-dossier__archivist .archivist-note { grid-template-columns: minmax(3.1rem, 19%) minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archivist-dialog[open] { animation: archivist-fold-open .37s var(--ob-motion-ease, ease-out) both; }
+  .archive-dossier__archivist:not([hidden]) .archivist-note {
+    animation: archivist-fold-open .38s var(--ob-motion-ease, ease-out) .21s both;
+  }
+  .archivist-note__dismiss { transition: background-color .17s ease; }
+
+  @keyframes archivist-fold-open {
+    from { opacity: .15; transform: translateY(10px) rotate(-.75deg); }
+    to { opacity: 1; transform: none; }
+  }
+}

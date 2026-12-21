@@ -318,6 +318,10 @@
       "resolved": {
         "Key": "resolved",
         "Mode": "All"
+      },
+      "quiet-shelf-discovery": {
+        "Key": "quiet-shelf-discovery",
+        "Mode": "All"
       }
     },
     "CaseCondition": {
@@ -391,6 +395,18 @@
         "ConditionGroupId": "resolved",
         "Order": 1,
         "Kind": "CorrectDeduction"
+      },
+      "quiet-shelf-sheet": {
+        "ConditionGroupId": "quiet-shelf-discovery",
+        "Order": 1,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "sheet-entry"
+      },
+      "quiet-shelf-carrier": {
+        "ConditionGroupId": "quiet-shelf-discovery",
+        "Order": 2,
+        "Kind": "InspectedDetail",
+        "EvidenceDetailId": "carrier-entry"
       }
     },
     "Location": {
@@ -760,6 +776,19 @@
         "CropY": 0.44,
         "CropWidth": 0.31,
         "CropHeight": 0.2
+      },
+      "quiet-shelf-note": {
+        "Key": "quiet-shelf-note",
+        "EvidenceId": "carrier",
+        "EvidencePageId": "carrier-back",
+        "X": 0.5,
+        "Y": 0.13,
+        "LabelEn": "The Quiet Shelf",
+        "LabelAr": "سرّ الرف الهادئ",
+        "DescriptionEn": "D5 appears on both the booking sheet and the dispatch record. The cataloguers had a name for the shelf where documents from the same review waited together: the Quiet Shelf. The repeated room code was enough for the next shift to put the papers in the same place without passing a note.",
+        "DescriptionAr": "رمز D5 موجود في استمارة الحجز وقيد إرسال الحافظة. كان موظفو الفهرسة يسمّوا مكان تجميع أوراق المراجعة «الرف الهادئ». تكرار رمز الغرفة كان يكفي عشان موظف الوردية التالية يجمع الورق في المكان نفسه من غير ما يحتاج رسالة بين الوردّيتين.",
+        "RequiredTool": "None",
+        "ConditionGroupId": "quiet-shelf-discovery"
       }
     },
     "Character": {
@@ -926,6 +955,12 @@
       }
     },
     "CaseEffect": {
+      "reveal-quiet-shelf": {
+        "Trigger": "ConditionGroup",
+        "ConditionGroupId": "quiet-shelf-discovery",
+        "Target": "EvidenceDetail",
+        "EvidenceDetailId": "quiet-shelf-note"
+      },
       "receive-switchboard-register": {
         "Trigger": "InterviewQuestion",
         "Target": "Evidence",

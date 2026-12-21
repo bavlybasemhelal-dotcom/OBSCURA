@@ -1,6 +1,7 @@
 // Client progress is browser-only UX state (never security proof and never written to PostgreSQL).
 const PROGRESS_PREFIX = "obscura.progress.v1:";
 const PLAYTEST_PREFIX = "obscura.playtest.v1:";
+const ARCHIVIST_PREFIX = "obscura.archivist.v1:";
 const MAX_PAYLOAD_CHARS = 65536;
 export const MAX_NOTES = 100;
 export const MAX_THEORIES = 40;
@@ -158,7 +159,7 @@ function sanitizeNotes(rawNotes) {
     const title = safeText(note.title, 120).trim();
     const body = safeText(note.body, 1000).trim();
     if (!id || (!title && !body)) continue;
-    out.push({ id, category, title, body, updatedAt: safeText(note.updatedAt, 40) });
+    out.push({ id, category, title, body, updatedAt: safeText(note.updatedAt, 40), evidenceIds: uniqueIds(note.evidenceIds) });
   }
   return out;
 }
@@ -324,6 +325,30 @@ export function createProgressStore(env = {}) {
     return accountPrefix && CASE_ID_PATTERN.test(caseId) ? accountPrefix + caseId + ":" : "";
   }
 
+  function archivistAccountPrefix() {
+    const account = getAccountKey();
+    return !isPlaytest() && ACCOUNT_KEY_PATTERN.test(account) ? ARCHIVIST_PREFIX + account + ":" : "";
+  }
+
+  function archivistMomentKey(moment, caseId, revision) {
+    const prefix = archivistAccountPrefix();
+    if (!prefix) return "";
+    if (moment === "desk") return prefix + "desk";
+    if (!["file", "contradiction", "debrief"].includes(moment)
+      || !CASE_ID_PATTERN.test(caseId) || !validRevision(revision)) return "";
+    return prefix + caseId + ":" + revision + ":" + moment;
+  }
+
+  function hasSeenArchivistMoment(moment, caseId, revision) {
+    const key = archivistMomentKey(moment, caseId, revision);
+    return !key || readRaw(key) === "1";
+  }
+
+  function claimArchivistMoment(moment, caseId, revision) {
+    const key = archivistMomentKey(moment, caseId, revision);
+    return Boolean(key && readRaw(key) !== "1" && writeRaw(key, "1"));
+  }
+
   function createDefaultProgress(caseId, slug, revision, starting = {}) {
     return {
       version: 1,
@@ -471,8 +496,13 @@ export function createProgressStore(env = {}) {
   function resetCaseProgress(caseId, slug, revision, starting = {}) {
     const prefix = casePrefixFor(caseId);
     if (prefix && validRevision(revision)) {
+      const archivistPrefix = archivistAccountPrefix();
+      const notesPrefix = archivistPrefix ? archivistPrefix + caseId + ":" : "";
       for (const key of listAllKeys()) {
         if (key.startsWith(prefix) && Number(key.slice(prefix.length)) <= revision) removeRaw(key);
+        if (notesPrefix && key.startsWith(notesPrefix) && Number(key.slice(notesPrefix.length).split(":")[0]) <= revision) {
+          removeRaw(key);
+        }
       }
     }
     const fresh = createDefaultProgress(caseId, slug, revision, starting);
@@ -504,13 +534,16 @@ export function createProgressStore(env = {}) {
   function clearTabProgressForCurrentAccount() {
     const prefix = getAccountPrefix();
     if (!prefix) return;
+    const archivistPrefix = archivistAccountPrefix();
     for (const key of listKeys(tabStore.storage)) {
-      if (key.startsWith(prefix)) removeFromStore(tabStore.storage, key);
+      if (key.startsWith(prefix) || (archivistPrefix && key.startsWith(archivistPrefix))) removeFromStore(tabStore.storage, key);
     }
   }
 
   return {
     getProgressStorageMode,
+    hasSeenArchivistMoment,
+    claimArchivistMoment,
     loadCaseProgress,
     saveCaseProgress,
     resetCaseProgress,
@@ -531,6 +564,8 @@ export function isSafeCaseRoute(route, slug, parentUrl = "") {
 const defaultStore = createProgressStore();
 
 export const getProgressStorageMode = defaultStore.getProgressStorageMode;
+export const hasSeenArchivistMoment = defaultStore.hasSeenArchivistMoment;
+export const claimArchivistMoment = defaultStore.claimArchivistMoment;
 export const loadCaseProgress = defaultStore.loadCaseProgress;
 export const saveCaseProgress = defaultStore.saveCaseProgress;
 export const resetCaseProgress = defaultStore.resetCaseProgress;

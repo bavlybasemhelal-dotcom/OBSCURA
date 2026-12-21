@@ -153,6 +153,12 @@
         "Key": "carrier-entry",
         "X": 0.5,
         "Y": 0.55
+      },
+      {
+        "Kind": "Detail",
+        "Key": "quiet-shelf-note",
+        "X": 0.5,
+        "Y": 0.13
       }
     ]
   },

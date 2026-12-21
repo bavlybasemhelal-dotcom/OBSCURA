@@ -86,6 +86,8 @@
          data-tool-unsupported="@Text["EngineToolUnsupported"]"
          data-tool-required-template="@Text["EngineToolRequiredPrompt", "{tool}"]"
          data-detail-inspected="@Text["EngineDetailInspected"]"
+         data-discovery-notice="@Text["EngineLinkedDiscoveryNotice", "{title}"]"
+         data-progress-save-error="@Text["AdvProgressSaveError"]"
          data-detail-prompt="@Text["EngineDetailPrompt"]"
          data-transcription-empty="@Text["EngineTranscriptionEmpty"]"
         data-image-unavailable="@Text["EngineImageUnavailable"]"
@@ -179,6 +181,10 @@
             <section class="engine-panel engine-marker-menu" data-ob-detail-marker-menu hidden aria-labelledby="ev-marker-heading">
                 <h3 id="ev-marker-heading">@Text["EngineEvidenceMarkersHeading"]</h3>
                 <div class="engine-marker-list" data-ob-detail-marker-list></div>
+            </section>
+            <section class="engine-linked-discoveries" data-ob-linked-discoveries hidden aria-labelledby="ev-discoveries-heading">
+                <h3 id="ev-discoveries-heading">@Text["EngineLinkedDiscoveriesHeading"]</h3>
+                <div class="engine-linked-discoveries__list" data-ob-linked-discovery-list></div>
             </section>
             <div class="ob-evidence-panels">
                 <section class="ob-observation-card" aria-labelledby="ev-detail-heading">

@@ -55,7 +55,7 @@ function setupArchivePreview(dialog, cards) {
   const briefing = dialog.querySelector("[data-ob-dossier-briefing]");
   let opener;
 
-  function openDossier(card, trigger) {
+  function openDossier(card, trigger, focusNote) {
     const cover = card.querySelector("[data-ob-card-cover]");
     const coverSource = cover && !cover.hidden ? cover.getAttribute("src") : null;
     const primary = card.querySelector("[data-ob-card-primary-link]");
@@ -84,6 +84,7 @@ function setupArchivePreview(dialog, cards) {
     actionLabel.textContent = primary.querySelector("[data-ob-card-primary-label]").textContent.trim();
     briefing.href = card.dataset.caseBriefingUrl;
     dialog.dataset.caseState = card.dataset.caseState;
+    dialog.dataset.caseId = card.dataset.caseId;
 
     opener = trigger;
     dialog.removeAttribute("data-ob-dossier-opening");
@@ -92,6 +93,13 @@ function setupArchivePreview(dialog, cards) {
       measureLift(dialog, source);
       dialog.setAttribute("data-ob-dossier-opening", "");
     }
+    document.dispatchEvent(new CustomEvent("obscura:archivist-moment", { detail: {
+      moment: "file",
+      caseId: card.dataset.caseId,
+      revision: Number(card.dataset.caseRevision),
+      dossier: dialog,
+      focusNote
+    } }));
   }
 
   image.addEventListener("error", () => { image.hidden = true; });
@@ -100,6 +108,11 @@ function setupArchivePreview(dialog, cards) {
     dialog.removeAttribute("data-ob-dossier-opening");
     image.removeAttribute("src");
     image.hidden = true;
+    delete dialog.dataset.caseId;
+    const note = dialog.querySelector("[data-ob-dossier-archivist]");
+    note.replaceChildren();
+    note.hidden = true;
+    dialog.querySelector("[data-ob-dossier-archivist-status]").textContent = "";
     opener?.focus({ preventScroll: true });
     opener = null;
   });
@@ -111,7 +124,7 @@ function setupArchivePreview(dialog, cards) {
     trigger.addEventListener("click", event => {
       if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (!dialog.open) openDossier(card, trigger);
+      if (!dialog.open) openDossier(card, trigger, event.detail === 0);
     });
   }
 

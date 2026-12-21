@@ -6,6 +6,7 @@
 @{
     Layout = "_WorkspaceLayout";
     var w = Model.Workspace;
+    var links = new CaseWorkspaceLinks(Url, ViewData, w.Case.Slug);
     var isAr = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     string Pick(string? en, string? ar) => isAr && !string.IsNullOrWhiteSpace(ar) ? ar : (en ?? "");
     var caseTitle = Pick(w.Case.TitleEn, w.Case.TitleAr);
@@ -23,6 +24,9 @@
         evidence = w.EvidenceIndex.Select(ev => new
         {
             id = ev.Id,
+            name = Pick(ev.NameEn, ev.NameAr),
+            kind = Text[$"EvidenceKind.{ev.Kind}"].Value,
+            url = links.Action("Evidence", new { evidenceKey = ev.Key }),
             startsAvailable = ev.StartsAvailable,
             conditionGroupId = ev.ConditionGroupId
         }),
@@ -36,7 +40,7 @@
     <partial name="_CaseWorkspaceNav" />
 }
 
-<section class="ob-engine-shell analysis-workspace"
+<section class="ob-engine-shell analysis-workspace detective-notebook"
          aria-labelledby="notebook-title"
          data-ob-notebook-root
          data-ob-payload="@payloadJson"
@@ -44,9 +48,13 @@
          data-cat-question="@Text["AdvNotebookCatQuestion"]"
          data-cat-theory="@Text["AdvNotebookCatTheory"]"
          data-saved-label="@Text["AdvNotebookSaved"]"
+         data-saving-label="@Text["AdvNotebookSaving"]"
          data-empty-label="@Text["AdvNotebookEmpty"]"
-         data-edit-label="@Text["AdminEdit"]"
-         data-delete-label="@Text["AdminDelete"]"
+         data-new-heading="@Text["AdvNotebookNewHeading"]"
+         data-edit-heading="@Text["AdvNotebookEditHeading"]"
+         data-link-count="@Text["AdvNotebookLinkCount", "{count}"]"
+         data-deleted-label="@Text["AdvNotebookDeleted"]"
+         data-limit-label="@Text["AdvNotebookLimit"]"
          data-validation-error="@Text["AdvNotebookValidationError"]"
          data-save-error="@Text["AdvProgressSaveError"]"
          data-cleared-label="@Text["AdvNotebookCleared"]"
@@ -59,58 +67,115 @@
             <h1 id="notebook-title">@Text["AdvNavNotebook"]</h1>
             <p>@Text["AdvNotebookSubtitle"]</p>
         </div>
-        <div class="engine-header__actions">
-            <span class="ob-badge ob-tone--info" data-ob-notebook-status role="status" hidden></span>
-            <button type="button" class="engine-action engine-action--remove" data-ob-dialog="ob-clear-notebook-dialog" hidden>
-                @Text["AdvNotebookClearAction"]
-            </button>
-        </div>
     </header>
 
     <partial name="_InvestigationStorageWarning" />
     <p class="ob-alert ob-tone--warning" data-ob-case-notice hidden role="status"></p>
-    <p class="ob-alert ob-tone--danger" data-ob-adv-error hidden role="alert"></p>
 
-    <div class="ob-notebook-layout">
-        <form class="ob-observation-card ob-form analysis-notebook-sheet" data-ob-note-form>
-            <h2 data-ob-note-form-heading>@Text["AdvNotebookNewHeading"]</h2>
-            <input type="hidden" data-ob-note-id />
-            <div class="ob-field">
-                <label for="note-category">@Text["AdvNotebookCategoryLabel"]</label>
-                <select id="note-category" data-ob-note-category>
+    <div class="notebook-book">
+        <section class="notebook-index" aria-labelledby="notebook-entries-heading">
+            <div class="notebook-index__head">
+                <h2 id="notebook-entries-heading">@Text["AdvNotebookEntriesHeading"]</h2>
+                <button type="button" class="engine-action engine-action--primary" data-ob-note-new>
+                    <span aria-hidden="true">+</span>@Text["AdvNotebookNewHeading"]
+                </button>
+            </div>
+            <div class="notebook-index__filter">
+                <label for="note-filter">@Text["AdvNotebookCategoryLabel"]</label>
+                <select id="note-filter" data-ob-note-filter>
+                    <option value="all">@Text["AdvNotebookFilterAll"]</option>
                     <option value="observation">@Text["AdvNotebookCatObservation"]</option>
                     <option value="question">@Text["AdvNotebookCatQuestion"]</option>
                     <option value="theory">@Text["AdvNotebookCatTheory"]</option>
                 </select>
             </div>
-            <div class="ob-field">
-                <label for="note-title">@Text["AdvNotebookTitleLabel"]</label>
-                <input id="note-title" type="text" maxlength="120" required data-ob-note-title />
-            </div>
-            <div class="ob-field">
-                <label for="note-body">@Text["AdvNotebookBodyLabel"]</label>
-                <textarea id="note-body" rows="4" maxlength="1000" required data-ob-note-body></textarea>
-            </div>
-            <div class="ob-actions">
-                <button type="submit" class="engine-action engine-action--primary">@Text["AdvNotebookSaveAction"]</button>
-                <button type="button" class="engine-action" data-ob-note-cancel hidden>@Text["AdminCancel"]</button>
-            </div>
-        </form>
+            <p class="notebook-index__empty" data-ob-note-list-empty hidden>@Text["AdvNotebookEmpty"]</p>
+            <ul class="notebook-index__list" data-ob-note-list></ul>
+            <button type="button" class="notebook-button notebook-button--index-danger" data-ob-dialog="ob-clear-notebook-dialog" hidden>
+                @Text["AdvNotebookClearAction"]
+            </button>
+        </section>
 
-        <section class="ob-observation-card" aria-labelledby="notebook-entries-heading">
-            <div class="ob-journey-head">
-                <h2 id="notebook-entries-heading">@Text["AdvNotebookEntriesHeading"]</h2>
-                <div class="ob-filter-tabs" role="group" aria-label="@Text["AdvNotebookCategoryLabel"]" data-ob-note-filters>
-                    <button type="button" class="engine-action" data-ob-note-filter="all" aria-pressed="true">@Text["AdvNotebookFilterAll"]</button>
-                    <button type="button" class="engine-action" data-ob-note-filter="observation" aria-pressed="false">@Text["AdvNotebookCatObservation"]</button>
-                    <button type="button" class="engine-action" data-ob-note-filter="question" aria-pressed="false">@Text["AdvNotebookCatQuestion"]</button>
-                    <button type="button" class="engine-action" data-ob-note-filter="theory" aria-pressed="false">@Text["AdvNotebookCatTheory"]</button>
+        <section class="notebook-paper" data-ob-note-paper hidden>
+            <p class="notebook-paper__status" data-ob-notebook-status role="status"></p>
+            <p class="notebook-paper__error" data-ob-adv-error hidden role="alert"></p>
+            <p class="notebook-paper__empty" data-ob-note-empty hidden>@Text["AdvNotebookEmpty"]</p>
+
+            <article class="notebook-leaf" data-ob-note-reader aria-labelledby="notebook-read-title" hidden>
+                <header class="notebook-leaf__head">
+                    <div>
+                        <p class="notebook-category" data-ob-note-read-category></p>
+                        <h2 id="notebook-read-title" tabindex="-1" dir="auto" data-ob-note-read-title></h2>
+                    </div>
+                    <div class="notebook-actions">
+                        <button type="button" class="notebook-button" data-ob-note-edit>@Text["AdminEdit"]</button>
+                        <button type="button" class="notebook-button notebook-button--danger" data-ob-note-delete>@Text["AdminDelete"]</button>
+                    </div>
+                </header>
+                <div class="notebook-leaf__columns">
+                    <p class="notebook-leaf__copy" dir="auto" data-ob-note-read-body></p>
+                    <aside class="notebook-evidence" aria-labelledby="notebook-linked-heading">
+                        <h3 id="notebook-linked-heading">@Text["AdvNotebookLinkedHeading"]</h3>
+                        <p data-ob-note-links-empty hidden>@Text["AdvNotebookLinksEmpty"]</p>
+                        <ul class="notebook-evidence__list" data-ob-note-links></ul>
+                    </aside>
                 </div>
-            </div>
-            <div class="ob-note-list" data-ob-note-list></div>
+            </article>
+
+            <form class="notebook-leaf" data-ob-note-form aria-labelledby="notebook-edit-title" hidden>
+                <header class="notebook-leaf__head">
+                    <div>
+                        <h2 id="notebook-edit-title" data-ob-note-form-heading>@Text["AdvNotebookNewHeading"]</h2>
+                        <p id="notebook-autosave-hint">@Text["AdvNotebookAutosaveHint"]</p>
+                    </div>
+                </header>
+                <div class="notebook-fields">
+                    <div class="notebook-field">
+                        <label for="note-title">@Text["AdvNotebookTitleLabel"]</label>
+                        <input id="note-title" type="text" maxlength="120" required dir="auto" data-ob-note-title />
+                    </div>
+                    <div class="notebook-field">
+                        <label for="note-category">@Text["AdvNotebookCategoryLabel"]</label>
+                        <select id="note-category" data-ob-note-category>
+                            <option value="observation">@Text["AdvNotebookCatObservation"]</option>
+                            <option value="question">@Text["AdvNotebookCatQuestion"]</option>
+                            <option value="theory">@Text["AdvNotebookCatTheory"]</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="notebook-leaf__columns">
+                    <div class="notebook-field">
+                        <label for="note-body">@Text["AdvNotebookBodyLabel"]</label>
+                        <textarea id="note-body" rows="9" maxlength="1000" required dir="auto" aria-describedby="notebook-autosave-hint" data-ob-note-body></textarea>
+                    </div>
+                    <aside class="notebook-evidence" aria-labelledby="notebook-picker-heading">
+                        <h3 id="notebook-picker-heading">@Text["AdvNotebookLinkedHeading"]</h3>
+                        <p data-ob-note-picker-empty hidden>@Text["AdvNotebookNoDiscovered"]</p>
+                        <details data-ob-note-picker>
+                            <summary>@Text["AdvNotebookChooseEvidence"]<span data-ob-note-link-count></span></summary>
+                            <div class="notebook-evidence__choices" data-ob-note-choices></div>
+                        </details>
+                    </aside>
+                </div>
+                <div class="notebook-actions notebook-actions--write">
+                    <button type="submit" class="notebook-button notebook-button--save">@Text["AdvNotebookSaveAction"]</button>
+                    <button type="button" class="notebook-button" data-ob-note-cancel>@Text["AdvNotebookCloseEdit"]</button>
+                </div>
+            </form>
         </section>
     </div>
 </section>
+
+<dialog id="ob-delete-note-dialog" class="ob-dialog analysis-dialog" aria-labelledby="delete-note-title">
+    <h2 id="delete-note-title">@Text["AdvNotebookDeleteConfirmTitle"]</h2>
+    <p dir="auto" data-ob-note-delete-title></p>
+    <div class="ob-actions">
+        <button type="button" class="engine-action engine-action--remove" data-ob-note-delete-confirm>@Text["AdminDelete"]</button>
+        <form method="dialog">
+            <button type="submit" class="engine-action" autofocus>@Text["AdminCancel"]</button>
+        </form>
+    </div>
+</dialog>
 
 <dialog id="ob-clear-notebook-dialog" class="ob-dialog analysis-dialog" aria-labelledby="clear-notebook-title">
     <h2 id="clear-notebook-title">@Text["AdvNotebookClearConfirmTitle"]</h2>

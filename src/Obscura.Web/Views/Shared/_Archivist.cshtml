@@ -1,0 +1,28 @@
+@inject IStringLocalizer<SharedResource> Text
+
+<template data-ob-archivist-paper
+          data-desk-title="@Text["ArchivistDeskTitle"]"
+          data-desk-copy="@Text["ArchivistDeskCopy"]"
+          data-file-title="@Text["ArchivistFileTitle"]"
+          data-file-copy="@Text["ArchivistFileCopy"]"
+          data-contradiction-title="@Text["ArchivistContradictionTitle"]"
+          data-contradiction-copy="@Text["ArchivistContradictionCopy"]"
+          data-debrief-title="@Text["ArchivistDebriefTitle"]"
+          data-debrief-copy="@Text["ArchivistDebriefCopy"]">
+    <article class="archivist-note">
+        <div class="archivist-note__portrait">
+            <img src="~/images/archivist/portrait.webp" asp-append-version="true" width="640" height="800"
+                 alt="@Text["ArchivistPortraitAlt"]" decoding="async" />
+        </div>
+        <div class="archivist-note__paper">
+            <h2 class="archivist-note__title" data-ob-archivist-title></h2>
+            <blockquote class="archivist-note__quote" data-ob-archivist-copy></blockquote>
+            <div class="archivist-note__footer">
+                <p class="archivist-note__signature">@Text["ArchivistName"]</p>
+                <button type="button" class="archivist-note__dismiss" data-ob-archivist-dismiss>@Text["ArchivistFoldNote"]</button>
+            </div>
+        </div>
+    </article>
+</template>
+
+<dialog class="archivist-dialog" data-ob-archivist-dialog aria-labelledby="archivist-title" aria-describedby="archivist-copy"></dialog>

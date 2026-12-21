@@ -370,6 +370,9 @@ if (progressUrl && rulesUrl) {
       const target = resetConfirm.dataset.redirectUrl;
       if (target) window.location.assign(target);
     });
+    document.dispatchEvent(new CustomEvent("obscura:archivist-moment", { detail: {
+      moment: "debrief", caseId: data.caseId, revision: data.revision
+    } }));
   }
 
   startLocalCaseTimer();
