@@ -472,6 +472,11 @@
   <data name="DeskNewCases" xml:space="preserve"><value>New cases in the archive ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>Dismiss archive notice</value></data>
   <data name="ArchivistName" xml:space="preserve"><value>The Archivist</value></data>
+  <data name="OpeningSceneTitle" xml:space="preserve"><value>Enter the Archive</value></data>
+  <data name="OpeningSceneSkip" xml:space="preserve"><value>Skip cinematic</value></data>
+  <data name="OpeningSceneTranscriptAction" xml:space="preserve"><value>A desk lamp lights an old drawer. A file is placed on the desk, followed by a letter. The OBSCURA seal appears after the letter.</value></data>
+  <data name="OpeningSceneTranscriptLetterOne" xml:space="preserve"><value>Some truths were never meant to be discovered.</value></data>
+  <data name="OpeningSceneTranscriptLetterTwo" xml:space="preserve"><value>Detective, this letter reached you for a reason you do not yet know.</value></data>
   <data name="ArchivistPortraitAlt" xml:space="preserve"><value>The Archivist, his face half-lit by a warm desk lamp.</value></data>
   <data name="ArchivistFoldNote" xml:space="preserve"><value>Fold the note</value></data>
   <data name="ArchivistDeskTitle" xml:space="preserve"><value>A note on your desk</value></data>

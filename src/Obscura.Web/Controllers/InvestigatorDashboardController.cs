@@ -9,6 +9,25 @@ namespace Obscura.Web.Controllers;
 [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class InvestigatorDashboardController(InvestigatorCaseReader reader) : Controller
 {
+    [HttpGet("/Investigator/Opening")]
+    public IActionResult Opening(string? returnUrl)
+    {
+        var destination = Url.Action(nameof(Index))!;
+        if (Url.IsLocalUrl(returnUrl))
+        {
+            var requestedUrl = Url.Content(returnUrl);
+            var requestedPath = Uri.UnescapeDataString(requestedUrl!.Split('?', '#')[0]).TrimEnd('/');
+            var openingPath = Request.PathBase.Add(Request.Path).Value?.TrimEnd('/');
+            if (!string.Equals(requestedPath, openingPath, StringComparison.OrdinalIgnoreCase))
+            {
+                destination = requestedUrl;
+            }
+        }
+
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+        return View(model: destination);
+    }
+
     [HttpGet("/Investigator/Guide")]
     public IActionResult Guide() => View();
 

@@ -1,0 +1,24 @@
+@model string
+@inject IStringLocalizer<SharedResource> Text
+@{
+    ViewData["Title"] = Text["OpeningSceneTitle"];
+    ViewData["InvestigatorOpening"] = true;
+}
+
+<section id="intro-content" class="investigator-opening" data-ob-opening aria-labelledby="opening-scene-title" tabindex="-1">
+    <h1 id="opening-scene-title" class="ob-visually-hidden">@Text["OpeningSceneTitle"]</h1>
+    <img class="investigator-opening__poster" src="~/images/opening-scene/poster.webp" asp-append-version="true"
+         width="960" height="540" alt="" />
+    <video data-ob-opening-video data-src="@Url.Content("~/videos/obscura-opening.mp4")"
+           data-portrait-src="@Url.Content("~/videos/obscura-opening-portrait.mp4")"
+           preload="none" playsinline aria-label="@Text["OpeningSceneTitle"]" aria-describedby="opening-scene-description" hidden></video>
+    <a class="investigator-opening__skip" href="@Model" data-ob-opening-skip
+       aria-label="@Text["OpeningSceneSkip"]" aria-keyshortcuts="Escape">
+        <span class="investigator-opening__skip-icon" aria-hidden="true"></span>
+    </a>
+    <div class="ob-visually-hidden" id="opening-scene-description">
+        <p>@Text["OpeningSceneTranscriptAction"]</p>
+        <p>@Text["OpeningSceneTranscriptLetterOne"]</p>
+        <p>@Text["OpeningSceneTranscriptLetterTwo"]</p>
+    </div>
+</section>

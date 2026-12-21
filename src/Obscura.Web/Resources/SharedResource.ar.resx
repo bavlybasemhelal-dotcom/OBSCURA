@@ -472,6 +472,11 @@
   <data name="DeskNewCases" xml:space="preserve"><value>ملفات جديدة في الأرشيف ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>اقفل إشعار الأرشيف</value></data>
   <data name="ArchivistName" xml:space="preserve"><value>أمين الأرشيف</value></data>
+  <data name="OpeningSceneTitle" xml:space="preserve"><value>ادخل الأرشيف</value></data>
+  <data name="OpeningSceneSkip" xml:space="preserve"><value>تخطّي المشهد</value></data>
+  <data name="OpeningSceneTranscriptAction" xml:space="preserve"><value>مصباح المكتب ينير درجًا قديمًا. يُوضع ملف على المكتب، ثم تُفتح رسالة. يظهر شعار OBSCURA بعد الرسالة.</value></data>
+  <data name="OpeningSceneTranscriptLetterOne" xml:space="preserve"><value>بعض الحقائق لم يكن من المفترض اكتشافها.</value></data>
+  <data name="OpeningSceneTranscriptLetterTwo" xml:space="preserve"><value>أيها المحقق، لقد وصلتك هذه الرسالة لسبب لا تعرفه بعد.</value></data>
   <data name="ArchivistPortraitAlt" xml:space="preserve"><value>أمين الأرشيف في ضوء مصباح دافئ يكشف نصف وجهه.</value></data>
   <data name="ArchivistFoldNote" xml:space="preserve"><value>اطوِ القصاصة</value></data>
   <data name="ArchivistDeskTitle" xml:space="preserve"><value>قصاصة على مكتبك</value></data>

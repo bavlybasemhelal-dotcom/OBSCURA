@@ -168,6 +168,11 @@ public sealed class AccountController(
                 var result = await signIn.PasswordSignInAsync(account, input.Password!, isPersistent: false, lockoutOnFailure: true);
                 if (result.Succeeded)
                 {
+                    if (role == AppRoles.User)
+                    {
+                        return RedirectToAction(nameof(InvestigatorDashboardController.Opening), "InvestigatorDashboard",
+                            new { returnUrl = Url.IsLocalUrl(input.ReturnUrl) ? input.ReturnUrl : null });
+                    }
                     return RedirectAfterLogin(role, input.ReturnUrl);
                 }
             }

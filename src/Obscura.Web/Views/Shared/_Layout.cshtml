@@ -10,9 +10,10 @@
     var isAdmin = signedIn && User.IsInRole(AppRoles.Admin);
     var isUser = signedIn && User.IsInRole(AppRoles.User);
     var isPlaytest = isAdmin && ViewData["IsPlaytest"] is true;
-    var cinematicEntry = ViewData["CinematicEntry"] is true;
+    var investigatorOpening = isUser && ViewData["InvestigatorOpening"] is true;
+    var cinematicEntry = investigatorOpening || ViewData["CinematicEntry"] is true;
     var loadInvestigationAssets = !cinematicEntry && (isUser || isPlaytest);
-    var accountKey = loadInvestigationAssets ? OpaqueAccountKey.FromPrincipal(User) : null;
+    var accountKey = loadInvestigationAssets || investigatorOpening ? OpaqueAccountKey.FromPrincipal(User) : null;
     var isInvestigatorDesk = ViewData["InvestigatorDesk"] is true;
     var isInvestigationCasePage = ViewData["CaseStory"] is true || ViewData["CaseSlug"] is string;
     var showArchivist = !cinematicEntry && isUser && (isInvestigatorDesk || isInvestigationCasePage || ViewData["CaseLibrary"] is true);
@@ -88,7 +89,12 @@
         <link rel="stylesheet" href="~/css/archivist.css" asp-append-version="true" />
         <script type="module" src="~/js/archivist.js" asp-append-version="true"></script>
     }
-    @if (cinematicEntry)
+    @if (investigatorOpening)
+    {
+        <link rel="stylesheet" href="~/css/investigator-opening.css" asp-append-version="true" />
+        <script type="module" src="~/js/investigator-opening.js" asp-append-version="true"></script>
+    }
+    else if (cinematicEntry)
     {
         <script type="module" src="~/js/entry.js" asp-append-version="true"></script>
     }
@@ -120,7 +126,10 @@
       data-ob-clock-case="@(trackInvestigationSession && isInvestigationCasePage ? "true" : null)"
       data-ob-playtest="@(isPlaytest ? "true" : null)"
       data-ob-path-base="@(loadInvestigationAssets ? Context.Request.PathBase.Value : null)">
-    <a class="ob-skip-link" href="@(cinematicEntry ? "#intro-content" : "#main-content")">@Text["SkipToContent"]</a>
+    @if (!investigatorOpening)
+    {
+        <a class="ob-skip-link" href="@(cinematicEntry ? "#intro-content" : "#main-content")">@Text["SkipToContent"]</a>
+    }
     @if (!cinematicEntry)
     {
         <header class="site-header @(ViewData["FieldGuide"] is true ? "site-header--guide" : null)">

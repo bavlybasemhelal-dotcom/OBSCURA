@@ -93,7 +93,7 @@ public sealed class PostgreSqlAccountTests
             var playerCredentials = Credentials(playerEmail, password);
             playerCredentials["ReturnUrl"] = "https://external.invalid/";
             using var playerLogin = await PostAsync(player, "/Login", "/Login", playerCredentials);
-            AssertRedirect(playerLogin, "/Investigator");
+            AssertRedirect(playerLogin, "/Investigator/Opening");
             using var adminLogin = await PostAsync(admin, "/Admin/Login", "/Admin/Login", Credentials(adminEmail, password));
             AssertRedirect(adminLogin, "/Admin");
             using var adminPage = await admin.GetAsync("/Admin");
