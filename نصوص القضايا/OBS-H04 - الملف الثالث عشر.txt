@@ -1,76 +1,26 @@
-OBSCURA | OBS-H04 | الملف الثالث عشر
+Generate one 8-second cinematic mystery introduction in 16:9 landscape for the original fictional game OBSCURA, case OBS-H04, "The Thirteenth File". Generate the complete video from this text.
+
+Setting and incident
+A council archive has one vacant slot in a bank of slate steel filing cubbies. A silver-gray circulation slip is on the near desk. An ivory register and closed dusty-teal dossier sleeve wait on the other end of that desk. The file is missing and its status is disputed.
+
+Camera and action
+0–2 seconds — Glide at desk height past the closed teal sleeve and open register. Keep the paper markings unreadable and the shelves soft behind them.
+2–5 seconds — Move past the small circulation slip and bring rows of filed manila folders into focus. Reveal one visibly empty cubby set among the occupied slots.
+5–8 seconds — Stop in a close view of that same empty rectangle and the metal label holder catching cool light. Hold on the gap. Do not show a readable cabinet number, an authorization, a recovered file or a person taking anything.
+
+Visual treatment
+Photorealistic cinematic photography with sharp physical detail, natural optical depth, stable geometry and gentle camera motion. Cool slate light in the shelves and one low mustard desk lamp. The target slot remains plainly empty throughout. Keep the important props safely within the center of the wide frame. Use a clean cut only where indicated and let the last frame settle for a beat.
+
+On-screen text
+From 0 to 5 seconds, show the scenes without text. From 5 seconds through the end, keep the final shot visible and add the four lines below as one fixed bilingual screen overlay. Reserve a dark, unobstructed area across the lower third of the final composition, keeping the main object clear above it. Place the English block on the left, left-aligned, and the Arabic block on the right, right-aligned with connected Arabic letters and correct right-to-left reading order. Use warm gold for each title and warm ivory for each smaller teaser. Use simple, high-contrast typography and keep both blocks at least 8% in from the frame edges. Copy the wording and punctuation exactly, and display the two languages together. Keep the overlay still for the full three seconds. The language labels are directions and do not appear on screen.
+
+Arabic block
+الملف الثالث عشر
+الخانة فارغة. والسجلات لا تتفق.
+
+English block
 The Thirteenth File
-حالة القضية في المشروع — حزمة احتياطية
+The slot is empty. The records disagree.
 
-المطلوب من الإنتاج
-مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
-
-الهوية والاستمرارية
-أرشيف بلدية بلون رمادي أردوازي وأسود معدني، ومكتب سجل بخلفية خردلي دافي. ورق فضي رمادي وحافظة ملف تركواز باهت بنفسجية الظل.
-الخانة الفاضية وسط خانات مليانة. أوراق الاستلام والتداول تعطينا سؤالًا من غير عرض جهة تفويض أو ملف بعينه.
-ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
-
-الصور المرجعية التي تتجمع من نسخة المشروع
-- ../docs/case-packs/OBS-H04/images/opening.jpg
-- ../docs/case-packs/OBS-H04/images/main.jpg
-- ../docs/case-packs/OBS-H04/images/feature.jpg
-- ../docs/case-packs/OBS-H04/images/sheet.jpg
-- ../docs/case-packs/OBS-H04/images/side.jpg
-- ../docs/case-packs/OBS-H04/images/context.jpg
-- ../docs/case-packs/OBS-H04/images/cover.jpg
-دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
-
-ضبط الموديل لجميع اللقطات
-أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
-Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
-Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
-بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
-
-────────────────────────────────────────────────────────────
-لقطة 01 | 00:00–00:03 | مبنى المجلس
-مرجع التكوين لهذه اللقطة — opening.jpg
-التوجيه البصري — واسعة 28mm لمدخل بلدية حجرية في نهار غائم. الضوء ضيق من شبابيك عالية، وحركة ستارة بسيطة في العمق تعطي إحساسًا بأن المبنى شغال من أول النهار.
-Image prompt — Slate-gray municipal council archive exterior under overcast daylight, narrow high windows and a functional old entrance, quiet institutional geometry, no readable signage or people in focus.
-Image-to-video prompt — Approach one window line slowly, with a tiny distant curtain movement; preserve straight architectural lines.
-
-────────────────────────────────────────────────────────────
-لقطة 02 | 00:03–00:06 | صف الخانات
-مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
-التوجيه البصري — متوسطة متحركة 40mm بمحاذاة خزانة ملفات معدنية مليانة جزئيًا. نوقف على مكان واحد فاضي ونسنده من الجنب بضوء بارد يكشف المعدن. الرقم لو موجود مايبقاش شرط لفهم اللقطة.
-Image prompt — Row of old municipal filing cubbies with ordinary subdued folders and a single clearly vacant compartment, slate metal edges, cool light, anonymous labels kept too soft to read.
-Image-to-video prompt — Slide horizontally along occupied compartments until the vacant slot reaches center. All the other folders remain still and unmarked.
-
-────────────────────────────────────────────────────────────
-لقطة 03 | 00:06–00:09 | قصاصة التداول
-مرجع التكوين لهذه اللقطة — sheet.jpg
-التوجيه البصري — قريبة 85mm لقصاصة تداول فضية رمادية على سطح الطاولة عند الخزانة. ظل إحدى حواف الخانات على الورق يشير لمكانها. لا توجد كتابة مؤهلة كدليل من الفيديو.
-Image prompt — Silver-gray municipal circulation slip on a dark archive desk, soft unreadable administrative marks, rectangular filing-cabinet shadow crossing a textured paper edge, cool slate lighting.
-Image-to-video prompt — Move focus from the shadow to the paper texture. Keep the marks blurred and the slip fixed.
-
-────────────────────────────────────────────────────────────
-لقطة 04 | 00:09–00:12 | مكتب الاستلام
-مرجع التكوين لهذه اللقطة — side.jpg, context.jpg
-التوجيه البصري — متوسطة 50mm في مساحة استلام بضوء خردلي، حافظة تركواز مقفولة وسجل عاجي على المكان الطبيعي للأوراق الواردة. اختر زاوية تبيّن شكل الورق بدون أي توقيع أو قرار سحب.
-Image prompt — Registry counter with a closed dusty-teal dossier sleeve and a cream intake register under subdued mustard desk lighting, tidy municipal shelves in soft focus, no readable dates or authority marks.
-Image-to-video prompt — Glide a short distance across the counter while leaving the sleeve closed and the register's lines unreadable.
-
-────────────────────────────────────────────────────────────
-لقطة 05 | 00:12–00:16 | الخانة الوحيدة
-مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
-التوجيه البصري — ختام على الحافة السفلية للخانة الفاضية مع جوانب صف الخانات تقفل تكوين الصورة. سيب مساحة مظلمة للنص وامنع ظهور أي ملف داخل الخانة لآخر فريم.
-Image prompt — One empty filing slot among softly framed occupied cubbies, cool slate texture and deep shadow inside, side negative space for the title, no returned file or readable compartment label.
-Image-to-video prompt — Settle into the vacant opening and hold it. No file enters, no hand reaches in, no records are revealed.
-
-────────────────────────────────────────────────────────────
-النص التشويقي الاختياري على الصورة
-AR  الملف الثالث عشر
-AR  الخانة فارغة. والسجلات لا تتفق.
-EN  The Thirteenth File
-EN  The slot is empty. The records disagree.
-من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
-
-المونتاج والتسليم
-الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
-سلّم OBS-H04-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
-لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-H04-intro-ar.mp4 وOBS-H04-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
-مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.
+Output
+Deliver a single silent video. The four specified lines are screen graphics only. No dialogue, narration, music, sound effects, extra text, subtitles, logos or watermarks. Fictional and nonviolent, with no weapons or gore. No flicker, object morphing, exaggerated zoom, or extra marks that could be mistaken for clues. End with the mystery still open.

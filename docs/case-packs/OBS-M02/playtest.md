@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Dome time chart / جدول توقيت القبة | 0.43 | 0.76 |
-| main | images/main.jpg | Notebook stand / حامل الدفتر | 0.77 | 0.32 |
-| side | images/side.jpg | Repair sleeve / غلاف الصيانة | 0.53 | 0.81 |
-| side | images/side.jpg | Bench receipt / إيصال الورشة | 0.83 | 0.79 |
+| main | images/main.jpg | Dome time chart / جدول توقيت القبة | 0.29 | 0.74 |
+| main | images/main.jpg | Notebook stand / حامل الدفتر | 0.85 | 0.37 |
+| side | images/side.jpg | Repair sleeve / غلاف الصيانة | 0.37 | 0.74 |
+| side | images/side.jpg | Bench receipt / إيصال الورشة | 0.79 | 0.75 |
 
 - Open `/Cases/obs-m02/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.49, 0.48). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-m02/Scenes/side` after inspecting Recorded entry.

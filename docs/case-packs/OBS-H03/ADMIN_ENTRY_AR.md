@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Mirrored photo display | الغلاف — عرض الصور أمام المرايا |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Framed family photograph and its reflection in a pale green mirrored parlour | صورة عائلية بإطار مع انعكاسها في مرآة الردهة الخضراء الفاتحة |
+| images/opening.jpg | Story | PublicCase | Framed family photograph and its reflection in a pale green mirrored parlour | صورة عائلية بإطار مع انعكاسها في مرآة الردهة الخضراء الفاتحة |
 | images/main.jpg | Panorama | PublicCase | Loan record and mirrored family display in a parlour | سجل إعارة وعرض عائلي أمام المرايا |
 | images/side.jpg | Panorama | PublicCase | Blue wallet and inventory in the family archive | حافظة زرقاء وجرد في أرشيف العائلة |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Irene Nook | صورة آيرين نوك |
@@ -56,14 +56,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Mirrored parlour
-- **TitleAr** — الوصول إلى صالة المرايا
-- **BodyEn** — Two branches of the Rowanwell family present conflicting claims to photographs displayed in their mirrored former reception room. The same initials appear on a loan docket and a cabinet inventory.
+- **TitleEn** — A Photograph Seen Twice
+- **TitleAr** — صورة تُرى مرتين
+- **BodyEn** — Visitors to the old Rowanwell reception room could see the same framed photograph on the wall and in the mirror. After a conservation invoice prompted two branches of the family to review their accounts, they arrived carrying competing records. Both were sure that their paperwork explained who owned the print on display.
 
-A conservation invoice forced the two branches to review their accounts. Each brought a different copy of the paperwork, and each claims its copy explains who owns the displayed print. The mediator has asked for a continuous inventory record before deciding how to account for it.
-- **BodyAr** — يعرض فرعان من عائلة روانويل ادعاءين متعارضين بشأن صور في صالة استقبالهم القديمة ذات المرايا. تظهر الأحرف المختصرة نفسها على مذكرة إعارة وجرد خزانة.
+The same initials appeared on a loan docket and a cabinet inventory. Imani Rill, the mediator, asked for an unbroken inventory record before trying to settle either claim. Irene Nook knew the family archive, Jonah Elm worked with the estate papers, and the photographer and conservator had seen the print at different points in its life on display.
 
-دفعت فاتورة ترميم الفرعين إلى مراجعة حساباتهما. أحضر كل فرع نسخة مختلفة من الأوراق ويدعي أن نسخته تفسر ملكية المطبوعة المعروضة. طلبت الوسيطة سلسلة جرد مستمرة قبل تحديد طريقة احتسابها.
+The mirrored room tells you where the print is today. The archive may tell you who received it at some earlier point. A person who handled an object may have been responsible for its care, for its return, or for signing that it was present. Find out which of those things the docket and inventory were meant to record.
+
+Begin in the parlour and compare the display with the loan entry. Carry the question into the family archive and follow the records from hand to hand. The mediator needs to know whether the supposed transfer actually happened before deciding how to account for the photograph.
+- **BodyAr** — من الردهة القديمة في بيت عائلة روانويل يستطيع الزائر رؤية الصورة نفسها على الجدار وفي المرآة. بعدما دفعت فاتورة الحفظ فرعين من العائلة إلى مراجعة حساباتهما، حضر الطرفان بأوراق متعارضة. وكان كل منهما واثقًا أن أوراقه تفسّر لمن تعود الصورة المعروضة.
+
+ظهرت الأحرف الأولى نفسها في قيد إعارة وجرد خزانة. طلبت إيماني ريل، الوسيطة، سلسلة متصلة من قيود الجرد قبل النظر في الادعاءين. تعرف آيرين نوك أرشيف العائلة، ويعمل جونا إلم على أوراق التركة، أما المصور ومختصة الحفظ فقد شاهدا الصورة في مراحل مختلفة من عرضها.
+
+تخبرك الردهة ذات المرايا أين توجد الصورة اليوم. قد يبيّن الأرشيف من تسلّمها في وقت سابق. وقد يتعامل شخص مع صورة لأنه يحفظها أو يرجعها أو يوقّع على وجودها في مكانها. حدّد أيّ إجراء كان يُفترض أن يسجّله قيد الإعارة أو جرد الخزانة.
+
+ابدأ في الردهة وقارن العرض بقيد الإعارة. خذ السؤال إلى أرشيف العائلة وتتبّع من تداول السجلات. تحتاج الوسيطة إلى معرفة ما إذا كان النقل المدوَّن قد حدث فعلًا قبل أن تقرر كيف توثّق وضع الصورة.
 
 ## Locations
 
@@ -483,8 +491,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.52
-- **Y** — 0.89
+- **X** — 0.29
+- **Y** — 0.84
 - **EvidenceId** — sheet
 - **LabelEn** — Display loan record
 - **LabelAr** — سجل إعارة العرض
@@ -495,8 +503,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.83
-- **Y** — 0.29
+- **X** — 0.84
+- **Y** — 0.43
 - **EvidenceId** — feature
 - **LabelEn** — Mirrored photo display
 - **LabelAr** — عرض الصور أمام المرايا
@@ -507,8 +515,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.36
-- **Y** — 0.82
+- **X** — 0.28
+- **Y** — 0.68
 - **EvidenceId** — carrier
 - **LabelEn** — Photo wallet
 - **LabelAr** — حافظة الصور
@@ -519,8 +527,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.76
-- **Y** — 0.81
+- **X** — 0.79
+- **Y** — 0.7
 - **EvidenceId** — context
 - **LabelEn** — Shared inventory page
 - **LabelAr** — صفحة الجرد المشترك
@@ -531,8 +539,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-mounted-print
 - **LocationId** — annex
-- **X** — 0.65
-- **Y** — 0.41
+- **X** — 0.38
+- **Y** — 0.73
 - **EvidenceId** — mounted-print
 - **LabelEn** — Mounted photograph
 - **LabelAr** — الصورة المركّبة
@@ -543,8 +551,8 @@ A conservation invoice forced the two branches to review their accounts. Each br
 
 - **Key** — find-trust-receipt
 - **LocationId** — annex
-- **X** — 0.88
-- **Y** — 0.43
+- **X** — 0.8
+- **Y** — 0.73
 - **EvidenceId** — trust-receipt
 - **LabelEn** — Trust expense receipt
 - **LabelAr** — إيصال نفقة الصندوق

@@ -20,6 +20,7 @@ internal static class OfficialCaseSetup
         }
 
         var seed = args[0] == "--seed-official-cases";
+        var refresh = args[0] == "--refresh-official-case-presentation";
         await using var scope = app.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var validator = scope.ServiceProvider.GetRequiredService<CasePublicationValidator>();
@@ -39,7 +40,7 @@ internal static class OfficialCaseSetup
                 for (var number = 1; number <= count; number++)
                 {
                     current = $"OBS-{prefix}{number:D2}";
-                    if (seed && !SeedCodes.Contains(current))
+                    if ((seed || refresh) && !SeedCodes.Contains(current))
                     {
                         continue;
                     }
@@ -51,7 +52,7 @@ internal static class OfficialCaseSetup
                     Console.WriteLine($"{current}: pack, assets, and publication rules validated.");
                 }
             }
-            if (!seed)
+            if (!seed && !refresh)
             {
                 Console.WriteLine($"Validated {packs.Count} case packages without connecting to PostgreSQL.");
                 return 0;
@@ -60,7 +61,11 @@ internal static class OfficialCaseSetup
             var connection = new NpgsqlConnectionStringBuilder(app.Configuration.GetConnectionString("Obscura"));
             if (connection.Host is not ("localhost" or "127.0.0.1" or "::1") || string.IsNullOrWhiteSpace(connection.Database))
             {
-                throw new InvalidDataException("Configure an explicit local PostgreSQL database before seeding.");
+                throw new InvalidDataException("Configure an explicit local PostgreSQL database before updating case content.");
+            }
+            if (refresh)
+            {
+                return await OfficialCasePresentation.RefreshAsync(db, storage, packs);
             }
             Console.WriteLine($"Seeding into local PostgreSQL database {connection.Database}.");
 

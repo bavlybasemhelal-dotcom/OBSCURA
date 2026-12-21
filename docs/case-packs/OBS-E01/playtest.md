@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Key checkout sheet / سجل استعارة المفتاح | 0.47 | 0.75 |
-| main | images/main.jpg | Empty wall hook / الخطاف الفارغ | 0.94 | 0.16 |
-| side | images/side.jpg | Lavender quarantine envelope / ظرف العزل البنفسجي | 0.47 | 0.73 |
-| side | images/side.jpg | Linen ribbon in tray / شريط كتاني في الصينية | 0.91 | 0.65 |
+| main | images/main.jpg | Key checkout sheet / سجل استعارة المفتاح | 0.43 | 0.77 |
+| main | images/main.jpg | Empty wall hook / الخطاف الفارغ | 0.85 | 0.21 |
+| side | images/side.jpg | Lavender quarantine envelope / ظرف العزل البنفسجي | 0.41 | 0.54 |
+| side | images/side.jpg | Linen ribbon in tray / شريط كتاني في الصينية | 0.76 | 0.45 |
 
 - Open `/Cases/obs-e01/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.48, 0.42). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-e01/Scenes/side` after inspecting Recorded entry.

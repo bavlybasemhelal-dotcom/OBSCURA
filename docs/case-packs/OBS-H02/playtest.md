@@ -8,12 +8,12 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Appointment sheet / استمارة المواعيد | 0.44 | 0.83 |
-| main | images/main.jpg | Vacant work desk / مكتب العمل الخالي | 0.73 | 0.42 |
-| side | images/side.jpg | Catalogue packet / حافظة الفهرس | 0.38 | 0.82 |
-| side | images/side.jpg | Reception register / سجل الاستقبال | 0.76 | 0.80 |
-| annex | images/annex.jpg | Reception duplicate / نسخة سجل الاستقبال | 0.59 | 0.53 |
-| annex | images/annex.jpg | Internal mail tray / صينية البريد الداخلي | 0.89 | 0.50 |
+| main | images/main.jpg | Appointment sheet / استمارة المواعيد | 0.29 | 0.8 |
+| main | images/main.jpg | Vacant work desk / مكتب العمل الخالي | 0.71 | 0.45 |
+| side | images/side.jpg | Catalogue packet / حافظة الفهرس | 0.35 | 0.75 |
+| side | images/side.jpg | Reception register / سجل الاستقبال | 0.77 | 0.73 |
+| annex | images/annex.jpg | Reception duplicate / نسخة سجل الاستقبال | 0.4 | 0.58 |
+| annex | images/annex.jpg | Internal mail tray / صينية البريد الداخلي | 0.82 | 0.48 |
 
 - Open `/Cases/obs-h02/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.49, 0.55). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-h02/Scenes/side` after collecting Appointment sheet / استمارة المواعيد.

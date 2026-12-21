@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Provenance card / بطاقة المصدر | 0.51 | 0.88 |
-| main | images/main.jpg | Display vessel / إناء العرض | 0.82 | 0.31 |
-| side | images/side.jpg | Catalogue change packet / حافظة تعديل الكتالوج | 0.39 | 0.80 |
-| side | images/side.jpg | Consignment slip / قسيمة الإيداع | 0.79 | 0.86 |
+| main | images/main.jpg | Provenance card / بطاقة المصدر | 0.25 | 0.75 |
+| main | images/main.jpg | Display vessel / إناء العرض | 0.89 | 0.27 |
+| side | images/side.jpg | Catalogue change packet / حافظة تعديل الكتالوج | 0.24 | 0.69 |
+| side | images/side.jpg | Consignment slip / قسيمة الإيداع | 0.73 | 0.71 |
 
 - Open `/Cases/obs-m04/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.53, 0.54). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-m04/Scenes/side` after collecting Provenance card / بطاقة المصدر.

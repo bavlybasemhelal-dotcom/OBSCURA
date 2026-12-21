@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Signed inspection sheet / استمارة الفحص الموقعة | 0.40 | 0.80 |
-| main | images/main.jpg | Broken seal on crate / الختم المكسور على الصندوق | 0.76 | 0.45 |
-| side | images/side.jpg | Seal fragment / شظية الختم | 0.41 | 0.86 |
-| side | images/side.jpg | Morning inventory / جرد الصباح | 0.71 | 0.85 |
+| main | images/main.jpg | Signed inspection sheet / استمارة الفحص الموقعة | 0.53 | 0.78 |
+| main | images/main.jpg | Broken seal on crate / الختم المكسور على الصندوق | 0.48 | 0.5 |
+| side | images/side.jpg | Seal fragment / شظية الختم | 0.12 | 0.77 |
+| side | images/side.jpg | Morning inventory / جرد الصباح | 0.81 | 0.66 |
 
 - Open `/Cases/obs-e04/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.45, 0.82). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-e04/Scenes/side` immediately.

@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Transfer ledger | الغلاف — دفتر النقل |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Open transfer ledger and a cream authorization sheet on the registry desk | سجل نقل مفتوح واستمارة تفويض كريمية على مكتب السجل |
+| images/opening.jpg | Story | PublicCase | Open transfer ledger and a cream authorization sheet on the registry desk | سجل نقل مفتوح واستمارة تفويض كريمية على مكتب السجل |
 | images/main.jpg | Panorama | PublicCase | Cream docket and large open transfer ledger | مذكرة كريمية ودفتر نقل كبير مفتوح |
 | images/side.jpg | Panorama | PublicCase | Blue dispatch pouch and a red reference card | حافظة شحن زرقاء وبطاقة مرجعية حمراء |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Amal Sedge | صورة أمل سيدج |
@@ -49,14 +49,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Registry office
-- **TitleAr** — الوصول إلى مكتب السجل
-- **BodyEn** — The Red Sluice Registry has a ledger line authorizing transit for a ceramic model. The signatory’s name looks right, yet the transfer was added after dispatch was suspended.
+- **TitleEn** — The Line That Reopened the Shipment
+- **TitleAr** — قيد أعاد فتح الشحنة
+- **BodyEn** — The Red Sluice Registry was closing its monthly books when a lender's representative came to watch the last shipment. The ceramic model stood where the staff had left it, waiting for its insured value to be reviewed. Dispatch had been suspended. Now the transfer line in the open ledger appeared to authorize travel.
 
-A lender’s representative arrived to watch one last shipment before the registry closed its monthly book. The insured value was still being reviewed when the dispatch line changed to approved. The representative held the model in place and asked the registry and dispatch teams to account for their copies.
-- **BodyAr** — يحمل سجل بوابة الماء الحمراء قيداً يجيز نقل نموذج خزفي. يبدو اسم الموقّع صحيحاً، غير أن القيد أضيف بعد تعليق الشحن.
+The name beside the line looked like one the registry knew. That made the change easy to accept at a glance. The representative kept the model in the office and asked for both desks' copies. A signed-looking line could settle a question about the paperwork; it could not tell the representative which step had allowed someone to move the model.
 
-حضر ممثل المعير لمتابعة آخر شحنة قبل إغلاق سجل الشهر. كان مبلغ التأمين قيد المراجعة عندما صار سطر الشحن يحمل حالة «معتمد». أوقف الممثل حركة النموذج وطلب من فريقي السجل والشحن بيان أصل النسخ التي بحوزتهما.
+Amal Sedge kept the registry records. Kian Birch handled the dispatch schedule, and Dima Ash worked with the insurance papers. Each desk dealt with a different part of the same shipment. The registry's cream docket and the blue carrier used by dispatch belong to that chain, but they do not have to record the same event or serve the same purpose.
+
+Start at the open transfer ledger and its authorization docket. Compare what each record was meant to establish before judging the mark beside the name. The representative needs an account of when the suspended transfer began to look valid again.
+- **BodyAr** — كان سجل رِد سلويس يوشك أن يغلق دفاتر الشهر حين حضر ممثل المُعير لمتابعة الشحنة الأخيرة. بقي المجسم الخزفي في مكانه حتى تنتهي مراجعة قيمته المؤمّن عليها، وكان الإرسال معلَّقًا. لكن سطر النقل في الدفتر المفتوح بدا الآن كأنه يسمح بتحريك المجسم.
+
+بدا الاسم المدوّن بجوار القيد مألوفًا، وكان من السهل قبول السطر للوهلة الأولى. أبقى الممثل المجسم في المكتب وطلب نسختي السجل والإرسال. وجود ما يشبه توقيعًا قد يفسّر شكل الورقة، لكنه لا يوضّح متى حصل أي شخص على إذن بنقل القطعة.
+
+تحتفظ أمل سيدج بسجلات المكتب. يتولى كيان بيرش جدول الإرسال، وتعمل ديما آش على أوراق التأمين. يتعامل كل مكتب مع جزء مختلف من الشحنة نفسها. استمارة التفويض الكريمية والحافظة الزرقاء من أوراق المعاملة الواحدة، لكن كلًا منهما قد يسجّل إجراءً مختلفًا.
+
+ابدأ بسجل النقل المفتوح واستمارة التفويض. حدّد وظيفة كل سجل قبل الحكم على العلامة المكتوبة بجوار الاسم. يريد ممثل المُعير معرفة متى بدأ النقل المعلَّق يبدو مصرحًا به من جديد.
 
 ## Locations
 
@@ -352,8 +360,8 @@ A lender’s representative arrived to watch one last shipment before the regist
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.5
-- **Y** — 0.8
+- **X** — 0.28
+- **Y** — 0.77
 - **EvidenceId** — sheet
 - **LabelEn** — Authorization docket
 - **LabelAr** — مذكرة الإذن
@@ -364,8 +372,8 @@ A lender’s representative arrived to watch one last shipment before the regist
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.79
-- **Y** — 0.6
+- **X** — 0.75
+- **Y** — 0.62
 - **EvidenceId** — feature
 - **LabelEn** — Transfer ledger
 - **LabelAr** — دفتر النقل
@@ -376,8 +384,8 @@ A lender’s representative arrived to watch one last shipment before the regist
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.42
-- **Y** — 0.83
+- **X** — 0.37
+- **Y** — 0.64
 - **EvidenceId** — carrier
 - **LabelEn** — Dispatch carrier
 - **LabelAr** — حافظة الشحن
@@ -388,8 +396,8 @@ A lender’s representative arrived to watch one last shipment before the regist
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.81
-- **Y** — 0.84
+- **X** — 0.79
+- **Y** — 0.66
 - **EvidenceId** — context
 - **LabelEn** — Authority reference card
 - **LabelAr** — بطاقة مرجع الصلاحيات

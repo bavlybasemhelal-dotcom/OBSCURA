@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Notebook stand | الغلاف — حامل الدفتر |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | An empty notebook stand beneath a telescope inside a dark indigo observatory | حامل دفتر فارغ تحت التلسكوب داخل قبة المرصد الزرقاء |
+| images/opening.jpg | Story | PublicCase | An empty notebook stand beneath a telescope inside a dark indigo observatory | حامل دفتر فارغ تحت التلسكوب داخل قبة المرصد الزرقاء |
 | images/main.jpg | Panorama | PublicCase | Circular observation chart and a vacant stand in the dome | مخطط رصد دائري وحامل خالٍ في القبة |
 | images/side.jpg | Panorama | PublicCase | Gray sleeve beside a pale green bench receipt | غلاف رمادي إلى جانب إيصال ورشة أخضر فاتح |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Zara Flint | صورة زارا فلين |
@@ -49,14 +49,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Telescope dome
-- **TitleAr** — الوصول إلى قبة التلسكوب
-- **BodyEn** — When contact with a visiting observation team ends at midnight, the original notebook is missing from its stand at Oriole Ridge Observatory. The observation clock and workshop register appear to disagree.
+- **TitleEn** — Two Clocks at Midnight
+- **TitleAr** — ساعتان عند منتصف الليل
+- **BodyEn** — The visiting team sent its last reading just before its overnight appointment ended at Oriole Ridge. After midnight, their duplicate values remained in hand. Beneath the telescope, the slanted stand was empty. The original lined notebook would have carried the timestamps and the working context the next shift needed.
 
-The team reported a final reading just before its overnight appointment ended. A duplicate of the observation values stayed with the visitors, but the original lined notebook held the timestamps and context needed for the next shift. The dome crew and workshop record time from different clocks.
-- **BodyAr** — عندما انتهى اتصال فريق الرصد الزائر عند منتصف الليل، اختفى دفتر الرصد الأصلي من حامله في مرصد حافة الصفارية. يبدو أن ساعة الرصد وسجل الورشة يتعارضان.
+Zara Flint had been working with the dome team. Basil Quill knew the instrument workshop, and Meri Rain was there with the visiting observers. From inside the dome, the workshop lamp was a pocket of warm light down the passage. It was close enough for instruments and paperwork to pass between the rooms, even though their clocks did not use the same convention.
 
-أبلغ الفريق بالقراءة الأخيرة قبيل نهاية موعده الليلي. بقيت نسخة من القيم مع الزوار، لكن الدفتر الأصلي احتوى التوقيتات وسياق الرصد اللازم للمناوبة التالية. يعتمد فريق القبة والورشة ساعتين مختلفتين.
+At first, the dome's observation clock and the workshop register appear to disagree. The round chart belongs to the work under the telescope. The record in the workshop comes from a different routine. Before putting the entries in order, find out what time each desk meant when it wrote an hour and a minute.
+
+Begin with the empty stand and the dome's chart. Follow the notebook's custody toward the workshop only as the records allow. The observations survived the night. The question is how their context went missing from the stand.
+- **BodyAr** — أرسل فريق الرصد الزائر قراءته الأخيرة قبل قليل من نهاية موعده الليلي في مرصد حافة الصفارية. عند منتصف الليل بقيت معه نسخة القيم، لكن حامل الدفتر تحت التلسكوب كان فارغًا. كان الدفتر الأصلي المسطَّر يحمل الأوقات وتفاصيل العمل التي تحتاج إليها الوردية التالية.
+
+عملت زارا فلين مع طاقم القبة، بينما يعرف باسل كويل ورشة الأجهزة، وكانت ميري رين مع فريق الرصد الزائر. من داخل القبة ترى ضوء الورشة الدافئ في آخر الممر. المسافة قصيرة بما يكفي لانتقال جهاز أو ورقة بين المكانين، رغم أن الساعتين فيهما لا تتبعان الصيغة الزمنية نفسها.
+
+في البداية يبدو أن ساعة الرصد وسجل الورشة يتعارضان. المخطط الدائري جزء من العمل تحت التلسكوب، أما قيد الورشة فقد نشأ من إجراءات مختلفة. قبل أن ترتب القيود، تأكد مما كانت تعنيه الساعة والدقيقة لدى من سجّل كل واحد منها.
+
+ابدأ بالحامل الفارغ ومخطط القبة، ثم تتبّع عهدة الدفتر باتجاه الورشة بقدر ما تسمح به السجلات. القراءات بقيت لدى الفريق، والمطلوب أن تعرف كيف غاب سياقها عن الحامل.
 
 ## Locations
 
@@ -352,8 +360,8 @@ The team reported a final reading just before its overnight appointment ended. A
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.43
-- **Y** — 0.76
+- **X** — 0.29
+- **Y** — 0.74
 - **EvidenceId** — sheet
 - **LabelEn** — Dome time chart
 - **LabelAr** — جدول توقيت القبة
@@ -364,8 +372,8 @@ The team reported a final reading just before its overnight appointment ended. A
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.77
-- **Y** — 0.32
+- **X** — 0.85
+- **Y** — 0.37
 - **EvidenceId** — feature
 - **LabelEn** — Notebook stand
 - **LabelAr** — حامل الدفتر
@@ -376,8 +384,8 @@ The team reported a final reading just before its overnight appointment ended. A
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.53
-- **Y** — 0.81
+- **X** — 0.37
+- **Y** — 0.74
 - **EvidenceId** — carrier
 - **LabelEn** — Repair sleeve
 - **LabelAr** — غلاف الصيانة
@@ -388,8 +396,8 @@ The team reported a final reading just before its overnight appointment ended. A
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.83
-- **Y** — 0.79
+- **X** — 0.79
+- **Y** — 0.75
 - **EvidenceId** — context
 - **LabelEn** — Bench receipt
 - **LabelAr** — إيصال الورشة

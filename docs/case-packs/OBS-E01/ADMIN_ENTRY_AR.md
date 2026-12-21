@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Empty wall hook | الغلاف — الخطاف الفارغ |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Empty brass key hook inside the library archive beside a rainlit walnut door | خطاف نحاسي فارغ داخل أرشيف المكتبة بجوار باب خشبي وضوء المطر |
+| images/opening.jpg | Story | PublicCase | Empty brass key hook inside the library archive beside a rainlit walnut door | خطاف نحاسي فارغ داخل أرشيف المكتبة بجوار باب خشبي وضوء المطر |
 | images/main.jpg | Panorama | PublicCase | A clipboard and brass wall hook in the archive | لوح كتابة وخطاف نحاسي في الأرشيف |
 | images/side.jpg | Panorama | PublicCase | Lavender envelope and wooden tray on the bindery bench | ظرف بنفسجي وصينية خشبية على منضدة التجليد |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Mara Fen | صورة مارا فين |
@@ -45,14 +45,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Archive reading room
-- **TitleAr** — الوصول إلى قاعة قراءة الأرشيف
-- **BodyEn** — The inspection at Larkstep Library is due at nine. At eight forty, its only archive key is gone. The loan ledger still shows the cabinet as ready, and a queue is forming in the rain.
+- **TitleEn** — Twenty Minutes to Inspection
+- **TitleAr** — عشرون دقيقة قبل التفتيش
+- **BodyEn** — At eight forty, the first reader stepped into Larkstep Library and began folding a wet umbrella. Behind the lending desk, the archive door was still shut. Water pattered into the umbrella stand. The wall clock had twenty minutes to go before the inspectors arrived, but the only brass archive key was gone.
 
-The morning inventory was clipped to the archive desk before the public rooms opened. By the time the first visitor wiped their feet, the door was still shut and the brass hook beside it was empty. The archive and bindery were both staffed. The inspection chair asked for a custody account before anyone tried the cabinet.
-- **BodyAr** — يبدأ التفتيش في مكتبة لاركستيب عند التاسعة. في الثامنة وأربعين دقيقة اختفى مفتاح الأرشيف الوحيد. لا يزال سجل الإعارة يصف الخزانة بأنها جاهزة، فيما يتشكل طابور تحت المطر.
+Mara Fen, the archive librarian, had clipped the morning inventory to the desk before the public rooms opened. The checkout sheet still described the cabinet as ready. She stood beside the empty hook, keeping visitors in the reading room while the inspection chair asked for an account of the key's custody. The chair wanted a record before anybody tried the cabinet.
 
-عُلّق جرد الصباح على مكتب الأرشيف قبل افتتاح القاعات العامة. وحين بلغ الزائر الأول المدخل، ظل باب الأرشيف موصداً وكان الخطاف النحاسي بجواره فارغاً. كانت قاعة الأرشيف وورشة التجليد مأهولتين. طلبت رئيسة اللجنة بياناً بالعهدة قبل أن يحاول أحد فتح الخزانة.
+A narrow passage connected the reading room to the bindery, where Oren Vale was on duty. From the lending desk it was easy to see who entered the library and difficult to see who passed between the two workrooms. A key could be carried across that space in seconds. A line on a checkout sheet could sit there all morning.
+
+You begin in the archive reading room. Look at the empty hook and the checkout sheet before following the passage to the bindery. Try to work out which details tell you what someone actually handled, and which merely describe what they expected to find.
+- **BodyAr** — عند الثامنة وأربعين دقيقة دخل أول قارئ إلى مكتبة لاركستيب وراح يطوي مظلته المبللة. خلف مكتب الإعارة ظل باب الأرشيف مغلقًا، وقطرات الماء تنزل في حامل المظلات. بقي على موعد التفتيش عشرون دقيقة، واختفى مفتاح الأرشيف النحاسي الوحيد.
+
+كانت مارا فين، أمينة الأرشيف، قد ثبّتت جرد الصباح على المكتب قبل فتح قاعات القراءة. بقيت الخزانة مسجّلة على أنها جاهزة في استمارة الإعارة. وقفت مارا إلى جوار الخطاف الفارغ وطلبت من الزوار الانتظار في القاعة. أما رئيسة لجنة التفتيش فأرادت معرفة عهدة المفتاح من السجلات قبل أن يحاول أحد فتح الخزانة.
+
+يوصل ممر ضيق قاعة القراءة بورشة التجليد، حيث كان أورين فيل في مناوبته. من مكتب الإعارة يسهل رؤية الداخل إلى المكتبة، ويصعب متابعة من يعبر بين الغرفتين. لا يستغرق حمل مفتاح عبر الممر أكثر من لحظات، بينما قد يبقى قيد الإعارة على حاله طوال الصباح.
+
+تبدأ في قاعة قراءة الأرشيف. افحص الخطاف واستمارة الإعارة قبل أن تتبع الممر إلى ورشة التجليد. ابحث عن تفصيلة تثبت ما تعامل معه الموظفون بالفعل، ثم قارنها بما توقعوا أن يجدوه في مكانه.
 
 ## Locations
 
@@ -270,8 +278,8 @@ The morning inventory was clipped to the archive desk before the public rooms op
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.47
-- **Y** — 0.75
+- **X** — 0.43
+- **Y** — 0.77
 - **EvidenceId** — sheet
 - **LabelEn** — Key checkout sheet
 - **LabelAr** — سجل استعارة المفتاح
@@ -282,8 +290,8 @@ The morning inventory was clipped to the archive desk before the public rooms op
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.94
-- **Y** — 0.16
+- **X** — 0.85
+- **Y** — 0.21
 - **EvidenceId** — feature
 - **LabelEn** — Empty wall hook
 - **LabelAr** — الخطاف الفارغ
@@ -294,8 +302,8 @@ The morning inventory was clipped to the archive desk before the public rooms op
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.47
-- **Y** — 0.73
+- **X** — 0.41
+- **Y** — 0.54
 - **EvidenceId** — carrier
 - **LabelEn** — Lavender quarantine envelope
 - **LabelAr** — ظرف العزل البنفسجي
@@ -306,8 +314,8 @@ The morning inventory was clipped to the archive desk before the public rooms op
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.91
-- **Y** — 0.65
+- **X** — 0.76
+- **Y** — 0.45
 - **EvidenceId** — context
 - **LabelEn** — Linen ribbon in tray
 - **LabelAr** — شريط كتاني في الصينية

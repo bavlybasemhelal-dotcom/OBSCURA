@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Donated clock | الغلاف — الساعة المتبرع بها |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Intact ornate brass clock on a clockmaker's walnut bench | ساعة نحاسية مزخرفة مغلقة على منضدة صانع الساعات |
+| images/opening.jpg | Story | PublicCase | Intact ornate brass clock on a clockmaker's walnut bench | ساعة نحاسية مزخرفة مغلقة على منضدة صانع الساعات |
 | images/main.jpg | Panorama | PublicCase | Brass clock and a tan repair record in the workshop | ساعة نحاسية وسجل إصلاح أسمر في الورشة |
 | images/side.jpg | Panorama | PublicCase | Ruby sleeve and a blue custody register on the counter | غلاف ياقوتي وسجل عهدة أزرق على المنضدة |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Helma Pine | صورة هيلما باين |
@@ -56,14 +56,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Clockmaker’s workshop
-- **TitleAr** — الوصول إلى ورشة صانع الساعات
-- **BodyEn** — At the Tideglass Museum unveiling, a donated clock’s caption names it as the first uninterrupted factory clock. A workshop log describes replacement gearing. Both records use the same case number.
+- **TitleEn** — The Clock Before the Unveiling
+- **TitleAr** — الساعة قبل كشف الستار
+- **BodyEn** — Visitors had been invited to Tideglass Museum at noon to see the donated clock run. From the gallery, the brass case looked as ready as the exhibition label beneath it. The caption called it the first uninterrupted factory clock. In the workshop, a repair record using the same case number described replacement gearing.
 
-Visitors have been invited to see the donor’s clock run at noon. The acquisitions chair pauses the unveiling after a former employee spots two movement numbers in the paperwork. The workshop, display staff and bench examiner each handled a different part of the transfer.
-- **BodyAr** — عند افتتاح العرض في متحف زجاج المدّ وصفت بطاقة ساعة متبرع بها بأنها أول ساعة للمصنع بقيت بلا تغيير. يذكر سجل الورشة استبدال التروس، ويحمل السجلان رقم الهيكل نفسه.
+The unveiling paused when a former employee spotted two movement numbers in the paperwork. Eiko Light, the acquisitions chair, needed something the catalogue could stand behind before the visitors gathered. Helma Pine knew the workshop history. Darin Holt had worked with the donor's side of the transfer, and mechanical examiner Tomas Sable dealt with what could be read at the bench.
 
-دُعي الزوار لمشاهدة ساعة المتبرع تعمل عند الظهر. أوقفت رئيسة الاقتناء الكشف بعدما لاحظ موظف سابق رقمين للآلية في الأوراق. تولت الورشة وفريق العرض وفاحص المنضدة أجزاء مختلفة من عملية التسليم.
+Between the clockmaker's shop and the display counter, the cabinet, the mechanism, and the label passed through different hands. A label may describe how the museum knows an object, while a workshop entry may describe work done to one part of it. Treat the matching case number as a reason to bring the records together. Find out what each was expected to identify.
+
+Start at the repair sheet beside the brass clock. Let the photographs and written records lead you toward the display counter and, when the case opens it, the examination bench. The museum needs an account of how the claim reached the caption before it can put the clock in front of the public.
+- **BodyAr** — دُعي الزوار إلى متحف تايدغلاس عند الظهر ليروا الساعة المتبرع بها وهي تعمل. من قاعة العرض بدا هيكلها النحاسي جاهزًا، وكذلك بطاقتها. تصفها البطاقة بأنها أول ساعة مصنع ظلت تعمل دون انقطاع. وفي الورشة يصف قيد الإصلاح الذي يحمل رقم القطعة نفسه تروسًا جرى استبدالها.
+
+توقف كشف الستار عندما لاحظ موظف سابق رقمين للآلية في الأوراق. أرادت إيكو لايت، رئيسة لجنة الاقتناء، أن تكون هناك رواية يستطيع المتحف إثباتها في فهرسه قبل تجمع الزوار. تعرف هيلما باين تاريخ الورشة، وتعامل دارين هولت مع جهة المتبرع، أما توماس سيبل فيفحص ما يمكن قراءته على منضدة القياس.
+
+بين محل الساعات ومنضدة العرض مرّ هيكل الساعة والآلية والبطاقة على أيدٍ مختلفة. قد تصف البطاقة طريقة تعريف المتحف للقطعة، بينما يصف قيد الورشة ما جرى لجزء واحد منها. اجمع السجلين لأن رقم القطعة متطابق، ثم اسأل عما كان يُفترض أن يعرّفه كل سجل.
+
+ابدأ بورقة الإصلاح بجوار الساعة النحاسية. اتبع الصور والقيود إلى منضدة العرض، ثم إلى منضدة الفحص عندما تتيحها لك القضية. يحتاج المتحف إلى معرفة كيف وصلت الدعوى إلى بطاقة العرض قبل أن يفتح القاعة للجمهور.
 
 ## Locations
 
@@ -483,8 +491,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.49
-- **Y** — 0.8
+- **X** — 0.34
+- **Y** — 0.72
 - **EvidenceId** — sheet
 - **LabelEn** — Repair ledger
 - **LabelAr** — دفتر الإصلاح
@@ -495,8 +503,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.81
-- **Y** — 0.42
+- **X** — 0.82
+- **Y** — 0.36
 - **EvidenceId** — feature
 - **LabelEn** — Donated clock
 - **LabelAr** — الساعة المتبرع بها
@@ -507,8 +515,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.37
-- **Y** — 0.83
+- **X** — 0.26
+- **Y** — 0.71
 - **EvidenceId** — carrier
 - **LabelEn** — Caption receipt sleeve
 - **LabelAr** — غلاف إيصال بطاقة العرض
@@ -519,8 +527,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.78
-- **Y** — 0.78
+- **X** — 0.76
+- **Y** — 0.63
 - **EvidenceId** — context
 - **LabelEn** — Museum custody register
 - **LabelAr** — سجل عهدة المتحف
@@ -531,8 +539,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-calibration-slip
 - **LocationId** — annex
-- **X** — 0.39
-- **Y** — 0.68
+- **X** — 0.38
+- **Y** — 0.59
 - **EvidenceId** — calibration-slip
 - **LabelEn** — Calibration chart
 - **LabelAr** — جدول المعايرة
@@ -543,8 +551,8 @@ Visitors have been invited to see the donor’s clock run at noon. The acquisiti
 
 - **Key** — find-reference-receipt
 - **LocationId** — annex
-- **X** — 0.87
-- **Y** — 0.54
+- **X** — 0.84
+- **Y** — 0.56
 - **EvidenceId** — reference-receipt
 - **LabelEn** — Cabinet receipt
 - **LabelAr** — إيصال الخزانة

@@ -1,75 +1,26 @@
-OBSCURA | OBS-E04 | الختم المكسور
+Generate one 8-second cinematic mystery introduction in 16:9 landscape for the original fictional game OBSCURA, case OBS-E04, "The Broken Seal". Generate the complete video from this text.
+
+Setting and incident
+In the Blue Bay exhibition office just after a staff change, a matte navy transport crate with metal corner guards sits closed on an inspection table. A torn ochre paper seal crosses its lid seam. A cream inspection sheet and a pale green inventory card lie beside it.
+
+Camera and action
+0–2 seconds — Start with a measured side glide across the table. Pass the two sheets with their markings blurred, and bring the crate into view in soft morning light.
+2–5 seconds — Follow the crate's metal lip toward the ochre strip. Rack focus from one latch to the actual split in the paper where it crosses the seam.
+5–8 seconds — Hold in a close angled view as light picks out torn paper fibers and the narrow seam. The tear is already there from the start. The lid and both latches remain closed, and the contents stay out of view.
+
+Visual treatment
+Photorealistic cinematic photography with sharp physical detail, natural optical depth, stable geometry and gentle camera motion. Use frosted blue daylight, a restrained brass desk-lamp reflection and a combination of crisp matte metal and tactile paper. Keep the important props safely within the center of the wide frame. Use a clean cut only where indicated and let the last frame settle for a beat.
+
+On-screen text
+From 0 to 5 seconds, show the scenes without text. From 5 seconds through the end, keep the final shot visible and add the four lines below as one fixed bilingual screen overlay. Reserve a dark, unobstructed area across the lower third of the final composition, keeping the main object clear above it. Place the English block on the left, left-aligned, and the Arabic block on the right, right-aligned with connected Arabic letters and correct right-to-left reading order. Use warm gold for each title and warm ivory for each smaller teaser. Use simple, high-contrast typography and keep both blocks at least 8% in from the frame edges. Copy the wording and punctuation exactly, and display the two languages together. Keep the overlay still for the full three seconds. The language labels are directions and do not appear on screen.
+
+Arabic block
+الختم المكسور
+الختم مكسور. والسجل يقول العكس.
+
+English block
 The Broken Seal
-حالة القضية في المشروع — حزمة العرض المباشر للدكتورة
+The seal is broken. The record says otherwise.
 
-المطلوب من الإنتاج
-مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
-
-الهوية والاستمرارية
-مكتب معرض بلو باي ومتعلّقاته. صندوق أزرق مطفي وختم ورقي أصفر مائل للمغرة، جرد أخضر خافت، حديد رمادي وخشب طاولة عملي. صباح ضوؤه ناعم ومحايد.
-الشَق في الختم يبان لأن الورق مكسور عند التقاء الغطا، والصندوق نفسه يفضل مقفول وفي مكانه.
-ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
-
-الصور المرجعية التي تتجمع من نسخة المشروع
-- ../docs/case-packs/OBS-E04/images/opening.jpg
-- ../docs/case-packs/OBS-E04/images/main.jpg
-- ../docs/case-packs/OBS-E04/images/feature.jpg
-- ../docs/case-packs/OBS-E04/images/sheet.jpg
-- ../docs/case-packs/OBS-E04/images/context.jpg
-- ../docs/case-packs/OBS-E04/images/cover.jpg
-دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
-
-ضبط الموديل لجميع اللقطات
-أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
-Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
-Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
-بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
-
-────────────────────────────────────────────────────────────
-لقطة 01 | 00:00–00:03 | قبل نقل الصندوق
-مرجع التكوين لهذه اللقطة — opening.jpg
-التوجيه البصري — واسعة 28mm من مدخل المكتب، زاوية جانبية للمعرض، يمين الكادر مصباح فحص وصندوق أزرق واضح بعيدًا. في الخلفية ورق وفواصل قديمة مفيهاش أسماء.
-Image prompt — A small exhibition office and inspection alcove at morning, worn blue transit crate on a stationary worktable, soft frosted window light, modest brass inspection lamp, clean institutional setting.
-Image-to-video prompt — Push slowly in from the doorway toward the table. Keep the crate stationary and its lid closed.
-
-────────────────────────────────────────────────────────────
-لقطة 02 | 00:03–00:06 | الصندوق من جنب
-مرجع التكوين لهذه اللقطة — main.jpg
-التوجيه البصري — متوسطة 50mm على الجسم الأزرق والختم الأصفر وهو عابر خط الغطا. افتح كشف الختم بالضوء الجانبي فقط، من غير إيد أو فعل فتح.
-Image prompt — Side view of the same closed matte blue exhibition crate, a single torn ochre-yellow paper seal bridging the lid seam, white inspection sheet beside it, shallow but readable depth at the seam.
-Image-to-video prompt — Slide toward the seam until the split paper fibers catch the light. No hands or crate motion.
-
-────────────────────────────────────────────────────────────
-لقطة 03 | 00:06–00:09 | الألياف عند الشق
-مرجع التكوين لهذه اللقطة — feature.jpg
-التوجيه البصري — ماكرو 90mm. الكبسة على ملمس ورق الختم والخط الداكن عند الغطا، الشق واضح وما يكبرش مع الحركة. خامة الورق مقاربة للمرجع.
-Image prompt — Extreme close-up of split ochre paper fibers over the lid seam of a closed matte blue crate, worn edges, controlled soft raking light, evidence-style visual clarity with no lettering.
-Image-to-video prompt — Minute lateral macro drift only. Hold the split shape fixed and preserve paper texture frame to frame.
-
-────────────────────────────────────────────────────────────
-لقطة 04 | 00:09–00:12 | الجرد مقابل ما نراه
-مرجع التكوين لهذه اللقطة — sheet.jpg, context.jpg
-التوجيه البصري — لقطة علوية 50mm فوق الورقة البيضاء والجرد الأخضر في مكانهم على الطاولة نفسها. العلامات مطموسة حتى يبقى المعنى من اختلاف وضع الورق والختم، من غير أرقام أو توقيعات مؤكدة قدام اللاعب.
-Image prompt — Overhead view of a white inspection sheet and a muted green inventory card on the worktable next to the partly visible blue crate, natural paper grain, soft unreadable marks, consistent daylight.
-Image-to-video prompt — Float slightly from the white sheet toward the green card and stop before any writing comes into focus.
-
-────────────────────────────────────────────────────────────
-لقطة 05 | 00:12–00:16 | شق ثابت
-مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
-التوجيه البصري — ختام بزواية صغيرة على نفس الغطا والختم، الجزء اليمين يبرز الشق، الجزء التاني كحلي هادي للنص. الغطا لا يتحرك.
-Image prompt — Quiet angled close-up of the cracked ochre seal on the closed blue crate, restrained navy shadow for title space, same lid seam and tear shape as before, no other objects in focus.
-Image-to-video prompt — Stop on the broken paper and hold the frame. No opening or reveal inside the crate.
-
-────────────────────────────────────────────────────────────
-النص التشويقي الاختياري على الصورة
-AR  الختم المكسور
-AR  الختم مكسور. والسجل يقول العكس.
-EN  The Broken Seal
-EN  The seal is broken. The record says otherwise.
-من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
-
-المونتاج والتسليم
-الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
-سلّم OBS-E04-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
-لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-E04-intro-ar.mp4 وOBS-E04-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
-مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.
+Output
+Deliver a single silent video. The four specified lines are screen graphics only. No dialogue, narration, music, sound effects, extra text, subtitles, logos or watermarks. Fictional and nonviolent, with no weapons or gore. No flicker, object morphing, exaggerated zoom, or extra marks that could be mistaken for clues. End with the mystery still open.

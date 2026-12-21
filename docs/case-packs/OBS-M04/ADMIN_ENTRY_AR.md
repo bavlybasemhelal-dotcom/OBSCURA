@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Display vessel | الغلاف — إناء العرض |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | A porcelain vessel under a warm spotlight in a dark plum auction room | إناء خزفي تحت ضوء دافئ في قاعة مزاد داكنة بلون برقوقي |
+| images/opening.jpg | Story | PublicCase | A porcelain vessel under a warm spotlight in a dark plum auction room | إناء خزفي تحت ضوء دافئ في قاعة مزاد داكنة بلون برقوقي |
 | images/main.jpg | Panorama | PublicCase | A cream card at the edge of the auction floor, vessel in a spotlight | بطاقة كريمية على طرف الصالة وإناء تحت بقعة ضوئية |
 | images/side.jpg | Panorama | PublicCase | A red packet and green slip in the records office | حافظة حمراء وقسيمة خضراء في مكتب السجلات |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Miro Alder | صورة ميرو ألدر |
@@ -49,14 +49,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Auction saloon
-- **TitleAr** — الوصول إلى صالة المزاد
-- **BodyEn** — The candlelit Crescent Bay auction is about to close its written bids. A lender calls to ask why a vessel on temporary loan appears in the sale catalogue.
+- **TitleEn** — Before the Envelopes Open
+- **TitleAr** — قبل فتح المظاريف
+- **BodyEn** — The last written bids at Crescent Bay were already in the desk box. Under a narrow light, the porcelain vessel on display looked like any of the auction lots. Soon the committee would open the envelopes. Then the lender called to ask why a vessel on temporary loan appeared in the sale catalogue.
 
-Bidders have already placed their sealed envelopes in the desk box. The auction office cannot tell the lender why the catalogue calls the vessel a sale lot. The committee asks the auctioneer and the consignment desk to produce their own records before any bid is opened.
-- **BodyAr** — يوشك مزاد خليج الهلال على إغلاق باب العروض المكتوبة على ضوء الشموع. يتصل معير ليستفسر عن إدراج إناء معار مؤقتاً في كتالوج البيع.
+Miro Alder had been running the auction floor, and Etta Bram handled consignment records. Marek Cove spoke for the lender. The committee called for the records from the auction and consignment desks before anyone opened the bids. The vessel remained visible across the room while the office tried to explain its listing.
 
-وضع المزايدون ظروفهم المختومة في صندوق المكتب. لم يستطع مكتب المزاد تفسير سبب وصف الإناء بقطعة للبيع للمعير. طلبت اللجنة من المنادي ومكتب الإيداع إبراز سجلاتهما قبل فتح أي عرض.
+The card at the edge of the floor has a place beside the display. The consignment slip has a different route through the office. Bring the documents together so you can follow how the vessel was assigned a label, how it came to be listed, and what evidence supports each step.
+
+Begin at the display and its cream provenance card. Follow the paperwork into the records office and compare what each desk was responsible for. The audience is waiting to hear which envelopes can be opened and the lender is waiting to hear who had authority to offer the vessel.
+- **BodyAr** — دخلت آخر عروض الأسعار المكتوبة في صندوق مكتب مزاد خليج الهلال. وتحت دائرة ضوء ضيقة بدا الإناء الخزفي المعروض كأي قطعة أخرى في المزاد. كانت اللجنة على وشك فتح المظاريف حين اتصل المُعير ليسأل لماذا ظهر إناء الإعارة المؤقتة في كتالوج البيع.
+
+كان ميرو ألدر يدير القاعة وتتولى إيتا برام سجلات الإيداع، ويتحدث ماريك كوف باسم المُعير. طلبت اللجنة أوراق مكتب المزاد ومكتب الإيداع قبل فتح أي عرض. بقي الإناء ظاهرًا في الطرف المقابل من القاعة بينما حاول المكتب تفسير إدراجه.
+
+لبطاقة العرض مكان إلى جوار الإناء داخل القاعة، ولقيد الإيداع مسار آخر بين موظفي المكتب. اجمع الورقتين وتتبّع كيف حصل الإناء على وصفه، وكيف ظهر في قائمة البيع، وما الذي يسند كل خطوة.
+
+ابدأ عند الإناء وبطاقة المصدر الكريمية. اتبع المعاملة إلى مكتب السجلات وقارن مسؤوليات كل مكتب. الجمهور ينتظر معرفة أي المظاريف يمكن فتحه، والمُعير ينتظر معرفة من كان يملك سلطة عرض الإناء أصلًا.
 
 ## Locations
 
@@ -352,8 +360,8 @@ Bidders have already placed their sealed envelopes in the desk box. The auction 
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.51
-- **Y** — 0.88
+- **X** — 0.25
+- **Y** — 0.75
 - **EvidenceId** — sheet
 - **LabelEn** — Provenance card
 - **LabelAr** — بطاقة المصدر
@@ -364,8 +372,8 @@ Bidders have already placed their sealed envelopes in the desk box. The auction 
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.82
-- **Y** — 0.31
+- **X** — 0.89
+- **Y** — 0.27
 - **EvidenceId** — feature
 - **LabelEn** — Display vessel
 - **LabelAr** — إناء العرض
@@ -376,8 +384,8 @@ Bidders have already placed their sealed envelopes in the desk box. The auction 
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.39
-- **Y** — 0.8
+- **X** — 0.24
+- **Y** — 0.69
 - **EvidenceId** — carrier
 - **LabelEn** — Catalogue change packet
 - **LabelAr** — حافظة تعديل الكتالوج
@@ -388,8 +396,8 @@ Bidders have already placed their sealed envelopes in the desk box. The auction 
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.79
-- **Y** — 0.86
+- **X** — 0.73
+- **Y** — 0.71
 - **EvidenceId** — context
 - **LabelEn** — Consignment slip
 - **LabelAr** — قسيمة الإيداع

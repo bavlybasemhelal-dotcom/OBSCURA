@@ -1,8 +1,16 @@
 # Case artwork
 
-The 234 JPEGs are saved under the individual case folders in `docs/case-packs/OBS-*/images/`. Each `assets-manifest.json` records the role, dimensions, localized alt text, source, checksum and visual pins. Source contact sheets came from the built-in ImageGen tool. The repository contains the cropped game assets. Authored supplementary records and clearance notices were typeset locally from the case text.
+The JPEGs are saved under the individual case folders in `docs/case-packs/OBS-*/images/`. Each `assets-manifest.json` records the role, dimensions, localized alt text, source, checksum and visual pins. The manifest entries starting with `OBSCURA case redesign /` identify the new work. The application uses the existing media roles and access rules for the replacement files.
 
-## Main contact sheets
+## Redesign prompts and exports
+
+- Case artwork. The built-in ImageGen prompt calls for a single original cinematic photograph of the inciting location, with the focal prop in the central area, warm practical lighting and navy shadows. The per-case setting and prop are listed below. The library cover and story opening are separate crops of that shot. Covers are 1200 × 900. Story openings are 1536 × 864 or 1440 × 810, according to the source.
+- Investigation rooms. The built-in ImageGen prompt asks for a single sharp interior with the corresponding record and object on separated visible surfaces, natural lighting and no readable lettering or on-image labels. The file uses the full composition. Each accepted prop sets its own normalized pin in the manifest, case data, author guide and playtest.
+- Character and evidence photography. The built-in ImageGen prompts specify the individual character's age range, role, outfit and a neutral expression, or the physical clue and relevant side. Photos use a centered subject and a discreet background. The prompts avoid extra clues and lettering.
+- Document images. Typeset facsimiles use case colors, existing labels and the authored text where the original illustrated record carried it. Neutral public records and front-facing media use marks instead of exposing protected inscriptions. The evidence tool retains the full original bilingual transcription.
+- Closure art. Use a single warm, quiet shot of the resolved case and a typeset author record where present. These files remain in the case packs with Solution access.
+
+## Source subject guide
 
 The prompt requested a full-bleed 4 × 3 grid of individual cinematic photographic assets with uniform tile boundaries and no gutters or watermarks. Tile order was cover, exterior opening, first scene, second scene, first portrait, second portrait, first evidence close-up, carrier front, carrier reverse, incident close-up, independent contextual record and private ending. Each scene prompt placed a record and a second prop on visible surfaces. Actual visual positions came from inspection of the cropped outputs.
 

@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Empty gilded frame | الغلاف — الإطار المذهب الفارغ |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Empty gilt frame on the pale green gallery wall with a yellow exhibition card below | إطار مذهّب فارغ على جدار القاعة الأخضر الفاتح وتحته بطاقة عرض صفراء |
+| images/opening.jpg | Story | PublicCase | Empty gilt frame on the pale green gallery wall with a yellow exhibition card below | إطار مذهّب فارغ على جدار القاعة الأخضر الفاتح وتحته بطاقة عرض صفراء |
 | images/main.jpg | Panorama | PublicCase | Yellow card beside the empty gilt frame | بطاقة صفراء قرب إطار مذهب فارغ |
 | images/side.jpg | Panorama | PublicCase | Padded red carrier with a card on a side table | حافظة حمراء مبطنة وبطاقة على طاولة جانبية |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Leda Moss | صورة ليدا موس |
@@ -45,14 +45,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Celadon gallery
-- **TitleAr** — الوصول إلى قاعة المعرض الخضراء
-- **BodyEn** — At opening time at Juniper Steps Gallery, the frame reserved for The Fig Reader is empty. The exhibition card remains on its stand. The gallery owes the lender an explanation before the doors open.
+- **TitleEn** — The First Thing the Visitors Would See
+- **TitleAr** — أول ما سيراه الزوار
+- **BodyEn** — Opening light reached the floor of Juniper Steps Gallery before any visitor did. Through the entrance you could see the gilt frame reserved for The Fig Reader. The frame hung straight. Its exhibition card still stood beneath it. Within the gold border there was only a patch of wall.
 
-The crew placed the exhibition cards before taking down the ropes. A visitor can still see the empty frame straight through the entrance. The registrar has the paperwork and the installer has not yet signed out. The lender wants a record of what moved before calling off the viewing.
-- **BodyAr** — عند افتتاح معرض درجات العرعر كان الإطار المخصص للوحة قارئ التين فارغاً. بقيت بطاقة العرض في موضعها، وعلى المعرض أن يفسر الأمر للمعير قبل فتح الأبواب.
+The crew had set the exhibition cards out before taking down the ropes. Leda Moss, the registrar, still had the condition paperwork. Ivo Reed, the installer, had yet to sign out. The lender asked the gallery to trace the panel before deciding whether to call off the viewing. The first guests were due to walk straight toward that wall.
 
-وضع الفريق بطاقات المعرض قبل إزالة الحبال. يمكن للزائر الآن أن يرى الإطار الفارغ من المدخل. استبقت المسجلة الأوراق ولم يوقع فني التركيب على خروجه بعد. يطلب المعير بياناً بما نُقل قبل أن يلغي المشاهدة.
+The display area opens into a much narrower staff space. From the gallery, a marker on a stand can make an empty spot look ready for display. In the staff area, the padded carrier and the records beside it may tell you what was prepared to move. Keep track of where you saw each item and what work the surrounding room was used for.
+
+Start at the frame and the yellow condition card. Then trace the route into the side area. The question the lender wants answered is practical: what instruction moved the panel, and where did it go?
+- **BodyAr** — وصل ضوء الصباح إلى أرض قاعة جونيبر ستيبس قبل وصول أي زائر. من المدخل تستطيع رؤية الإطار المذهّب المخصص للوحة «قارئ التين». الإطار معلّق في مستوى مستقيم وبطاقة العرض في مكانها تحته. داخل حدوده الذهبية لم يبقَ سوى بقعة من الجدار.
+
+كان فريق القاعة قد وضع بطاقات العرض قبل رفع حبال الدخول. ليدا موس، مسؤولة السجلات، ما زالت تحتفظ بأوراق فحص الحالة، وإيفو ريد، مسؤول التركيب، لم يسجّل انصرافه بعد. طلب المُعير تتبّع اللوحة قبل اتخاذ قرار بإلغاء العرض. بعد قليل سيتجه الزوار الأوائل مباشرة إلى ذلك الحائط.
+
+تتصل قاعة العرض بمساحة أضيق يعمل فيها الطاقم. قد توحي بطاقة على حامل بأن مكان العرض جاهز حتى لو بدا فارغًا. في الغرفة الجانبية، يمكن أن تساعدك الحافظة المبطنة والأوراق القريبة منها على فهم ما جرى تجهيزه للنقل. تذكّر أين رأيت كل غرض، وما الذي كان يُستخدم له المكان المحيط به.
+
+ابدأ بالإطار وبطاقة الحالة الصفراء، ثم تتبّع الطريق إلى الغرفة الجانبية. المُعير يريد إجابة محددة: ما التعليمات التي حرّكت اللوحة، وإلى أين ذهبت؟
 
 ## Locations
 
@@ -270,8 +278,8 @@ The crew placed the exhibition cards before taking down the ropes. A visitor can
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.56
-- **Y** — 0.89
+- **X** — 0.49
+- **Y** — 0.7
 - **EvidenceId** — sheet
 - **LabelEn** — Condition card
 - **LabelAr** — بطاقة حالة اللوحة
@@ -282,8 +290,8 @@ The crew placed the exhibition cards before taking down the ropes. A visitor can
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.87
-- **Y** — 0.3
+- **X** — 0.69
+- **Y** — 0.35
 - **EvidenceId** — feature
 - **LabelEn** — Empty gilded frame
 - **LabelAr** — الإطار المذهب الفارغ
@@ -294,8 +302,8 @@ The crew placed the exhibition cards before taking down the ropes. A visitor can
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.38
-- **Y** — 0.64
+- **X** — 0.35
+- **Y** — 0.59
 - **EvidenceId** — carrier
 - **LabelEn** — Padded transit carrier
 - **LabelAr** — الحافظة المبطنة
@@ -306,8 +314,8 @@ The crew placed the exhibition cards before taking down the ropes. A visitor can
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.82
-- **Y** — 0.84
+- **X** — 0.83
+- **Y** — 0.74
 - **EvidenceId** — context
 - **LabelEn** — Trolley hire card
 - **LabelAr** — بطاقة استعارة العربة

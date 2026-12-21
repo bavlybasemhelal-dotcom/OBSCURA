@@ -8,12 +8,12 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Repair ledger / دفتر الإصلاح | 0.49 | 0.80 |
-| main | images/main.jpg | Donated clock / الساعة المتبرع بها | 0.81 | 0.42 |
-| side | images/side.jpg | Caption receipt sleeve / غلاف إيصال بطاقة العرض | 0.37 | 0.83 |
-| side | images/side.jpg | Museum custody register / سجل عهدة المتحف | 0.78 | 0.78 |
-| annex | images/annex.jpg | Calibration chart / جدول المعايرة | 0.39 | 0.68 |
-| annex | images/annex.jpg | Cabinet receipt / إيصال الخزانة | 0.87 | 0.54 |
+| main | images/main.jpg | Repair ledger / دفتر الإصلاح | 0.34 | 0.72 |
+| main | images/main.jpg | Donated clock / الساعة المتبرع بها | 0.82 | 0.36 |
+| side | images/side.jpg | Caption receipt sleeve / غلاف إيصال بطاقة العرض | 0.26 | 0.71 |
+| side | images/side.jpg | Museum custody register / سجل عهدة المتحف | 0.76 | 0.63 |
+| annex | images/annex.jpg | Calibration chart / جدول المعايرة | 0.38 | 0.59 |
+| annex | images/annex.jpg | Cabinet receipt / إيصال الخزانة | 0.84 | 0.56 |
 
 - Open `/Cases/obs-h01/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.5, 0.51). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-h01/Scenes/side` after inspecting Recorded entry.

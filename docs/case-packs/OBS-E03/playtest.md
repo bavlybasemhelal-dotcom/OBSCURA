@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Deposit receipt / إيصال الإيداع | 0.55 | 0.83 |
-| main | images/main.jpg | Empty lectern / المنصة الفارغة | 0.85 | 0.35 |
-| side | images/side.jpg | Dispatch sleeve / غلاف الإرسال | 0.39 | 0.83 |
-| side | images/side.jpg | Programme tally / ورقة ترتيب الفقرات | 0.74 | 0.82 |
+| main | images/main.jpg | Deposit receipt / إيصال الإيداع | 0.23 | 0.73 |
+| main | images/main.jpg | Empty lectern / المنصة الفارغة | 0.85 | 0.29 |
+| side | images/side.jpg | Dispatch sleeve / غلاف الإرسال | 0.37 | 0.66 |
+| side | images/side.jpg | Programme tally / ورقة ترتيب الفقرات | 0.82 | 0.69 |
 
 - Open `/Cases/obs-e03/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.51, 0.48). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-e03/Scenes/side` after collecting Deposit receipt / إيصال الإيداع.

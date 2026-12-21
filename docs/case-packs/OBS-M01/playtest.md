@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Authorization docket / مذكرة الإذن | 0.50 | 0.80 |
-| main | images/main.jpg | Transfer ledger / دفتر النقل | 0.79 | 0.60 |
-| side | images/side.jpg | Dispatch carrier / حافظة الشحن | 0.42 | 0.83 |
-| side | images/side.jpg | Authority reference card / بطاقة مرجع الصلاحيات | 0.81 | 0.84 |
+| main | images/main.jpg | Authorization docket / مذكرة الإذن | 0.28 | 0.77 |
+| main | images/main.jpg | Transfer ledger / دفتر النقل | 0.75 | 0.62 |
+| side | images/side.jpg | Dispatch carrier / حافظة الشحن | 0.37 | 0.64 |
+| side | images/side.jpg | Authority reference card / بطاقة مرجع الصلاحيات | 0.79 | 0.66 |
 
 - Open `/Cases/obs-m01/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.52, 0.56). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-m01/Scenes/side` after inspecting Recorded entry.

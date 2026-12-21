@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Stitching record / سجل الغرز | 0.48 | 0.76 |
-| main | images/main.jpg | Open atlas / الأطلس المفتوح | 0.81 | 0.39 |
-| side | images/side.jpg | Mounting sleeve / غلاف التركيب | 0.32 | 0.80 |
-| side | images/side.jpg | Page register / سجل الصفحات | 0.78 | 0.75 |
+| main | images/main.jpg | Stitching record / سجل الغرز | 0.35 | 0.81 |
+| main | images/main.jpg | Open atlas / الأطلس المفتوح | 0.74 | 0.3 |
+| side | images/side.jpg | Mounting sleeve / غلاف التركيب | 0.22 | 0.65 |
+| side | images/side.jpg | Page register / سجل الصفحات | 0.74 | 0.65 |
 
 - Open `/Cases/obs-m05/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.22, 0.58). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-m05/Scenes/side` after inspecting Recorded entry.

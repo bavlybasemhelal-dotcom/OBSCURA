@@ -238,6 +238,26 @@
 
 @media (max-width: 42rem) {
   .case-story__visual { min-block-size: clamp(16.5rem, 78vw, 23rem); }
+  .case-story__visual:has(> img:not([hidden])) {
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .case-story__visual > img:not([hidden]) {
+    position: relative;
+    z-index: auto;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
+
+  .case-story__visual:has(> img:not([hidden]))::after { content: none; }
+
+  .case-story__visual:has(> img:not([hidden])) .case-story__title {
+    padding: 1.15rem;
+    background: linear-gradient(155deg, var(--ob-surface-raised), var(--ob-background));
+  }
+
   .case-story__title h1 { font-size: clamp(2rem, 8.5vw, 3.3rem); }
   .case-story__caption { padding-block: .65rem; }
   .case-story__actions > a { flex: 1 1 9rem; }

@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Open atlas | الغلاف — الأطلس المفتوح |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | An old open atlas with a pale foldout resting on a conservation cradle | أطلس قديم مفتوح بصفحة مطوية فاتحة على حامل الحفظ |
+| images/opening.jpg | Story | PublicCase | An old open atlas with a pale foldout resting on a conservation cradle | أطلس قديم مفتوح بصفحة مطوية فاتحة على حامل الحفظ |
 | images/main.jpg | Panorama | PublicCase | Blue stitching record near an open atlas | سجل غرز أزرق قرب أطلس مفتوح |
 | images/side.jpg | Panorama | PublicCase | Tan sleeve and cream page register on the lab table | غلاف أسمر وسجل صفحات كريمي على طاولة المختبر |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Pia Harth | صورة بيا هارث |
@@ -49,14 +49,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Cartography studio
-- **TitleAr** — الوصول إلى مرسم الخرائط
-- **BodyEn** — A foldout disappears from the Drift Basin atlas a day before the library exhibition. Its substitute follows the coastline but omits a small tributary on the authenticated proof.
+- **TitleEn** — The Day Before the Exhibition
+- **TitleAr** — اليوم السابق للمعرض
+- **BodyEn** — The library had printed the display labels for the Drift Basin atlas a day ahead of the exhibition. The volume lay open on its mount. At first the folded map looked ready for the case. An early visitor noticed that a small tributary shown on the authenticated proof did not appear on the sheet in the binding.
 
-The exhibition labels are printed and the atlas is open on its mount. An early visitor notices that the tributary shown in the reference proof is absent from the bound sheet. The paper team and the map studio both kept notes on what passed through their hands.
-- **BodyAr** — اختفت طيّة من أطلس حوض دريفت قبل معرض المكتبة بيوم. تحاكي النسخة البديلة الساحل لكنها تحذف رافداً صغيراً موجوداً في النسخة الموثقة.
+The coast still looked familiar. Something close enough to the original had been fitted in the place reserved for the foldout. Pia Harth worked from the map studio, Yun Calder knew the paper conservation bench, and Rafi Dusk kept the print library's records. Each can help place a piece of paper at the right desk.
 
-طُبعت بطاقات العرض وفُتح الأطلس على حامله. لاحظ زائر مبكر غياب الرافد الموجود في النسخة المرجعية عن الورقة المجلدة. احتفظ فريق الورق ومرسم الخرائط بتدوينات عما مر بعهدتهما.
+From the display you can see the page and its mount. A paper worker might look first at the binding. A cartographer might start with the route of the ink. The paper team and the studio both kept records, so use those traces to connect the physical sheet with the work that was supposed to be carried out on it.
+
+Begin with the atlas and its stitching record. Follow the mounting material and register when you can. The library needs to know why a substitute was fitted before it can present the volume with confidence.
+- **BodyAr** — كانت المكتبة قد طبعت بطاقات عرض أطلس حوض دريفت قبل المعرض بيوم. استقر الأطلس مفتوحًا على حامله، وبدت الخريطة المطوية جاهزة للعرض. لاحظ زائر مبكر أن رافدًا صغيرًا يظهر في النسخة المرجعية المعتمدة غائب عن الورقة المثبّتة في التجليد.
+
+بقي شكل الساحل مألوفًا. في موضع الخريطة الأصلية ثُبّتت ورقة تشبهها إلى حد بعيد. تعمل بيا هارث في استوديو الخرائط، ويعرف يون كالدر طاولة حفظ الورق، ويحتفظ رافي دَسك بسجلات مكتبة المطبوعات. قد يساعدك كل منهم على وضع ورقة بعينها في المكان الذي مرّت به.
+
+من ناحية العرض ترى الصفحة وحاملها. قد يلتفت مختص حفظ الورق أولًا إلى التجليد، وقد يبدأ رسّام الخرائط من مسار الخطوط على الصفحة. احتفظ فريق الورق واستوديو الخرائط بسجلاتهما، فاستعن بها لربط الورقة الموجودة بالعمل الذي كان مطلوبًا عليها.
+
+ابدأ بالأطلس وقيد التجليد. تتبّع مواد التثبيت وسجل الصفحات عندما تتمكن من ذلك. تحتاج المكتبة إلى معرفة سبب تركيب النسخة البديلة قبل أن تقدّم الأطلس للزوار على أنه جاهز للعرض.
 
 ## Locations
 
@@ -352,8 +360,8 @@ The exhibition labels are printed and the atlas is open on its mount. An early v
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.48
-- **Y** — 0.76
+- **X** — 0.35
+- **Y** — 0.81
 - **EvidenceId** — sheet
 - **LabelEn** — Stitching record
 - **LabelAr** — سجل الغرز
@@ -364,8 +372,8 @@ The exhibition labels are printed and the atlas is open on its mount. An early v
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.81
-- **Y** — 0.39
+- **X** — 0.74
+- **Y** — 0.3
 - **EvidenceId** — feature
 - **LabelEn** — Open atlas
 - **LabelAr** — الأطلس المفتوح
@@ -376,8 +384,8 @@ The exhibition labels are printed and the atlas is open on its mount. An early v
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.32
-- **Y** — 0.8
+- **X** — 0.22
+- **Y** — 0.65
 - **EvidenceId** — carrier
 - **LabelEn** — Mounting sleeve
 - **LabelAr** — غلاف التركيب
@@ -388,8 +396,8 @@ The exhibition labels are printed and the atlas is open on its mount. An early v
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.78
-- **Y** — 0.75
+- **X** — 0.74
+- **Y** — 0.65
 - **EvidenceId** — context
 - **LabelEn** — Page register
 - **LabelAr** — سجل الصفحات

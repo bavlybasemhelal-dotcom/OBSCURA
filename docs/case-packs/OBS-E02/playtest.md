@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Condition card / بطاقة حالة اللوحة | 0.56 | 0.89 |
-| main | images/main.jpg | Empty gilded frame / الإطار المذهب الفارغ | 0.87 | 0.30 |
-| side | images/side.jpg | Padded transit carrier / الحافظة المبطنة | 0.38 | 0.64 |
-| side | images/side.jpg | Trolley hire card / بطاقة استعارة العربة | 0.82 | 0.84 |
+| main | images/main.jpg | Condition card / بطاقة حالة اللوحة | 0.49 | 0.7 |
+| main | images/main.jpg | Empty gilded frame / الإطار المذهب الفارغ | 0.69 | 0.35 |
+| side | images/side.jpg | Padded transit carrier / الحافظة المبطنة | 0.35 | 0.59 |
+| side | images/side.jpg | Trolley hire card / بطاقة استعارة العربة | 0.83 | 0.74 |
 
 - Open `/Cases/obs-e02/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.5, 0.49). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-e02/Scenes/side` after collecting Condition card / بطاقة حالة اللوحة.

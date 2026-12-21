@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Empty file slot | الغلاف — موضع الملف الفارغ |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | One empty dossier compartment surrounded by occupied slots in a municipal cabinet | خانة ملفات فارغة تحيط بها خانات مشغولة في خزانة أرشيف البلدية |
+| images/opening.jpg | Story | PublicCase | One empty dossier compartment surrounded by occupied slots in a municipal cabinet | خانة ملفات فارغة تحيط بها خانات مشغولة في خزانة أرشيف البلدية |
 | images/main.jpg | Panorama | PublicCase | Circulation slip and a partly empty municipal file cabinet | قسيمة تداول وخزانة ملفات بلدية فيها فراغ |
 | images/side.jpg | Panorama | PublicCase | Dossier sleeve and annex intake register | غلاف الملف وسجل استلام الملحق |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Arlo Bracken | صورة آرلو براكن |
@@ -58,14 +58,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Municipal archive
-- **TitleAr** — الوصول إلى الأرشيف البلدي
-- **BodyEn** — The Thirteenth File is missing from the back of a council shelf. A metadata card declares it withdrawn, yet its intake jacket has no listed withdrawal authority.
+- **TitleEn** — The Empty Slot at the Council Archive
+- **TitleAr** — الخانة الفارغة في أرشيف المجلس
+- **BodyEn** — The due-items report at the municipal archive was almost ready to circulate when the auditor asked for its source dossier. In the council cabinet there was a clean gap where the Thirteenth File should have been. The metadata card described it as withdrawn. The intake jacket showed no listed authority for withdrawal.
 
-The council clerk is about to circulate the due-items report when an auditor asks where the source dossier went. The central clerk shows an empty slot, the registry reports a withdrawal, and the hearing staff still expect the file. The council has paused distribution until those accounts can be reconciled.
-- **BodyAr** — اختفى الملف الثالث عشر من آخر رف المجلس. تذكر بطاقة الوصف أنه مسحوب، لكن غلاف الاستلام لا يذكر صلاحية للسحب.
+The central archive officer could show the empty slot. The registry reported a withdrawal. The group preparing the hearing still expected the file. The council held the report while the accounts were checked. A record could change status at one desk before the next desk had heard anything about it.
 
-يوشك كاتب المجلس أن يوزع تقرير المتأخرات عندما تسأل المدققة عن مكان الملف الأصلي. يشير كاتب الأرشيف إلى رف فارغ، ويبلغ السجل عن سحب، بينما لا يزال موظفو الجلسة يتوقعون وصول الملف. أوقف المجلس التوزيع لحين التوفيق بين الروايات.
+Arlo Bracken knows the archive, Sana Alder works with registry records, and Rhea Brine catalogues them. The courier and the municipal auditor connect other stretches of the file's route. Establish where each person saw a dossier, a slip, or a record on a screen before treating their accounts as the same event.
+
+Begin with the circulation slip and the cabinet's empty space. Follow the intake records through the doors the case opens. The hearing and the registry can both point toward the same file. Work out when the difference in their accounts first appeared.
+- **BodyAr** — كان تقرير البنود المستحقة في أرشيف البلدية على وشك التوزيع حين طلبت المدققة الملف الذي استند إليه التقرير. في خزانة المجلس ظهرت مساحة فارغة في موضع الملف الثالث عشر. تصفه بطاقة الفهرسة بأنه مسحوب، ولا يظهر في غلاف الاستلام اسم جهة خوّلها السجل هذا الإجراء.
+
+يستطيع مسؤول الأرشيف المركزي أن يريك الخانة الفارغة. أفاد مكتب السجل أن الملف سُحب، ولا يزال موظفو جلسة الاستماع ينتظرونه. أوقف المجلس توزيع التقرير حتى تُراجع هذه الروايات. يمكن أن يتغيّر وصف ملف في أوراق مكتب قبل أن يبلغ المكتب التالي أي خبر.
+
+يعرف آرلو براكن الأرشيف، وتتابع سانا ألدر سجلات الاستلام، وتفهرسها ريا براين. ويربط المراسل ومدققة البلدية أجزاء أخرى من مسار الملف. حدّد أين رأى كل منهم الغلاف أو قصاصة التداول أو قيدًا على الشاشة قبل أن تجمع أقوالهم على أنها تصف واقعة واحدة.
+
+ابدأ بقصاصة التداول وموضع الملف الفارغ. اتبع قيود الاستلام عبر الأبواب التي يتيحها لك التحقيق. يمكن أن يشير سجل الجلسة وسجل الاستلام إلى الملف نفسه، والمطلوب أن تعرف متى ظهر الاختلاف بينهما أول مرة.
 
 ## Locations
 
@@ -509,8 +517,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.46
-- **Y** — 0.86
+- **X** — 0.18
+- **Y** — 0.83
 - **EvidenceId** — sheet
 - **LabelEn** — Circulation slip
 - **LabelAr** — قسيمة التداول
@@ -521,8 +529,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.9
-- **Y** — 0.31
+- **X** — 0.73
+- **Y** — 0.29
 - **EvidenceId** — feature
 - **LabelEn** — Empty file slot
 - **LabelAr** — موضع الملف الفارغ
@@ -533,8 +541,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.33
-- **Y** — 0.82
+- **X** — 0.26
+- **Y** — 0.79
 - **EvidenceId** — carrier
 - **LabelEn** — Dossier sleeve
 - **LabelAr** — غلاف الملف
@@ -545,8 +553,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.77
-- **Y** — 0.82
+- **X** — 0.76
+- **Y** — 0.74
 - **EvidenceId** — context
 - **LabelEn** — Annex intake register
 - **LabelAr** — سجل استلام الملحق
@@ -557,8 +565,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-sealed-tray
 - **LocationId** — annex
-- **X** — 0.43
-- **Y** — 0.69
+- **X** — 0.26
+- **Y** — 0.66
 - **EvidenceId** — sealed-tray
 - **LabelEn** — Sealed returns tray
 - **LabelAr** — صينية الرد المختوم
@@ -569,8 +577,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-yellow-intake
 - **LocationId** — annex
-- **X** — 0.86
-- **Y** — 0.73
+- **X** — 0.89
+- **Y** — 0.71
 - **EvidenceId** — yellow-intake
 - **LabelEn** — Intake duplicate
 - **LabelAr** — نسخة قيد الاستلام
@@ -581,8 +589,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-hearing-slip
 - **LocationId** — hearing-room
-- **X** — 0.74
-- **Y** — 0.84
+- **X** — 0.43
+- **Y** — 0.54
 - **EvidenceId** — hearing-slip
 - **LabelEn** — Hearing reschedule slip
 - **LabelAr** — قسيمة إعادة الجدولة
@@ -593,8 +601,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-card-print
 - **LocationId** — audit-room
-- **X** — 0.31
-- **Y** — 0.57
+- **X** — 0.2
+- **Y** — 0.58
 - **EvidenceId** — card-print
 - **LabelEn** — Status-card tray log
 - **LabelAr** — سجل طباعة بطاقات الحالة
@@ -605,8 +613,8 @@ The council clerk is about to circulate the due-items report when an auditor ask
 
 - **Key** — find-audit-cutoff
 - **LocationId** — audit-room
-- **X** — 0.77
-- **Y** — 0.8
+- **X** — 0.75
+- **Y** — 0.68
 - **EvidenceId** — audit-cutoff
 - **LabelEn** — Council reporting cutoff
 - **LabelAr** — موعد تقرير المجلس

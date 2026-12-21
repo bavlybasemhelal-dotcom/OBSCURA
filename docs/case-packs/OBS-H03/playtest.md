@@ -8,12 +8,12 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Display loan record / سجل إعارة العرض | 0.52 | 0.89 |
-| main | images/main.jpg | Mirrored photo display / عرض الصور أمام المرايا | 0.83 | 0.29 |
-| side | images/side.jpg | Photo wallet / حافظة الصور | 0.36 | 0.82 |
-| side | images/side.jpg | Shared inventory page / صفحة الجرد المشترك | 0.76 | 0.81 |
-| annex | images/annex.jpg | Mounted photograph / الصورة المركّبة | 0.65 | 0.41 |
-| annex | images/annex.jpg | Trust expense receipt / إيصال نفقة الصندوق | 0.88 | 0.43 |
+| main | images/main.jpg | Display loan record / سجل إعارة العرض | 0.29 | 0.84 |
+| main | images/main.jpg | Mirrored photo display / عرض الصور أمام المرايا | 0.84 | 0.43 |
+| side | images/side.jpg | Photo wallet / حافظة الصور | 0.28 | 0.68 |
+| side | images/side.jpg | Shared inventory page / صفحة الجرد المشترك | 0.79 | 0.7 |
+| annex | images/annex.jpg | Mounted photograph / الصورة المركّبة | 0.38 | 0.73 |
+| annex | images/annex.jpg | Trust expense receipt / إيصال نفقة الصندوق | 0.8 | 0.73 |
 
 - Open `/Cases/obs-h03/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at [0.52, 0.48]. Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-h03/Scenes/side` after inspecting Recorded entry.

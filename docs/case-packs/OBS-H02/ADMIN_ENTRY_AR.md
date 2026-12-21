@@ -14,8 +14,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Vacant work desk | الغلاف — مكتب العمل الخالي |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Empty curator's chair behind a museum desk with a pale appointment sheet | كرسي القيّمة الفارغ خلف مكتب المتحف وعلى المنضدة استمارة مواعيد فاتحة |
+| images/opening.jpg | Story | PublicCase | Empty curator's chair behind a museum desk with a pale appointment sheet | كرسي القيّمة الفارغ خلف مكتب المتحف وعلى المنضدة استمارة مواعيد فاتحة |
 | images/main.jpg | Panorama | PublicCase | Pale appointment sheet with an empty office desk in the background | استمارة مواعيد فاتحة وخلفها مكتب خالٍ |
 | images/side.jpg | Panorama | PublicCase | Navy packet and orange register in the dry study room | حافظة كحلية وسجل برتقالي في غرفة المراجعة |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Neve Sol | صورة نيف سول |
@@ -62,14 +62,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Curatorial office
-- **TitleAr** — الوصول إلى مكتب القيّمة
-- **BodyEn** — During a catalogue dispute at Lantern Quay Museum, curator Neve Sol does not appear for the trustees’ appointment. Her desk is empty and the calls are going to reception.
+- **TitleEn** — The Meeting Without Its Curator
+- **TitleAr** — اجتماع غابت عنه القيّمة
+- **BodyEn** — The trustees arrived at Lantern Quay Museum expecting to discuss the catalogue with Neve Sol. Her work chair was empty. The disputed originals were not on the desk. Calls to her extension went to reception, where the morning shift was already answering the museum's other lines.
 
-One trustee says the curator walked out before the review. Others only know that her extension is being forwarded. The originals are not on her desk, but the museum has no report of an emergency. Reception and collection staff were on duty throughout the morning.
-- **BodyAr** — خلال خلاف على الفهرس في متحف رصيف الفانوس، غابت القيّمة نيف سول عن موعد الأمناء. مكتبها فارغ والمكالمات تحول إلى الاستقبال.
+One trustee thought Neve had walked out before the review. Others could only say that her extension was forwarding calls. The museum had received no report of an emergency, and reception and collections staff had been on duty through the morning. The empty office made the trustees' suspicion easy to picture. The records would have to say whether it belonged there.
 
-يقول أحد الأمناء إن القيّمة غادرت قبل المراجعة. لا يعرف آخرون سوى أن تحويلتها صارت تحول المكالمات. الأصول ليست على مكتبها، ولم يتلق المتحف بلاغاً عن طارئ. بقي موظفو الاستقبال والمجموعات في مناوبتهم طوال الصباح.
+Mina Kest leads reception, where a call can arrive without bringing news of who forwarded it. Trustee Ovan Cliff knows what the committee had arranged. The collections runner and inventory examiner deal with other parts of the morning's work. Their accounts begin from different desks, so pay attention to what each person actually had a chance to see.
+
+Start at the pale appointment sheet in the curatorial office. Follow the catalogue paperwork and the reception records as the case opens them. Reconstruct the movements you can support before deciding what the silence on Neve's line means.
+- **BodyAr** — وصل أمناء متحف رصيف الفانوس للاجتماع مع نيف سول بشأن الفهرس. كان كرسيها فارغًا، والأصول المختلف عليها لم تكن فوق المكتب. صارت المكالمات إلى تحويلتها تُحال إلى الاستقبال، حيث بدأ موظفو الصباح بالفعل في الرد على الخطوط الأخرى.
+
+ظن أحد الأمناء أنها غادرت قبل المراجعة. وكل ما استطاع الآخرون تأكيده أن الخط يحوّل المكالمات. لم يتلق المتحف بلاغًا عن حالة طارئة، وظل موظفو الاستقبال والمجموعات على رأس العمل طوال الصباح. سهّل المكتب الفارغ تخيّل ما يقوله الأمناء، وسيكون على السجلات أن تثبت إن كان ظنهم في محله.
+
+تتولى مينا كيست الاستقبال. هناك يمكن أن تصل مكالمة من دون أن يعرف من يجيبها من غيّر وجهتها. يعرف أمين المتحف أوفان كليف ما رتّبته اللجنة، ويتابع عامل المجموعات وفاحصة الجرد أجزاءً أخرى من عمل الصباح. كل إفادة تبدأ من موضع مختلف، لذلك انتبه لما كان أمام صاحبها بالفعل.
+
+ابدأ باستمارة المواعيد في مكتب القيّمة. اتبع أوراق الفهرس وقيود الاستقبال كلما أصبحت متاحة. ثبّت التحركات التي تستطيع دعمها قبل أن تنسب الصمت على خط نيف إلى سبب بعينه.
 
 ## Locations
 
@@ -489,8 +497,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.44
-- **Y** — 0.83
+- **X** — 0.29
+- **Y** — 0.8
 - **EvidenceId** — sheet
 - **LabelEn** — Appointment sheet
 - **LabelAr** — استمارة المواعيد
@@ -501,8 +509,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.73
-- **Y** — 0.42
+- **X** — 0.71
+- **Y** — 0.45
 - **EvidenceId** — feature
 - **LabelEn** — Vacant work desk
 - **LabelAr** — مكتب العمل الخالي
@@ -513,8 +521,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.38
-- **Y** — 0.82
+- **X** — 0.35
+- **Y** — 0.75
 - **EvidenceId** — carrier
 - **LabelEn** — Catalogue packet
 - **LabelAr** — حافظة الفهرس
@@ -525,8 +533,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.76
-- **Y** — 0.8
+- **X** — 0.77
+- **Y** — 0.73
 - **EvidenceId** — context
 - **LabelEn** — Reception register
 - **LabelAr** — سجل الاستقبال
@@ -537,8 +545,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-backup-register
 - **LocationId** — annex
-- **X** — 0.59
-- **Y** — 0.53
+- **X** — 0.4
+- **Y** — 0.58
 - **EvidenceId** — backup-register
 - **LabelEn** — Reception duplicate
 - **LabelAr** — نسخة سجل الاستقبال
@@ -549,8 +557,8 @@ One trustee says the curator walked out before the review. Others only know that
 
 - **Key** — find-interoffice-tray
 - **LocationId** — annex
-- **X** — 0.89
-- **Y** — 0.5
+- **X** — 0.82
+- **Y** — 0.48
 - **EvidenceId** — interoffice-tray
 - **LabelEn** — Internal mail tray
 - **LabelAr** — صينية البريد الداخلي

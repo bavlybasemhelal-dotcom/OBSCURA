@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Empty locker | الغلاف — الخزانة الخالية |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Open yellow locker with a visibly vacant shelf in a mint-green competition corridor | خزانة صفراء مفتوحة ورفها فارغ في ممر المعرض الأخضر الفاتح |
+| images/opening.jpg | Story | PublicCase | Open yellow locker with a visibly vacant shelf in a mint-green competition corridor | خزانة صفراء مفتوحة ورفها فارغ في ممر المعرض الأخضر الفاتح |
 | images/main.jpg | Panorama | PublicCase | Orange intake card in a corridor of lockers | بطاقة استلام برتقالية في ممر الخزائن |
 | images/side.jpg | Panorama | PublicCase | Blue model box and cream receipt on a workbench | صندوق نموذج أزرق وإيصال كريمي على منضدة |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Tessa Wren | صورة تيسا رين |
@@ -49,14 +49,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Locker corridor
-- **TitleAr** — الوصول إلى ممر الخزائن
-- **BodyEn** — At the Reedline Model Fair judging, the intake locker for entry V12 is empty. A small model on the review table bears a copy of the missing entry card, but its base looks unfamiliar.
+- **TitleEn** — The Number on the Review Table
+- **TitleAr** — الرقم على طاولة المراجعة
+- **BodyEn** — The judges at Reedline Model Fair received their numbered cards while staff checked the public aisle. When they went to the intake lockers, the place assigned to entry V12 was empty. On the review table sat a small model carrying a copy of that entry card. The base did not look like the one described at registration.
 
-Judges received the numbered cards while the staff checked the public aisle and the display stands. One entry number now points to a model that does not look as the team described it at registration. Competition scores are held until the staff reconcile the locker and workroom logs.
-- **BodyAr** — عند تحكيم معرض نماذج ريدلاين كانت خزانة المشاركة V12 فارغة. يحمل نموذج على طاولة المراجعة نسخة من بطاقة المشاركة المفقودة، لكن قاعدته تبدو مختلفة.
+Tessa Wren was dealing with the judging floor. Asha Bell had worked the intake side, and entrant Sami Fern could be asked what his team registered. The organizers held the scores while they attempted to reconcile the locker and workroom records. Around them, other entries waited as if the judging were still running to schedule.
 
-تسلم المحكمون البطاقات المرقمة أثناء تفقد الموظفين لممر الجمهور وحوامل العرض. يشير رقم إحدى المشاركات الآن إلى نموذج يختلف عما وصفه الفريق عند التسجيل. أُوقفت الدرجات حتى يطابق الموظفون سجلي الخزانة والورشة.
+A printed number makes it easy to follow an entry from shelf to shelf. Here the same number appears in two places that give you different information: the empty locker and a model on a table. Track the intake record and the transit record separately before treating the card as the model's identity.
+
+Start at the orange intake card in the locker corridor. Then use the workroom records to trace which model arrived on the review table. The judges need a continuous account of the entry before they release its score.
+- **BodyAr** — تسلّم المحكّمون في معرض ريدلاين للنماذج بطاقات المشاركات المرقّمة بينما كان الموظفون يراجعون الممر العام. عندما توجهوا إلى خزائن الاستلام، وجدوا المكان المخصص للمشاركة V12 فارغًا. على طاولة المراجعة استقر نموذج صغير يحمل نسخة من بطاقتها، لكن قاعدته لا تبدو كالقاعدة الموصوفة عند التسجيل.
+
+كانت تيسا رين تتابع التحكيم، وعملت آشا بيل عند الاستلام. ويمكن سؤال سامي فيرن عما سجّله فريقه. أوقف المنظمون نشر النتائج حتى يتمكنوا من مطابقة سجلات الخزانة والورشة. حولهم بقيت النماذج الأخرى في أماكن عرضها، كأن جدول التحكيم ما زال يسير بصورة طبيعية.
+
+يسهّل الرقم المطبوع تتبّع المشاركة بين الرفوف. هنا يوصلك الرقم نفسه إلى مكانين يعطي كل منهما معلومة مختلفة: خزانة فارغة ونموذج على طاولة. تتبّع سجل الاستلام وسجل النقل كلًا على حدة قبل أن تقبل البطاقة تعريفًا للنموذج.
+
+ابدأ ببطاقة الاستلام البرتقالية في ممر الخزائن. استخدم بعد ذلك سجلات الورشة لمعرفة أي نموذج وصل إلى طاولة المراجعة. يريد المحكّمون تتبّع المشاركة من وصولها إلى عرضها قبل نشر درجتها.
 
 ## Locations
 
@@ -352,8 +360,8 @@ Judges received the numbered cards while the staff checked the public aisle and 
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.55
-- **Y** — 0.84
+- **X** — 0.16
+- **Y** — 0.75
 - **EvidenceId** — sheet
 - **LabelEn** — Intake card
 - **LabelAr** — بطاقة الاستلام
@@ -364,8 +372,8 @@ Judges received the numbered cards while the staff checked the public aisle and 
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.88
-- **Y** — 0.34
+- **X** — 0.72
+- **Y** — 0.56
 - **EvidenceId** — feature
 - **LabelEn** — Empty locker
 - **LabelAr** — الخزانة الخالية
@@ -376,8 +384,8 @@ Judges received the numbered cards while the staff checked the public aisle and 
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.44
-- **Y** — 0.83
+- **X** — 0.2
+- **Y** — 0.65
 - **EvidenceId** — carrier
 - **LabelEn** — Transit box
 - **LabelAr** — صندوق النقل
@@ -388,8 +396,8 @@ Judges received the numbered cards while the staff checked the public aisle and 
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.82
-- **Y** — 0.89
+- **X** — 0.85
+- **Y** — 0.65
 - **EvidenceId** — context
 - **LabelEn** — Judging receipt
 - **LabelAr** — إيصال التحكيم

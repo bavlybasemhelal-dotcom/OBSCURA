@@ -8,10 +8,10 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Intake card / بطاقة الاستلام | 0.55 | 0.84 |
-| main | images/main.jpg | Empty locker / الخزانة الخالية | 0.88 | 0.34 |
-| side | images/side.jpg | Transit box / صندوق النقل | 0.44 | 0.83 |
-| side | images/side.jpg | Judging receipt / إيصال التحكيم | 0.82 | 0.89 |
+| main | images/main.jpg | Intake card / بطاقة الاستلام | 0.16 | 0.75 |
+| main | images/main.jpg | Empty locker / الخزانة الخالية | 0.72 | 0.56 |
+| side | images/side.jpg | Transit box / صندوق النقل | 0.2 | 0.65 |
+| side | images/side.jpg | Judging receipt / إيصال التحكيم | 0.85 | 0.65 |
 
 - Open `/Cases/obs-m03/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at (0.52, 0.53). Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-m03/Scenes/side` after collecting Intake card / بطاقة الاستلام.

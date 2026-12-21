@@ -1,76 +1,26 @@
-OBSCURA | OBS-H03 | بيت المرايا
+Generate one 8-second cinematic mystery introduction in 16:9 landscape for the original fictional game OBSCURA, case OBS-H03, "The House of Mirrors". Generate the complete video from this text.
+
+Setting and incident
+In the former Rowanwell family reception room, a framed vintage family photograph is the subject of two competing claims. The room has pale sage molding, a walnut side table and one tall antique mirror angled to reflect the photograph.
+
+Camera and action
+0–2 seconds — Glide across the side table past two overlapping ivory docket sheets, with both sheets unreadable. Let a single framed family photograph come into focus beside the mirror.
+2–5 seconds — Move sideways a short distance. Show the photo directly and the very same frame reflected on the other side of the mirror's edge, using realistic matching geometry and timing. The people in the old photo are indistinct.
+5–8 seconds — Hold with the actual picture and its reflection in one composed frame while the papers sit out of focus below. Show no second physical picture, ownership mark or answer about who owns it.
+
+Visual treatment
+Photorealistic cinematic photography with sharp physical detail, natural optical depth, stable geometry and gentle camera motion. Soft green daylight, mauve shadows and a restrained warm edge on the gilt mirror, without changing the reflection independently of the camera. Keep the important props safely within the center of the wide frame. Use a clean cut only where indicated and let the last frame settle for a beat.
+
+On-screen text
+From 0 to 5 seconds, show the scenes without text. From 5 seconds through the end, keep the final shot visible and add the four lines below as one fixed bilingual screen overlay. Reserve a dark, unobstructed area across the lower third of the final composition, keeping the main object clear above it. Place the English block on the left, left-aligned, and the Arabic block on the right, right-aligned with connected Arabic letters and correct right-to-left reading order. Use warm gold for each title and warm ivory for each smaller teaser. Use simple, high-contrast typography and keep both blocks at least 8% in from the frame edges. Copy the wording and punctuation exactly, and display the two languages together. Keep the overlay still for the full three seconds. The language labels are directions and do not appear on screen.
+
+Arabic block
+بيت المرايا
+صورة واحدة. وروايتان عن صاحبها.
+
+English block
 The House of Mirrors
-حالة القضية في المشروع — حزمة تطبيق الطالب
+One photograph. Two claims to it.
 
-المطلوب من الإنتاج
-مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
-
-الهوية والاستمرارية
-ردهة روانويل القديمة بلون أخضر رمادي ومرايا تاريخية، أرشيف عائلي موف خافت ونحاس مطفي. ملفات ورق عاجي ومحفظة صور زرقاء. الانعكاس واقعي من غير أجواء رعب.
-الصورة العائلية المعروضة والإطار نفسهم في الردهة وفي المرآة. وجود الصورة في البيت لا يحدد المالك، كل شيء بصريًا محايد.
-ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
-
-الصور المرجعية التي تتجمع من نسخة المشروع
-- ../docs/case-packs/OBS-H03/images/opening.jpg
-- ../docs/case-packs/OBS-H03/images/main.jpg
-- ../docs/case-packs/OBS-H03/images/feature.jpg
-- ../docs/case-packs/OBS-H03/images/sheet.jpg
-- ../docs/case-packs/OBS-H03/images/side.jpg
-- ../docs/case-packs/OBS-H03/images/carrier-front.jpg
-- ../docs/case-packs/OBS-H03/images/cover.jpg
-دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
-
-ضبط الموديل لجميع اللقطات
-أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
-Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
-Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
-بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
-
-────────────────────────────────────────────────────────────
-لقطة 01 | 00:00–00:03 | عتبة البيت
-مرجع التكوين لهذه اللقطة — opening.jpg
-التوجيه البصري — واسعة 28mm لواجهة بيت عائلي قديم وقت ضوء رمادي، الباب مفتوح شوية والردهة الخضرا تبان منه. تفاصيل معيشة بسيطة مش قصر مرعب.
-Image prompt — An old Rowanwell family house in muted daylight, modest stone exterior and an entrance opening onto a pale green reception hall, soft natural light, lived-in historical details, no ominous figures.
-Image-to-video prompt — Creep forward toward the partly open doorway; keep lighting steady and end before entering fully.
-
-────────────────────────────────────────────────────────────
-لقطة 02 | 00:03–00:06 | المرايا والجدار
-مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
-التوجيه البصري — لقطة واسعة داخلية 35mm. مرآة على حائط تعكس جزء من معرض صور عائلية. تحريك جانبي صغير يوضّح إن الصورة المنعكسة هي نفس الإطار على الجدار، ما نخليش الموديل يخترع نسخة تانية.
-Image prompt — Pale green family parlour with an antique mirror reflecting the same wall of framed photographs, one distinctive frame visible directly and in the reflection. Physically consistent reflection, fictional unidentifiable people in the softly focused photos.
-Image-to-video prompt — Slide sideways a short distance so the reflected wall shifts naturally. Lock the frame count and keep the photographed figures completely still.
-
-────────────────────────────────────────────────────────────
-لقطة 03 | 00:06–00:09 | قيد إعارة ورقي
-مرجع التكوين لهذه اللقطة — sheet.jpg
-التوجيه البصري — قريبة 85mm على قيد إعارة عاجي في مقدم المشهد وحافة إطار جوا التمويه الخلفي. مفيش إظهار لأحرف أولى أو أسماء أو مقارنة واضحة.
-Image prompt — Ivory display-loan docket on a small walnut table, fine textured paper and unreadable faded marks, frame and mirror softened behind, side window light.
-Image-to-video prompt — Rack focus from the brass edge of a frame to the blank area of the docket, leaving writing unreadable.
-
-────────────────────────────────────────────────────────────
-لقطة 04 | 00:09–00:12 | أرشيف العيلة
-مرجع التكوين لهذه اللقطة — side.jpg, carrier-front.jpg
-التوجيه البصري — متوسطة في ركن الموف، محفظة الصور الزرقاء مقفولة وسجل مقتنيات بلون خوخي باهت جنبها، درج متقفل. نقلة هادية من ملمس الخشب لنسيج المحفظة.
-Image prompt — Family archive alcove with a closed blue photo wallet, pale peach inventory sheet, small shallow drawers and warm muted-mauve shadows, no visible family names or wallet contents.
-Image-to-video prompt — Make a slow, low lateral move from the closed drawers toward the wallet. No drawer opens and no photographs are handled.
-
-────────────────────────────────────────────────────────────
-لقطة 05 | 00:12–00:16 | صورتها مرتين
-مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
-التوجيه البصري — نهايتها كادر بزاوية محسوبة للصورة وانعكاسها مع فراغ مظلم جنبهم للكتابة. اللاعب يستوعب إن الانعكاس تكرار بصري للصورة، موش ظهور شخص أو دليل خارق.
-Image prompt — Single framed family photograph partly reflected in an adjacent mirror, same image and frame consistent across the reflection, cool pale green walls and dark editorial title space, no distinct new figure.
-Image-to-video prompt — Hold once the reflection lines up. Keep the mirror physically consistent and stop on the unresolved image.
-
-────────────────────────────────────────────────────────────
-النص التشويقي الاختياري على الصورة
-AR  بيت المرايا
-AR  صورة واحدة. وروايتان عن صاحبها.
-EN  The House of Mirrors
-EN  One photograph. Two claims to it.
-من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
-
-المونتاج والتسليم
-الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
-سلّم OBS-H03-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
-لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-H03-intro-ar.mp4 وOBS-H03-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
-مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.
+Output
+Deliver a single silent video. The four specified lines are screen graphics only. No dialogue, narration, music, sound effects, extra text, subtitles, logos or watermarks. Fictional and nonviolent, with no weapons or gore. No flicker, object morphing, exaggerated zoom, or extra marks that could be mistaken for clues. End with the mystery still open.

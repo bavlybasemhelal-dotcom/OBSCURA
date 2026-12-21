@@ -8,15 +8,15 @@
 
 | Scene key | Image | Evidence | X | Y |
 |---|---|---|---:|---:|
-| main | images/main.jpg | Circulation slip / قسيمة التداول | 0.46 | 0.86 |
-| main | images/main.jpg | Empty file slot / موضع الملف الفارغ | 0.90 | 0.31 |
-| side | images/side.jpg | Dossier sleeve / غلاف الملف | 0.33 | 0.82 |
-| side | images/side.jpg | Annex intake register / سجل استلام الملحق | 0.77 | 0.82 |
-| annex | images/annex.jpg | Sealed returns tray / صينية الرد المختوم | 0.43 | 0.69 |
-| annex | images/annex.jpg | Intake duplicate / نسخة قيد الاستلام | 0.86 | 0.73 |
-| hearing-room | images/hearing-room.jpg | Hearing reschedule slip / قسيمة إعادة الجدولة | 0.74 | 0.84 |
-| audit-room | images/audit-room.jpg | Status-card tray log / سجل طباعة بطاقات الحالة | 0.31 | 0.57 |
-| audit-room | images/audit-room.jpg | Council reporting cutoff / موعد تقرير المجلس | 0.77 | 0.80 |
+| main | images/main.jpg | Circulation slip / قسيمة التداول | 0.18 | 0.83 |
+| main | images/main.jpg | Empty file slot / موضع الملف الفارغ | 0.73 | 0.29 |
+| side | images/side.jpg | Dossier sleeve / غلاف الملف | 0.26 | 0.79 |
+| side | images/side.jpg | Annex intake register / سجل استلام الملحق | 0.76 | 0.74 |
+| annex | images/annex.jpg | Sealed returns tray / صينية الرد المختوم | 0.26 | 0.66 |
+| annex | images/annex.jpg | Intake duplicate / نسخة قيد الاستلام | 0.89 | 0.71 |
+| hearing-room | images/hearing-room.jpg | Hearing reschedule slip / قسيمة إعادة الجدولة | 0.43 | 0.54 |
+| audit-room | images/audit-room.jpg | Status-card tray log / سجل طباعة بطاقات الحالة | 0.2 | 0.58 |
+| audit-room | images/audit-room.jpg | Council reporting cutoff / موعد تقرير المجلس | 0.75 | 0.68 |
 
 - Open `/Cases/obs-h04/Evidence/sheet`. Use Magnifier and press **Recorded entry / القيد المدوّن** at [0.5, 0.52]. Scanner should show the authored text in the active language.
 - Enter `/Cases/obs-h04/Scenes/side` after inspecting Recorded entry.

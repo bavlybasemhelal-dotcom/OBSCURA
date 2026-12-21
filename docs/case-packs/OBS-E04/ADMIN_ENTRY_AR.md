@@ -21,8 +21,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Broken seal on crate | الغلاف — الختم المكسور على الصندوق |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Closed blue exhibition crate with a torn ochre seal on the lid | صندوق عرض أزرق مغلق وعلى خط غطائه ختم مغرة ممزق |
+| images/opening.jpg | Story | PublicCase | Closed blue exhibition crate with a torn ochre seal on the lid | صندوق عرض أزرق مغلق وعلى خط غطائه ختم مغرة ممزق |
 | images/main.jpg | Panorama | PublicCase | Signed sheet and blue crate with a split yellow seal | ورقة موقعة وصندوق أزرق بختم أصفر مشقوق |
 | images/side.jpg | Panorama | PublicCase | Red seal fragment next to a green inventory sheet | شظية ختم حمراء إلى جانب ورقة جرد خضراء |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Rima Rowan | صورة ريما روان |
@@ -57,14 +57,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Exhibition office
-- **TitleAr** — الوصول إلى مكتب المعرض
-- **BodyEn** — The Blue Bay exhibition crate has a broken seal. The inventory still reads intact. The object stays in place until the office explains the discrepancy.
+- **TitleEn** — The Morning Count
+- **TitleAr** — جرد الصباح
+- **BodyEn** — The Blue Bay exhibition crate was waiting on the inspection table when the shift changed. Morning inventory had been signed. By the time the new staff stood over the lid, there was a split in the yellow paper seal where it crossed the seam. The inventory still described the crate as intact.
 
-The morning count had already been signed. The next shift found a split at the lid seam and paused the crate transfer. The clerk and conservator are both available, and the signed papers can be checked without moving the object.
-- **BodyAr** — ختم صندوق معرض الخليج الأزرق مكسور، فيما يصفه الجرد بالسليم. يبقى الصندوق في مكانه حتى يوضح المكتب سبب التعارض.
+The office stopped the transfer and left the crate where it stood. Rima Rowan could account for the inventory desk, and Nabil Aspen had been working with the conservation team. They were available to explain their work. Start with what the signed papers establish about the count and what you can see on the outside of the crate.
 
-كان جرد الصباح قد وُقّع. وجد المناوب التالي شقاً عند درز الغطاء فأوقف النقل. يمكن التواصل مع كاتبة الجرد والمرمم وفحص الأوراق الموقعة دون تحريك القطعة.
+From the exhibition office you can reach an inspection alcove. Work was handled at both surfaces, so record which paper you examine at each one. A split wax or paper surface may show that something happened to a seal. The contents of a closed crate are a separate question, and a careful investigator avoids guessing at them.
+
+Examine the inspection sheet and the paper at the lid seam. Then follow the work through the two rooms. The office needs to decide whether the object moved before it can resume the transfer.
+- **BodyAr** — كان صندوق عرض بلو باي ينتظر على طاولة الفحص حين تبدّلت الوردية. وُقّع جرد الصباح بالفعل. عندما وقف الموظفون الجدد فوق الغطاء لاحظوا شقًا في ورق الختم الأصفر عند خط التقاء الغطاء بالصندوق. بقي وصف الصندوق في الجرد على أنه سليم.
+
+أوقف المكتب النقل وترك الصندوق في موضعه. تستطيع ريما روان الإدلاء بما تعرفه من مكتب الجرد، وكان نبيل أسبن يعمل مع فريق الحفظ. الاثنان متاحان لتوضيح عملهما. ابدأ بما تثبته الأوراق الموقعة عن الجرد، وبما تراه على السطح الخارجي للصندوق.
+
+من مكتب العرض تستطيع الوصول إلى ركن الفحص. جرى العمل على الطاولتين، فاحفظ مكان كل ورقة تصل إليها. الشق في مادة الختم علامة على أن شيئًا وقع للختم نفسه. معرفة حال محتويات صندوق مغلق تحتاج إلى قرينة أخرى.
+
+افحص استمارة الفحص والورق الممتد على خط الغطاء. بعد ذلك تتبّع ما تم في الغرفتين. يحتاج المكتب إلى معرفة ما إذا كانت القطعة قد تحرّكت قبل أن يسمح باستئناف النقل.
 
 ## Locations
 
@@ -281,8 +289,8 @@ The morning count had already been signed. The next shift found a split at the l
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.4
-- **Y** — 0.8
+- **X** — 0.53
+- **Y** — 0.78
 - **EvidenceId** — sheet
 - **LabelEn** — Signed inspection sheet
 - **LabelAr** — استمارة الفحص الموقعة
@@ -293,8 +301,8 @@ The morning count had already been signed. The next shift found a split at the l
 
 - **Key** — find-feature
 - **LocationId** — main
-- **X** — 0.76
-- **Y** — 0.45
+- **X** — 0.48
+- **Y** — 0.5
 - **EvidenceId** — feature
 - **LabelEn** — Broken seal on crate
 - **LabelAr** — الختم المكسور على الصندوق
@@ -305,8 +313,8 @@ The morning count had already been signed. The next shift found a split at the l
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.41
-- **Y** — 0.86
+- **X** — 0.12
+- **Y** — 0.77
 - **EvidenceId** — carrier
 - **LabelEn** — Seal fragment
 - **LabelAr** — شظية الختم
@@ -317,8 +325,8 @@ The morning count had already been signed. The next shift found a split at the l
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.71
-- **Y** — 0.85
+- **X** — 0.81
+- **Y** — 0.66
 - **EvidenceId** — context
 - **LabelEn** — Morning inventory
 - **LabelAr** — جرد الصباح

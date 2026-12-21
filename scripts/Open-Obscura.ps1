@@ -1,4 +1,4 @@
-﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests, [switch]$Stage10Tests, [switch]$Stage11Cases)
+﻿param([switch]$Stage07Tests, [switch]$Stage08Tests, [switch]$Stage09Tests, [switch]$Stage10Tests, [switch]$Stage11Cases, [switch]$RefreshCasePresentation)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -100,7 +100,7 @@ try {
             if ($testStage) {
                 throw "Use the migrated local OBSCURA database from Stage 04 to prepare the Stage $testStage cases."
             }
-            if ($Stage11Cases) {
+            if ($Stage11Cases -or $RefreshCasePresentation) {
                 throw 'Use the migrated local OBSCURA database from Stage 04 to prepare the official cases.'
             }
             New-LocalPostgreSqlDatabase
@@ -141,6 +141,14 @@ try {
             throw 'The official cases could not be prepared. See the case code and reason above.'
         }
         Write-Host 'Official cases ready. After signing in as Investigator, open http://localhost:5080/Cases'
+    }
+
+    if ($RefreshCasePresentation) {
+        $packs = (Resolve-Path -LiteralPath (Join-Path $repoRoot 'docs/case-packs')).Path
+        & dotnet run --project $project --configuration Release --launch-profile http --no-build -- --refresh-official-case-presentation $packs
+        if ($LASTEXITCODE -ne 0) {
+            throw 'The case presentation update could not be applied.'
+        }
     }
 
     Write-Host 'When you see Now listening, open http://localhost:5080/'

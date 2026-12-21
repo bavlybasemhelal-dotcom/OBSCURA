@@ -8,8 +8,8 @@
 
 | الملف | الدور | الوصول | Alt EN | Alt AR |
 |---|---|---|---|---|
-| images/cover.jpg | Cover | PublicCase | Cover — Empty lectern | الغلاف — المنصة الفارغة |
-| images/opening.jpg | Story | PublicCase | Exterior of the institution at the opening of the case | واجهة المؤسسة عند بداية القضية |
+| images/cover.jpg | Cover | PublicCase | Vacant wooden reading lectern in a rainlit bookshop | منصة قراءة خشبية فارغة داخل مكتبة كتب ينعكس عليها ضوء المطر |
+| images/opening.jpg | Story | PublicCase | Vacant wooden reading lectern in a rainlit bookshop | منصة قراءة خشبية فارغة داخل مكتبة كتب ينعكس عليها ضوء المطر |
 | images/main.jpg | Panorama | PublicCase | Blue slip on the table with the lectern beyond | قسيمة زرقاء على طاولة وخلفها منصة |
 | images/side.jpg | Panorama | PublicCase | Brown sleeve and tally on a wrapping table | غلاف بني وورقة حصر على طاولة التغليف |
 | images/staff-a.jpg | Portrait | PublicCase | Portrait of Nella Brook | صورة نيلا بروك |
@@ -45,14 +45,22 @@
 
 - **Order** — 1
 - **MediaId** — images/opening.jpg
-- **TitleEn** — Arrival at Reading floor
-- **TitleAr** — الوصول إلى قاعة القراءات
-- **BodyEn** — A final letter from the late fictional writer Sal Dune should open tonight’s reading at Silt & Spine. The lectern stands empty as rain drives guests into the shop.
+- **TitleEn** — A Letter for the Reading
+- **TitleAr** — رسالة كان يُفترض أن تُقرأ
+- **BodyEn** — Rain was driving the guests into Silt & Spine when they learned that the reading would not begin as planned. Sal Dune's final letter had been promised as the opening piece. The family had a seat waiting near the lectern, and the guests had been told that the envelope would remain sealed before the reading. The lectern now held nothing.
 
-The shop reserved a chair for the writer’s family and told guests to leave the envelope sealed. Before the host could begin, the envelope was gone and a substitute reading was proposed. The deposit papers remain on the reading floor, and the wrapping room is still open.
-- **BodyAr** — كان من المقرر أن تُفتتح أمسية مكتبة الطمي والكتاب برسالة أخيرة لكاتبها الراحل الخيالي سال ديون. المنصة فارغة فيما يدفع المطر الضيوف إلى الداخل.
+A substitute reading was proposed while the seats filled. Nella Brook still had access to the bookshop's floor and deposit papers. Edan Linn, the evening's host, had been preparing the programme. Before either account settles what happened, check which part of the work each person could see as people came in from the rain.
 
-حجزت المكتبة مقعداً لعائلة الكاتب وطلبت من الحضور إبقاء الظرف مختوماً. قبل أن يبدأ المقدم، اختفى الظرف وطُرحت قراءة بديلة. بقيت أوراق الإيداع في قاعة القراءة ولا يزال ركن التغليف مفتوحاً.
+On the reading floor there are papers connected to the deposit. The wrapping room is still open. It is close enough for an envelope to travel from one place to the other without ever crossing the audience's view. Examine the room for records about the envelope and respect the privacy of its contents.
+
+Begin at the empty lectern and the blue deposit receipt. Find out whether the account of the envelope changes between the reading floor and the wrapping table. The family came to hear the writer's words. What you need first is a record of where the sealed envelope went.
+- **BodyAr** — دفع المطر الضيوف إلى داخل مكتبة سِلت آند سباين قبل أن يعرفوا أن القراءة لن تبدأ كما خُطّط لها. كان من المفترض أن تُفتتح الأمسية برسالة الكاتب الراحل سال ديون. حُجز مقعد للعائلة قرب المنصة، وقيل للضيوف إن الظرف سيظل مختومًا حتى موعد القراءة. الآن سطح المنصة فارغ.
+
+اقترح أحدهم نصًا بديلًا بينما كانت المقاعد تمتلئ. تستطيع نيلا بروك الرجوع إلى قاعة المكتبة وأوراق الإيداع، وكان إيدان لين، مقدّم الأمسية، يجهّز برنامجها. اسأل عمّا كان يراه كل منهما أثناء دخول الضيوف مبتلّين من المطر، قبل أن تعتمد على رواية واحدة عن مكان الظرف.
+
+بعض أوراق الإيداع ما زالت في قاعة القراءة، وغرفة التغليف مفتوحة. المسافة بينهما قصيرة حتى إن ظرفًا يمكن أن ينتقل من دون أن يدخل مجال رؤية الجمهور. فتّش عن السجلات التي تخص حركة الظرف، واحترم خصوصية ما بداخله.
+
+ابدأ بالمنصة الفارغة وإيصال الإيداع الأزرق. راجع ما إذا كان وصف حركة الظرف يختلف بين قاعة القراءة وطاولة التغليف. العائلة جاءت لسماع كلام الكاتب. أول ما تحتاجه أنت هو أن تعرف إلى أين ذهب الظرف المختوم.
 
 ## Locations
 
@@ -270,8 +278,8 @@ The shop reserved a chair for the writer’s family and told guests to leave the
 
 - **Key** — find-sheet
 - **LocationId** — main
-- **X** — 0.55
-- **Y** — 0.83
+- **X** — 0.23
+- **Y** — 0.73
 - **EvidenceId** — sheet
 - **LabelEn** — Deposit receipt
 - **LabelAr** — إيصال الإيداع
@@ -283,7 +291,7 @@ The shop reserved a chair for the writer’s family and told guests to leave the
 - **Key** — find-feature
 - **LocationId** — main
 - **X** — 0.85
-- **Y** — 0.35
+- **Y** — 0.29
 - **EvidenceId** — feature
 - **LabelEn** — Empty lectern
 - **LabelAr** — المنصة الفارغة
@@ -294,8 +302,8 @@ The shop reserved a chair for the writer’s family and told guests to leave the
 
 - **Key** — find-carrier
 - **LocationId** — side
-- **X** — 0.39
-- **Y** — 0.83
+- **X** — 0.37
+- **Y** — 0.66
 - **EvidenceId** — carrier
 - **LabelEn** — Dispatch sleeve
 - **LabelAr** — غلاف الإرسال
@@ -306,8 +314,8 @@ The shop reserved a chair for the writer’s family and told guests to leave the
 
 - **Key** — find-context
 - **LocationId** — side
-- **X** — 0.74
-- **Y** — 0.82
+- **X** — 0.82
+- **Y** — 0.69
 - **EvidenceId** — context
 - **LabelEn** — Programme tally
 - **LabelAr** — ورقة ترتيب الفقرات

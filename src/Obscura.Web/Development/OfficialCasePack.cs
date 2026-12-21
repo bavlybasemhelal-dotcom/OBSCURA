@@ -12,7 +12,7 @@ namespace Obscura.Web.Development;
 
 internal sealed record OfficialCasePack(
     CaseFile Case, Category Category, Guid Cover, IReadOnlyList<ICaseEntity> Rows,
-    IReadOnlyDictionary<Guid, byte[]> Images)
+    IReadOnlyDictionary<Guid, byte[]> Images, IReadOnlySet<Guid> RedesignedMediaIds)
 {
     private static readonly Type[] InvestigationTypes =
     [
@@ -109,6 +109,7 @@ internal sealed record OfficialCasePack(
         var manifest = JsonSerializer.Deserialize<Asset[]>(File.ReadAllText(Path.Combine(directory, "assets-manifest.json")), Json)!;
         var byKey = manifest.ToDictionary(asset => asset.Key, StringComparer.Ordinal);
         var files = new Dictionary<Guid, byte[]>();
+        var redesignedMediaIds = new HashSet<Guid>();
         foreach (var row in sourceRows.Where(r => r.Key.Type == typeof(CaseMedia)))
         {
             Need(byKey.Remove(row.Key.Alias, out var asset) && asset is not null, $"No manifest entry for {row.Key.Alias}.");
@@ -144,12 +145,16 @@ internal sealed record OfficialCasePack(
                 Need(point == (pin.X, pin.Y) && CaseAuthoringRules.IsNormalizedPoint(pin.X, pin.Y), "Manifest pin mismatch.");
             }
             files.Add(media.Id, bytes);
+            if (asset.Source.StartsWith("OBSCURA case redesign / ", StringComparison.Ordinal))
+            {
+                redesignedMediaIds.Add(media.Id);
+            }
         }
         Need(byKey.Count == 0, "Unmapped assets in manifest.");
         Need(manifest.SelectMany(a => a.Pins).DistinctBy(p => (p.Kind, p.Key)).Count()
             == rows.Count(r => r is SceneHotspot or EvidenceDetail), "Missing scene or detail pin.");
         var cover = Resolve(typeof(CaseMedia), coverKey);
-        return new OfficialCasePack(entry, category, cover, rows, files);
+        return new OfficialCasePack(entry, category, cover, rows, files, redesignedMediaIds);
 
         Guid Resolve(Type type, string alias) =>
             ids.TryGetValue((type, alias), out var id) ? id

@@ -1,76 +1,26 @@
-OBSCURA | OBS-H02 | اختفاء القيّم
+Generate one 8-second cinematic mystery introduction in 16:9 landscape for the original fictional game OBSCURA, case OBS-H02, "The Disappearing Curator". Generate the complete video from this text.
+
+Setting and incident
+It is appointment time at Lantern Quay Museum, a quiet limestone museum. The curator's walnut desk is orderly and her leather chair is unoccupied. A pale ivory appointment sheet rests beside an amber desk lamp. A closed navy catalogue packet and orange reception register lie on a separate side table.
+
+Camera and action
+0–2 seconds — Move gently up the last museum step toward pale stone columns as leaf shadows pass outside.
+2–5 seconds — Cut to a slow glide past the office doorway and the side table. Show the navy packet and the orange register closed, then pass the appointment sheet on the desk with its marks unreadable.
+5–8 seconds — Settle on the empty chair framed by walnut paneling and dark navy walls. Warm light catches one edge of the leather. Hold on the unoccupied office. No person enters and nothing reveals where the curator is.
+
+Visual treatment
+Photorealistic cinematic photography with sharp physical detail, natural optical depth, stable geometry and gentle camera motion. Use soft cool morning daylight in the museum and a warm pool of desk-lamp light inside the office. Keep the important props safely within the center of the wide frame. Use a clean cut only where indicated and let the last frame settle for a beat.
+
+On-screen text
+From 0 to 5 seconds, show the scenes without text. From 5 seconds through the end, keep the final shot visible and add the four lines below as one fixed bilingual screen overlay. Reserve a dark, unobstructed area across the lower third of the final composition, keeping the main object clear above it. Place the English block on the left, left-aligned, and the Arabic block on the right, right-aligned with connected Arabic letters and correct right-to-left reading order. Use warm gold for each title and warm ivory for each smaller teaser. Use simple, high-contrast typography and keep both blocks at least 8% in from the frame edges. Copy the wording and punctuation exactly, and display the two languages together. Keep the overlay still for the full three seconds. The language labels are directions and do not appear on screen.
+
+Arabic block
+اختفاء القيّم
+كان الموعد مكتوبًا. أين القيّمة؟
+
+English block
 The Disappearing Curator
-حالة القضية في المشروع — منشورة ضمن الست قضايا الرسمية
+The appointment was on the calendar. Where is the curator?
 
-المطلوب من الإنتاج
-مقدمة بصرية صامتة للقضية، 16 ثانية في خمس لقطات. المطلوب توليد كل صورة من جديد بدقة عالية ثم تحريكها كفريم افتتاحي للّقطة. أول 12 ثانية من غير أي كتابة على الشاشة. العنوان والجملة التشويقية في آخر لقطة اختيار مونتاج فقط، من غير تسجيل صوت أو كلام يتقري. القصة تخلص عند السؤال الذي يبدأ منه المحقق.
-
-الهوية والاستمرارية
-متحف رصيف الفانوس في بداية يوم المواعيد. حجر فاتح برا، مكتب إدارة كحلي وتكسية خشب جوه، ضوء صباح دافي، استمارة عاجية وحافظة فهرس كحلية وسجل استقبال برتقالي.
-كرسي القيّمة فاضي، الحافظة مقفولة، وسجلات المواعيد والاستقبال ما تظهرش مقروءة. اللقطات تنقل غياب شخص، من غير حادث أو مكان العثور عليه.
-ولّد الصور الخمسة بنفس الهوية البصرية. خلّي الأغراض المشتركة بنفس الخامة واللون والشكل والاتجاه عند الرجوع لها، واستعمل أول صورة متوافقة كمرجع بصري للصورة التالية عند الحاجة. النور يتغيّر داخل نفس المكان بالقطع أو اتجاه الكاميرا فقط. تجنّب الفلاشات والحركة العنيفة.
-
-الصور المرجعية التي تتجمع من نسخة المشروع
-- ../docs/case-packs/OBS-H02/images/opening.jpg
-- ../docs/case-packs/OBS-H02/images/main.jpg
-- ../docs/case-packs/OBS-H02/images/feature.jpg
-- ../docs/case-packs/OBS-H02/images/sheet.jpg
-- ../docs/case-packs/OBS-H02/images/side.jpg
-- ../docs/case-packs/OBS-H02/images/context.jpg
-- ../docs/case-packs/OBS-H02/images/cover.jpg
-دور الصور دي هو مرجع للتكوين، والخامات، والشكل المعتمد. الموديل يولّد فريم نظيف جديد من وصف كل لقطة. ما تستخدمش تكبير الصورة القديمة كبديل لإعادة التوليد، وما تديش للموديل صور النهاية أو الأدلة المقفولة. النصوص والأرقام المهمة للقضية مكانها داخل اللعبة.
-
-ضبط الموديل لجميع اللقطات
-أضف أول سطر إنجليزي إلى برومبت كل صورة كإعداد مشترك، ثم أضف وصف اللقطة. طلّع الصورة 16:9 وبدقة 3840×2160 لو متاح، أو 1920×1080 حقيقي على الأقل.
-Original fictional mystery game still for OBSCURA, cinematic photorealism, clean edges and fine material detail, restrained film grain, realistic optical depth, coherent props and lighting, sharp focal subject, 16:9, keep the focal prop and key action inside the center-safe zone.
-Negative prompt — low resolution, pixelation, heavy noise, oversharpening halos, melted objects, inconsistent props, distorted reflections or clocks, flicker, zoom warp, arbitrary readable text, watermarks, visible brand marks, gore, weapons, intelligible speech.
-بعد اعتماد الصورة، ارفعها للموديل كـ First Frame / Image to Video. انسخ برومبت الحركة من نفس اللقطة. اقفل الهوية والخامات والتكوين، وخلي الحركة في الكاميرا أو العناصر اللي في الوصف فقط. لو الأداة بتطلع مدة أطول، قص الجزء اللي تحتاجه في المونتاج.
-
-────────────────────────────────────────────────────────────
-لقطة 01 | 00:00–00:03 | قبل اجتماع الأمناء
-مرجع التكوين لهذه اللقطة — opening.jpg
-التوجيه البصري — واسعة 28mm لواجهة المتحف في الصبح. الأعمدة الحجرية والدرجات يطلعوا من ظل شجر خفيف، زوار غير مميزين عند الممر بعيدًا. خلي الجو متحف شغال، موش مسرح حادث.
-Image prompt — Morning outside Lantern Quay Museum, dignified pale stone columns and museum steps, soft shifting tree shadow, a few distant visitors with no identifiable faces, cool stone and restrained warm sunlight.
-Image-to-video prompt — Make a slow approach from the base of the steps toward the entrance. Only the leaves and distant figures move gently.
-
-────────────────────────────────────────────────────────────
-لقطة 02 | 00:03–00:06 | مكتب ينتظر صاحبته
-مرجع التكوين لهذه اللقطة — main.jpg, feature.jpg
-التوجيه البصري — متوسطة 45mm من العتبة لمكتب فيه كرسي فاضي خلف المنضدة. المكتب منظم وفيه مصباح وورقة مواعيد. خلي الكرسي محوري وما تعملش حركة توحي إن شخص قام حالًا.
-Image prompt — Empty curator's chair behind an orderly museum office desk, navy wall panels, a warm desk lamp and pale appointment sheet, quiet morning light. No person or sign of forced entry.
-Image-to-video prompt — Glide past the door frame until the empty chair becomes the focus. All office objects remain stationary.
-
-────────────────────────────────────────────────────────────
-لقطة 03 | 00:06–00:09 | استمارة المواعيد
-مرجع التكوين لهذه اللقطة — sheet.jpg
-التوجيه البصري — قريبة 85mm على زاوية الورقة العاجية وملمسها، مع حافة الكرسي في التمويه. ممنوع تسجيل حرف أو رقم مزوّر أو نسخ كود الغرفة في المقدمة.
-Image prompt — Intact ivory appointment sheet on the desk beside the amber rim of the lamp, soft unreadable markings, shallow focus with the empty chair faintly behind, tactile cream paper.
-Image-to-video prompt — Rack focus from the chair silhouette to the paper edge. Neither the sheet nor any mark moves.
-
-────────────────────────────────────────────────────────────
-لقطة 04 | 00:09–00:12 | المواعيد والاستقبال
-مرجع التكوين لهذه اللقطة — side.jpg, context.jpg
-التوجيه البصري — متوسطة من زاوية جانبية على طاولة فيها حافظة كحلي مقفولة وسجل برتقالي. ضوء المكان أميل للمغرة. كادر قصير يدي انطباع إن فيه سجل تاني، من غير عرض صفحة مفتوحة بقيد أو تلميح لمكان محدد.
-Image prompt — Museum records table with a closed navy catalogue packet beside an orange reception register, ochre lamplight and dark blue museum woodwork, no readable entries or visible contents.
-Image-to-video prompt — Slide a short distance along the closed packet toward the register. Don't open the packet or bring handwriting into focus.
-
-────────────────────────────────────────────────────────────
-لقطة 05 | 00:12–00:16 | الكرسي الفاضي
-مرجع التكوين لهذه اللقطة — cover.jpg, feature.jpg
-التوجيه البصري — ختام ثابت تقريبًا على كرسي المكتب خلف حافة المنضدة. سيب طرف الكادر الغامق للنص والظل يمر من فوق من غير أشخاص.
-Image prompt — Unoccupied curator's work chair at the same desk, dim warm edge light against navy museum wall, no figures or dramatic disturbance, restrained dark title space on the opposite side.
-Image-to-video prompt — Ease to a still hold. End on the question of absence, with no reveal of where the curator is.
-
-────────────────────────────────────────────────────────────
-النص التشويقي الاختياري على الصورة
-AR  اختفاء القيّم
-AR  كان الموعد مكتوبًا. أين القيّمة؟
-EN  The Disappearing Curator
-EN  The appointment was on the calendar. Where is the curator?
-من 00:13 لحد آخر فريم. اعرض عنوان القضية، وتحته الجملة بخط أصغر، في المساحة الفاضية من لقطة 05. استخدم عاجي #F5E8CF، ولمسة ذهبية #D6AC66 للعنوان لو التباين يسمح، وخلفية شفافة كحلية خفيفة لو احتجت. خلي النص بعيد عن حواف العرض 10% على الأقل. العربية من اليمين لليسار، والإنجليزي من الشمال لليمين. النص يتضاف في المونتاج على طبقة مستقلة بخط واضح، الصورة التي تخرج من موديل التوليد تبقى من غير حروف.
-
-المونتاج والتسليم
-الترتيب 01 ثم 02 ثم 03 ثم 04 ثم 05. استخدم قطع نظيف عند العلامات، وحافظ على لون متقارب في الأماكن المتصلة. آخر ثانية تثبيت على هوية القضية عشان الانتقال للموقع يبقى ناعم. راجع النص العربي في برنامج المونتاج بعد التصدير لو اخترت تضيفه.
-سلّم OBS-H02-intro.mp4 كنسخة أساسية نظيفة من غير كتابة، 1920×1080، 24 fps، مدة 16 ثانية، H.264 مع Fast Start وبدون مسار صوت. احتفظ بالصور الخمسة الأصلية من غير كلام كملفات مستقلة إذا هنرجع نستخدمها في إعادة تصميم القضية.
-لو هتسلّم النص مكتوب داخل الفيديو، صدّر كمان OBS-H02-intro-ar.mp4 وOBS-H02-intro-en.mp4 بنفس اللقطات والتوقيت. احتفظ بالنسخة النظيفة عشان الموقع يقدر يعرض اللغة حسب اختيار المحقق.
-مراجعة أخيرة قبل الإرسال — الصورة حادة عند عرضها بالحجم الحقيقي، الأغراض ثابتة بين اللقطات، وعلامات الورق أو الأرقام ما بتكشفش حل أو تخلق دليلًا جديدًا. الفيديو صامت ويقف عند لحظة بدء التحقيق.
+Output
+Deliver a single silent video. The four specified lines are screen graphics only. No dialogue, narration, music, sound effects, extra text, subtitles, logos or watermarks. Fictional and nonviolent, with no weapons or gore. No flicker, object morphing, exaggerated zoom, or extra marks that could be mistaken for clues. End with the mystery still open.
