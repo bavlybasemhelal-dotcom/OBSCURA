@@ -1,0 +1,37 @@
+@inject IStringLocalizer<SharedResource> Text
+
+<dialog id="game-audio-settings" class="game-audio" aria-labelledby="game-audio-title" data-ob-audio-settings>
+    <header class="game-audio__header">
+        <h2 id="game-audio-title">@Text["GameSoundTitle"]</h2>
+        <form method="dialog">
+            <button type="submit" class="ob-button ob-button--secondary game-audio__done">@Text["GameSoundDone"]</button>
+        </form>
+    </header>
+    <div class="game-audio__preferences">
+        <label class="game-audio__switch">
+            <span>@Text["GameSoundEnable"]</span>
+            <input type="checkbox" data-ob-audio-enabled />
+        </label>
+        <label class="game-audio__switch">
+            <span>@Text["GameSoundMute"]</span>
+            <input type="checkbox" data-ob-audio-mute />
+        </label>
+    </div>
+    <div class="game-audio__levels">
+        <div class="game-audio__level">
+            <label for="game-audio-master">@Text["GameSoundMaster"]</label>
+            <output for="game-audio-master">100%</output>
+            <input id="game-audio-master" type="range" min="0" max="100" value="100" data-ob-audio-level="master" />
+        </div>
+        <div class="game-audio__level">
+            <label for="game-audio-music">@Text["GameSoundMusic"]</label>
+            <output for="game-audio-music">30%</output>
+            <input id="game-audio-music" type="range" min="0" max="100" value="30" data-ob-audio-level="music" />
+        </div>
+        <div class="game-audio__level">
+            <label for="game-audio-effects">@Text["GameSoundEffects"]</label>
+            <output for="game-audio-effects">60%</output>
+            <input id="game-audio-effects" type="range" min="0" max="100" value="60" data-ob-audio-level="effects" />
+        </div>
+    </div>
+</dialog>

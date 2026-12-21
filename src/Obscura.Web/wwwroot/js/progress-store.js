@@ -1,7 +1,7 @@
 // Client progress is browser-only UX state (never security proof and never written to PostgreSQL).
 const PROGRESS_PREFIX = "obscura.progress.v1:";
 const PLAYTEST_PREFIX = "obscura.playtest.v1:";
-const ARCHIVIST_PREFIX = "obscura.archivist.v1:";
+const ARCHIVIST_PREFIX = "obscura.archivist.v3:";
 const MAX_PAYLOAD_CHARS = 65536;
 export const MAX_NOTES = 100;
 export const MAX_THEORIES = 40;

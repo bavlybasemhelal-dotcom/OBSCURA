@@ -1167,7 +1167,8 @@ if (progressUrl && rulesUrl) {
             return;
           }
 
-          if (!progress.solvedPuzzleIds.includes(p.id)) {
+          const newlySolved = !progress.solvedPuzzleIds.includes(p.id);
+          if (newlySolved) {
             progress.solvedPuzzleIds.push(p.id);
           }
           progress.puzzleFeedback = progress.puzzleFeedback || {};
@@ -1177,7 +1178,8 @@ if (progressUrl && rulesUrl) {
           };
 
           const unlocked = applyServerEffectsAndRecompute(progress, data, res.data.triggeredEffects);
-          saveCaseProgress(progress);
+          const saved = saveCaseProgress(progress);
+          if (saved && newlySolved) document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "unlock" }));
           if (unlocked) {
             showBanner(liveEl, root.dataset.unlockNotice);
           }

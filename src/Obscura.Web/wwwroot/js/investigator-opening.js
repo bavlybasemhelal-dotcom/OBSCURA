@@ -47,11 +47,13 @@ if (opening) {
     async function start() {
       video.hidden = false;
       video.src = window.matchMedia("(orientation: portrait)").matches ? video.dataset.portraitSrc : video.dataset.src;
+      document.dispatchEvent(new CustomEvent("obscura:cinematic-audio-start", { detail: video }));
       try {
         await video.play();
       } catch (error) {
         if (leaving) return;
         if (error.name === "NotAllowedError") {
+          video.dataset.obAutoplayMuted = "true";
           video.muted = true;
           try {
             await video.play();

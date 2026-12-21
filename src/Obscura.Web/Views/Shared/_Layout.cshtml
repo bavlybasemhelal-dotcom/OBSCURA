@@ -18,6 +18,12 @@
     var isInvestigationCasePage = ViewData["CaseStory"] is true || ViewData["CaseSlug"] is string;
     var showArchivist = !cinematicEntry && isUser && (isInvestigatorDesk || isInvestigationCasePage || ViewData["CaseLibrary"] is true);
     var trackInvestigationSession = !cinematicEntry && isUser && (isInvestigatorDesk || isInvestigationCasePage);
+    var soundscape = isUser && !cinematicEntry ? ViewData["CaseNav"] switch
+    {
+        "interrogation" or "contradictions" or "puzzles" => "suspense",
+        "deduction" => "tension",
+        _ => isInvestigationCasePage ? "investigation" : "archive"
+    } : null;
     var adminShortcut = ViewData["AdminShortcut"] is true;
     var adminStudio = !cinematicEntry && (ViewData["AdminStudio"] is true || isAdmin);
 }
@@ -84,10 +90,24 @@
     }
     <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
+    @if (isUser)
+    {
+        <script type="module" src="~/js/game-audio.js" asp-append-version="true"></script>
+        if (!cinematicEntry)
+        {
+            <link rel="stylesheet" href="~/css/game-audio.css" asp-append-version="true" />
+        }
+    }
     @if (showArchivist)
     {
         <link rel="stylesheet" href="~/css/archivist.css" asp-append-version="true" />
         <script type="module" src="~/js/archivist.js" asp-append-version="true"></script>
+    }
+    @if (isUser && ViewData["CaseCompletionScene"] is true)
+    {
+        <link rel="stylesheet" href="~/css/investigator-opening.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/case-completion.css" asp-append-version="true" />
+        <link rel="modulepreload" href="~/js/case-completion.js" asp-append-version="true" data-ob-completion-module />
     }
     @if (investigatorOpening)
     {
@@ -125,6 +145,10 @@
 <body class="ob-theme" data-ob-signed-in="@(signedIn ? "true" : null)" data-ob-account-key="@accountKey"
       data-ob-clock-case="@(trackInvestigationSession && isInvestigationCasePage ? "true" : null)"
       data-ob-playtest="@(isPlaytest ? "true" : null)"
+      data-ob-sound-base="@(isUser ? Url.Content("~/audio/") : null)"
+      data-ob-soundscape="@soundscape"
+      data-ob-sound-rain="@(isUser && isInvestigatorDesk ? "true" : null)"
+      data-ob-sound-case="@(soundscape is not null && isInvestigationCasePage ? Context.Request.RouteValues["slug"]?.ToString() : null)"
       data-ob-path-base="@(loadInvestigationAssets ? Context.Request.PathBase.Value : null)">
     @if (!investigatorOpening)
     {
@@ -147,6 +171,14 @@
                         <nav class="site-account" aria-label="@Text["AccountNavigation"]">
                             @if (signedIn)
                             {
+                                if (isUser)
+                                {
+                                    <button type="button" class="site-account__action game-audio__open" hidden
+                                            data-ob-audio-open aria-haspopup="dialog" aria-controls="game-audio-settings">
+                                        <span class="game-audio__icon" aria-hidden="true"></span>
+                                        @Text["GameSoundOpen"]
+                                    </button>
+                                }
                                 <a class="site-account__action" asp-controller="@(isAdmin ? "AdminDashboard" : "InvestigatorDashboard")"
                                    asp-action="Index">@Text["HomeLink"]</a>
                                 <form asp-controller="Account" asp-action="Logout" method="post" data-ob-logout>
@@ -170,6 +202,10 @@
     @if (showArchivist)
     {
         <partial name="_Archivist" />
+    }
+    @if (isUser && !cinematicEntry)
+    {
+        <partial name="_GameAudio" />
     }
 </body>
 </html>

@@ -472,12 +472,28 @@
   <data name="DeskNewCases" xml:space="preserve"><value>ملفات جديدة في الأرشيف ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>اقفل إشعار الأرشيف</value></data>
   <data name="ArchivistName" xml:space="preserve"><value>أمين الأرشيف</value></data>
+  <data name="GameSoundOpen" xml:space="preserve"><value>الصوت</value></data>
+  <data name="GameSoundTitle" xml:space="preserve"><value>إعدادات الصوت</value></data>
+  <data name="GameSoundDone" xml:space="preserve"><value>تم</value></data>
+  <data name="GameSoundEnable" xml:space="preserve"><value>تشغيل الموسيقى ومؤثرات اللعبة</value></data>
+  <data name="GameSoundMute" xml:space="preserve"><value>كتم الكل</value></data>
+  <data name="GameSoundMaster" xml:space="preserve"><value>مستوى الصوت العام</value></data>
+  <data name="GameSoundMusic" xml:space="preserve"><value>موسيقى الخلفية</value></data>
+  <data name="GameSoundEffects" xml:space="preserve"><value>المؤثرات الصوتية</value></data>
+  <data name="CaseCompletionTitle" xml:space="preserve"><value>أُغلقت القضية</value></data>
+  <data name="CaseCompletionAccuracy" xml:space="preserve"><value>دقّة الاستنتاج</value></data>
+  <data name="CaseCompletionArchivist" xml:space="preserve"><value>أحسنت… لكن هذه لم تكن القضية الوحيدة.</value></data>
   <data name="OpeningSceneTitle" xml:space="preserve"><value>ادخل الأرشيف</value></data>
   <data name="OpeningSceneSkip" xml:space="preserve"><value>تخطّي المشهد</value></data>
   <data name="OpeningSceneTranscriptAction" xml:space="preserve"><value>مصباح المكتب ينير درجًا قديمًا. يُوضع ملف على المكتب، ثم تُفتح رسالة. يظهر شعار OBSCURA بعد الرسالة.</value></data>
   <data name="OpeningSceneTranscriptLetterOne" xml:space="preserve"><value>بعض الحقائق لم يكن من المفترض اكتشافها.</value></data>
   <data name="OpeningSceneTranscriptLetterTwo" xml:space="preserve"><value>أيها المحقق، لقد وصلتك هذه الرسالة لسبب لا تعرفه بعد.</value></data>
   <data name="ArchivistPortraitAlt" xml:space="preserve"><value>أمين الأرشيف في ضوء مصباح دافئ يكشف نصف وجهه.</value></data>
+  <data name="ArchivistScene" xml:space="preserve"><value>أمين الأرشيف يتحدث من بين رفوف غارقة في الظل</value></data>
+  <data name="ArchivistListen" xml:space="preserve"><value>اسمع الرسالة</value></data>
+  <data name="ArchivistPause" xml:space="preserve"><value>وقّف الرسالة</value></data>
+  <data name="ArchivistResume" xml:space="preserve"><value>كمّل الرسالة</value></data>
+  <data name="ArchivistReplay" xml:space="preserve"><value>اسمعها تاني</value></data>
   <data name="ArchivistFoldNote" xml:space="preserve"><value>اطوِ القصاصة</value></data>
   <data name="ArchivistDeskTitle" xml:space="preserve"><value>قصاصة على مكتبك</value></data>
   <data name="ArchivistDeskCopy" xml:space="preserve"><value>كنت أتوقع وصولك مبكرًا. حين تفتح ملفك الأول، أعد النظر في التفصيلة التي تبدو لك عادية.</value></data>

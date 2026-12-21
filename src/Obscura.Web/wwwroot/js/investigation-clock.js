@@ -68,6 +68,7 @@ function setupInvestigationClock(accountKey, isCasePage) {
       save(elapsed);
       review.hidden = false;
       reviewStatus.textContent = review.querySelector("p").textContent;
+      document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "clock" }));
     }
   }
 

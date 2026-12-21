@@ -14,6 +14,7 @@
     ViewData["CaseSlug"] = w.Case.Slug;
     ViewData["CaseNav"] = "deduction";
     ViewData["CaseStoryCount"] = w.StoryChapterCount;
+    ViewData["CaseCompletionScene"] = !links.IsPlaytest;
 
     var payloadJson = JsonSerializer.Serialize(new
     {
@@ -50,6 +51,11 @@
 
 @section WorkspaceNavigation {
     <partial name="_CaseWorkspaceNav" />
+}
+
+@if (!links.IsPlaytest)
+{
+    <partial name="_CaseCompletionScene" model="caseTitle" />
 }
 
 <section class="ob-engine-shell analysis-workspace"

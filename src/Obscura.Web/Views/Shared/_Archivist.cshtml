@@ -8,18 +8,34 @@
           data-contradiction-title="@Text["ArchivistContradictionTitle"]"
           data-contradiction-copy="@Text["ArchivistContradictionCopy"]"
           data-debrief-title="@Text["ArchivistDebriefTitle"]"
-          data-debrief-copy="@Text["ArchivistDebriefCopy"]">
+          data-debrief-copy="@Text["ArchivistDebriefCopy"]"
+          data-desk-video="@(Url.Content("~/videos/archivist/desk.mp4") + "?edition=original")"
+          data-file-video="@(Url.Content("~/videos/archivist/file.mp4") + "?edition=original")"
+          data-contradiction-video="@(Url.Content("~/videos/archivist/contradiction.mp4") + "?edition=original")"
+          data-debrief-video="@(Url.Content("~/videos/archivist/debrief.mp4") + "?edition=original")">
     <article class="archivist-note">
         <div class="archivist-note__portrait">
             <img src="~/images/archivist/portrait.webp" asp-append-version="true" width="640" height="800"
                  alt="@Text["ArchivistPortraitAlt"]" decoding="async" />
+            <video data-ob-archivist-video playsinline preload="none" hidden
+                   poster="@Url.Content("~/videos/archivist/poster.webp")" aria-label="@Text["ArchivistScene"]"></video>
         </div>
         <div class="archivist-note__paper">
             <h2 class="archivist-note__title" data-ob-archivist-title></h2>
             <blockquote class="archivist-note__quote" data-ob-archivist-copy></blockquote>
             <div class="archivist-note__footer">
                 <p class="archivist-note__signature">@Text["ArchivistName"]</p>
-                <button type="button" class="archivist-note__dismiss" data-ob-archivist-dismiss>@Text["ArchivistFoldNote"]</button>
+                <div class="archivist-note__actions">
+                    <button type="button" class="archivist-note__listen" data-ob-archivist-listen hidden
+                            data-play-label="@Text["ArchivistListen"]"
+                            data-pause-label="@Text["ArchivistPause"]"
+                            data-resume-label="@Text["ArchivistResume"]"
+                            data-replay-label="@Text["ArchivistReplay"]">
+                        <span class="archivist-note__listen-icon" aria-hidden="true"></span>
+                        <span data-ob-archivist-listen-label>@Text["ArchivistListen"]</span>
+                    </button>
+                    <button type="button" class="archivist-note__dismiss" data-ob-archivist-dismiss>@Text["ArchivistFoldNote"]</button>
+                </div>
             </div>
         </div>
     </article>

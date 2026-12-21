@@ -1,4 +1,5 @@
 const progressUrl = document.querySelector("[data-ob-progress-module]")?.href;
+const completionUrl = document.querySelector("[data-ob-completion-module]")?.href;
 const rulesUrl = document.querySelector("[data-ob-rules-module]")?.href;
 
 if (progressUrl && rulesUrl) {
@@ -275,6 +276,7 @@ if (progressUrl && rulesUrl) {
 
       pending = true;
       if (submitBtn) submitBtn.disabled = true;
+      const hintCount = Number(progress.hintCount || 0);
       try {
         const response = await fetch(data.evaluateUrl, {
           method: "POST",
@@ -288,7 +290,7 @@ if (progressUrl && rulesUrl) {
             motiveOptionId,
             evidenceIds,
             revision: data.revision,
-            hintCount: Number(progress.hintCount || 0),
+            hintCount,
             hintCostUsed: Number(progress.hintCostTotal || 0)
           })
         });
@@ -310,11 +312,19 @@ if (progressUrl && rulesUrl) {
           solved: Boolean(resData.isCorrect),
           totalScore: Number(resData.scores?.totalScore || 0)
         };
+        const justSolved = resData.isCorrect && !progress.deductionSolved;
         if (resData.isCorrect) {
           progress.deductionSolved = true;
           recomputeDerivedUnlocks(progress, rules);
         }
-        saveCaseProgress(progress);
+        const saved = saveCaseProgress(progress);
+        if (resData.isCorrect && resData.completionMediaUrl && completionUrl) {
+          const scene = await import(completionUrl).catch(() => null);
+          if (signingOut) return;
+          const collected = data.evidence.filter(ev => progress.discoveredEvidenceIds.includes(ev.id)).length;
+          if (scene?.showCaseCompletion(resData, collected, data.evidence.length, Math.min(100, hintCount))) return;
+        }
+        if (saved && justSolved) document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "stamp" }));
         renderOutcome(resData);
       } catch {
         showBanner(errorEl, root.dataset.requestError);

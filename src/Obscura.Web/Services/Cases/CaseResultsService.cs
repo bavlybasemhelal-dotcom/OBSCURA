@@ -135,6 +135,14 @@ public sealed class CaseResultsService(
         Guid caseId, string adminUserId, string? ticket, CancellationToken cancellationToken = default) =>
         GetDebriefInternalAsync(slug: null, caseId, allowDraft: true, adminUserId, isAdminPlaytest: true, ticket, cancellationToken);
 
+    public async Task<bool> CanPlayPublishedCompletionAsync(
+        string slug, string userId, string? ticket, CancellationToken cancellationToken)
+    {
+        var caseFile = await FindCaseAsync(slug, caseId: null, allowDraft: false, cancellationToken);
+        return caseFile is not null
+            && tickets.TryValidate(ticket, userId, caseFile.Id, caseFile.Revision, expectedAdminPlaytest: false, out _);
+    }
+
     public Task<(PublicMediaFileDto? Media, bool Forbidden)> GetAuthorizedEndingMediaAsync(
         string? slug, Guid? caseId, bool allowDraft, string userId, bool isAdminPlaytest,
         Guid mediaId, string? ticket, CancellationToken cancellationToken = default) =>

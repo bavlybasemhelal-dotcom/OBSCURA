@@ -31,6 +31,7 @@ if (progressMod && transformMod && rulesMod) {
     notice.className = discovered ? "ob-stage-notice ob-stage-notice--discovery" : "ob-stage-notice";
     notice.textContent = message;
     el.replaceChildren(notice);
+    if (discovered) document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "clue" }));
     feedbackTimers.set(el, setTimeout(() => el.replaceChildren(), 4200));
   }
 
@@ -534,6 +535,7 @@ if (progressMod && transformMod && rulesMod) {
 
     function selectLocation(loc) {
       if (!canEnter(loc)) return;
+      const changedLocation = activeLocation && activeLocation.id !== loc.id;
       activeLocation = loc;
       stageContainer.hidden = false;
       selectedHotspotId = null;
@@ -560,6 +562,7 @@ if (progressMod && transformMod && rulesMod) {
       renderLocationTabs();
       renderHotspots();
       updateDiscoveryBadge();
+      if (changedLocation) document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "door" }));
     }
 
     renderLocationTabs();
@@ -965,6 +968,14 @@ if (progressMod && transformMod && rulesMod) {
       }
     }
 
+    function turnPage(index) {
+      if (index === activePageIndex || index < 0 || index >= (activeEvidence?.pages?.length ?? 0)) return;
+      activePageIndex = index;
+      activeTool = 0;
+      renderPage();
+      document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "paper" }));
+    }
+
     function renderPage() {
       const pages = activeEvidence?.pages || [];
       if (activePageIndex < 0 || activePageIndex >= pages.length) activePageIndex = 0;
@@ -979,11 +990,7 @@ if (progressMod && transformMod && rulesMod) {
         btn.dataset.focusKey = p.id;
         btn.setAttribute("aria-pressed", String(idx === activePageIndex));
         btn.textContent = `${idx + 1}. ${p.role}`;
-        btn.addEventListener("click", () => {
-          activePageIndex = idx;
-          activeTool = 0;
-          renderPage();
-        });
+        btn.addEventListener("click", () => turnPage(idx));
         pageTabsEl.appendChild(btn);
       });
       keepButtonFocus(pageTabsEl, focusKey);
@@ -1069,12 +1076,8 @@ if (progressMod && transformMod && rulesMod) {
       keepButtonFocus(inventoryList, focusKey);
     }
 
-    prevPageBtn?.addEventListener("click", () => {
-      if (activePageIndex > 0) { activePageIndex--; activeTool = 0; renderPage(); }
-    });
-    nextPageBtn?.addEventListener("click", () => {
-      if (activeEvidence && activePageIndex < activeEvidence.pages.length - 1) { activePageIndex++; activeTool = 0; renderPage(); }
-    });
+    prevPageBtn?.addEventListener("click", () => turnPage(activePageIndex - 1));
+    nextPageBtn?.addEventListener("click", () => turnPage(activePageIndex + 1));
 
     for (const btn of toolButtons) {
       btn.addEventListener("click", () => {
@@ -1311,7 +1314,11 @@ if (progressMod && transformMod && rulesMod) {
         placeCard(entry, x + movement[0], y + movement[1]);
         updateThreads(id);
         showCard(entry);
-        saveBoard();
+        const position = board.positions[id];
+        const saved = saveBoard();
+        if (saved && (x !== position.x || y !== position.y)) {
+          document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "file" }));
+        }
       });
       card.addEventListener("pointerdown", event => {
         if (drag || event.button !== 0 || event.target.closest("button, a")) return;
@@ -1345,7 +1352,10 @@ if (progressMod && transformMod && rulesMod) {
         drag = null;
         card.classList.remove("is-dragging");
         const pos = board.positions[id];
-        if (start.x !== pos.x || start.y !== pos.y) saveBoard();
+        if (start.x !== pos.x || start.y !== pos.y) {
+          const saved = saveBoard();
+          if (saved && event.type === "pointerup") document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "file" }));
+        }
       };
       card.addEventListener("pointerup", finishDrag);
       card.addEventListener("pointercancel", finishDrag);
@@ -1384,15 +1394,16 @@ if (progressMod && transformMod && rulesMod) {
     }
 
     function saveBoard() {
-      if (signingOut) return;
+      if (signingOut) return false;
       const { progress: latest } = loadCaseProgress(data.caseId, data.slug, data.revision, { startingEvidenceIds });
       latest.board = board;
       if (saveCaseProgress(latest)) {
         errorEl.hidden = true;
-        return;
+        return true;
       }
       errorEl.textContent = root.dataset.saveError;
       errorEl.hidden = false;
+      return false;
     }
 
     function renderSelects() {

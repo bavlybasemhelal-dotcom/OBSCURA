@@ -89,6 +89,7 @@ function setupArchivePreview(dialog, cards) {
     opener = trigger;
     dialog.removeAttribute("data-ob-dossier-opening");
     dialog.showModal();
+    document.dispatchEvent(new CustomEvent("obscura:sound", { detail: "drawer" }));
     if (source) {
       measureLift(dialog, source);
       dialog.setAttribute("data-ob-dossier-opening", "");

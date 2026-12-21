@@ -1,0 +1,36 @@
+@model string
+@inject IStringLocalizer<SharedResource> Text
+
+<dialog class="case-completion" data-ob-case-completion aria-labelledby="case-completion-title">
+    <h2 id="case-completion-title" class="ob-visually-hidden">@Text["CaseCompletionTitle"]</h2>
+    <div class="case-completion__film">
+        <video data-ob-completion-video playsinline preload="none" hidden aria-label="@Text["CaseCompletionTitle"]"></video>
+    </div>
+    <a class="investigator-opening__skip" data-ob-completion-skip autofocus
+       aria-label="@Text["OpeningSceneSkip"]" aria-keyshortcuts="Escape">
+        <span class="investigator-opening__skip-icon" aria-hidden="true"></span>
+    </a>
+    <section class="case-completion__result" data-ob-completion-result aria-labelledby="case-completion-result" hidden>
+        <h3 id="case-completion-result">@Model</h3>
+        <dl class="case-completion__scores">
+            <div class="case-completion__total">
+                <dt>@Text["ResScoreTotal"]</dt>
+                <dd dir="ltr" data-ob-completion-score></dd>
+            </div>
+            <div>
+                <dt>@Text["CaseCompletionAccuracy"]</dt>
+                <dd data-ob-completion-accuracy></dd>
+            </div>
+            <div>
+                <dt>@Text["JourneyRoomEvidenceStat"]</dt>
+                <dd dir="ltr" data-ob-completion-evidence></dd>
+            </div>
+            <div>
+                <dt>@Text["AdvHintsCountLabel"]</dt>
+                <dd data-ob-completion-hints></dd>
+            </div>
+        </dl>
+        <p class="case-completion__message" data-ob-completion-message hidden>@Text["CaseCompletionArchivist"]</p>
+        <a class="ob-button case-completion__continue" data-ob-completion-continue hidden>@Text["ResOpenDebrief"]</a>
+    </section>
+</dialog>

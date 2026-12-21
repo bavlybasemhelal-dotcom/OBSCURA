@@ -472,12 +472,28 @@
   <data name="DeskNewCases" xml:space="preserve"><value>New cases in the archive ({0})</value></data>
   <data name="DeskDismissDispatch" xml:space="preserve"><value>Dismiss archive notice</value></data>
   <data name="ArchivistName" xml:space="preserve"><value>The Archivist</value></data>
+  <data name="GameSoundOpen" xml:space="preserve"><value>Sound</value></data>
+  <data name="GameSoundTitle" xml:space="preserve"><value>Sound settings</value></data>
+  <data name="GameSoundDone" xml:space="preserve"><value>Done</value></data>
+  <data name="GameSoundEnable" xml:space="preserve"><value>Play music and game effects</value></data>
+  <data name="GameSoundMute" xml:space="preserve"><value>Mute all</value></data>
+  <data name="GameSoundMaster" xml:space="preserve"><value>Master volume</value></data>
+  <data name="GameSoundMusic" xml:space="preserve"><value>Background music</value></data>
+  <data name="GameSoundEffects" xml:space="preserve"><value>Sound effects</value></data>
+  <data name="CaseCompletionTitle" xml:space="preserve"><value>Case closed</value></data>
+  <data name="CaseCompletionAccuracy" xml:space="preserve"><value>Deduction accuracy</value></data>
+  <data name="CaseCompletionArchivist" xml:space="preserve"><value>Well done… but this was not the only case.</value></data>
   <data name="OpeningSceneTitle" xml:space="preserve"><value>Enter the Archive</value></data>
   <data name="OpeningSceneSkip" xml:space="preserve"><value>Skip cinematic</value></data>
   <data name="OpeningSceneTranscriptAction" xml:space="preserve"><value>A desk lamp lights an old drawer. A file is placed on the desk, followed by a letter. The OBSCURA seal appears after the letter.</value></data>
   <data name="OpeningSceneTranscriptLetterOne" xml:space="preserve"><value>Some truths were never meant to be discovered.</value></data>
   <data name="OpeningSceneTranscriptLetterTwo" xml:space="preserve"><value>Detective, this letter reached you for a reason you do not yet know.</value></data>
   <data name="ArchivistPortraitAlt" xml:space="preserve"><value>The Archivist, his face half-lit by a warm desk lamp.</value></data>
+  <data name="ArchivistScene" xml:space="preserve"><value>The Archivist speaks from the shadows of the archive</value></data>
+  <data name="ArchivistListen" xml:space="preserve"><value>Hear the message</value></data>
+  <data name="ArchivistPause" xml:space="preserve"><value>Pause the message</value></data>
+  <data name="ArchivistResume" xml:space="preserve"><value>Resume the message</value></data>
+  <data name="ArchivistReplay" xml:space="preserve"><value>Hear it again</value></data>
   <data name="ArchivistFoldNote" xml:space="preserve"><value>Fold the note</value></data>
   <data name="ArchivistDeskTitle" xml:space="preserve"><value>A note on your desk</value></data>
   <data name="ArchivistDeskCopy" xml:space="preserve"><value>I expected you earlier. When you open your first file, look twice at the detail that seems most ordinary.</value></data>

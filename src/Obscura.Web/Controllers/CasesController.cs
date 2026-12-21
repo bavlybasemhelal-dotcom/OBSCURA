@@ -484,6 +484,25 @@ public sealed class CasesController(
         return View(new CaseDebriefViewModel { Debrief = data });
     }
 
+    [HttpGet("{slug}/CompletionMedia")]
+    public async Task<IActionResult> CompletionMedia(
+        [FromRoute] string slug, [FromQuery] string? ticket, [FromServices] IWebHostEnvironment environment,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+        if (!await resultsService.CanPlayPublishedCompletionAsync(slug, userId, ticket, cancellationToken))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden);
+        }
+
+        var path = Path.Combine(environment.ContentRootPath, "CaseCinematics", "closure.mp4");
+        if (!System.IO.File.Exists(path)) return NotFound();
+
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return PhysicalFile(path, "video/mp4", enableRangeProcessing: true);
+    }
+
     [HttpGet("{slug}/EndingMedia/{mediaId:guid}")]
     public async Task<IActionResult> EndingMedia([FromRoute] string slug, [FromRoute] Guid mediaId,
         [FromQuery] string? ticket = null, CancellationToken cancellationToken = default)
@@ -523,6 +542,8 @@ public sealed class CasesController(
                 totalScore = o.Scores.TotalScore
             },
             ticket = o.IsCorrect ? result.Ticket : null,
+            completionMediaUrl = o.IsCorrect && result.Ticket is not null && playtestCaseId is null
+                ? Url.Action(nameof(CompletionMedia), new { slug, ticket = result.Ticket }) : null,
             reconstructionUrl = o.IsCorrect && result.Ticket is not null
                 ? (playtestCaseId is Guid pid
                     ? Url.Action("Reconstruction", "AdminPlaytest", new { caseId = pid, chapter = 1, ticket = result.Ticket })
